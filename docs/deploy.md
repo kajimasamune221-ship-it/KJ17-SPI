@@ -59,6 +59,7 @@ npm run test:e2e:caddy
 
 # (c) 本番と同じコンテナで確認（Docker が必要）
 docker compose up --build             # http://localhost:8080
+BASE_PATH=/spi/ docker compose --profile subpath up --build   # http://localhost:8081/spi/（エッジ役つき）
 ```
 
 オフライン動作の確認：一度ページを開いて Service Worker が有効になったあと、ブラウザの開発者ツールで「オフライン」にして再読み込みし、各分野の問題が開けることを確かめる（E2E テストでも自動で確認する）。

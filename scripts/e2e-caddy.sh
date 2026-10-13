@@ -24,7 +24,7 @@ echo "== B) サブパス /spi/ =="
 BASE_PATH=/spi/ npx vite build --outDir "$TMP/spi" --emptyOutDir >/dev/null
 SITE_ROOT="$TMP/spi" PORT=18082 "$CADDY" run --config deploy/Caddyfile --adapter caddyfile >"$TMP/b-app.log" 2>&1 &
 PIDS+=($!)
-EDGE_PORT=18081 APP_PORT=18082 "$CADDY" run --config deploy/edge.local.Caddyfile --adapter caddyfile >"$TMP/b-edge.log" 2>&1 &
+EDGE_PORT=18081 APP_UPSTREAM=localhost:18082 "$CADDY" run --config deploy/edge.local.Caddyfile --adapter caddyfile >"$TMP/b-edge.log" 2>&1 &
 PIDS+=($!)
 wait_http http://localhost:18081/spi/
 E2E_BASE_URL=http://localhost:18081/spi/ npx playwright test "$@"
