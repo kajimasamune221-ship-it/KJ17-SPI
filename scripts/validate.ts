@@ -23,6 +23,8 @@ const validateSchema = ajv.compile<Question[]>(schema)
 const errors: string[] = []
 const warnings: string[] = []
 const seenIds = new Map<string, string>()
+// 組問は分野内のカテゴリをまたいで出題されうるので、groupId はファイルをまたいで一意にする
+const seenGroups = new Map<string, string>()
 const files = loadAll()
 
 for (const file of files) {
@@ -56,6 +58,9 @@ for (const file of files) {
   }
   for (const [gid, qs] of groups) {
     if (new Set(qs.map((q) => q.passage)).size > 1) err(`組問 ${gid} の passage が問題ごとに異なる`)
+    const prev = seenGroups.get(gid)
+    if (prev) err(`groupId "${gid}" が ${prev} でも使われている（ファイルをまたいで一意にする）`)
+    else seenGroups.set(gid, rel)
   }
 }
 

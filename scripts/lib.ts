@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, existsSync } from 'node:fs'
+import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Field, Question } from '../src/lib/types.ts'
@@ -28,8 +28,9 @@ export function loadAll(): QuestionFile[] {
   if (!existsSync(QUESTIONS_DIR)) return out
   for (const field of readdirSync(QUESTIONS_DIR).sort()) {
     const dir = join(QUESTIONS_DIR, field)
+    if (!statSync(dir).isDirectory()) continue // .DS_Store などは無視する
     for (const name of readdirSync(dir).sort()) {
-      if (!name.endsWith('.json')) continue
+      if (!name.endsWith('.json') || !statSync(join(dir, name)).isFile()) continue
       const category = name.replace(/\.json$/, '')
       out.push({
         field: field as Field,

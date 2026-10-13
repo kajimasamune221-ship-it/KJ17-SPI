@@ -18,9 +18,19 @@ const scripts = readdirSync(scriptsDir)
   .filter((n) => only.length === 0 || only.includes(n.replace(/^verify-|\.ts$/g, '')))
   .sort()
 
-for (const name of scripts) await import(pathToFileURL(join(scriptsDir, name)).href)
-
 const problems: string[] = []
+for (const id of only) {
+  if (!scripts.includes(`verify-${id}.ts`)) problems.push(`指定したカテゴリ "${id}" の検算スクリプト scripts/verify-${id}.ts がない`)
+}
+
+for (const name of scripts) {
+  try {
+    await import(pathToFileURL(join(scriptsDir, name)).href)
+  } catch (e) {
+    problems.push(`${name} の実行中にエラー: ${e instanceof Error ? e.message : String(e)}`)
+  }
+}
+
 const files = loadAll()
 for (const c of categoriesOf('higengo').filter((c) => only.length === 0 || only.includes(c.id))) {
   const hasFile = files.some((f) => f.field === 'higengo' && f.category === c.id)
