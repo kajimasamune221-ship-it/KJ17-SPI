@@ -1,0 +1,72 @@
+import { Link, useLocation } from 'react-router-dom'
+import { BarChart3, Home, RefreshCw, Timer } from 'lucide-react'
+import { usePendingUpdate } from '../pwa'
+
+const navItems = [
+  { path: '/', label: 'ホーム', icon: Home },
+  { path: '/mock', label: '模試', icon: Timer },
+  { path: '/history', label: '学習記録', icon: BarChart3 },
+]
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  const location = useLocation()
+  const updatePending = usePendingUpdate()
+  const isActive = (path: string) => (path === '/' ? location.pathname === '/' || location.pathname.startsWith('/field') : location.pathname.startsWith(path))
+
+  return (
+    <div className="min-h-dvh">
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
+          <Link to="/" className="flex items-center gap-2">
+            <img src="/favicon.svg" alt="" className="h-8 w-8" />
+            <span className="text-base font-bold tracking-tight">SPI練習ドリル</span>
+          </Link>
+          <nav className="hidden items-center gap-1 sm:flex">
+            {navItems.map(({ path, label, icon: Icon }) => (
+              <Link
+                key={path}
+                to={path}
+                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium ${
+                  isActive(path) ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-3xl px-4 pb-28 pt-5 sm:pb-10">
+        {updatePending && (
+          <div className="mb-4 flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs text-sky-800">
+            <RefreshCw className="h-3.5 w-3.5 shrink-0" />
+            <span>新しい版があります。いまの問題を終えると自動で切り替わります。</span>
+          </div>
+        )}
+        {children}
+      </main>
+
+      <nav
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white sm:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
+        <div className="flex">
+          {navItems.map(({ path, label, icon: Icon }) => (
+            <Link
+              key={path}
+              to={path}
+              className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${
+                isActive(path) ? 'text-indigo-700' : 'text-slate-400'
+              }`}
+            >
+              <Icon className="h-5 w-5" />
+              {label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </div>
+  )
+}
