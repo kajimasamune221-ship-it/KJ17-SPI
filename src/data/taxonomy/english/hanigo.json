@@ -1,0 +1,39 @@
+{
+  "subtypes": {
+    "adj": "単語（形容詞：物事の性質・状態・程度）",
+    "adjp": "単語（形容詞：人の性格・態度・心情・立場）",
+    "verb": "単語（動詞）：反対の意味の語を選ぶ",
+    "noun": "単語（名詞）：反対の意味の語を選ぶ",
+    "adv": "単語（副詞：頻度・時・方向・様態）",
+    "affix": "接頭辞・接尾辞・語根の入れ替えで対になる語（a-/de-、in-/ex-、-ful/-less など）",
+    "ctx": "文中の［ ］内の語の反意語（多義語の意味を文脈で確定）",
+    "pair": "組合せ形式：反意語の組（または反意語でない組）を選ぶ",
+    "phrasal": "句動詞・熟語の反意（句↔句・句↔語）"
+  },
+  "assign": {
+    "en-hanigo-001": "adj",
+    "en-hanigo-002": "adj",
+    "en-hanigo-003": "verb",
+    "en-hanigo-004": "noun",
+    "en-hanigo-005": "adj",
+    "en-hanigo-006": "verb",
+    "en-hanigo-007": "verb",
+    "en-hanigo-008": "adjp",
+    "en-hanigo-009": "adj",
+    "en-hanigo-010": "adj",
+    "en-hanigo-011": "adjp",
+    "en-hanigo-012": "adj",
+    "en-hanigo-013": "adjp",
+    "en-hanigo-014": "affix",
+    "en-hanigo-015": "verb",
+    "en-hanigo-016": "verb",
+    "en-hanigo-017": "affix",
+    "en-hanigo-018": "adj",
+    "en-hanigo-019": "verb",
+    "en-hanigo-020": "adjp",
+    "en-hanigo-021": "adj",
+    "en-hanigo-022": "adj",
+    "en-hanigo-023": "adj",
+    "en-hanigo-024": "verb"
+  }
+}

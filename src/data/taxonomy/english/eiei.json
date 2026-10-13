@@ -1,0 +1,39 @@
+{
+  "subtypes": {
+    "person": "名詞（人：職業・立場・役割）",
+    "place": "名詞（場所・建物・施設）",
+    "thing": "名詞（物・道具・書類・自然・時）",
+    "abstract": "名詞（抽象：出来事・能力・性質・概念）",
+    "vact": "動詞（具体的な動作・人や組織に向けた行為）",
+    "vabs": "動詞（増減・変化・判断・認識）",
+    "adj": "形容詞（物事の性質・状態・評価）",
+    "adjp": "形容詞（人の感情・心理・性格・態度）",
+    "adv": "副詞（頻度・時間・程度・様態・場所）"
+  },
+  "assign": {
+    "en-eiei-001": "person",
+    "en-eiei-002": "place",
+    "en-eiei-003": "vact",
+    "en-eiei-004": "adj",
+    "en-eiei-005": "person",
+    "en-eiei-006": "thing",
+    "en-eiei-007": "vact",
+    "en-eiei-008": "thing",
+    "en-eiei-009": "vabs",
+    "en-eiei-010": "person",
+    "en-eiei-011": "abstract",
+    "en-eiei-012": "adj",
+    "en-eiei-013": "vabs",
+    "en-eiei-014": "adjp",
+    "en-eiei-015": "vact",
+    "en-eiei-016": "abstract",
+    "en-eiei-017": "vact",
+    "en-eiei-018": "abstract",
+    "en-eiei-019": "adjp",
+    "en-eiei-020": "vabs",
+    "en-eiei-021": "abstract",
+    "en-eiei-022": "vabs",
+    "en-eiei-023": "abstract",
+    "en-eiei-024": "person"
+  }
+}

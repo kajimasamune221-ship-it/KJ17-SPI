@@ -1,0 +1,40 @@
+{
+  "subtypes": {
+    "agree": "主語と動詞の一致（三単現・There 構文・each・相関接続詞・the number of）",
+    "tense": "時制（現在完了・過去完了・並べた動詞の時制・時／条件の副詞節）",
+    "verbal": "不定詞・動名詞（動詞の目的語の形・原形不定詞・too 〜 to など）",
+    "partvoice": "分詞と態（受動態の形・感情の分詞・分詞構文・付帯状況）",
+    "usage": "動詞の語法（自動詞と他動詞・不要／不足の前置詞・lie／lay 型の紛らわしい動詞）",
+    "noun": "名詞・代名詞・冠詞（可算／不可算・代名詞の格・所有代名詞・a／an・the other）",
+    "adjadv": "形容詞・副詞（品詞の取り違え・形の似た語・語順・almost／most）",
+    "relconj": "関係詞・接続詞・前置詞（whose／what／where・while／during・接続詞の重複）",
+    "compare": "比較（原級・比較級・最上級・二重比較・ラテン系比較）",
+    "special": "仮定法・倒置・慣用構文（if 節・I wish・Hardly 〜 when・would rather）"
+  },
+  "assign": {
+    "en-gobun-001": "agree",
+    "en-gobun-002": "agree",
+    "en-gobun-003": "usage",
+    "en-gobun-004": "compare",
+    "en-gobun-005": "tense",
+    "en-gobun-006": "verbal",
+    "en-gobun-007": "partvoice",
+    "en-gobun-008": "noun",
+    "en-gobun-009": "tense",
+    "en-gobun-010": "relconj",
+    "en-gobun-011": "tense",
+    "en-gobun-012": "usage",
+    "en-gobun-013": "partvoice",
+    "en-gobun-014": "compare",
+    "en-gobun-015": "agree",
+    "en-gobun-016": "verbal",
+    "en-gobun-017": "relconj",
+    "en-gobun-018": "adjadv",
+    "en-gobun-019": "special",
+    "en-gobun-020": "special",
+    "en-gobun-021": "relconj",
+    "en-gobun-022": "partvoice",
+    "en-gobun-023": "special",
+    "en-gobun-024": "usage"
+  }
+}

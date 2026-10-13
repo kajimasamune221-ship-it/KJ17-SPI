@@ -1,0 +1,39 @@
+{
+  "subtypes": {
+    "inga": "因果関係（理由と結果の順序・因果の有無・原因と判断の根拠）",
+    "setsuzoku": "前後のつながり方（順接・逆接・譲歩・転換）",
+    "taihi": "対比・比較・並立・添加・選択",
+    "jijitsu": "事実と意見（客観と主観）",
+    "modality": "文末の判断（推測・断定・伝聞・願望）",
+    "joken": "条件と仮定（確定・仮定・必要十分・反実仮想）",
+    "mokuteki": "目的と手段（原因・状態との区別）",
+    "hosoku": "補足の種類（理由・具体例・言い換え・一般化）",
+    "hitei": "肯定と否定（部分否定・二重否定・禁止・反語）"
+  },
+  "assign": {
+    "kz-gengo-kozo-001": "inga",
+    "kz-gengo-kozo-002": "setsuzoku",
+    "kz-gengo-kozo-003": "jijitsu",
+    "kz-gengo-kozo-004": "modality",
+    "kz-gengo-kozo-005": "joken",
+    "kz-gengo-kozo-006": "inga",
+    "kz-gengo-kozo-007": "hosoku",
+    "kz-gengo-kozo-008": "mokuteki",
+    "kz-gengo-kozo-009": "mokuteki",
+    "kz-gengo-kozo-010": "joken",
+    "kz-gengo-kozo-011": "mokuteki",
+    "kz-gengo-kozo-012": "inga",
+    "kz-gengo-kozo-013": "jijitsu",
+    "kz-gengo-kozo-014": "modality",
+    "kz-gengo-kozo-015": "hosoku",
+    "kz-gengo-kozo-016": "taihi",
+    "kz-gengo-kozo-017": "setsuzoku",
+    "kz-gengo-kozo-018": "inga",
+    "kz-gengo-kozo-019": "inga",
+    "kz-gengo-kozo-020": "joken",
+    "kz-gengo-kozo-021": "taihi",
+    "kz-gengo-kozo-022": "hosoku",
+    "kz-gengo-kozo-023": "joken",
+    "kz-gengo-kozo-024": "setsuzoku"
+  }
+}

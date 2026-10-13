@@ -1,0 +1,40 @@
+{
+  "subtypes": {
+    "tense": "時制（進行形・完了形・経験・未来）",
+    "comp": "比較（比較級・最上級・原級・差の表し方）",
+    "modal": "助動詞（許可・義務・不要・助言・推量、助動詞＋have＋過去分詞）",
+    "subj": "仮定法（if＋過去形／過去完了・I wish・as if）",
+    "neg": "否定表現（全否定・部分否定・準否定・二重否定・not until）",
+    "clause": "名詞節・関係詞（間接疑問・関係代名詞・関係副詞・what）",
+    "voice": "受動態・使役（be＋過去分詞・make／have＋O＋〜）",
+    "verbal": "準動詞（不定詞・動名詞・分詞・分詞構文）",
+    "idiom": "慣用構文（used to・not to mention・no matter how・cannot help など）",
+    "conj": "接続詞（条件・時・目的・譲歩：if／unless／as soon as／so that など）"
+  },
+  "assign": {
+    "en-wabun-001": "tense",
+    "en-wabun-002": "verbal",
+    "en-wabun-003": "comp",
+    "en-wabun-004": "modal",
+    "en-wabun-005": "tense",
+    "en-wabun-006": "comp",
+    "en-wabun-007": "conj",
+    "en-wabun-008": "clause",
+    "en-wabun-009": "tense",
+    "en-wabun-010": "neg",
+    "en-wabun-011": "tense",
+    "en-wabun-012": "voice",
+    "en-wabun-013": "verbal",
+    "en-wabun-014": "subj",
+    "en-wabun-015": "clause",
+    "en-wabun-016": "modal",
+    "en-wabun-017": "idiom",
+    "en-wabun-018": "comp",
+    "en-wabun-019": "subj",
+    "en-wabun-020": "comp",
+    "en-wabun-021": "modal",
+    "en-wabun-022": "idiom",
+    "en-wabun-023": "comp",
+    "en-wabun-024": "idiom"
+  }
+}
