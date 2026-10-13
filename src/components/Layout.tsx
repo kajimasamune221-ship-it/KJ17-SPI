@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { BarChart3, Home, RefreshCw, Timer } from 'lucide-react'
 import { useIsSessionActive } from '../lib/sessionGuard'
+import OfflineBadge from './OfflineBadge'
 import { usePendingUpdate } from '../pwa'
 
 const navItems = [
@@ -25,6 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <span className="text-base font-bold tracking-tight">SPI練習ドリル</span>
           </Link>
           <div className="flex items-center gap-2">
+            <OfflineBadge />
             <nav className={`hidden items-center gap-1 ${inSession ? '' : 'sm:flex'}`}>
               {navItems.map(({ path, label, icon: Icon }) => (
                 <Link

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { registerSW } from 'virtual:pwa-register';
 
 /**
@@ -32,9 +32,69 @@ function applyWhenIdle() {
   if (pending && holders === 0) window.location.reload();
 }
 
+// ---- オフライン（機内モード）で使えるかどうか ----
+//
+// Service Worker が有効になっている＝全ファイル（問題データを含む）のプリキャッシュが済んでいる。
+// Workbox はプリキャッシュが1つでも失敗するとインストールを失敗させるので、有効化された時点で全部そろっている。
+let offlineReady = false;
+const offlineListeners = new Set<() => void>();
+
+function emitOffline() {
+  for (const fn of offlineListeners) fn();
+}
+
+function isOfflineReady(): boolean {
+  return offlineReady || (typeof navigator !== 'undefined' && !!navigator.serviceWorker?.controller);
+}
+
+/** 端末の空きが少ないときにブラウザが保存データ（キャッシュ・学習記録）を消しにくくなるよう、永続保存を申請する */
+function requestPersistentStorage() {
+  navigator.storage?.persist?.().catch(() => { /* 断られても動作には影響しない */ });
+}
+
+function markOfflineReady() {
+  if (!offlineReady) {
+    offlineReady = true;
+    emitOffline();
+  }
+  requestPersistentStorage();
+}
+
+export type OfflineStatus = 'ready' | 'preparing' | 'unsupported';
+
+/** 機内モードでも使える状態か。ready: 準備完了 / preparing: 保存中 / unsupported: このブラウザでは不可 */
+export function useOfflineStatus(): OfflineStatus {
+  const ready = useSyncExternalStore(
+    (fn) => { offlineListeners.add(fn); return () => { offlineListeners.delete(fn); }; },
+    isOfflineReady,
+  );
+  if (ready) return 'ready';
+  return typeof navigator !== 'undefined' && 'serviceWorker' in navigator ? 'preparing' : 'unsupported';
+}
+
+/** いま通信できるか（ブラウザの online / offline） */
+export function useOnline(): boolean {
+  return useSyncExternalStore(
+    (fn) => {
+      window.addEventListener('online', fn);
+      window.addEventListener('offline', fn);
+      return () => { window.removeEventListener('online', fn); window.removeEventListener('offline', fn); };
+    },
+    () => navigator.onLine,
+  );
+}
+
 export function setupPWA() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('controllerchange', markOfflineReady);
+    if (navigator.serviceWorker.controller) requestPersistentStorage();
+  }
   registerSW({
     immediate: true,
+    // 初回のプリキャッシュが済んだ（これ以降は機内モードでも使える）
+    onOfflineReady() {
+      markOfflineReady();
+    },
     // これを渡すと既定の即時 reload の代わりに呼ばれる
     onNeedReload() {
       pending = true;
@@ -43,6 +103,7 @@ export function setupPWA() {
     },
     onRegisteredSW(_swUrl, registration) {
       if (!registration) return;
+      if (registration.active) markOfflineReady();
       let last = 0;
       const check = () => {
         if (!navigator.onLine || document.visibilityState !== 'visible') return;
