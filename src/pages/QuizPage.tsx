@@ -4,6 +4,7 @@ import { ArrowRight, X } from 'lucide-react'
 import Calculator from '../components/Calculator'
 import QuestionView, { Explanation } from '../components/QuestionView'
 import { fieldInfo } from '../data/categories'
+import { addAttempt } from '../lib/history'
 import { useSessionGuard } from '../lib/sessionGuard'
 import { loadAllQuestions, loadCategories, pickQuestions } from '../lib/questions'
 import { queryToSetup, type AnswerItem, type SessionResult } from '../lib/session'
@@ -99,6 +100,7 @@ export default function QuizPage() {
     const correct = i === q.answer
     setSelected(i)
     setItems((cur) => [...cur, { question: q, selected: i, correct, timeMs }])
+    addAttempt({ id: q.id, correct, timeMs, mode: isReview ? 'review' : 'practice', selected: i })
   }
 
   const next = () => {
