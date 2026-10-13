@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Check, ChevronDown, ChevronUp, Clock, Home, RotateCcw, X } from 'lucide-react'
 import QuestionView, { Explanation } from '../components/QuestionView'
-import { CATEGORIES } from '../data/categories'
+import { CATEGORIES, fieldInfo } from '../data/categories'
 import type { SessionResult } from '../lib/session'
 
 export function formatDuration(ms: number): string {
@@ -37,11 +37,14 @@ export default function ResultPage() {
   const answeredMs = items.reduce((s, it) => s + it.timeMs, 0)
 
   // カテゴリ別の成績
-  const byCat = new Map<string, { name: string; total: number; correct: number; ms: number }>()
+  // 分野をまたぐ結果（模試など）では「空欄補充」「長文読解」のように同名のカテゴリがあるので、分野名も添える
+  const multiField = new Set(items.map((it) => it.question.field)).size > 1
+  const byCat = new Map<string, { key: string; name: string; total: number; correct: number; ms: number }>()
   for (const it of items) {
     const key = `${it.question.field}/${it.question.category}`
-    const name = CATEGORIES.find((c) => c.field === it.question.field && c.id === it.question.category)?.name ?? it.question.category
-    const row = byCat.get(key) ?? { name, total: 0, correct: 0, ms: 0 }
+    const catName = CATEGORIES.find((c) => c.field === it.question.field && c.id === it.question.category)?.name ?? it.question.category
+    const name = multiField ? `${fieldInfo(it.question.field).name}・${catName}` : catName
+    const row = byCat.get(key) ?? { key, name, total: 0, correct: 0, ms: 0 }
     row.total += 1
     row.correct += it.correct ? 1 : 0
     row.ms += it.timeMs
@@ -65,7 +68,7 @@ export default function ResultPage() {
         <h2 className="mb-3 text-sm font-bold text-slate-600">カテゴリ別の成績</h2>
         <ul className="space-y-2.5">
           {[...byCat.values()].map((row) => (
-            <li key={row.name}>
+            <li key={row.key}>
               <div className="flex items-baseline justify-between text-sm">
                 <span className="font-medium">{row.name}</span>
                 <span className="tabular-nums text-slate-500">{row.correct}/{row.total}（{Math.round((row.correct / row.total) * 100)}%）・平均 {formatDuration(row.ms / row.total)}</span>
@@ -81,7 +84,7 @@ export default function ResultPage() {
       <div className="grid gap-2 sm:grid-cols-3">
         {wrongIds.length > 0 && (
           <button
-            onClick={() => navigate(`/quiz?ids=${wrongIds.join(',')}`)}
+            onClick={() => navigate(`/quiz?ids=${wrongIds.join(',')}${result.calculator ? '&calc=1' : ''}`)}
             className="flex items-center justify-center gap-2 rounded-xl bg-rose-500 py-3 font-bold text-white"
           >
             <RotateCcw className="h-4 w-4" />間違えた{wrongIds.length}問を解き直す
