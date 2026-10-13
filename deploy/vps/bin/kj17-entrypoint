@@ -1,0 +1,34 @@
+#!/bin/sh
+# kj17-entrypoint: 自動更新コンテナの起動処理（docker の ENTRYPOINT）。
+#   1. まだ公開データが無ければ（初回）、取り込めるまで 30 秒おきに kj17-update を繰り返す
+#   2. 自動更新ループ（5 秒後に 1 回、その後 INTERVAL 秒ごと）を裏で動かす。失敗してもループは止めない
+#   3. Caddy を前面で動かす（/live/current/Caddyfile。公開データは /live の名前付きボリュームにあるので、
+#      再起動しても GitHub に届かなくてもすぐ配信を再開できる）
+set -u
+. /usr/local/bin/kj17-lib.sh
+export INTERVAL KEEP
+
+mkdir -p "$RELEASES" "$STATE"
+# 前のコンテナが残したロックを外す（このコンテナではまだ誰も更新していない）
+rm -rf "$LOCK_DIR"
+
+log "KJ17-SPI 自動更新コンテナを起動します（取得元: $REPO_URL の $BRANCH ブランチ・${INTERVAL} 秒ごとに確認・リリースを ${KEEP} 件まで保存）"
+if [ ! -f "$CURRENT/Caddyfile" ]; then
+	log "まだ公開データがありません。最初のリリースを取り込みます"
+	until kj17-update && [ -f "$CURRENT/Caddyfile" ]; do
+		log "最初のリリースを取り込めませんでした。30 秒後にやり直します（デプロイキーの登録・GitHub への接続・release ブランチがあるかを確認。docs/deploy.md の「困ったとき」）"
+		sleep 30
+	done
+fi
+
+(
+	sleep 5
+	kj17-update --quiet
+	while :; do
+		sleep "$INTERVAL"
+		kj17-update --quiet
+	done
+) </dev/null &
+
+log "配信を始めます（公開中: $(short "$(current_sha)")）"
+exec caddy run --config "$CURRENT/Caddyfile" --adapter caddyfile
