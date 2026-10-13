@@ -1,0 +1,410 @@
+[
+  {
+    "id": "en-eiei-001",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nsomeone who goes to another town or country on holiday to look around and enjoy it",
+    "choices": [
+      "guide",
+      "resident",
+      "passenger",
+      "tourist",
+      "tutor"
+    ],
+    "answer": 3,
+    "explanation": "英文は「休暇でほかの町や国へ出かけ、見て回って楽しむ人」という意味で、tourist（名詞）「観光客、旅行者」が当てはまる。\n\n誤答の意味\n・guide（名詞）「案内人、ガイド」：観光客を案内する側の人。\n・resident（名詞）「住民、居住者」：その土地に住んでいる人で、訪れる人ではない。\n・passenger（名詞）「乗客」：乗り物に乗っている人で、見物して楽しむ人とは限らない。\n・tutor（名詞）「家庭教師、個別指導の先生」：tourist と綴りの印象が似ているだけ。",
+    "tips": "英英辞書の問題は、定義文の中心になる語（ここでは someone＝人）で品詞と種類をつかみ、on holiday / enjoy などの修飾部分で選択肢を絞り込む。-ist は「〜する人」を表す語尾（tourist, artist, scientist）。"
+  },
+  {
+    "id": "en-eiei-002",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na building or room where books, magazines, and other materials are kept so that people can read them or borrow them",
+    "choices": [
+      "bookstore",
+      "library",
+      "laboratory",
+      "librarian",
+      "gallery"
+    ],
+    "answer": 1,
+    "explanation": "英文は「本や雑誌などの資料が置いてあり、人々がそれを読んだり借りたりできる建物や部屋」という意味で、library（名詞）「図書館」が当てはまる。\n\n誤答の意味\n・bookstore（名詞）「書店」：本を売る店で、借りることはできない。\n・librarian（名詞）「図書館員、司書」：図書館で働く人で、建物や部屋ではない。\n・laboratory（名詞）「実験室、研究所」：実験や研究を行う場所で、本を読んだり借りたりする場所ではない。l で始まり、語尾が -ory（library は -ary）と綴りの見た目が似ているだけ。\n・gallery（名詞）「美術館、画廊」：作品を展示する場所で、本を借りる場所ではない。",
+    "tips": "定義文が a building or room（建物・部屋）なら場所、a person（人）なら人を表す語が答えになる。librarian（-ian＝〜の人）のように、同じ語根で人を表す語がわなとして並ぶことが多いので、最初の名詞を確認する。"
+  },
+  {
+    "id": "en-eiei-003",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto clean something such as clothes, dishes, or your hands by putting it in water or running water over it, often using soap",
+    "choices": [
+      "wish",
+      "dry",
+      "wipe",
+      "waste",
+      "wash"
+    ],
+    "answer": 4,
+    "explanation": "英文は「衣服や食器、手などを、水に入れたり水をかけたりして、しばしばせっけんを使ってきれいにする」という意味で、wash（動詞）「洗う」が当てはまる。\n\n誤答の意味\n・wipe（動詞）「（布などで）拭く」：きれいにする点は同じだが、水に入れたり水をかけたりはしない。\n・dry（動詞）「乾かす」：洗った後の動作で、反対に近い。\n・wish（動詞）「願う」、waste（動詞）「浪費する」：wi- / wa- の綴りが似ているだけ。",
+    "tips": "定義文が to＋動詞で始まるときは、答えも動詞。中心になる動詞（clean）と、手段を表す部分（by putting it in water）の両方に合う語を選ぶ。"
+  },
+  {
+    "id": "en-eiei-004",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nhaving very little money and not able to pay for the things that you need",
+    "choices": [
+      "poor",
+      "rich",
+      "pure",
+      "hungry",
+      "cheap"
+    ],
+    "answer": 0,
+    "explanation": "英文は「お金がほとんどなく、必要なものの代金を払えない」という意味で、poor（形容詞）「貧しい」が当てはまる。\n\n誤答の意味\n・rich（形容詞）「裕福な」：反対の意味。\n・cheap（形容詞）「（値段が）安い」：お金に関係するが、人の状態ではなく物の値段を表す。\n・hungry（形容詞）「空腹の」：足りないのはお金ではなく食べ物。\n・pure（形容詞）「純粋な」：poor と綴り・発音が似ているだけ。",
+    "tips": "having 〜 / not able to 〜 のような書き出しの定義文は、答えが形容詞であることが多い。反意語（rich）が選択肢にあるときは、定義文の否定の語（little, not）を読み落とさないこと。"
+  },
+  {
+    "id": "en-eiei-005",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person trained to take care of people who are sick or injured, usually in a hospital, and to help doctors",
+    "choices": [
+      "patient",
+      "surgeon",
+      "nurse",
+      "pharmacist",
+      "nursery"
+    ],
+    "answer": 2,
+    "explanation": "英文は「主に病院で、病気やけがの人の世話をし、医師を手助けするよう訓練を受けた人」という意味で、nurse（名詞）「看護師」が当てはまる。\n\n誤答の意味\n・patient（名詞）「患者」：世話を受ける側の人。\n・surgeon（名詞）「外科医」：医師なので「医師を手助けする人」に合わない。\n・pharmacist（名詞）「薬剤師」：薬を調剤する人。\n・nursery（名詞）「保育園、子ども部屋」：nurse と綴りが似ているが、人ではなく場所。",
+    "tips": "職業を表す定義文では、何をする人か（take care of）と、誰と関わるか（help doctors）の2点を手がかりにする。医療関係の語 doctor / surgeon / nurse / pharmacist / patient はまとめて覚える。"
+  },
+  {
+    "id": "en-eiei-006",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nthe season that comes after spring and before autumn, when the weather is usually the hottest of the year",
+    "choices": [
+      "winter",
+      "season",
+      "simmer",
+      "autumn",
+      "summer"
+    ],
+    "answer": 4,
+    "explanation": "英文は「春の後、秋の前に来る季節で、ふつう1年で最も暑い時期」という意味で、summer（名詞）「夏」が当てはまる。\n\n誤答の意味\n・winter（名詞）「冬」：1年で最も寒い季節。\n・autumn（名詞）「秋」：定義文の中に出てくる語で、夏の次の季節。\n・season（名詞）「季節」：定義文の the season に当たる語で、特定の季節を指さない。\n・simmer（動詞）「とろ火で煮る」：summer と1文字違うだけ。",
+    "tips": "定義文に出てくる語（spring, autumn, season）が、そのまま選択肢に並ぶことがある。定義文中の語は「説明に使われている語」なので、答えになることはまずない。"
+  },
+  {
+    "id": "en-eiei-007",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto tell someone that you are sorry for doing something wrong or for causing a problem",
+    "choices": [
+      "appreciate",
+      "apologize",
+      "applaud",
+      "complain",
+      "forgive"
+    ],
+    "answer": 1,
+    "explanation": "英文は「悪いことをしたことや問題を起こしたことについて、相手にすまないと伝える」という意味で、apologize（動詞）「謝る、謝罪する」が当てはまる。\n\n誤答の意味\n・forgive（動詞）「許す」：謝られた側がする動作。\n・complain（動詞）「不平を言う」：問題について相手に伝える点は似ているが、すまない気持ちではなく不満を表す。\n・appreciate（動詞）「感謝する、正しく評価する」、applaud（動詞）「拍手する、称賛する」：ap- の綴りが共通するだけ。",
+    "tips": "apologize to 人 for 事（人に事を謝る）の形で覚えておくと、定義文の tell someone that you are sorry for 〜 とすぐ結びつく。名詞は apology（謝罪）。"
+  },
+  {
+    "id": "en-eiei-008",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na small piece of paper or card that shows you have the right to travel on a train or bus, or to enter a place such as a cinema",
+    "choices": [
+      "ticket",
+      "receipt",
+      "coupon",
+      "license",
+      "poster"
+    ],
+    "answer": 0,
+    "explanation": "英文は「電車やバスに乗ったり、映画館などの場所に入ったりする権利があることを示す、小さな紙やカード」という意味で、ticket（名詞）「切符、入場券、チケット」が当てはまる。\n\n誤答の意味\n・receipt（名詞）「領収書、レシート」：代金を払ったことを示す紙だが、乗車や入場の権利を示すものではない。\n・coupon（名詞）「割引券、クーポン」：値引きを受けるための券。\n・license（名詞）「免許（証）、許可（証）」：運転などを公式に許可する証明で、乗車や入場のためのものではない。\n・poster（名詞）「ポスター」：知らせるために貼る紙。",
+    "tips": "紙やカードなど似たものを表す語が並ぶ問題では、「何のためのものか」を説明する部分（the right to travel / to enter）を最も重要な手がかりにする。"
+  },
+  {
+    "id": "en-eiei-009",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto make something smaller in size, amount, number, or level",
+    "choices": [
+      "produce",
+      "enlarge",
+      "reduce",
+      "refuse",
+      "deduce"
+    ],
+    "answer": 2,
+    "explanation": "英文は「物の大きさ・量・数・程度を小さくする」という意味で、reduce（動詞）「減らす、縮小する」が当てはまる。\n\n誤答の意味\n・enlarge（動詞）「大きくする、拡大する」：反対の意味。\n・produce（動詞）「生産する」、deduce（動詞）「推論する」：-duce の綴りが共通するだけ。\n・refuse（動詞）「断る」：re- が共通するだけ。",
+    "tips": "-duce は「導く」を表す語根で、reduce（減らす）、produce（生み出す）、introduce（導入する）、deduce（推論する）のように接頭辞によって意味が大きく変わる。語根が同じというだけで選ばず、定義文の smaller と合うかで判断する。"
+  },
+  {
+    "id": "en-eiei-010",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person or company that buys goods or services from a shop or business",
+    "choices": [
+      "costume",
+      "merchant",
+      "employee",
+      "customer",
+      "custom"
+    ],
+    "answer": 3,
+    "explanation": "英文は「店や企業から商品やサービスを買う人や会社」という意味で、customer（名詞）「顧客、客」が当てはまる。\n\n誤答の意味\n・merchant（名詞）「商人」：商品を売る側。\n・employee（名詞）「従業員」：企業で働く人。\n・custom（名詞）「習慣、慣習」（複数形 customs は「税関」）：customer と綴りが似ているが意味は違う。\n・costume（名詞）「衣装」：cos- / cus- の見た目が似ているだけ。",
+    "tips": "買う人と売る人を表す語は customer / client（客）、consumer（消費者）↔ seller / merchant / vendor（売り手）と整理する。定義文の buys（買う）か sells（売る）かを見落とさないこと。"
+  },
+  {
+    "id": "en-eiei-011",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nan unexpected event that nobody intends to happen and that often causes damage or injury",
+    "choices": [
+      "accident",
+      "accent",
+      "intention",
+      "appointment",
+      "occasion"
+    ],
+    "answer": 0,
+    "explanation": "英文は「誰も意図していない予期しない出来事で、しばしば損害やけがを引き起こすもの」という意味で、accident（名詞）「事故、偶然の出来事」が当てはまる。\n\n誤答の意味\n・intention（名詞）「意図」：定義文の intends と同じ語源で、「誰も意図しない」とは反対の意味。\n・appointment（名詞）「（会う）約束、予約」：前もって決めておくもので、予期しない出来事ではない。\n・occasion（名詞）「（特定の）場合、行事」：出来事を表すが、損害やけがの意味は含まない。\n・accent（名詞）「なまり、強勢」：acc- の綴りが共通するだけ。",
+    "tips": "定義文の中の否定（nobody intends, unexpected）が、正答を決める決め手になる。by accident（偶然に）の熟語とあわせて覚えておくと、「意図しない」の意味を思い出しやすい。"
+  },
+  {
+    "id": "en-eiei-012",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nable to be trusted to do what is expected or to work well every time",
+    "choices": [
+      "relevant",
+      "available",
+      "removable",
+      "religious",
+      "reliable"
+    ],
+    "answer": 4,
+    "explanation": "英文は「期待どおりのことをする、または毎回きちんと機能すると信頼できる」という意味で、reliable（形容詞）「信頼できる、頼りになる」が当てはまる。\n\n誤答の意味\n・relevant（形容詞）「関連のある」、religious（形容詞）「宗教の、信心深い」：rel- の綴りが共通するだけ。\n・available（形容詞）「利用できる、手が空いている」：語尾 -able が共通するだけ。\n・removable（形容詞）「取り外せる」：re- と -able が共通するだけ。",
+    "tips": "-able は「〜できる」を表す語尾。reliable は rely（頼る）＋-able で「頼ることができる」と分解でき、定義文の able to be trusted と一致する。"
+  },
+  {
+    "id": "en-eiei-013",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto say what you think will happen in the future, using facts or experience",
+    "choices": [
+      "protect",
+      "predict",
+      "prevent",
+      "recall",
+      "prefer"
+    ],
+    "answer": 1,
+    "explanation": "英文は「事実や経験をもとに、将来何が起こるかについて自分の考えを言う」という意味で、predict（動詞）「予測する、予言する」が当てはまる。\n\n誤答の意味\n・prevent（動詞）「防ぐ、妨げる」：将来の出来事に関わる語だが、起こらないようにすることで、言い当てることではない。\n・recall（動詞）「思い出す」：過去のことに関する語で、時の向きが反対。\n・protect（動詞）「守る」、prefer（動詞）「〜のほうを好む」：pr- / pre- の綴りが似ているだけ。",
+    "tips": "pre-（前もって）＋dict（言う）で「前もって言う」→「予測する」。dict は「言う」の語根で、dictionary（辞書）、dictate（書き取らせる）などにも共通する。"
+  },
+  {
+    "id": "en-eiei-014",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nfeeling worried or nervous because you think something bad may happen",
+    "choices": [
+      "ambitious",
+      "curious",
+      "furious",
+      "anxious",
+      "delighted"
+    ],
+    "answer": 3,
+    "explanation": "英文は「何か悪いことが起こるかもしれないと思って、心配したり不安になったりしている」という意味で、anxious（形容詞）「心配して、不安で」が当てはまる。\n\n誤答の意味\n・delighted（形容詞）「大喜びして」：反対の感情。\n・furious（形容詞）「激怒した」：強い感情だが、怒りを表す。\n・curious（形容詞）「好奇心の強い」：何かを知りたがる気持ちを表す。\n・ambitious（形容詞）「野心的な」：語尾 -ious が共通するだけ。",
+    "tips": "感情を表す形容詞は語尾 -ious が多く、見た目では区別しにくい。定義文の中心の語（worried, nervous）が「不安」なのか「怒り」なのか「喜び」なのかを先に決めてから選ぶ。"
+  },
+  {
+    "id": "en-eiei-015",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto give money, goods, or blood to a person or organization in order to help, without expecting anything back",
+    "choices": [
+      "dominate",
+      "lend",
+      "donate",
+      "sell",
+      "invest"
+    ],
+    "answer": 2,
+    "explanation": "英文は「助けるために、見返りを求めずにお金や品物、血液を人や団体に与える」という意味で、donate（動詞）「寄付する、寄贈する、（血液などを）提供する」が当てはまる。\n\n誤答の意味\n・lend（動詞）「貸す」：後で返してもらうことが前提。\n・sell（動詞）「売る」：代金という見返りを受け取る。\n・invest（動詞）「投資する」：利益という見返りを期待してお金を出す。\n・dominate（動詞）「支配する」：do- の綴りが似ているだけ。",
+    "tips": "お金や物を渡す意味の語は多いので、without expecting anything back（見返りを求めない）のような条件の部分で区別する。名詞 donation（寄付）、donor（寄贈者、ドナー）もあわせて覚える。"
+  },
+  {
+    "id": "en-eiei-016",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nthe ability to wait calmly for a long time, or to accept trouble, without becoming angry or upset",
+    "choices": [
+      "patient",
+      "passion",
+      "permission",
+      "pressure",
+      "patience"
+    ],
+    "answer": 4,
+    "explanation": "英文は「腹を立てたり取り乱したりせずに、長い間落ち着いて待ったり、困難を受け入れたりする能力」という意味で、patience（名詞）「忍耐、我慢強さ」が当てはまる。\n\n誤答の意味\n・patient（形容詞・名詞）「我慢強い、患者」：形容詞では意味が近いが、定義文は the ability（能力）という名詞なので品詞が合わない。名詞の patient は「患者」で意味が違う。\n・passion（名詞）「情熱」：pa- の綴りが似ているだけ。\n・permission（名詞）「許可」、pressure（名詞）「圧力」：p で始まる名詞というだけで意味は無関係。",
+    "tips": "定義文の書き出しで品詞を判断できる。the ability / a person / a place なら名詞、to 〜 なら動詞、having / feeling / able to などなら形容詞。似た綴りで品詞だけが違う選択肢（patient / patience）はこれで見分ける。"
+  },
+  {
+    "id": "en-eiei-017",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto make a formal request, usually in writing, to be considered for a job, a place at a school, etc.",
+    "choices": [
+      "apply",
+      "reply",
+      "employ",
+      "imply",
+      "supply"
+    ],
+    "answer": 0,
+    "explanation": "英文は「仕事や学校の入学枠などの候補として考えてもらうため、ふつう書面で正式に申し出る」という意味で、apply（動詞）「申し込む、応募する」が当てはまる。\n\n誤答の意味\n・employ（動詞）「雇う」：仕事に関わる語だが、雇う側の動作。\n・reply（動詞）「返事をする」、imply（動詞）「ほのめかす」、supply（動詞）「供給する」：-ply の綴りが共通するだけ。",
+    "tips": "apply to A for B で「A（会社・大学など）に B（職・入学など）を申し込む」。for の後には求めるもの、to の後には申し込み先がくる（apply for a job／apply to a university）。apply to 〜 には「〜に当てはまる、適用される」の意味もあるので、文脈で判断する。名詞 application（応募、申込書）、applicant（応募者）も英英辞書の問題で狙われやすい。"
+  },
+  {
+    "id": "en-eiei-018",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nthe number of people who live in a particular country, city, or area",
+    "choices": [
+      "popularity",
+      "pollution",
+      "population",
+      "generation",
+      "nation"
+    ],
+    "answer": 2,
+    "explanation": "英文は「特定の国・都市・地域に住んでいる人の数」という意味で、population（名詞）「人口」が当てはまる。\n\n誤答の意味\n・popularity（名詞）「人気」：pop- の綴りが共通するだけ。\n・pollution（名詞）「汚染」：po- と語尾 -tion が似ているだけ。\n・generation（名詞）「世代」：人の集まりに関する語だが、ほぼ同じ年代の人々を指し、数ではない。\n・nation（名詞）「国家、国民」：定義文の country に近い語で、人の数ではない。",
+    "tips": "the number of 〜（〜の数）で始まる定義文は「数・量」を表す名詞が答え。人口の多少は large / small で表す（many / few は使わない）ことも文法問題で頻出。"
+  },
+  {
+    "id": "en-eiei-019",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nable to judge a situation fairly because you do not support one side more than another",
+    "choices": [
+      "partial",
+      "impartial",
+      "impatient",
+      "impractical",
+      "partisan"
+    ],
+    "answer": 1,
+    "explanation": "英文は「一方の側をもう一方より支持することがないので、状況を公平に判断できる」という意味で、impartial（形容詞）「公平な、偏らない」が当てはまる。\n\n誤答の意味\n・partial（形容詞）「偏った、不公平な、部分的な」：impartial から否定の im- を除いた語で、反対の意味。\n・partisan（形容詞）「党派心の強い、偏った」：一方の側を支持するので反対の意味。\n・impatient（形容詞）「我慢できない、いらいらした」、impractical（形容詞）「実用的でない」：im- で始まり綴りが似ているだけ。",
+    "tips": "partial は part（部分・一方）から「一方に味方する→偏った」と考え、否定の im- が付いて「偏らない→公平な」となる。定義文の do not support one side（一方を支持しない）のような否定の説明には、否定の接頭辞が付いた語が答えになることが多い。"
+  },
+  {
+    "id": "en-eiei-020",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto officially put an end to a law, system, or practice",
+    "choices": [
+      "establish",
+      "polish",
+      "accomplish",
+      "abolish",
+      "publish"
+    ],
+    "answer": 3,
+    "explanation": "英文は「法律・制度・慣行などを公式に終わらせる」という意味で、abolish（動詞）「廃止する」が当てはまる。\n\n誤答の意味\n・establish（動詞）「設立する、確立する」：制度などを新しく作ることで、反対の意味。\n・accomplish（動詞）「成し遂げる」、polish（動詞）「磨く」、publish（動詞）「出版する、公表する」：語尾 -ish が共通するだけ。",
+    "tips": "abolish は abolish a tax（税を廃止する）、abolish a rule（規則を廃止する）のように制度に使う。名詞は abolition（廃止）。語尾 -ish の動詞は数が多いので、語尾ではなく語の前半で判断する。"
+  },
+  {
+    "id": "en-eiei-021",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nthe ability to understand or know something immediately, based on feelings rather than on facts or careful thinking",
+    "choices": [
+      "tuition",
+      "institution",
+      "intention",
+      "evidence",
+      "intuition"
+    ],
+    "answer": 4,
+    "explanation": "英文は「事実や注意深い思考ではなく感覚にもとづいて、何かをすぐに理解したり知ったりする能力」という意味で、intuition（名詞）「直感、直観」が当てはまる。\n\n誤答の意味\n・evidence（名詞）「証拠」：定義文の facts（事実）に当たる側の語で、反対の性質。\n・intention（名詞）「意図」：int- の綴りが共通するだけ。\n・tuition（名詞）「授業料、指導」：-tuition の綴りがそのまま含まれるので紛らわしい。\n・institution（名詞）「機関、制度」：in- と -tution の見た目が似ているだけ。",
+    "tips": "rather than 〜（〜ではなく）を含む定義文では、rather than の前が答えの特徴、後ろは否定される特徴になる。ここでは feelings（感覚）が答えの特徴で、facts（事実）に関わる evidence は外れる。"
+  },
+  {
+    "id": "en-eiei-022",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto make a problem, an illness, or a bad situation even worse than it already is",
+    "choices": [
+      "aggravate",
+      "alleviate",
+      "aggregate",
+      "appreciate",
+      "elevate"
+    ],
+    "answer": 0,
+    "explanation": "英文は「問題・病気・悪い状況を、すでにある状態よりさらに悪くする」という意味で、aggravate（動詞）「悪化させる」が当てはまる。\n\n誤答の意味\n・alleviate（動詞）「（苦痛・問題を）和らげる、軽減する」：反対の意味。\n・aggregate（動詞）「集計する、集める」：agg- の綴りが共通するので紛らわしい。\n・appreciate（動詞）「感謝する、正しく評価する」：a- と語尾 -ate が共通するだけ。\n・elevate（動詞）「持ち上げる、高める」：語尾 -vate が共通するだけ。",
+    "tips": "aggravate は ag-（〜へ）＋grav（重い）で「重くする」→「悪化させる」。grav- は gravity（重力）と同じ「重い」の語根。反意語の alleviate には lev-（軽い）が入っており、「軽くする」と覚えると対になる。"
+  },
+  {
+    "id": "en-eiei-023",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nsomething that you have succeeded in doing, especially through hard work or skill",
+    "choices": [
+      "attachment",
+      "achievement",
+      "agreement",
+      "ambition",
+      "attempt"
+    ],
+    "answer": 1,
+    "explanation": "英文は「特に努力や技能によって、うまくやり遂げたこと」という意味で、achievement（名詞）「達成、業績」が当てはまる。\n\n誤答の意味\n・ambition（名詞）「野心、大望」：これから成し遂げたいという願いで、まだ達成していない。\n・attempt（名詞）「試み」：やってみることで、成功したとは限らない。\n・attachment（名詞）「付属品、愛着」、agreement（名詞）「合意、一致」：a で始まり語尾 -ment が共通するだけ。",
+    "tips": "have succeeded（成功した）のような完了形は「すでに終わったこと」を示す。ambition（これから）・attempt（結果は未定）との違いは、時間と結果に注目すると見分けられる。"
+  },
+  {
+    "id": "en-eiei-024",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person who is legally responsible for looking after a child whose parents have died or cannot take care of them",
+    "choices": [
+      "guard",
+      "guarantee",
+      "guardian",
+      "parent",
+      "gardener"
+    ],
+    "answer": 2,
+    "explanation": "英文は「親が亡くなったり世話ができなかったりする子どもの面倒を見る、法的な責任を負う人」という意味で、guardian（名詞）「後見人、保護者」が当てはまる。\n\n誤答の意味\n・guard（名詞）「警備員、見張り」：守る人だが、建物や人を警備する仕事で、子どもの法的な責任者ではない。\n・parent（名詞）「親」：定義文は親が世話をできない場合の説明なので当てはまらない。\n・guarantee（名詞）「保証」：guar- の綴りが共通するだけで、人ではない。\n・gardener（名詞）「庭師」：ga- / gu- と語尾の見た目が似ているだけ。",
+    "tips": "guardian は guard（守る）と同じ語源で「守る人」と考えると、定義文の a person who is legally responsible に結びつく。-ian で終わる語は librarian、musician のように人を表すことが多い。"
+  }
+]
