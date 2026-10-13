@@ -4,11 +4,12 @@
     "setsuzoku": "前後のつながり方（順接・逆接・譲歩・転換）",
     "taihi": "対比・比較・並立・添加・選択",
     "jijitsu": "事実と意見（客観と主観）",
-    "modality": "文末の判断（推測・断定・伝聞・願望）",
+    "modality": "文末の判断（推測・断定・伝聞・願望・意志）",
     "joken": "条件と仮定（確定・仮定・必要十分・反実仮想）",
     "mokuteki": "目的と手段（原因・状態との区別）",
     "hosoku": "補足の種類（理由・具体例・言い換え・一般化）",
-    "hitei": "肯定と否定（部分否定・二重否定・禁止・反語）"
+    "hitei": "肯定と否定（部分否定・二重否定・禁止・反語）",
+    "jikan": "時間の関係（継起・同時・直後・期限・反復・継続）"
   },
   "assign": {
     "kz-gengo-kozo-001": "inga",
@@ -58,6 +59,30 @@
     "kz-gengo-kozo-045": "hitei",
     "kz-gengo-kozo-046": "hosoku",
     "kz-gengo-kozo-047": "modality",
-    "kz-gengo-kozo-048": "taihi"
+    "kz-gengo-kozo-048": "taihi",
+    "kz-gengo-kozo-049": "jijitsu",
+    "kz-gengo-kozo-050": "jikan",
+    "kz-gengo-kozo-051": "taihi",
+    "kz-gengo-kozo-052": "hitei",
+    "kz-gengo-kozo-053": "jikan",
+    "kz-gengo-kozo-054": "mokuteki",
+    "kz-gengo-kozo-055": "modality",
+    "kz-gengo-kozo-056": "jikan",
+    "kz-gengo-kozo-057": "setsuzoku",
+    "kz-gengo-kozo-058": "jikan",
+    "kz-gengo-kozo-059": "joken",
+    "kz-gengo-kozo-060": "hosoku",
+    "kz-gengo-kozo-061": "modality",
+    "kz-gengo-kozo-062": "jikan",
+    "kz-gengo-kozo-063": "taihi",
+    "kz-gengo-kozo-064": "mokuteki",
+    "kz-gengo-kozo-065": "hitei",
+    "kz-gengo-kozo-066": "modality",
+    "kz-gengo-kozo-067": "inga",
+    "kz-gengo-kozo-068": "jikan",
+    "kz-gengo-kozo-069": "jijitsu",
+    "kz-gengo-kozo-070": "modality",
+    "kz-gengo-kozo-071": "setsuzoku",
+    "kz-gengo-kozo-072": "jikan"
   }
 }
