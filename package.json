@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsx scripts/check-precache.ts",
     "preview": "vite preview",
     "validate": "tsx scripts/validate.ts",
     "verify": "tsx scripts/verify-all.ts",
