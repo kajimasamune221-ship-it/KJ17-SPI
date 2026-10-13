@@ -4,7 +4,11 @@
 # このコンテナはホストにポートを公開せず、edge ネットワークの中からだけ到達できる。
 # ローカル確認では SITE_ROOT=dist PORT=8080 で起動すれば、ビルド成果物を本番と同じ規則で配信できる。
 {
-	admin off
+	# 管理 API は既定で無効（ローカル確認・ルートの Dockerfile・compose.prod.yml の手動配信ではこのまま off）。
+	# VPS の自動更新コンテナ（deploy/vps/）だけが CADDY_ADMIN=localhost:2019 を渡し、新しいリリースの
+	# Caddyfile を自分で再読み込みする。localhost はコンテナ自身のネットワーク名前空間の中だけで、
+	# edge ネットワーク（エッジ Caddy や他のアプリ）からは届かない。
+	admin {$CADDY_ADMIN:off}
 	servers {
 		# エッジ Caddy が付けた X-Forwarded-For を信頼する（内部ネットワーク限定なので安全）
 		trusted_proxies static private_ranges

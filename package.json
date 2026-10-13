@@ -13,6 +13,7 @@
     "serve:caddy": "SITE_ROOT=dist PORT=8080 caddy run --config deploy/Caddyfile --adapter caddyfile",
     "test:e2e": "playwright test",
     "test:e2e:caddy": "bash scripts/e2e-caddy.sh",
+    "release": "bash scripts/release.sh",
     "diversity": "tsx scripts/diversity.ts --strict"
   },
   "dependencies": {
