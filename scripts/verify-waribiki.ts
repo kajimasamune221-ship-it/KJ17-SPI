@@ -331,4 +331,170 @@ const [KENNAI, KINRIN, ENPO] = [0, 1, 2] as const
   v.text('hg-waribiki-048', ans)
 }
 
+// ---- 第3回の追加（049〜072） ----
+{ // hg-waribiki-049: 1球12円、120球を超えた分は1球あたり半額、200球
+  const price = 12, base = 120, n = 200
+  v.num('hg-waribiki-049', price * Math.min(n, base) + (price / 2) * Math.max(0, n - base))
+}
+{ // hg-waribiki-050: 1枚3,200円、8枚以上で全部が2割5分引き、10枚
+  const price = 3200, ratePct = 2 * 10 + 5, min = 8, n = 10
+  const each = n >= min ? (price * (100 - ratePct)) / 100 : price
+  v.num('hg-waribiki-050', each * n)
+}
+{ // hg-waribiki-051: 1回520円、10回つづり4,800円、8回しか使えない → 1回あたりの差
+  const fare = 520, book = 4800, used = 8
+  const diff = book / used - fare
+  v.text('hg-waribiki-051', `${Math.abs(diff)}円${diff > 0 ? '高い' : '安い'}`)
+}
+{ // hg-waribiki-052: 20分まで300円、以後10分ごと100円（切り上げ）、65分
+  const minutes = 65, baseMin = 20, unitMin = 10
+  v.num('hg-waribiki-052', 300 + 100 * Math.ceil(Math.max(0, minutes - baseMin) / unitMin))
+}
+{ // hg-waribiki-053: 1個180円、6個入りボックス960円、ちょうど14個を最安で
+  const n = 14, single = 180, box = 960, perBox = 6
+  let best = Infinity
+  for (let b = 0; b * perBox <= n; b++) best = Math.min(best, box * b + single * (n - perBox * b))
+  v.num('hg-waribiki-053', best)
+}
+{ // hg-waribiki-054: 値札から3割引、さらにその価格から2割引 → 値札の何%引きか
+  const tag = 100
+  const pay = (((tag * (100 - 30)) / 100) * (100 - 20)) / 100
+  v.num('hg-waribiki-054', ((tag - pay) / tag) * 100)
+}
+{ // hg-waribiki-055: 平日 大人950円・子ども450円、土日祝は1人200円増し、日曜に大人2・子ども3
+  const dow = 0 // 日曜
+  const add = dow === 0 || dow === 6 ? 200 : 0
+  v.num('hg-waribiki-055', (950 + add) * 2 + (450 + add) * 3)
+}
+{ // hg-waribiki-056: 1ゲーム600円・貸し靴300円、4人以上はゲーム料金だけ2割引、5人×3ゲーム
+  const people = 5, games = 3
+  const gameFee = 600 * games * people
+  const gamePay = people >= 4 ? (gameFee * (100 - 20)) / 100 : gameFee
+  v.num('hg-waribiki-056', gamePay + 300 * people)
+}
+{ // hg-waribiki-057: 定期券 1か月9,800・3か月27,900・6か月52,900、8か月を最安で
+  const months = 8
+  let best = Infinity
+  for (let c = 0; c <= 2; c++) for (let b = 0; b <= 3; b++) for (let a = 0; a <= 8; a++) {
+    if (a + 3 * b + 6 * c >= months) best = Math.min(best, 9800 * a + 27900 * b + 52900 * c)
+  }
+  v.num('hg-waribiki-057', best)
+}
+{ // hg-waribiki-058: 1〜99枚15円・100〜499枚12円・500枚以上9円（全枚数に適用）、450枚以上を最安で
+  const unit = (n: number) => (n >= 500 ? 9 : n >= 100 ? 12 : 15)
+  let best = Infinity
+  for (let n = 450; n <= 3000; n++) best = Math.min(best, unit(n) * n)
+  v.num('hg-waribiki-058', best)
+}
+{ // hg-waribiki-059: 月額5,200円、800円引きの後に1割引、24か月
+  const monthly = ((5200 - 800) * (100 - 10)) / 100
+  v.num('hg-waribiki-059', monthly * 24)
+}
+{ // hg-waribiki-060: カーシェア15分ごと200円（切り上げ）、レンタカー12時間まで6,000円 → 何時間何分を超えると逆転
+  const share = (m: number) => 200 * Math.ceil(m / 15)
+  const rental = 6000
+  let T = 0 // T分を超えるとすべてレンタカーのほうが安い、となる最小のT
+  for (let m = 1; m <= 12 * 60; m++) if (!(rental < share(m))) T = m
+  for (let m = T + 1; m <= 12 * 60; m++) if (!(rental < share(m))) throw new Error('hg-waribiki-060: 境目が一意でない')
+  const h = Math.floor(T / 60), mm = T % 60
+  v.text('hg-waribiki-060', mm ? `${h}時間${mm}分` : `${h}時間`)
+}
+{ // hg-waribiki-061: 平日1時間3,000円、土日祝25%増し、20時以降は1時間500円加算、土曜18〜21時
+  const holiday = true
+  let fee = 0
+  for (let hour = 18; hour < 21; hour++) {
+    fee += (holiday ? (3000 * 125) / 100 : 3000) + (hour >= 20 ? 500 : 0)
+  }
+  v.num('hg-waribiki-061', fee)
+}
+{ // hg-waribiki-062: 片道6,400円、21日以上前3割引、7〜20日前1割5分引き、行き25日前・帰り10日前、2人
+  const fare = 6400
+  const pay = (daysBefore: number) => (fare * (daysBefore >= 21 ? 70 : daysBefore >= 7 ? 85 : 100)) / 100
+  v.num('hg-waribiki-062', (pay(25) + pay(10)) * 2)
+}
+{ // hg-waribiki-063: 大人1,500円・子ども900円、10人以上は全員1割引、12人で13,500円 → 大人の人数
+  const total = 12
+  const fee = (a: number) => ((1500 * a + 900 * (total - a)) * (total >= 10 ? 90 : 100)) / 100
+  const hits = Array.from({ length: total + 1 }, (_, a) => a).filter((a) => fee(a) === 13500)
+  if (hits.length !== 1) throw new Error('hg-waribiki-063: 大人の人数が一意に決まらない')
+  v.num('hg-waribiki-063', hits[0])
+}
+{ // hg-waribiki-064: 1人1,000円、30人を超えた分は3割引、先生は生徒20人につき1人まで無料（人数に数えない）
+  const students = 48, teachers = 3
+  const free = Math.min(teachers, Math.floor(students / 20))
+  const paid = students + teachers - free
+  v.num('hg-waribiki-064', 1000 * Math.min(paid, 30) + ((1000 * (100 - 30)) / 100) * Math.max(0, paid - 30))
+}
+{ // hg-waribiki-065: 1回ごとに開始150円＋1分15円、1回の上限1,500円、12分・25分・120分
+  const rides = [12, 25, 120]
+  v.num('hg-waribiki-065', rides.reduce((s, m) => s + Math.min(1500, 150 + 15 * m), 0))
+}
+{ // hg-waribiki-066: 現金払いの20%をポイント還元、1回目15,000円を現金、2回目9,000円をポイント全部＋現金
+  const p1 = 15000, p2 = 9000, ratePct = 20
+  const points = (p1 * ratePct) / 100
+  const cash = p1 + (p2 - Math.min(points, p2))
+  v.num('hg-waribiki-066', ((p1 + p2 - cash) / (p1 + p2)) * 100)
+}
+{ // hg-waribiki-067: 学割1割引の後、A=15%引き か B=10,000円以上なら1,800円引き のどちらか1枚、11,000円
+  const after = (11000 * 90) / 100
+  const options = [after, (after * 85) / 100]
+  if (after >= 10000) options.push(after - 1800)
+  v.num('hg-waribiki-067', Math.min(...options))
+}
+{ // hg-waribiki-068: A=9,000円、B=2,400＋600n、C=1,000n → BがA・Cより安い回数の範囲
+  const ok: number[] = []
+  for (let n = 0; n <= 100; n++) {
+    const A = 9000, B = 2400 + 600 * n, C = 1000 * n
+    if (B < A && B < C) ok.push(n)
+  }
+  if (ok.length === 0 || ok[ok.length - 1] - ok[0] + 1 !== ok.length) throw new Error('hg-waribiki-068: 範囲が連続しない')
+  v.text('hg-waribiki-068', `${ok[0]}回以上${ok[ok.length - 1]}回以下`)
+}
+{ // hg-waribiki-069: 基本料金に1,000枚分を含む、超過は1枚一定額、1,800枚13,200円・2,500枚15,300円 → 900枚
+  const [n1, t1, n2, t2, incl] = [1800, 13200, 2500, 15300, 1000]
+  const unit = (t2 - t1) / (n2 - n1)
+  const base = t1 - unit * (n1 - incl)
+  if (base + unit * (n2 - incl) !== t2) throw new Error('hg-waribiki-069: 2つの月の料金が整合しない')
+  v.num('hg-waribiki-069', base + unit * Math.max(0, 900 - incl))
+}
+
+// 070〜072: 映画館の料金表（毎月1日は高校生以下を除き1,200円、20時以降は一般・大学生1,400円、安いほう、3Dは1人400円加算）
+type MovieKind = 'ippan' | 'daigaku' | 'kokosei' | 'senior'
+const MOVIE: Record<MovieKind, [string, number]> = {
+  ippan: ['一般', 1900],
+  daigaku: ['大学生・専門学校生', 1500],
+  kokosei: ['高校生以下', 1000],
+  senior: ['シニア（60歳以上）', 1300],
+}
+{ // 本文の表と検算用の表が一致しているか
+  const passage = v.get('hg-waribiki-070').passage ?? ''
+  for (const [label, price] of Object.values(MOVIE)) {
+    const line = `| ${label} | ${price.toLocaleString('ja-JP')}円 |`
+    if (!passage.includes(line)) throw new Error(`hg-waribiki-070〜072: 本文の表に「${line}」が無い`)
+  }
+}
+function movieFee(people: MovieKind[], day1: boolean, startMin: number, threeD: boolean) {
+  return people.reduce((sum, k) => {
+    const candidates = [MOVIE[k][1]]
+    if (day1 && k !== 'kokosei') candidates.push(1200)
+    if (startMin >= 20 * 60 && (k === 'ippan' || k === 'daigaku')) candidates.push(1400)
+    return sum + Math.min(...candidates) + (threeD ? 400 : 0)
+  }, 0)
+}
+{ // hg-waribiki-070: 一般2人・高校生2人、平日（1日でない）18時、3D
+  v.num('hg-waribiki-070', movieFee(['ippan', 'ippan', 'kokosei', 'kokosei'], false, 18 * 60, true))
+}
+{ // hg-waribiki-071: 毎月1日の21時、3D、一般1・大学生2・シニア1
+  v.num('hg-waribiki-071', movieFee(['ippan', 'daigaku', 'daigaku', 'senior'], true, 21 * 60, true))
+}
+{ // hg-waribiki-072: 一般2・シニア1・大学生1、3D、(a)平日10時 (b)平日20時30分 (c)1日14時 → 最高と最安の差
+  const group: MovieKind[] = ['ippan', 'ippan', 'senior', 'daigaku']
+  const fees = [
+    movieFee(group, false, 10 * 60, true),
+    movieFee(group, false, 20 * 60 + 30, true),
+    movieFee(group, true, 14 * 60, true),
+  ]
+  v.num('hg-waribiki-072', Math.max(...fees) - Math.min(...fees))
+}
+
 v.done()
