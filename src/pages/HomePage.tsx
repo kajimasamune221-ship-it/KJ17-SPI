@@ -88,6 +88,12 @@ export default function HomePage() {
           </span>
         </Link>
       </section>
+
+      {/* URL を配って使ってもらうので、非公式であることと学習記録の扱いをホームの下に書いておく */}
+      <footer className="space-y-1.5 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-500">
+        <p>SPI は株式会社リクルートマネジメントソリューションズの登録商標です。このアプリは同社とは関係のない非公式の練習用アプリで、問題・解説はすべてオリジナルです。</p>
+        <p>学習記録はこの端末のブラウザにだけ保存され、どこにも送信されません。</p>
+      </footer>
     </div>
   )
 }
