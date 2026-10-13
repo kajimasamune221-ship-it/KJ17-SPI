@@ -159,4 +159,125 @@ const A = rate(24), B = rate(40), C = rate(60)
   minutes('hg-shigoto-024', hours.mul(60))
 }
 
+// ---- 025〜048（第2回の追加分） ----
+
+/** 連立方程式 a1x＋b1y＝c1、a2x＋b2y＝c2 を分数で解く */
+function solve2(a1: Fr | number, b1: Fr | number, c1: Fr | number, a2: Fr | number, b2: Fr | number, c2: Fr | number): [Fr, Fr] {
+  const det = fr(a1).mul(b2).sub(fr(a2).mul(b1))
+  const x = fr(c1).mul(b2).sub(fr(c2).mul(b1)).div(det)
+  const y = fr(a1).mul(c2).sub(fr(a2).mul(c1)).div(det)
+  return [x, y]
+}
+
+{ // 025: A45分、B90分 → 2人で（分）
+  minutes('hg-shigoto-025', ONE.div(sum(rate(45), rate(90))))
+}
+{ // 026: 同じ性能のコピー機3台で40分 → 5台で（分）
+  const total = 3 * 40
+  minutes('hg-shigoto-026', f(total, 5))
+}
+{ // 027: Aは1日に1/10、Bは1日に1/15。2人で4日 → 終わった割合
+  const done = sum(f(1, 10), f(1, 15)).mul(4)
+  v.frac('hg-shigoto-027', done.n, done.d)
+}
+{ // 028: AとBで6時間、B15時間 → A1人（時間→分）
+  const a = rate(6).sub(rate(15))
+  minutes('hg-shigoto-028', ONE.div(a).mul(60))
+}
+{ // 029: 排水ポンプA4時間、B12時間 → 2台同時（時間→分）
+  minutes('hg-shigoto-029', ONE.div(sum(rate(4), rate(12))).mul(60))
+}
+{ // 030: 6人で10日 → 4日で終えるのに必要な人数（全部で）
+  const total = 6 * 10
+  v.num('hg-shigoto-030', Math.ceil(total / 4))
+}
+{ // 031: 6日で2/5 → 同じペースで残りにかかる日数
+  const perDay = f(2, 5).div(6)
+  const rest = ONE.sub(f(2, 5))
+  v.num('hg-shigoto-031', rest.div(perDay).value)
+}
+{ // 032: 1日に3/20ずつ → 何日目
+  v.num('hg-shigoto-032', finishDay([f(3, 20)]))
+}
+{ // 033: 3人で4日、A12日、B10日 → C1人
+  const c = rate(4).sub(rate(12)).sub(rate(10))
+  v.num('hg-shigoto-033', ONE.div(c).value)
+}
+{ // 034: A20日。AとBで6日 → 残りをAが4日 → B1人
+  const a = rate(20), both = 6, solo = 4
+  const b = ONE.sub(a.mul(both + solo)).div(both)
+  v.num('hg-shigoto-034', ONE.div(b).value)
+}
+{ // 035: 5人で12日。はじめ4日は5人 → 5日目から増員して9日で終了 → 増やした人数
+  const people = 5, total = people * 12, first = 4, end = 9
+  const after = (total - people * first) / (end - first)
+  v.num('hg-shigoto-035', after - people)
+}
+{ // 036: Aの速さはBの1.5倍、2人で12日 → A1人
+  const ratio = f(3, 2) // A÷B
+  const a = rate(12).mul(ratio).div(ratio.add(1))
+  v.num('hg-shigoto-036', ONE.div(a).value)
+}
+{ // 037: A24日。最初6日は通常、7日目から能率1.5倍 → 全体の日数
+  const normal = rate(24), first = 6
+  const rest = ONE.sub(normal.mul(first))
+  v.num('hg-shigoto-037', rest.div(normal.mul(f(3, 2))).add(first).value)
+}
+{ // 038: A15日、B25日の2人で月曜日から。土日は休み → 終わる曜日
+  const workDay = finishDay([sum(rate(15), rate(25))])
+  const weekdays = ['月曜日', '火曜日', '水曜日', '木曜日', '金曜日']
+  v.text('hg-shigoto-038', weekdays[(workDay - 1) % 5])
+}
+{ // 039: A30日、B60日、C12日。AとBで2日 → AがCと交代してBとC → 全体の日数
+  const a = rate(30), b = rate(60), c = rate(12), first = 2
+  const rest = ONE.sub(sum(a, b).mul(first))
+  v.num('hg-shigoto-039', rest.div(sum(b, c)).add(first).value)
+}
+{ // 040: A12日、B18日。Bだけが途中で休み、8日で終了 → Bが休んだ日数
+  const a = rate(12), b = rate(18), total = 8
+  const bDays = ONE.sub(a.mul(total)).div(b)
+  v.num('hg-shigoto-040', f(total).sub(bDays).value)
+}
+
+// 041〜043（組問 shigoto-r2-1）: 最初600人、毎分10人ずつ加わる、ゲート1つで毎分25人
+const QUEUE = 600, JOIN = 10, GATE = 25
+/** ゲート g 個で列がなくなるまでの時間（分） */
+const clearTime = (g: number) => f(QUEUE, GATE * g - JOIN)
+{ // 041: ゲート1つ
+  minutes('hg-shigoto-041', clearTime(1))
+}
+{ // 042: ゲート2つ
+  minutes('hg-shigoto-042', clearTime(2))
+}
+{ // 043: 8分以内に列をなくすのに必要な最少のゲート数
+  const limit = 8
+  let g = 1
+  while (GATE * g <= JOIN || !f(limit).ge(clearTime(g))) g++
+  v.num('hg-shigoto-043', g)
+}
+
+{ // 044: AとBで12日、A4日＋B28日でも終わる → A1人
+  const [a] = solve2(12, 12, 1, 4, 28, 1)
+  v.num('hg-shigoto-044', ONE.div(a).value)
+}
+{ // 045: 大人2人＋子ども1人で12時間、大人1人＋子ども4人でも12時間 → 大人1人（時間）
+  // (2a＋c)×12＝1、(a＋4c)×12＝1
+  const [a] = solve2(24, 12, 1, 12, 48, 1)
+  v.num('hg-shigoto-045', ONE.div(a).value)
+}
+{ // 046: A12日、B8日、C6日がA→B→Cの順に1日ずつ交代 → 何日目
+  v.num('hg-shigoto-046', finishDay([rate(12), rate(8), rate(6)]))
+}
+{ // 047: A6時間、B10時間。Aが始めて途中でBと交代、7時間で終了 → Aの作業時間（時間→分）
+  const a = rate(6), b = rate(10), total = 7
+  const x = ONE.sub(b.mul(total)).div(a.sub(b))
+  minutes('hg-shigoto-047', x.mul(60))
+}
+{ // 048: 湧き水のある井戸。ポンプ3台で30分、4台で20分 → 6台で（分）
+  const n1 = 3, t1 = 30, n2 = 4, t2 = 20, n3 = 6
+  const inflow = f(n1 * t1 - n2 * t2, t1 - t2)
+  const initial = f(n2 * t2).sub(inflow.mul(t2))
+  minutes('hg-shigoto-048', initial.div(f(n3).sub(inflow)))
+}
+
 v.done()
