@@ -24,7 +24,11 @@ export function loadCategory(field: Field, category: string): Promise<Question[]
   if (!load) return Promise.resolve([])
   let p = cache.get(key)
   if (!p) {
-    p = load()
+    // 失敗した読み込みは覚えておかない（通信が戻ったら次の呼び出しで読み直せるように）
+    p = load().catch((e: unknown) => {
+      cache.delete(key)
+      throw e
+    })
     cache.set(key, p)
   }
   return p
