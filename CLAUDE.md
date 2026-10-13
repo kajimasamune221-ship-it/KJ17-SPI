@@ -1,0 +1,101 @@
+# KJ17-SPI プロジェクト憲章
+
+SPI（適性検査）の問題を、オフラインでもブラウザで練習できる Web アプリ。
+以後の作業はすべてこの憲章に従う。
+
+## 1. 目的と前提
+
+- 対象：就職活動で SPI（テストセンター・WEB テスティング・ペーパーテスト）を受ける人
+- サーバー・ログイン不要。学習記録は端末の localStorage にだけ保存する
+- 初回アクセス後は機内モードでも全機能が動くこと（PWA・全問題データをプリキャッシュ）
+- スマホ優先のレスポンシブ UI。UI 文言はすべて日本語
+- 公開先：Vercel（GitHub 連携の自動デプロイ。`main` への push で本番反映）
+
+## 2. 技術スタック
+
+- React 18 + TypeScript + Vite
+- Tailwind CSS v4（`@tailwindcss/vite`。設定ファイルは置かず `src/index.css` の `@theme` で調整）
+- vite-plugin-pwa（`registerType: 'autoUpdate'`、問題データも含めてプリキャッシュ）
+- react-router-dom（`HashRouter` ではなく `BrowserRouter`。Vercel 側は `vercel.json` で SPA リライト）
+- 検査スクリプトは `tsx` で実行（`scripts/`）
+
+## 3. ディレクトリ
+
+```
+src/
+  lib/types.ts               問題・分野・カテゴリの型
+  lib/questions.ts           問題データの読み込み・出題の抽選
+  lib/history.ts             学習記録（localStorage）・エクスポート／インポート
+  data/categories.ts         分野・カテゴリの定義（id は JSON のファイル名と一致）
+  data/questions/<field>/<category>.json   問題データ
+  pages/                     画面（ホーム／分野選択／出題／結果／模試／学習記録）
+  components/                共通部品（電卓・本文表示など）
+schema/question.schema.json  問題データの JSON Schema
+scripts/validate.ts          npm run validate
+scripts/verify-lib.ts        検算ヘルパー
+scripts/verify-<category>.ts 非言語の検算（カテゴリごと）
+scripts/verify-all.ts        npm run verify
+docs/research.md             出題形式の調査記録（URL）
+```
+
+## 4. 問題データ（最重要）
+
+### 4.1 著作権と出典
+- 対策サイト・書籍は「出題形式・頻出パターン・難易度感」の参考にだけ使う
+- 問題文・数値・選択肢を、そのまま、または一部改変して転載することは**禁止**。すべてオリジナルで作る
+- 調査に使った URL は `docs/research.md` に記録する（問題文は書き写さない）
+- 他プロジェクト（EGL など）の問題データも流用しない
+
+### 4.2 型
+```ts
+export type Field = 'gengo' | 'higengo' | 'english' | 'kozo'
+export interface Question {
+  id: string              // "<接頭辞>-<category>-NNN"。接頭辞は gg / hg / en / kz
+  field: Field
+  category: string        // ファイル名と一致
+  difficulty: 1 | 2 | 3
+  passage?: string        // 組問・長文・表の共通本文
+  groupId?: string        // 組問のグループ（同じ groupId は同じ passage）
+  stem: string
+  choices: string[]       // 2〜10個
+  answer: number          // 0 始まり index
+  explanation: string
+  tips?: string
+}
+```
+- 推論の「ア・イ・ウのどれが正しいか」形式など特殊な選択肢も `choices` で表現する（例：「アだけ」「アとイの両方」）
+- 表は `passage` に Markdown の表（`| 見出し | ... |`）で書く。画面側で表として描画する
+- 本文・解説の改行は `\n`。空行（`\n\n`）で段落を分ける
+
+### 4.3 品質基準
+1. 全問に **正答・解説・（速解法があれば）時短テク** を付ける
+2. 解説は解法手順を省略しない。非言語は式と計算過程を示す
+3. 誤答選択肢は典型的なミス（単位の取り違え・条件の見落とし・割合の基準の取り違えなど）から作る
+4. 各カテゴリ 20 問以上、難易度 1〜3 を混ぜる（目安：難1 が 3〜4 割、難2 が 4 割、難3 が 2〜3 割）
+5. 非言語の数値問題は `scripts/verify-<category>.ts` で正答を**問題文の条件から計算し直して**検算する。
+   選択肢のうち計算結果に一致するものがちょうど 1 つで、それが `answer` であることを確かめる。検算に通らない問題は修正する
+6. 数値の選択肢は「1,200円」「3/8」「45%」のように、数値と単位をはっきり書く（分数は `a/b`）
+
+### 4.4 カテゴリ
+カテゴリ一覧は `src/data/categories.ts` が正。追加・変更したらここと `docs/research.md` も更新する。
+
+## 5. 機能
+
+- 練習モード：分野・カテゴリ・難易度・出題数を選んで出題。1 問ごとに即時採点して解説を表示。電卓のオン／オフ切替（テストセンターは電卓不可、WEB テスティングは可）
+- 模試モード：テストセンター形式。1 問ごとに制限時間があり、時間切れで自動的に次の問題へ。終了後に正答率・カテゴリ別成績・所要時間を表示
+- 学習記録：解答履歴（問題 ID・正誤・解答時間・日時）を localStorage に保存。カテゴリ別正答率、間違えた問題だけの復習、JSON でエクスポート／インポート
+
+## 6. 作業ルール
+
+- 機能単位で細かくコミットする。メッセージは英語の Conventional Commits（type は `feat` `fix` `docs` `chore` `refactor` `test` など標準のものだけ。問題データは `feat(data): ...`）
+  - 例：`feat(practice): add instant grading`、`feat(data): add higengo sonneki questions`、`chore: configure pwa`
+- 各 Phase の終わりに次をすべて実行し、通ってからコミット・push する
+  - `npm run validate` / `npm run verify` / `npm run build`
+- 報告には作成した問題数をカテゴリ別に載せる（`npm run validate` の集計表を使う）
+- 日本語の文章では日本語の字形・用字を使う（中国語の簡体字・繁体字を混ぜない）。`index.html` は `lang="ja"`、フォントは日本語フォントを優先する
+
+## 7. 実装フェーズ
+
+- Phase 1：プロジェクト作成、PWA 設定、CLAUDE.md、GitHub 連携、画面骨格（ホーム／分野選択／出題／結果）
+- Phase 2：Web 調査 → 非言語の問題データ作成 → 検算 → 練習モード
+- Phase 3：言語・英語・構造的把握の問題データ作成、模試モード、学習記録
