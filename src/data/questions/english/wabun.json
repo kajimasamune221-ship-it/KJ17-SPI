@@ -1,0 +1,410 @@
+[
+  {
+    "id": "en-wabun-001",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 1,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「私は昨日、駅で古い友人に会った。」",
+    "choices": [
+      "I will meet an old friend at the station tomorrow.",
+      "I have met an old friend at the station yesterday.",
+      "I met an old friend at the station the day before yesterday.",
+      "I met an old friend at the station yesterday.",
+      "I was going to meet an old friend at the station yesterday."
+    ],
+    "answer": 3,
+    "explanation": "文法事項：過去形と時を表す語句\n\n手順1：日本文の要点は「昨日」「会った（過去の出来事）」の2点である。\n手順2：過去の出来事は過去形 met で表し、時を表す語は yesterday を使う。両方を満たすのは I met an old friend at the station yesterday. である。\n\nI will meet 〜 tomorrow は「明日会うつもりだ」で、時制も日付も違う。I have met 〜 yesterday は、現在完了を yesterday と一緒に使っていて文法的に誤り。the day before yesterday は「おととい」で日付が違う。I was going to meet 〜 は「会うつもりだった」で、実際に会ったことを表していない。",
+    "tips": "和文英訳は、日本文から「時制・肯定否定・主語・数値」を先に抜き出し、それと合わない選択肢を消していくと速い。"
+  },
+  {
+    "id": "en-wabun-002",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 1,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「この川で泳ぐのは危険だ。」",
+    "choices": [
+      "It is dangerous to swim in this river.",
+      "It was dangerous to swim in this river.",
+      "It is not dangerous to swim in this river.",
+      "This river is dangerous to swim in it.",
+      "It is more dangerous to swim in this river than in the sea."
+    ],
+    "answer": 0,
+    "explanation": "文法事項：形式主語 It is 〜 to …\n\n手順1：「この川で泳ぐのは危険だ」は、主語の「泳ぐこと」が長いので、It を仮の主語にして It is dangerous to swim in this river. と表す。\n手順2：時制は現在、内容は肯定で、比較は含まない。これをすべて満たすのは It is dangerous to swim in this river. である。\n\nIt was 〜 は過去形で「危険だった」になる。It is not 〜 は否定で意味が逆。This river is dangerous to swim in it. は、文末の in の目的語が主語の This river と同じものなので it を重ねてはいけない（This river is dangerous to swim in. なら正しい）。It is more dangerous 〜 than in the sea は「海よりも危険だ」と比較が加わっている。",
+    "tips": "It is 〜 to … の文は、時制（is／was）と not の有無をまず確認する。比較や程度を表す語が増えている選択肢は内容が変わっている。"
+  },
+  {
+    "id": "en-wabun-003",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 1,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「彼女は私より3歳年上だ。」",
+    "choices": [
+      "She is three years younger than me.",
+      "I am three years older than her.",
+      "She is older than me by three months.",
+      "She is three times older than me.",
+      "She is three years older than me."
+    ],
+    "answer": 4,
+    "explanation": "文法事項：差を表す比較（数量 ＋ 比較級 ＋ than）\n\n手順1：「彼女は私より3歳年上だ」は、主語が She、比べる相手が me、差が「3歳」で、彼女のほうが年上である。\n手順2：差は比較級の前に置いて three years older than me とする。これを満たすのは She is three years older than me. である。\n\nShe is three years younger than me. は「3歳年下」で逆。I am three years older than her. は主語が入れかわり、私のほうが年上になる。She is older than me by three months. は差が「3か月」。She is three times older than me. は「3倍」の年齢になってしまう。",
+    "tips": "比較の和文英訳は「どちらが上か」「差はいくつか（単位も）」の2点を確かめればよい。主語の入れかわりに注意する。"
+  },
+  {
+    "id": "en-wabun-004",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 1,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「（私が）窓を開けてもいいですか。」",
+    "choices": [
+      "Will you open the window?",
+      "Do you want me to open the window?",
+      "May I open the window?",
+      "Do you mind opening the window?",
+      "Must I open the window?"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：許可を求める表現 May I 〜?\n\n手順1：「開けてもいいですか」は、自分が窓を開けることについて、相手の許可を求める表現である。\n手順2：許可を求めるときは May I 〜?（Can I 〜? も可）を使う。したがって May I open the window? が最も近い。\n\nWill you open the window? と Do you mind opening the window? は「窓を開けてくれませんか」と相手に頼む表現で、開けるのは相手になる（Do you mind if I open 〜? なら許可を求める意味になる）。Do you want me to open the window? は「開けてほしいですか」と相手の希望を聞く表現。Must I 〜? は「開けなければなりませんか」と義務を尋ねる表現である。",
+    "tips": "「〜してもいいですか」は May／Can I 〜?、「〜してくれませんか」は Will／Could you 〜?。動作をするのが自分か相手かで見分ける。"
+  },
+  {
+    "id": "en-wabun-005",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 1,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「兄は今、自分の部屋で音楽を聞いている。」",
+    "choices": [
+      "My brother listens to music in his room.",
+      "My brother is listening to music in his room now.",
+      "My brother was listening to music in his room then.",
+      "My brother has just listened to music in his room.",
+      "My brother is going to listen to music in his room."
+    ],
+    "answer": 1,
+    "explanation": "文法事項：現在進行形\n\n手順1：「今、〜を聞いている」は、今この瞬間に進行中の動作を表している。\n手順2：進行中の動作は現在進行形（be動詞 ＋ -ing）で表すので、My brother is listening to music in his room now. が合う。\n\nMy brother listens to 〜 は現在形で「ふだん聞いている」という習慣を表す。was listening 〜 then は「そのとき聞いていた」で過去。has just listened 〜 は現在完了で「ちょうど聞き終えた」。is going to listen 〜 は「これから聞くつもりだ」で、未来の予定を表す。",
+    "tips": "「今〜している」は進行形、「ふだん〜する」は現在形。日本語の「〜している」は習慣の意味にもなるので、「今」などの語で判断する。"
+  },
+  {
+    "id": "en-wabun-006",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 1,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「この本は日本で最も人気のある本の一つだ。」",
+    "choices": [
+      "This book is the most popular book in Japan.",
+      "This book is one of the most popular books in Japan.",
+      "This book is one of the most popular book in Japan.",
+      "This book is more popular than any other book in Japan.",
+      "This book is becoming one of the most popular books in Japan."
+    ],
+    "answer": 1,
+    "explanation": "文法事項：one of the ＋ 最上級 ＋ 複数名詞\n\n手順1：「最も人気のある本の一つ」は、最も人気のある本のグループの中の一冊、という意味である。\n手順2：これは one of the most popular books と表し、books は複数形にする。したがって This book is one of the most popular books in Japan. が正しい。\n\nThis book is the most popular book in Japan. は「日本で最も人気のある本だ」となり、「一つ」の意味がない。one of the most popular book は book が単数で文法的に誤り。more popular than any other book は「ほかのどの本よりも人気がある＝いちばん人気がある」で、これも「一つ」の意味がない。is becoming 〜 は「〜になりつつある」で意味が変わる。",
+    "tips": "「〜の一つ」は one of の後ろが複数形かどうかを見る。最上級と同じ意味になる比較級の表現（than any other 〜）は「一つ」ではない点に注意。"
+  },
+  {
+    "id": "en-wabun-007",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 1,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「明日雨が降れば、試合は中止になるだろう。」",
+    "choices": [
+      "If it will rain tomorrow, the game will be canceled.",
+      "If it rains tomorrow, the game will be held.",
+      "Unless it rains tomorrow, the game will be canceled.",
+      "Even if it rains tomorrow, the game will not be canceled.",
+      "If it rains tomorrow, the game will be canceled."
+    ],
+    "answer": 4,
+    "explanation": "文法事項：条件を表す副詞節の時制\n\n手順1：日本文は「（もし）明日雨が降れば → 試合は中止」という条件と結果の関係である。\n手順2：if の節は未来のことでも現在形 rains を使い、主節は will be canceled（中止されるだろう）とする。これを満たすのは If it rains tomorrow, the game will be canceled. である。\n\nIf it will rain 〜 は if 節に will を使っていて誤り。〜 will be held は「開催される」で結果が逆。Unless it rains 〜 は「雨が降らなければ中止」で条件が逆。Even if 〜 will not be canceled は「たとえ雨が降っても中止しない」で意味が逆。",
+    "tips": "if（もし〜なら）・unless（〜でない限り）・even if（たとえ〜でも）は意味が大きく違う。接続詞と、主節の肯定・否定の組み合わせを確かめる。"
+  },
+  {
+    "id": "en-wabun-008",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 1,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「私は彼が何を言ったか覚えていない。」",
+    "choices": [
+      "I don't remember what he said.",
+      "I don't remember what did he say.",
+      "I remember what he didn't say.",
+      "He doesn't remember what I said.",
+      "I don't know what he will say."
+    ],
+    "answer": 0,
+    "explanation": "文法事項：間接疑問（疑問詞 ＋ 主語 ＋ 動詞）\n\n手順1：「私は 〜 を覚えていない」の「〜」に「彼が何を言ったか」という疑問が入る、間接疑問の文である。\n手順2：間接疑問は「疑問詞 ＋ 主語 ＋ 動詞」の語順にし、did は使わない。したがって I don't remember what he said. が正しい。\n\nwhat did he say は疑問文の語順のままで、文の中に組み込めない。I remember what he didn't say. は「彼が言わなかったことを覚えている」で、否定の位置が違う。He doesn't remember what I said. は、覚えていない人と言った人が入れかわっている。I don't know what he will say. は「彼が何を言うかわからない」で、時制も動詞も違う。",
+    "tips": "間接疑問の選択肢は、まず疑問詞の後ろの語順を見る。次に「誰が覚えていないのか」「誰が言ったのか」を日本文と照らし合わせる。"
+  },
+  {
+    "id": "en-wabun-009",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 2,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「私たちがこの町に引っ越してきて5年になる。」",
+    "choices": [
+      "We moved to this town five years later.",
+      "We have moved to this town for five years.",
+      "We will have lived in this town for five years next year.",
+      "It has been five years since we moved to this town.",
+      "It was five years before we moved to this town."
+    ],
+    "answer": 3,
+    "explanation": "文法事項：時の経過を表す It has been 〜 since …\n\n手順1：「引っ越してきて5年になる」は、引っ越した時点から今までに5年が経過していることを表す。\n手順2：「…してから〜になる」は「It has been ＋ 期間 ＋ since ＋ 過去形」で表すので、It has been five years since we moved to this town. が合う（We have lived in this town for five years. も同じ意味）。\n\nWe moved 〜 five years later. は「5年後に引っ越した」で意味が違う。We have moved 〜 for five years. は、move（引っ越す）が一回で終わる動作なので、for ＋ 期間と一緒に継続の意味では使えず、文法的に誤り。We will have lived 〜 next year. は未来完了で「来年で5年になる」。It was five years before 〜 は「5年たってから引っ越した」という意味になる。",
+    "tips": "move・arrive・die などの一回で終わる動作は for ＋ 期間と結び付かない。「〜してから○年」は It has been ○ years since 〜 か、継続する動詞（live）の現在完了で表す。"
+  },
+  {
+    "id": "en-wabun-010",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 2,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「全員がその計画に賛成したわけではない。」",
+    "choices": [
+      "Nobody agreed with the plan.",
+      "Everyone disagreed with the plan.",
+      "Not everyone agreed with the plan.",
+      "Everyone agreed with the plan.",
+      "Not everyone disagreed with the plan."
+    ],
+    "answer": 2,
+    "explanation": "文法事項：部分否定（not ＋ every／all）\n\n手順1：「全員が賛成したわけではない」は、賛成した人もいるが、賛成しなかった人もいるという部分否定である。\n手順2：部分否定は not ＋ every／all の形で表すので、Not everyone agreed with the plan. が正しい。\n\nNobody agreed 〜 は「誰も賛成しなかった」という全否定。Everyone disagreed 〜 は「全員が反対した」。Everyone agreed 〜 は「全員が賛成した」で否定がない。Not everyone disagreed 〜 は「全員が反対したわけではない」で、否定の対象が「賛成」ではなく「反対」になっており、「反対しなかった人もいる」という別の内容を表す。日本文の「賛成しなかった人もいる」という意味にはならない。",
+    "tips": "not が every・all・always の前にあれば部分否定（〜とは限らない）、no・never・nobody は全否定（まったく〜ない）。否定の範囲を日本語の文末で確かめる。"
+  },
+  {
+    "id": "en-wabun-011",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 2,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「私が駅に着いたときには、電車はすでに出発していた。」",
+    "choices": [
+      "When I arrived at the station, the train left.",
+      "When I arrived at the station, the train has already left.",
+      "When I arrived at the station, the train had already left.",
+      "When I arrived at the station, the train was leaving.",
+      "When I arrived at the station, the train had not left yet."
+    ],
+    "answer": 2,
+    "explanation": "文法事項：過去完了（完了）\n\n手順1：「駅に着いたとき（過去）」より前に「電車はすでに出発していた」ので、2つの出来事には時間のずれがある。\n手順2：過去のある時点までにすでに完了していたことは、過去完了（had ＋ 過去分詞）で表す。したがって 〜, the train had already left. が正しい。\n\n〜, the train left. は過去形どうしで、着いたあとに電車が出たように読める。〜, the train has already left. は過去の文の中で現在完了を使っており誤り。〜, the train was leaving. は「出発しかけていた」で、まだ出発し終えていない。〜, the train had not left yet. は「まだ出発していなかった」で意味が逆。",
+    "tips": "「〜したときには、すでに…していた」は過去完了の定番。already・yet・just と時制の組み合わせを見れば選択肢が絞れる。"
+  },
+  {
+    "id": "en-wabun-012",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 2,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「昨日、私は自転車を盗まれた。」",
+    "choices": [
+      "Yesterday I stole a bicycle.",
+      "Yesterday my bicycle stole.",
+      "Yesterday I was stolen my bicycle.",
+      "Yesterday I had my bicycle stolen.",
+      "Yesterday I had my bicycle repaired."
+    ],
+    "answer": 3,
+    "explanation": "文法事項：have ＋ 物 ＋ 過去分詞（被害）\n\n手順1：「自転車を盗まれた」は、自分の持ち物が他人に盗まれるという被害を表す。\n手順2：「（物）を〜される」は have ＋ 物 ＋ 過去分詞で表すので、Yesterday I had my bicycle stolen. が正しい（My bicycle was stolen yesterday. も同じ意味）。\n\nYesterday I stole a bicycle. は「私が自転車を盗んだ」で立場が逆。Yesterday my bicycle stole. は自転車が盗む側になっていて誤り。Yesterday I was stolen my bicycle. は、盗まれるのは自転車であって私ではないので、受動態の主語が誤り。Yesterday I had my bicycle repaired. は同じ形だが「修理してもらった」で意味が違う。",
+    "tips": "日本語で「人が〜される」と言っても、英語では「物が〜される」で考える。I was stolen 〜 の形は典型的な誤り。"
+  },
+  {
+    "id": "en-wabun-013",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 2,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「この問題は難しすぎて、私には解けない。」",
+    "choices": [
+      "This problem is so difficult that I can solve it.",
+      "This problem is too difficult for me to solve.",
+      "This problem is easy enough for me to solve.",
+      "This problem is not too difficult for me to solve.",
+      "This problem was too difficult for me to solve."
+    ],
+    "answer": 1,
+    "explanation": "文法事項：too 〜 to …（あまりに〜なので…できない）\n\n手順1：「難しすぎて私には解けない」は、程度が高すぎて結果的にできない、という意味である。\n手順2：これは「too ＋ 形容詞 ＋ for 人 ＋ to 〜」で表すので、This problem is too difficult for me to solve. が正しい（so difficult that I can't solve it とも言える）。\n\nso difficult that I can solve it は「とても難しいが解ける」となり、can の部分が逆。easy enough for me to solve は「解けるくらいやさしい」で逆。not too difficult for me to solve は「解けないほど難しくはない」で、解けることになる。This problem was 〜 は過去形で、「解けなかった」という過去の話になる。",
+    "tips": "too 〜 to … は否定の意味を含み、〜 enough to … は肯定の意味になる。so 〜 that … に書きかえるときに can't になるかを確認する。"
+  },
+  {
+    "id": "en-wabun-014",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 2,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「彼の住所を知っていれば、今すぐ手紙を送るのに。」",
+    "choices": [
+      "If I know his address, I will send him a letter right now.",
+      "If I knew his address, I would have sent him a letter.",
+      "If I had known his address, I would have sent him a letter.",
+      "Because I know his address, I will send him a letter right now.",
+      "If I knew his address, I would send him a letter right now."
+    ],
+    "answer": 4,
+    "explanation": "文法事項：仮定法過去（現在の事実に反する仮定）\n\n手順1：「知っていれば、今すぐ送るのに」は、実際には住所を知らないので送れない、という現在の事実と反対の仮定である。\n手順2：現在の事実と反対の仮定は、仮定法過去「If ＋ 過去形, would ＋ 原形」で表す。したがって If I knew his address, I would send him a letter right now. が正しい。\n\nIf I know 〜, I will send 〜 は普通の条件文で、知っているかどうかわからない場合の言い方。If I knew 〜, I would have sent 〜 は後半が「送っていただろう」と過去のことになっている。If I had known 〜 は仮定法過去完了で、「知っていたら送ったのに」と過去の話になる。Because I know 〜 は「知っているので送る」で事実が逆。",
+    "tips": "「〜なのに」が今のことなら仮定法過去（過去形 ＋ would ＋ 原形）、過去のことなら仮定法過去完了。right now・now などの時を表す語がヒントになる。"
+  },
+  {
+    "id": "en-wabun-015",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 2,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「彼は私に、駅への行き方を尋ねた。」",
+    "choices": [
+      "He asked me how to get to the station.",
+      "I asked him how to get to the station.",
+      "He told me how to get to the station.",
+      "He asked me how did I get to the station.",
+      "He asked me why I went to the station."
+    ],
+    "answer": 0,
+    "explanation": "文法事項：疑問詞 ＋ to 不定詞（how to 〜）\n\n手順1：日本文の主語は「彼」、尋ねた相手は「私」、内容は「駅への行き方」である。\n手順2：「〜への行き方」は how to get to 〜 で表し、「人に〜を尋ねる」は ask ＋ 人 ＋ 〜 なので、He asked me how to get to the station. が正しい。\n\nI asked him 〜 は、尋ねた人と尋ねられた人が逆。He told me 〜 は「教えてくれた」で、尋ねたのではない。He asked me how did I get 〜 は、間接疑問なのに疑問文の語順で誤り。He asked me why I went 〜 は「なぜ駅に行ったのか」と理由を尋ねている。",
+    "tips": "ask は尋ねる、tell は教える。主語・相手・動詞の3点を日本文と1つずつ照らし合わせると取り違えを防げる。"
+  },
+  {
+    "id": "en-wabun-016",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 2,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「彼女は先週その知らせを聞いて、驚いたに違いない。」",
+    "choices": [
+      "She must have been surprised to hear the news last week.",
+      "She must be surprised to hear the news last week.",
+      "She should have been surprised to hear the news last week.",
+      "She can't have been surprised to hear the news last week.",
+      "She had to be surprised to hear the news last week."
+    ],
+    "answer": 0,
+    "explanation": "文法事項：過去のことへの推量 must have ＋ 過去分詞\n\n手順1：「驚いたに違いない」は、先週という過去の出来事について、今の時点で「きっとそうだった」と強く推量している。\n手順2：過去のことへの強い推量は must have ＋ 過去分詞で表すので、She must have been surprised to hear the news last week. が正しい。\n\nmust be surprised は「（今）驚いているに違いない」という現在の推量で、last week と合わない。should have been 〜 は「驚くべきだったのに（実際は驚かなかった）」。can't have been 〜 は「驚いたはずがない」で意味が逆。had to be 〜 は「驚かなければならなかった」という義務の意味になる。",
+    "tips": "助動詞 ＋ have ＋ 過去分詞 は過去への推量・後悔。must（違いない）・can't（はずがない）・may（かもしれない）・should（すべきだったのに）の4つを区別する。"
+  },
+  {
+    "id": "en-wabun-017",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 2,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「この町には、かつて大きな映画館があった。」",
+    "choices": [
+      "There is a big movie theater in this town.",
+      "This town is used to having a big movie theater.",
+      "There used to be a big movie theater in this town.",
+      "There will be a big movie theater in this town.",
+      "There used to be no movie theater in this town."
+    ],
+    "answer": 2,
+    "explanation": "文法事項：used to ＋ 原形（以前は〜だった）\n\n手順1：「かつて大きな映画館があった」は、過去にはあったが今はない、という過去の状態を表している。\n手順2：過去の状態・習慣で今は違うことは used to ＋ 原形で表す。There is の構文と組み合わせて There used to be a big movie theater in this town. とする。\n\nThere is 〜 は「今ある」で現在。This town is used to having 〜 は be used to -ing（〜に慣れている）で意味が違う。There will be 〜 は「これからできる」で未来。There used to be no movie theater 〜 は「以前は映画館がなかった」で意味が逆。",
+    "tips": "used to ＋ 原形（以前は〜だった）と be used to -ing（〜に慣れている）は、be動詞の有無と後ろの形で見分ける。"
+  },
+  {
+    "id": "en-wabun-018",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 2,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「東京は日本のほかのどの都市よりも人口が多い。」",
+    "choices": [
+      "Tokyo has a smaller population than any other city in Japan.",
+      "No other city in Japan has a smaller population than Tokyo.",
+      "Tokyo has a larger population than some other cities in Japan.",
+      "Some cities in Japan have a larger population than Tokyo.",
+      "Tokyo has a larger population than any other city in Japan."
+    ],
+    "answer": 4,
+    "explanation": "文法事項：比較級を使った最上級の意味（比較級 ＋ than any other ＋ 単数名詞）\n\n手順1：「ほかのどの都市よりも人口が多い」は、東京が日本でいちばん人口が多いことを比較級で表したものである。\n手順2：「ほかのどの〜よりも」は than any other ＋ 単数名詞で表す。人口が「多い」は large を使うので、Tokyo has a larger population than any other city in Japan. が正しい。\n\nTokyo has a smaller population 〜 は「人口が少ない」で逆。No other city in Japan has a smaller population than Tokyo. は「東京より人口が少ない都市はない」で、東京がいちばん少ないことになる。〜 than some other cities は「いくつかの都市よりは多い」で、いちばんとは言っていない。Some cities 〜 have a larger population than Tokyo. は東京より多い都市があることになり逆。",
+    "tips": "population（人口）は large／small で多い・少ないを表す。No other 〜 の文は比較級の向きを必ず確認する（larger なら最上級と同じ意味、smaller なら逆）。"
+  },
+  {
+    "id": "en-wabun-019",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 3,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「彼が助けてくれなかったら、私はその仕事を終えられなかっただろう。」",
+    "choices": [
+      "If he didn't help me, I couldn't finish the work.",
+      "If he had not helped me, I could not have finished the work.",
+      "If he had helped me, I could have finished the work.",
+      "Because he didn't help me, I couldn't finish the work.",
+      "Even though he helped me, I could not finish the work."
+    ],
+    "answer": 1,
+    "explanation": "文法事項：仮定法過去完了（過去の事実に反する仮定）\n\n手順1：「助けてくれなかったら、終えられなかっただろう」は、実際には彼が助けてくれたので仕事を終えられた、という過去の事実と反対の仮定である。\n手順2：過去の事実に反する仮定は「If ＋ had ＋ 過去分詞, could ＋ have ＋ 過去分詞」で表す。if 節を否定にして、If he had not helped me, I could not have finished the work. とする。\n\nIf he didn't help me, I couldn't finish 〜 は仮定法過去の形で、現在の事実に反する仮定（または過去の習慣）になり、過去の一回の出来事を表せない。If he had helped me, I could have finished 〜 は「助けてくれていたら終えられたのに」で、実際は助けてもらえなかったことになり事実が逆。Because he didn't help me 〜 は「助けてくれなかったので終えられなかった」で、事実そのものが逆。Even though he helped me 〜 は「助けてくれたのに終えられなかった」で結果が逆。",
+    "tips": "仮定法の和文英訳は「実際はどうだったか」を先に決める。ここでは「助けてもらえた・終えられた」が事実で、正解はその裏返しを仮定する文になる。"
+  },
+  {
+    "id": "en-wabun-020",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 3,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「彼女は以前ほど頻繁にはテニスをしない。」",
+    "choices": [
+      "She plays tennis more often than she used to.",
+      "She plays tennis as often as she used to.",
+      "She didn't play tennis as often as she does now.",
+      "She doesn't play tennis as often as she used to.",
+      "She is not used to playing tennis often."
+    ],
+    "answer": 3,
+    "explanation": "文法事項：not as 〜 as … と used to\n\n手順1：「以前ほど頻繁にはテニスをしない」は、今のテニスの回数が以前より少ないという意味である。\n手順2：「…ほど〜ない」は not as 〜 as … で、「以前（していたほど）」は as she used to（＝ as she used to play）で表す。今の習慣なので現在形 doesn't を使い、She doesn't play tennis as often as she used to. とする。\n\nShe plays tennis more often than she used to. は「以前より多くする」で逆。She plays tennis as often as she used to. は「以前と同じくらいする」。She didn't play tennis as often as she does now. は「以前は今ほどしていなかった」で、今のほうが多いことになり逆。She is not used to playing tennis often. は「頻繁にテニスをすることに慣れていない」で意味が違う。",
+    "tips": "not as 〜 as は「…ほど〜ない」で、前に置かれたほうが少ない。どちらが多いかを矢印や不等号で書いて確かめると取り違えない。"
+  },
+  {
+    "id": "en-wabun-021",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 3,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「彼がその事故について知っていたはずがない。」",
+    "choices": [
+      "He must have known about the accident.",
+      "He should have known about the accident.",
+      "He may not have known about the accident.",
+      "He cannot know about the accident.",
+      "He cannot have known about the accident."
+    ],
+    "answer": 4,
+    "explanation": "文法事項：過去のことへの否定の推量 cannot have ＋ 過去分詞\n\n手順1：「知っていたはずがない」は、過去の事柄について「そうだった可能性はまったくない」と強く否定する推量である。\n手順2：過去のことに対する強い否定の推量は cannot（can't）have ＋ 過去分詞で表すので、He cannot have known about the accident. が正しい。\n\nHe must have known 〜 は「知っていたに違いない」で意味が逆。He should have known 〜 は「知っておくべきだった（のに知らなかった）」。He may not have known 〜 は「知らなかったかもしれない」で、推量の強さが弱い。He cannot know 〜 は「（今）知っているはずがない」で、現在のことになる。",
+    "tips": "推量の強さは must（違いない）＞ may（かもしれない）、強い否定は cannot（はずがない）。過去のことなら必ず have ＋ 過去分詞が付く。"
+  },
+  {
+    "id": "en-wabun-022",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 3,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「彼は英語はもちろん、フランス語も話せる。」",
+    "choices": [
+      "He can speak English, but not French.",
+      "He can speak French, not to mention English.",
+      "He can speak English, let alone French.",
+      "He can speak neither English nor French.",
+      "He can speak English rather than French."
+    ],
+    "answer": 1,
+    "explanation": "文法事項：not to mention（〜は言うまでもなく）\n\n手順1：「英語はもちろん、フランス語も話せる」は、英語は当然話せて、そのうえフランス語も話せるという意味である。\n手順2：「A は言うまでもなく B も」は B, not to mention A で表す（B as well as A でもよい）。当然のこと（英語）を not to mention の後ろに置いて、He can speak French, not to mention English. とする。\n\nHe can speak English, but not French. は「フランス語は話せない」で逆。let alone は「まして〜ない」という意味で否定文の後ろで使う語であり、肯定文に続けるのは誤り。He can speak neither English nor French. は「どちらも話せない」。He can speak English rather than French. は「フランス語よりむしろ英語を話す」で意味が違う。",
+    "tips": "not to mention・to say nothing of は肯定文で「〜は言うまでもなく」、let alone・much less は否定文で「まして〜ない」。肯定か否定かで使い分ける。"
+  },
+  {
+    "id": "en-wabun-023",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 3,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「その会議に出席した人は、私が予想していたよりもずっと少なかった。」",
+    "choices": [
+      "Far more people attended the meeting than I had expected.",
+      "A few more people attended the meeting than I had expected.",
+      "Slightly fewer people attended the meeting than I had expected.",
+      "Far fewer people attended the meeting than I had expected.",
+      "As many people attended the meeting as I had expected."
+    ],
+    "answer": 3,
+    "explanation": "文法事項：比較級の強調（far）と fewer\n\n手順1：「予想していたよりもずっと少なかった」は、出席者の数が予想より大幅に少なかったという意味である。\n手順2：数えられる名詞 people の数が「より少ない」は fewer、比較級を「ずっと」と強めるのは far（much も同じ働き）である。予想したのは出席より前なので had expected となる。したがって Far fewer people attended the meeting than I had expected. が正しい。\n\nFar more people 〜 は「ずっと多かった」で逆。A few more people 〜 は「数人多かった」で逆。Slightly fewer people 〜 は「少しだけ少なかった」で、程度が違う。As many people attended 〜 as I had expected. は「予想どおりの人数だった」となる。",
+    "tips": "比較の和文英訳は「向き（多い・少ない）」と「程度（ずっと・少し）」の2つをチェックする。far・much ＝ずっと、slightly・a little ＝少し。"
+  },
+  {
+    "id": "en-wabun-024",
+    "field": "english",
+    "category": "wabun",
+    "difficulty": 3,
+    "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「どんなに急いでも、9時の電車には間に合わないだろう。」",
+    "choices": [
+      "No matter how much you hurry, you won't catch the nine o'clock train.",
+      "If you hurry, you will catch the nine o'clock train.",
+      "Unless you hurry, you won't catch the nine o'clock train.",
+      "However you hurry much, you won't catch the nine o'clock train.",
+      "No matter how much you hurried, you didn't catch the nine o'clock train."
+    ],
+    "answer": 0,
+    "explanation": "文法事項：譲歩の no matter how（どんなに〜しても）\n\n手順1：「どんなに急いでも、間に合わないだろう」は、急ぐ程度にかかわらず結果は変わらないという譲歩の文で、未来の予想である。\n手順2：「どんなに〜しても」は「no matter how ＋ 副詞（形容詞）＋ 主語 ＋ 動詞」で表す（however 〜 も同じ）。主節は won't catch（乗れないだろう）とするので、No matter how much you hurry, you won't catch the nine o'clock train. が正しい。\n\nIf you hurry, you will catch 〜 は「急げば間に合う」で逆。Unless you hurry, you won't catch 〜 は「急がなければ間に合わない（＝急げば間に合う）」で逆。However you hurry much, 〜 は however の直後に much を置かなければならないので語順の誤り（However much you hurry が正しい形）。No matter how much you hurried, you didn't catch 〜 は「どんなに急いでも間に合わなかった」で過去の話になる。",
+    "tips": "however・no matter how の直後には副詞・形容詞をすぐ置く。「間に合う・間に合わない」の結果と時制を日本文と照らし合わせる。"
+  }
+]
