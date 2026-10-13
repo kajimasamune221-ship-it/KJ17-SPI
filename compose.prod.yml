@@ -1,6 +1,7 @@
-# kajims.com 本番用（まだ使っていない。docs/deploy.md 参照）
+# 本番用（https://kj17-spi.kajims.com/。まだ使っていない。docs/deploy.md 参照）
 #   docker compose -f compose.yml -f compose.prod.yml up -d --build
 # ポートはホストに公開せず、エッジ Caddy と同じ edge ネットワークにだけつなぐ。
+# エッジ側は kj17-spi.kajims.com { reverse_proxy kj17-spi-web:80 }。BASE_PATH は指定しない（/ 直下）。
 services:
   # 本番ではエッジ Caddy が別プロジェクトにあるので、ローカル確認用の edge は使わない（profiles: subpath のまま起動しない）
   web:

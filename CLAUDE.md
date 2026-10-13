@@ -10,9 +10,9 @@ SPI（適性検査）の問題を、オフラインでもブラウザで練習�
 - **初回アクセス後は機内モード（飛行機の中など Wi-Fi・電波なし）でも全機能が動くこと**（PWA・全問題データをプリキャッシュ）。
   外部リソース（Web フォント・CDN・解析タグ）は使わない。実行時に通信が必要になる機能は足さない。詳細は `docs/deploy.md` の「機内モード」
 - スマホ優先のレスポンシブ UI。UI 文言はすべて日本語
-- 公開先：最終的には **kajims.com**（自前 VPS。エッジ Caddy の配下に、このアプリの Caddy コンテナを置く）。
+- 公開先：**https://kj17-spi.kajims.com/**（サブドメイン直下。自前 VPS のエッジ Caddy の配下に、このアプリの Caddy コンテナを置く）。
   **いまはローカルで設計・検証する段階で、本番デプロイはしない**。配信設計は `docs/deploy.md`
-- 公開 URL の形（サブドメインかサブパスか）は未定。`BASE_PATH`（既定 `/`）でどちらにも対応できる状態を保つ
+- 本番のビルドは `BASE_PATH` 既定の `/` で行う（サブドメイン直下なのでサブパス指定は不要）。`BASE_PATH` によるサブパス対応は将来の移設用に残し、E2E でも両方を確かめ続ける
 
 ## 2. 技術スタック
 
@@ -43,6 +43,7 @@ scripts/verify-all.ts        npm run verify
 docs/research.md             出題形式の調査記録（URL）
 docs/deploy.md               kajims.com 向けの配信設計とローカル確認手順
 deploy/Caddyfile             コンテナ内 Caddy（キャッシュ規則・CSP・SPA フォールバック）
+deploy/edge-site.caddy       エッジ Caddy に足す kj17-spi.kajims.com のサイト設定
 Dockerfile / compose*.yml    ビルド → Caddy 配信のコンテナ（compose.prod.yml は本番用・未使用）
 e2e/                         Playwright の E2E テスト（オフライン動作を含む）
 ```

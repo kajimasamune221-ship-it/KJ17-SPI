@@ -1,6 +1,6 @@
-# 配信設計（kajims.com）
+# 配信設計（kj17-spi.kajims.com）
 
-最終的な公開先は **kajims.com**。いまは**ローカルで設計・検証する段階**で、本番へのデプロイはまだしていない。
+公開先は **https://kj17-spi.kajims.com/**（サブドメイン直下）。いまは**ローカルで設計・検証する段階**で、本番へのデプロイはまだしていない。
 
 ## 1. 構成
 
@@ -28,14 +28,29 @@
 
 CSP は外部通信をしない前提で `default-src 'self'` に閉じている（外部フォント・解析タグは使わない）。
 
-## 2. 公開 URL の形
+## 2. 公開 URL
 
-まだ決めていないので、どちらにも対応できるようにしてある。
+**決定：`https://kj17-spi.kajims.com/`（サブドメイン直下）**。KJ06-KSD（`kj06-ksd.kajims.com`）と同じ形。
+
+- ビルドは既定のまま（`BASE_PATH=/`）。マニフェストの `start_url`・`scope`、Service Worker の範囲はすべて `/`
+- エッジ Caddy に足す設定（TLS 証明書はエッジ Caddy が自動で取る。同じ内容を `deploy/edge-site.caddy` に置いてある）：
+
+```
+kj17-spi.kajims.com {
+	encode zstd gzip
+	reverse_proxy kj17-spi-web:80
+}
+```
+
+- DNS：`kj17-spi.kajims.com` の A（／AAAA）レコードを VPS に向ける（`kj06-ksd.kajims.com` と同じ向き先）
+- 学習記録（localStorage）と保存データはオリジン `https://kj17-spi.kajims.com` に結びつく。あとから URL を変えると端末側の保存は引き継がれないので、この URL で固定する
+
+将来サブパスへ移す場合に備えて、`BASE_PATH` によるサブパス配信も動く状態を保っている（E2E でも確認し続ける）。
 
 | 形 | ビルド | エッジ Caddy の設定例 |
 | --- | --- | --- |
-| サブドメイン（例: `kj17-spi.kajims.com`） | そのまま（`BASE_PATH=/`） | `kj17-spi.kajims.com { reverse_proxy kj17-spi-web:80 }` |
-| サブパス（例: `kajims.com/spi/`） | `BASE_PATH=/spi/`（Docker なら `--build-arg BASE_PATH=/spi/`） | `handle_path /spi/* { reverse_proxy kj17-spi-web:80 }` と `redir /spi /spi/ 308` |
+| サブドメイン（**採用**：`kj17-spi.kajims.com`） | そのまま（`BASE_PATH=/`） | 上の設定 |
+| サブパス（参考：`kajims.com/spi/`） | `BASE_PATH=/spi/`（Docker なら `--build-arg BASE_PATH=/spi/`） | `handle_path /spi/* { reverse_proxy kj17-spi-web:80 }` と `redir /spi /spi/ 308` |
 
 - サブパスのときは、エッジでプレフィックスを外してからコンテナへ渡す（コンテナ側は常に `/` 直下で配信する）
 - `BASE_PATH` を変えると、アセット・マニフェスト（`start_url`・`scope`）・Service Worker の範囲・画面のルーティングがすべてそのパスに合わせて出力される
@@ -97,9 +112,12 @@ E2E テスト（`e2e/offline.spec.ts`）で次を確かめている：
 
 ## 5. 本番に出すとき（未実施）
 
-1. 公開 URL の形（サブドメインかサブパスか）を決める
-2. VPS で `docker compose -f compose.yml -f compose.prod.yml up -d --build`（サブパスなら `BASE_PATH` を build arg で渡す）
-3. エッジ Caddy に上の表の設定を足して再読み込み
-4. `curl -I https://<公開URL>/sw.js` で `Cache-Control: no-cache` と CSP が付いていることを確認する
+1. DNS に `kj17-spi.kajims.com` を追加する（VPS に向ける）
+2. VPS でこのリポジトリを取得し、`docker compose -f compose.yml -f compose.prod.yml up -d --build`（`BASE_PATH` は指定しない＝ `/`）
+3. エッジ Caddy に「2. 公開 URL」の `kj17-spi.kajims.com { ... }` を足して再読み込み
+4. 確認：
+   - `curl -I https://kj17-spi.kajims.com/sw.js` で `Cache-Control: no-cache` と CSP が付いている
+   - `curl -I https://kj17-spi.kajims.com/assets/存在しない.js` が 404（index.html を返さない）
+   - 本番 URL に対して E2E を流す：`E2E_BASE_URL=https://kj17-spi.kajims.com/ npm run test:e2e`（機内モードのテストを含む）
 
 `vercel.json` は Vercel に置く場合の SPA リライト設定として残してある（kajims.com で自前配信するなら使わない）。
