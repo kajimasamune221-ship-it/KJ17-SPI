@@ -329,4 +329,185 @@ const festTotal = Object.values(festPaid).reduce((a, b) => a + b, 0)
   v.match('hg-seisan-048', (c) => settles(c, bal), '全員の負担が等しくなる精算')
 }
 
+// ---- 049〜072（第3回の追加） ----
+
+/** ア・イ・ウの真偽から選択肢の文言（アだけ／アとイ…）を作る */
+function aiuLabel(flags: boolean[]): string {
+  const names = ['ア', 'イ', 'ウ'].filter((_, i) => flags[i])
+  if (names.length === 0) throw new Error('正しいものが無い')
+  return names.length === 1 ? `${names[0]}だけ` : names.join('と')
+}
+
+{ // hg-seisan-049: 7人、入館料1,250円×7＋タクシー2,450円をAが支払い → BがAに払う
+  const names = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+  const total = 1250 * names.length + 2450
+  const bal = balances({ A: total }, equal(names, total))
+  v.num('hg-seisan-049', -bal.B)
+}
+{ // hg-seisan-050: リフト券19,200(A)、レンタル8,800(B)、C・D0 → Bの差し引きの受け取り
+  const bal = balances({ A: 19200, B: 8800 }, equal(['A', 'B', 'C', 'D'], 19200 + 8800))
+  if (!(bal.B > 0)) throw new Error('hg-seisan-050: Bが受け取る側でない')
+  v.num('hg-seisan-050', bal.B)
+}
+{ // hg-seisan-051: 2人分8,600円をQが支払い、PはQに1,500円貸していた → PがQに払う
+  const bal = balances({ P: 0, Q: 8600 }, equal(['P', 'Q'], 8600), [['P', 'Q', 1500]])
+  if (!(bal.P < 0)) throw new Error('hg-seisan-051: Pが支払う側でない')
+  v.num('hg-seisan-051', -bal.P)
+}
+{ // hg-seisan-052: ポット5,600(A・半分ずつ)、BはAから1,500借り、Aの買い物620をBが立て替え → BがAに払う
+  const bal = balances({ A: 5600, B: 620 }, { A: 5600 / 2 + 620, B: 5600 / 2 }, [['A', 'B', 1500]])
+  if (!(bal.B < 0)) throw new Error('hg-seisan-052: Bが支払う側でない')
+  v.num('hg-seisan-052', -bal.B)
+}
+{ // hg-seisan-053: 13,500円を兄:弟＝2:1、弟が全額 → 兄が弟に払う
+  const bal = balances({ ani: 0, otouto: 13500 }, byRatio({ ani: 2, otouto: 1 }, 13500))
+  v.num('hg-seisan-053', -bal.ani)
+}
+{ // hg-seisan-054: 6人、主役Eは負担せず5人で均等、料理17,400＋ケーキ4,800をAが支払い → BがAに払う
+  const total = 17400 + 4800
+  const bal = balances({ A: total }, { ...equal(['A', 'B', 'C', 'D', 'F'], total), E: 0 })
+  v.num('hg-seisan-054', -bal.B)
+}
+{ // hg-seisan-055: P11,700、Q3,600、R0 → 正しい精算方法
+  const paid = { P: 11700, Q: 3600, R: 0 }
+  const bal = balances(paid, equal(['P', 'Q', 'R'], 11700 + 3600))
+  v.match('hg-seisan-055', (c) => settles(c, bal), '全員の負担が等しくなる精算')
+}
+{ // hg-seisan-056: 9人、23,760円、1人分の100円未満を切り上げて9人から集める → 代金より多い額
+  const people = 9
+  const total = 23760
+  const perHead = Math.ceil(total / people / 100) * 100
+  v.num('hg-seisan-056', perHead * people - total)
+}
+{ // hg-seisan-057: A34,500、B7,800、C4,200、D・E0、不足の人は全員Aに払う → Aが受け取る合計
+  const bal = balances({ A: 34500, B: 7800, C: 4200, D: 0, E: 0 }, equal(['A', 'B', 'C', 'D', 'E'], 34500 + 7800 + 4200))
+  const payers = Object.keys(bal).filter((k) => bal[k] < 0)
+  if (Object.keys(bal).some((k) => k !== 'A' && bal[k] > 0)) throw new Error('hg-seisan-057: A以外に受け取る人がいる')
+  v.num('hg-seisan-057', payers.reduce((s, k) => s - bal[k], 0))
+}
+{ // hg-seisan-058: プレー代37,500(P)、昼食4,200(Q)、R0、RはPから5,000借り → RがPに払う
+  const bal = balances({ P: 37500, Q: 4200, R: 0 }, equal(['P', 'Q', 'R'], 37500 + 4200), [['P', 'R', 5000]])
+  if (!(bal.P > 0 && bal.Q < 0 && bal.R < 0)) throw new Error('hg-seisan-058: 受け取るのがP1人でない')
+  v.num('hg-seisan-058', -bal.R)
+}
+{ // hg-seisan-059: AはBから4,000、BはCから1,500、CはAから2,500、DはAから3,000、EはDから1,000借り → 最も多く払う人
+  const bal = balances({}, { A: 0, B: 0, C: 0, D: 0, E: 0 },
+    [['B', 'A', 4000], ['C', 'B', 1500], ['A', 'C', 2500], ['A', 'D', 3000], ['D', 'E', 1000]])
+  const min = Math.min(...Object.values(bal))
+  const who = Object.keys(bal).filter((k) => bal[k] === min)
+  if (who.length !== 1 || !(min < 0)) throw new Error('hg-seisan-059: 最も多く払う人が1人に決まらない')
+  v.text('hg-seisan-059', `${who[0]}が${fmt(-min)}円を支払う`)
+}
+{ // hg-seisan-060: 相乗りタクシー、駅〜P宅2,100(PQR)、P宅〜Q宅1,200(QR)、Q宅〜R宅900(R)、Rが全額 → QがRに払う
+  const legs: [number, string[]][] = [[2100, ['P', 'Q', 'R']], [1200, ['Q', 'R']], [900, ['R']]]
+  const total = legs.reduce((s, [a]) => s + a, 0)
+  const bal = balances({ R: total }, shares(['P', 'Q', 'R'], legs))
+  v.num('hg-seisan-060', -bal.Q)
+}
+{ // hg-seisan-061: 基本料金は精算済み。ガソリン2,800(4人均等)＋延長1,500(Cだけ)をBが支払い → Bが受け取る合計
+  const burden = shares(['A', 'B', 'C', 'D'], [[2800, ['A', 'B', 'C', 'D']], [1500, ['C']]])
+  const bal = balances({ B: 2800 + 1500 }, burden)
+  v.num('hg-seisan-061', bal.B)
+}
+{ // hg-seisan-062: 1人800円で1,400円余り、650円で400円不足（人数は同じ） → 代金
+  const hits: number[] = []
+  for (let n = 1; n <= 500; n++) if (800 * n - 1400 === 650 * n + 400) hits.push(800 * n - 1400)
+  if (hits.length !== 1) throw new Error('hg-seisan-062: 人数が一意でない')
+  v.num('hg-seisan-062', hits[0])
+}
+{ // hg-seisan-063: A13,800、B7,200、C3,000、D0 → 正しい精算方法
+  const paid = { A: 13800, B: 7200, C: 3000, D: 0 }
+  const bal = balances(paid, equal(['A', 'B', 'C', 'D'], 13800 + 7200 + 3000))
+  v.match('hg-seisan-063', (c) => settles(c, bal), '全員の負担が等しくなる精算')
+}
+{ // hg-seisan-064: A10,500、B4,000、C3,500、D0、E2,000 → ア・イ・ウのうち正しい精算
+  const paid = { A: 10500, B: 4000, C: 3500, D: 0, E: 2000 }
+  const bal = balances(paid, equal(['A', 'B', 'C', 'D', 'E'], 10500 + 4000 + 3500 + 0 + 2000))
+  const stem = v.get('hg-seisan-064').stem
+  const lines = ['ア', 'イ', 'ウ'].map((k) => {
+    const line = stem.split('\n').find((l) => l.startsWith(k + '　'))
+    if (!line) throw new Error(`hg-seisan-064: ${k}の文が見つからない`)
+    return line
+  })
+  v.text('hg-seisan-064', aiuLabel(lines.map((l) => settles(l, bal))))
+}
+{ // hg-seisan-065: A14,400、B6,000、C・D0、CはAから4,000借りて1,500返済済み、BはDから2,000借り → Bの差し引き
+  const bal = balances({ A: 14400, B: 6000, C: 0, D: 0 }, equal(['A', 'B', 'C', 'D'], 14400 + 6000),
+    [['A', 'C', 4000 - 1500], ['D', 'B', 2000]])
+  if (Math.abs(Object.values(bal).reduce((a, b) => a + b, 0)) > 1e-9) throw new Error('hg-seisan-065: 合計が0でない')
+  v.text('hg-seisan-065', signed(bal.B))
+}
+{ // hg-seisan-066: チケット2,800×3(A)、昼食3,300(B・1人1,100)、Bの飲み物300をCが立て替え、CはAから4,000借り → CがAに払う
+  const ticket = 2800
+  const lunch = 3300 / 3
+  const paid = { A: ticket * 3, B: lunch * 3, C: 300 }
+  const burden = { A: ticket + lunch, B: ticket + lunch + 300, C: ticket + lunch }
+  const bal = balances(paid, burden, [['A', 'C', 4000]])
+  if (!(bal.A > 0 && bal.B < 0 && bal.C < 0)) throw new Error('hg-seisan-066: BとCがAに払う形にならない')
+  v.num('hg-seisan-066', -bal.C)
+}
+{ // hg-seisan-067: P20,500、R12,500、Q0、負担はPがQの1.5倍、RはQより2,000少ない → QがPに払う
+  const total = 20500 + 12500
+  const hits: number[] = []
+  for (let q = 100; q <= total; q += 100) if (Math.abs(1.5 * q + q + (q - 2000) - total) < 1e-9) hits.push(q)
+  if (hits.length !== 1) throw new Error('hg-seisan-067: Qの負担額が一意でない')
+  const q = hits[0]
+  const bal = balances({ P: 20500, Q: 0, R: 12500 }, { P: 1.5 * q, Q: q, R: q - 2000 })
+  if (!(bal.P > 0 && bal.R > 0 && bal.Q < 0)) throw new Error('hg-seisan-067: QがPとRに払う形にならない')
+  v.num('hg-seisan-067', bal.P)
+}
+{ // hg-seisan-068: 屋形船32,000(A)、8人予定で7人が4,000ずつ渡し済み、2人キャンセル（1人1,000負担）、残りを6人 → Aの精算
+  const fee = 32000
+  const planned = 8
+  const prepaid = fee / planned
+  const cancelFee = 1000
+  const cancel = 2
+  const attend = planned - cancel
+  const newShare = (fee - cancelFee * cancel) / attend
+  const refund = prepaid - cancelFee
+  const collect = newShare - prepaid
+  // Aの手元に残る額＝Aの負担額になっているか
+  const kept = prepaid * (planned - 1) - refund * cancel + collect * (attend - 1)
+  if (Math.abs(fee - kept - newShare) > 1e-9) throw new Error('hg-seisan-068: Aの負担が合わない')
+  v.text('hg-seisan-068', `キャンセルした${cancel}人に${fmt(refund)}円ずつ返し、参加するA以外の${attend - 1}人から${fmt(collect)}円ずつ受け取る`)
+}
+{ // hg-seisan-069: AはBより4,200多く支払い、C・D・E0、5人均等でAの受け取りはBの3倍 → 総額
+  const hits: number[] = []
+  for (let b = 100; b <= 100000; b += 100) {
+    const a = b + 4200
+    const bal = balances({ A: a, B: b, C: 0, D: 0, E: 0 }, equal(['A', 'B', 'C', 'D', 'E'], a + b))
+    if (bal.B > 0 && Math.abs(bal.A - 3 * bal.B) < 1e-9) hits.push(a + b)
+  }
+  if (hits.length !== 1) throw new Error('hg-seisan-069: 総額が一意でない')
+  v.num('hg-seisan-069', hits[0])
+}
+
+// 070〜072 組問: 登山（費用ごとに負担する人が違う表）
+const mtNames = ['A', 'B', 'C', 'D', 'E']
+const mtItems: [number, string, string[]][] = [
+  [35000, 'A', mtNames],
+  [6000, 'B', mtNames],
+  [4500, 'C', ['A', 'B', 'C']],
+  [2400, 'D', ['B', 'D', 'E']],
+]
+const mtPaid: Balance = Object.fromEntries(mtNames.map((k) => [k, 0]))
+for (const [amount, payer] of mtItems) mtPaid[payer] += amount
+const mtBurden = shares(mtNames, mtItems.map(([amount, , who]) => [amount, who] as [number, string[]]))
+const mtBal = balances(mtPaid, mtBurden)
+{ // hg-seisan-070: Dの負担額
+  v.num('hg-seisan-070', mtBurden.D)
+}
+{ // hg-seisan-071: 不足の人がそれぞれAに払う → CがAに払う
+  if (mtNames.some((k) => k !== 'A' && mtBal[k] > 0)) throw new Error('hg-seisan-071: A以外に受け取る人がいる')
+  v.num('hg-seisan-071', -mtBal.C)
+}
+{ // hg-seisan-072: 精算後、飲み物はBとEの2人で負担し直し、BとEがDに払う → EがDに払う
+  const after = shares(mtNames, mtItems.map(([amount, payer, who]) => [amount, payer === 'D' ? ['B', 'E'] : who] as [number, string[]]))
+  const diff = Object.fromEntries(mtNames.map((k) => [k, after[k] - mtBurden[k]]))
+  if (!(diff.D < 0 && diff.B > 0 && diff.E > 0) || mtNames.some((k) => !['B', 'D', 'E'].includes(k) && diff[k] !== 0)) {
+    throw new Error('hg-seisan-072: BとEがDに払う形にならない')
+  }
+  v.num('hg-seisan-072', diff.E)
+}
+
 v.done()

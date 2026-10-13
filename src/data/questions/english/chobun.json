@@ -910,5 +910,461 @@
     "answer": 4,
     "explanation": "本文は、短期の海外ボランティア旅行（voluntourism）の問題点を建設と英語教育の例で示したうえで、「So should we stop volunteering abroad? I do not think so.」（では、海外でのボランティアをやめるべきか。私はそうは思わない）と述べ、「ask before you act」（行動する前に尋ねよ）と提案している。最終段落の「real help begins with listening to the people we want to help」（本当の助けは、助けたい人々の声を聞くことから始まる）がそのまとめである。よって Helping Abroad: Asking Before Acting（海外での支援：行動する前に尋ねる）が最も適切。\n\n・Stop Volunteering Abroad Now：筆者は「I do not think so.」とやめることを否定しており、批判の部分だけを取り出した言い過ぎ。\n・Teaching English to Children in One Week：問題点を示す具体例の一つにすぎない。\n・Short Trips: The Best Way to Help Others：短期の旅行には問題があると述べており、逆。\n・A Holiday and a Good Deed at Once：第1段落で紹介された、ボランティア旅行が人気の理由（世間の見方）で、筆者の主張ではない。",
     "tips": "意見文のタイトルは、問題点を述べる前半ではなく、筆者の提案や結論を述べる後半に合うものを選ぶ。「I do not think so.」「Instead, I suggest ...」のように筆者が立場を示す箇所が決め手になる。"
+  },
+  {
+    "id": "en-chobun-049",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Subject: Our Move to the Harbor View Building\n\nTo: All staff, Sales and Design Departments\nFrom: General Affairs Team\n\nDear colleagues,\n\nAs you know, our office is moving. Over the weekend of November 14, we will leave the third floor of our current building and move to the ninth and tenth floors of the Harbor View Building, two stations from here. Please check the seating plan attached to this email to see which floor your new desk will be on.\n\nOn the Monday before the move, each of you will receive four cardboard boxes. Please pack your personal items and work papers into them and write your name on each box. Then put a colored sticker on every box: blue if your new desk is on the ninth floor, and green if it is on the tenth floor. All packing must be finished by 4 p.m. on the Friday before the move, because the moving company will start loading early on Saturday morning.\n\nPlease do not pack your computer or monitor. 【They】 will be disconnected and moved by the IT team on Friday night. Papers you no longer need should not go into your boxes, either. Please put them in the locked bins for shredding next to the elevators.\n\nOn the first morning at the new office, the reception desk will open at 10 a.m. instead of the usual 9 a.m., so that the team has time to prepare. During the first week, a 【temporary】 reception desk will be set up on the ninth floor while the main desk on the tenth floor is being finished.\n\nIf you have any questions, please call the General Affairs Team at extension 2040. Thank you for your cooperation.",
+    "groupId": "en-chobun-r3-1",
+    "stem": "本文中の下線部【temporary】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "permanent",
+      "expensive",
+      "crowded",
+      "short-term",
+      "modern"
+    ],
+    "answer": 3,
+    "explanation": "temporary は「一時的な・仮の」という意味で、short-term（短期間の）が最も近い。\n\n下線部を含む文は「During the first week, a 【temporary】 reception desk will be set up on the ninth floor while the main desk on the tenth floor is being finished.」（最初の1週間は、10階の本来の受付が仕上がるまでの間、9階に仮の受付が設けられる）。「最初の1週間」「本来の受付が仕上がるまでの間」とあるので、期間を限って置かれる受付だとわかる。\n\n・permanent（永久的な・常設の）：temporary と反対の意味。本来の受付（the main desk）が別にあるので合わない。\n・expensive（高価な）／crowded（混雑した）／modern（現代的な）：受付の費用・混み具合・新しさについては何も書かれておらず、「最初の1週間だけ」「仕上がるまでの間」という文脈と結びつかない。",
+    "tips": "During the first week（最初の1週間）や while ...（〜する間）のように期間を限る語句があれば、下線部は「一時的な」の意味だと見当がつく。正反対の語（permanent）は典型的なひっかけなので、反対の意味の2語が並んだら文脈でどちらかに決める。"
+  },
+  {
+    "id": "en-chobun-050",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Subject: Our Move to the Harbor View Building\n\nTo: All staff, Sales and Design Departments\nFrom: General Affairs Team\n\nDear colleagues,\n\nAs you know, our office is moving. Over the weekend of November 14, we will leave the third floor of our current building and move to the ninth and tenth floors of the Harbor View Building, two stations from here. Please check the seating plan attached to this email to see which floor your new desk will be on.\n\nOn the Monday before the move, each of you will receive four cardboard boxes. Please pack your personal items and work papers into them and write your name on each box. Then put a colored sticker on every box: blue if your new desk is on the ninth floor, and green if it is on the tenth floor. All packing must be finished by 4 p.m. on the Friday before the move, because the moving company will start loading early on Saturday morning.\n\nPlease do not pack your computer or monitor. 【They】 will be disconnected and moved by the IT team on Friday night. Papers you no longer need should not go into your boxes, either. Please put them in the locked bins for shredding next to the elevators.\n\nOn the first morning at the new office, the reception desk will open at 10 a.m. instead of the usual 9 a.m., so that the team has time to prepare. During the first week, a 【temporary】 reception desk will be set up on the ninth floor while the main desk on the tenth floor is being finished.\n\nIf you have any questions, please call the General Affairs Team at extension 2040. Thank you for your cooperation.",
+    "groupId": "en-chobun-r3-1",
+    "stem": "本文中の下線部【They】が指すものとして最も適切なものを選びなさい。",
+    "choices": [
+      "社員に配られる段ボール箱",
+      "各自のパソコンとモニター",
+      "IT担当チームのスタッフたち",
+      "営業部とデザイン部の全社員",
+      "行き先の階を示す色付きのシール"
+    ],
+    "answer": 1,
+    "explanation": "下線部を含む文は「【They】 will be disconnected and moved by the IT team on Friday night.」（それらは金曜日の夜に、IT担当チームによって取り外され、運ばれる）。直前の文は「Please do not pack your computer or monitor.」（パソコンやモニターは箱に詰めないでください）で、取り外されて（disconnected）運ばれるのは、箱に詰めないよう言われたパソコンとモニターである。よって「各自のパソコンとモニター」が正しい。\n\n・段ボール箱：箱については「the moving company will start loading early on Saturday morning」（引っ越し業者が土曜の早朝に積み込みを始める）とあり、運ぶのは引っ越し業者。また、箱を「取り外す（disconnect）」とは言わない。\n・IT担当チームのスタッフたち：by the IT team（IT担当チームによって）は動作をする側を表す。They は「取り外され、運ばれる」側なので、IT担当を指すことはできない。\n・全社員：社員が取り外されて運ばれるのでは意味が通らない。\n・色付きのシール：シールは箱に貼るもので、取り外して運ぶ対象としては書かれていない。",
+    "tips": "受動態（will be disconnected and moved）の主語になる指示語は「動作を受ける側」を指す。by の後ろの語（ここでは the IT team）は動作をする側なので、候補から外せる。まず直前の文の名詞を当てはめてみるのが基本。"
+  },
+  {
+    "id": "en-chobun-051",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Subject: Our Move to the Harbor View Building\n\nTo: All staff, Sales and Design Departments\nFrom: General Affairs Team\n\nDear colleagues,\n\nAs you know, our office is moving. Over the weekend of November 14, we will leave the third floor of our current building and move to the ninth and tenth floors of the Harbor View Building, two stations from here. Please check the seating plan attached to this email to see which floor your new desk will be on.\n\nOn the Monday before the move, each of you will receive four cardboard boxes. Please pack your personal items and work papers into them and write your name on each box. Then put a colored sticker on every box: blue if your new desk is on the ninth floor, and green if it is on the tenth floor. All packing must be finished by 4 p.m. on the Friday before the move, because the moving company will start loading early on Saturday morning.\n\nPlease do not pack your computer or monitor. 【They】 will be disconnected and moved by the IT team on Friday night. Papers you no longer need should not go into your boxes, either. Please put them in the locked bins for shredding next to the elevators.\n\nOn the first morning at the new office, the reception desk will open at 10 a.m. instead of the usual 9 a.m., so that the team has time to prepare. During the first week, a 【temporary】 reception desk will be set up on the ninth floor while the main desk on the tenth floor is being finished.\n\nIf you have any questions, please call the General Affairs Team at extension 2040. Thank you for your cooperation.",
+    "groupId": "en-chobun-r3-1",
+    "stem": "本文の内容から、次の問いの答えとして最も適切なものを選びなさい。\nAccording to the email, by when must employees finish packing their boxes?",
+    "choices": [
+      "By the Monday before the move",
+      "By 10 a.m. on the first day at the new office",
+      "By Saturday morning, when the move begins",
+      "By 9 a.m. on the Friday before the move",
+      "By 4 p.m. on the Friday before the move"
+    ],
+    "answer": 4,
+    "explanation": "梱包の期限は「All packing must be finished by 4 p.m. on the Friday before the move, because the moving company will start loading early on Saturday morning.」（引っ越し業者が土曜の早朝に積み込みを始めるので、梱包はすべて移転前の金曜日の午後4時までに終えなければならない）と書かれている。よって By 4 p.m. on the Friday before the move（移転前の金曜日の午後4時までに）が正しい。\n\n・By the Monday before the move：月曜日は箱が配られる日で、梱包の期限ではない。\n・By 10 a.m. on the first day at the new office：午前10時は、新しい事務所の初日に受付が開く時刻。\n・By Saturday morning, when the move begins：土曜の早朝は業者が積み込みを始める時で、その前の金曜日までに終えておく必要がある。\n・By 9 a.m. on the Friday before the move：曜日は合っているが、9時はふだん受付が開く時刻で、期限の午後4時とは違う。",
+    "tips": "設問の by when（いつまでに）に対応する by や must be finished を本文で探す。お知らせ文には日時が複数出てくるので、選択肢ごとに「何の日時か」を確かめると、曜日だけ・時刻だけを合わせたひっかけを消去できる。"
+  },
+  {
+    "id": "en-chobun-052",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Subject: Our Move to the Harbor View Building\n\nTo: All staff, Sales and Design Departments\nFrom: General Affairs Team\n\nDear colleagues,\n\nAs you know, our office is moving. Over the weekend of November 14, we will leave the third floor of our current building and move to the ninth and tenth floors of the Harbor View Building, two stations from here. Please check the seating plan attached to this email to see which floor your new desk will be on.\n\nOn the Monday before the move, each of you will receive four cardboard boxes. Please pack your personal items and work papers into them and write your name on each box. Then put a colored sticker on every box: blue if your new desk is on the ninth floor, and green if it is on the tenth floor. All packing must be finished by 4 p.m. on the Friday before the move, because the moving company will start loading early on Saturday morning.\n\nPlease do not pack your computer or monitor. 【They】 will be disconnected and moved by the IT team on Friday night. Papers you no longer need should not go into your boxes, either. Please put them in the locked bins for shredding next to the elevators.\n\nOn the first morning at the new office, the reception desk will open at 10 a.m. instead of the usual 9 a.m., so that the team has time to prepare. During the first week, a 【temporary】 reception desk will be set up on the ninth floor while the main desk on the tenth floor is being finished.\n\nIf you have any questions, please call the General Affairs Team at extension 2040. Thank you for your cooperation.",
+    "groupId": "en-chobun-r3-1",
+    "stem": "本文の内容と一致しないものを選びなさい。",
+    "choices": [
+      "パソコンは各自が箱に詰め、行き先の階の色のシールを貼っておく。",
+      "新しい席が10階にある人は、自分の箱に緑のシールを貼る。",
+      "不要になった書類は、エレベーターの横にある鍵付きの回収箱に入れる。",
+      "新しい事務所の初日は、受付の開始がいつもより1時間遅い。",
+      "移転後の最初の1週間は、9階に仮の受付が置かれる。"
+    ],
+    "answer": 0,
+    "explanation": "パソコンについては「Please do not pack your computer or monitor. They will be disconnected and moved by the IT team on Friday night.」（パソコンやモニターは箱に詰めないでください。それらは金曜日の夜にIT担当チームが取り外して運びます）とある。各自が箱に詰めるのではないので、「パソコンは各自が箱に詰め、行き先の階の色のシールを貼っておく」が本文と一致しない。\n\nほかの4つは本文と一致する。\n・10階の人は緑のシール：「put a colored sticker on every box: blue if your new desk is on the ninth floor, and green if it is on the tenth floor」（すべての箱に色付きのシールを貼る。新しい席が9階なら青、10階なら緑）。\n・鍵付きの回収箱：「Papers you no longer need should not go into your boxes, either. Please put them in the locked bins for shredding next to the elevators.」（不要な書類も箱に入れないこと。エレベーターの横にある、裁断用の鍵付きの回収箱に入れてください）。\n・受付の開始が1時間遅い：「the reception desk will open at 10 a.m. instead of the usual 9 a.m.」（受付はいつもの午前9時ではなく、午前10時に開く）。\n・9階に仮の受付：「During the first week, a temporary reception desk will be set up on the ninth floor」（最初の1週間は、9階に仮の受付を設ける）。",
+    "tips": "「一致しないもの」を選ぶ問題では、本文の否定の指示（do not pack など）を見落とさないことが大切。選択肢の「誰が・何を」するかを本文と照らし合わせ、1か所でも食い違えばそれが答えになる。"
+  },
+  {
+    "id": "en-chobun-053",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "A small café near a train station once sold coffee in only two sizes: a small cup for $3.00 and a large cup for $5.00. Most customers chose the small cup. The owner wanted to sell more large cups, but she did not want to lower their price. So she tried something unusual: she added a medium cup for $4.70.\n\nHardly anyone bought the medium cup. Yet something surprising happened. The number of customers who chose the large cup rose sharply. Customers now saw that for only thirty cents more than the medium, they could get a much bigger drink. Suddenly, the large cup seemed like a good deal.\n\nEconomists call an option like this medium cup a \"decoy.\" The medium cup is not really there to be sold. ( A ), its job is to make the large cup look like a bargain.\n\nWhy does a decoy work so well? The reason is that most of us do not know the true value of what we buy. How much should a cup of coffee really cost? Few people can say. So rather than judging a price on its own, we judge it by ( B ) it with the prices next to it. The same $5.00 can seem expensive or cheap, depending on what appears beside it.\n\nThe same trick is used in many places besides cafés. Mobile phone companies, for example, often offer three plans, and the middle plan is sometimes designed mainly to push customers toward the most expensive one.\n\nThis does not mean that every middle option is a trap. But the next time you have to choose among three options, try asking yourself a simple question: \"Would I still choose this if the middle option were not there?\" If the answer is no, the decoy may be doing its job.",
+    "groupId": "en-chobun-r3-2",
+    "stem": "本文中の空欄 ( A ) に入る語句として最も適切なものを選びなさい。",
+    "choices": [
+      "For instance",
+      "Instead",
+      "Similarly",
+      "Meanwhile",
+      "Besides"
+    ],
+    "answer": 1,
+    "explanation": "空欄の前の文は「The medium cup is not really there to be sold.」（中サイズは、実は売るためにそこにあるのではない）と、中サイズの役割を打ち消している。空欄の後は「its job is to make the large cup look like a bargain」（その役目は、大サイズをお買い得に見せることだ）と、本当の役割を述べている。「AではなくBだ」という流れなので、前の内容を打ち消して代わりのものを示す Instead（そうではなく・その代わりに）が入る。\n\n・For instance（たとえば）：前の内容の具体例を続ける語。後の文は例ではない。\n・Similarly（同様に）：前と似た内容を続ける語。打ち消しの後に本当の役割を述べる流れと合わない。\n・Meanwhile（その間に・一方で）：同じ時期に起きている別のことを述べる語で、意味が通らない。\n・Besides（そのうえ）：前と同じ方向の内容を付け加える語。「売るためではない。そのうえ、役目は〜だ」ではつながらない。",
+    "tips": "「not 〜.（〜ではない）」の直後の空欄には、「その代わりに本当は…」を示す Instead や Rather が入ることが多い。打ち消しの文と、それに代わる内容の文が並んでいることに気づけば、すぐに絞り込める。"
+  },
+  {
+    "id": "en-chobun-054",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "A small café near a train station once sold coffee in only two sizes: a small cup for $3.00 and a large cup for $5.00. Most customers chose the small cup. The owner wanted to sell more large cups, but she did not want to lower their price. So she tried something unusual: she added a medium cup for $4.70.\n\nHardly anyone bought the medium cup. Yet something surprising happened. The number of customers who chose the large cup rose sharply. Customers now saw that for only thirty cents more than the medium, they could get a much bigger drink. Suddenly, the large cup seemed like a good deal.\n\nEconomists call an option like this medium cup a \"decoy.\" The medium cup is not really there to be sold. ( A ), its job is to make the large cup look like a bargain.\n\nWhy does a decoy work so well? The reason is that most of us do not know the true value of what we buy. How much should a cup of coffee really cost? Few people can say. So rather than judging a price on its own, we judge it by ( B ) it with the prices next to it. The same $5.00 can seem expensive or cheap, depending on what appears beside it.\n\nThe same trick is used in many places besides cafés. Mobile phone companies, for example, often offer three plans, and the middle plan is sometimes designed mainly to push customers toward the most expensive one.\n\nThis does not mean that every middle option is a trap. But the next time you have to choose among three options, try asking yourself a simple question: \"Would I still choose this if the middle option were not there?\" If the answer is no, the decoy may be doing its job.",
+    "groupId": "en-chobun-r3-2",
+    "stem": "本文中の空欄 ( B ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "paying",
+      "hiding",
+      "lowering",
+      "comparing",
+      "printing"
+    ],
+    "answer": 3,
+    "explanation": "空欄を含む文は「So rather than judging a price on its own, we judge it by ( B ) it with the prices next to it.」（だから私たちは、値段をそれだけで判断するのではなく、隣の値段と（　）ことで判断する）。直前で「most of us do not know the true value of what we buy」（私たちの多くは、買う物の本当の価値を知らない）と述べ、直後でも「The same $5.00 can seem expensive or cheap, depending on what appears beside it.」（同じ5ドルでも、隣に何があるかによって高くも安くも見える）と続く。隣の値段と「比べる」ことで判断するという流れなので、comparing が入る。compare A with B（AをBと比べる）の形にもなる。\n\n・paying（払う）：「値段を隣の値段で払う」となり、意味が通らない。\n・hiding（隠す）／printing（印刷する）：客が値段を判断する方法として、文脈に合わない。\n・lowering（下げる）：値段を下げるのは店の側の行動で、しかも店主は値段を下げたくなかったと書かれている。客が値段を判断する方法でもない。",
+    "tips": "空欄の後ろの前置詞が決め手になる。〈動詞＋it with 〜〉の形で「隣の値段」と組み合わせて意味が通るのは compare（比べる）だけである。by 〜ing は「〜することによって」で、判断の方法を表す。"
+  },
+  {
+    "id": "en-chobun-055",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "A small café near a train station once sold coffee in only two sizes: a small cup for $3.00 and a large cup for $5.00. Most customers chose the small cup. The owner wanted to sell more large cups, but she did not want to lower their price. So she tried something unusual: she added a medium cup for $4.70.\n\nHardly anyone bought the medium cup. Yet something surprising happened. The number of customers who chose the large cup rose sharply. Customers now saw that for only thirty cents more than the medium, they could get a much bigger drink. Suddenly, the large cup seemed like a good deal.\n\nEconomists call an option like this medium cup a \"decoy.\" The medium cup is not really there to be sold. ( A ), its job is to make the large cup look like a bargain.\n\nWhy does a decoy work so well? The reason is that most of us do not know the true value of what we buy. How much should a cup of coffee really cost? Few people can say. So rather than judging a price on its own, we judge it by ( B ) it with the prices next to it. The same $5.00 can seem expensive or cheap, depending on what appears beside it.\n\nThe same trick is used in many places besides cafés. Mobile phone companies, for example, often offer three plans, and the middle plan is sometimes designed mainly to push customers toward the most expensive one.\n\nThis does not mean that every middle option is a trap. But the next time you have to choose among three options, try asking yourself a simple question: \"Would I still choose this if the middle option were not there?\" If the answer is no, the decoy may be doing its job.",
+    "groupId": "en-chobun-r3-2",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "After the medium cup was added, most customers chose it.",
+      "The owner raised the price of the large cup to increase sales.",
+      "Adding a third option can change which of the other two options people choose.",
+      "The author advises readers to always choose the cheapest option.",
+      "Decoy options are used only in coffee shops."
+    ],
+    "answer": 2,
+    "explanation": "もともと多くの客は小サイズを選んでいた。店が中サイズ（4.70ドル）を加えると、「Hardly anyone bought the medium cup. Yet something surprising happened. The number of customers who chose the large cup rose sharply.」（中サイズはほとんど売れなかった。それなのに驚くことが起きた。大サイズを選ぶ客の数が急に増えたのだ）とある。3つ目の選択肢を加えたことで、残りの2つ（小と大）のどちらを選ぶかが変わったことになる。よって Adding a third option can change which of the other two options people choose.（3つ目の選択肢を加えると、人々が他の2つのうちどちらを選ぶかが変わることがある）が一致する。\n\n・After the medium cup was added, most customers chose it.：中サイズは「Hardly anyone bought」（ほとんど誰も買わなかった）とあり、逆。\n・The owner raised the price of the large cup to increase sales.：店主は値段を下げたくなかったとあるだけで、大サイズは5ドルのまま。値上げはしていない。\n・The author advises readers to always choose the cheapest option.：筆者の助言は「Would I still choose this if the middle option were not there?」（真ん中の選択肢が無くてもこれを選ぶだろうか）と自問することで、一番安いものを選べとは言っていない。\n・Decoy options are used only in coffee shops.：携帯電話会社の料金プランの例が挙げられており、カフェだけではない。",
+    "tips": "only・always・most のような強い限定の語を含む英文の選択肢は、本文に同じ強さの根拠がなければ誤りになりやすい。正解は、本文の具体例（コーヒーのサイズ）を一般的な言い方（a third option, the other two options）に言い換えたものであることが多い。"
+  },
+  {
+    "id": "en-chobun-056",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "A small café near a train station once sold coffee in only two sizes: a small cup for $3.00 and a large cup for $5.00. Most customers chose the small cup. The owner wanted to sell more large cups, but she did not want to lower their price. So she tried something unusual: she added a medium cup for $4.70.\n\nHardly anyone bought the medium cup. Yet something surprising happened. The number of customers who chose the large cup rose sharply. Customers now saw that for only thirty cents more than the medium, they could get a much bigger drink. Suddenly, the large cup seemed like a good deal.\n\nEconomists call an option like this medium cup a \"decoy.\" The medium cup is not really there to be sold. ( A ), its job is to make the large cup look like a bargain.\n\nWhy does a decoy work so well? The reason is that most of us do not know the true value of what we buy. How much should a cup of coffee really cost? Few people can say. So rather than judging a price on its own, we judge it by ( B ) it with the prices next to it. The same $5.00 can seem expensive or cheap, depending on what appears beside it.\n\nThe same trick is used in many places besides cafés. Mobile phone companies, for example, often offer three plans, and the middle plan is sometimes designed mainly to push customers toward the most expensive one.\n\nThis does not mean that every middle option is a trap. But the next time you have to choose among three options, try asking yourself a simple question: \"Would I still choose this if the middle option were not there?\" If the answer is no, the decoy may be doing its job.",
+    "groupId": "en-chobun-r3-2",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "Why Coffee Prices Keep Rising",
+      "The Health Risks of Large Drinks",
+      "How to Open a Successful Café",
+      "Small Cups Are Always the Best Value",
+      "How a Middle Option Shapes Our Choices"
+    ],
+    "answer": 4,
+    "explanation": "本文は、カフェの例でおとり（decoy）の選択肢を紹介し、「most of us do not know the true value of what we buy」（私たちの多くは、買う物の本当の価値を知らない）ために、隣の値段と比べて判断してしまうという仕組みを説明している。さらに携帯電話の料金プランにも同じ方法が使われていると述べ、最後に「Would I still choose this if the middle option were not there?」（真ん中の選択肢が無くてもこれを選ぶだろうか）と自問するよう勧めている。全体を通して、真ん中の選択肢が私たちの選択にどう影響するかを述べているので、How a Middle Option Shapes Our Choices（真ん中の選択肢が私たちの選択をどう左右するか）が最も適切。\n\n・Why Coffee Prices Keep Rising：コーヒーの値段が上がり続けているという話ではない。\n・The Health Risks of Large Drinks：大きな飲み物の健康への害には触れていない。\n・How to Open a Successful Café：カフェは仕組みを説明するための例にすぎず、開業の方法の話ではない。\n・Small Cups Are Always the Best Value：小さいサイズが常にお得だとは述べておらず、本文に無い主張。",
+    "tips": "タイトルは、冒頭の具体例（カフェ）だけでなく、後半で一般化された内容（携帯電話の料金プラン、3つの中から選ぶときの自問）まで含むものを選ぶ。具体例の語（Coffee, Café）がそのまま入った選択肢は、範囲が狭すぎることが多い。"
+  },
+  {
+    "id": "en-chobun-057",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "When I was seven, I fell into a river during a family picnic and nearly drowned. My uncle pulled me out, but the fear stayed with me for the next twenty-seven years. On beach holidays, I sat on the sand with a book while everyone else swam. I told people that I simply did not enjoy the water. The truth was that I was afraid of it.\n\nThen last spring, my six-year-old daughter started swimming lessons. One evening, after showing me how she could float, she asked, \"Mom, why don't you ever swim?\" I did not know how to answer. I did not want her to learn fear from me. The next day, at the age of thirty-four, I signed up for a beginners' class for adults at the city pool.\n\nOur coach, Mr. Okafor, was an older man who had worked as a lifeguard for many years. At the first lesson, I was 【terrified】 even to put my face in the water. When I tried to float, I kicked my legs and waved my arms as hard as I could, but the harder I moved, the faster I sank.\n\nMr. Okafor watched me for a while and then said quietly, \"【Stop fighting the water】. Let it carry you.\" He showed me how to lie on my back, relax my body, and breathe slowly. To my surprise, I floated. It was the first time in my life that I had trusted the water.\n\nWeek by week, I practiced. Three months later, I swam the full length of the pool, twenty-five meters, without stopping. My daughter cheered louder than anyone.\n\nNow we swim together every Sunday morning. I still feel my heart beat faster when I step into deep water. Fear did not disappear. I learned to move with it.",
+    "groupId": "en-chobun-r3-3",
+    "stem": "本文中の下線部【terrified】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "very frightened",
+      "slightly bored",
+      "deeply grateful",
+      "quite tired",
+      "very proud"
+    ],
+    "answer": 0,
+    "explanation": "terrified は「ひどくおびえた・怖くてたまらない」という意味で、very frightened（とても怖がった）が最も近い。\n\n下線部を含む文は「At the first lesson, I was 【terrified】 even to put my face in the water.」（最初のレッスンでは、顔を水につけることさえ怖くてたまらなかった）。筆者は7歳のときに川に落ちて溺れかけ、「the fear stayed with me for the next twenty-seven years」（その恐怖はその後27年間ずっと消えなかった）と述べている。even（〜でさえ）とあることからも、強い恐怖を表す語だとわかる。\n\n・slightly bored（少し退屈した）：溺れかけた経験のある筆者が初めて水に顔をつける場面の気持ちに合わない。\n・deeply grateful（深く感謝した）／very proud（とても誇らしい）：「顔を水につけることさえ〜だった」という文の流れに合わない。\n・quite tired（かなり疲れた）：練習を始めたばかりの場面で、疲れについては書かれていない。",
+    "tips": "感情を表す語の問題は、その前に書かれた出来事（溺れかけた経験・長年の恐怖）から気持ちの向きを決める。本文に fear（恐怖）や afraid（怖い）が出ていれば、それに近い語を選べばよい。"
+  },
+  {
+    "id": "en-chobun-058",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "When I was seven, I fell into a river during a family picnic and nearly drowned. My uncle pulled me out, but the fear stayed with me for the next twenty-seven years. On beach holidays, I sat on the sand with a book while everyone else swam. I told people that I simply did not enjoy the water. The truth was that I was afraid of it.\n\nThen last spring, my six-year-old daughter started swimming lessons. One evening, after showing me how she could float, she asked, \"Mom, why don't you ever swim?\" I did not know how to answer. I did not want her to learn fear from me. The next day, at the age of thirty-four, I signed up for a beginners' class for adults at the city pool.\n\nOur coach, Mr. Okafor, was an older man who had worked as a lifeguard for many years. At the first lesson, I was 【terrified】 even to put my face in the water. When I tried to float, I kicked my legs and waved my arms as hard as I could, but the harder I moved, the faster I sank.\n\nMr. Okafor watched me for a while and then said quietly, \"【Stop fighting the water】. Let it carry you.\" He showed me how to lie on my back, relax my body, and breathe slowly. To my surprise, I floated. It was the first time in my life that I had trusted the water.\n\nWeek by week, I practiced. Three months later, I swam the full length of the pool, twenty-five meters, without stopping. My daughter cheered louder than anyone.\n\nNow we swim together every Sunday morning. I still feel my heart beat faster when I step into deep water. Fear did not disappear. I learned to move with it.",
+    "groupId": "en-chobun-r3-3",
+    "stem": "本文中の下線部【Stop fighting the water】の意味として最も適切なものを選びなさい。",
+    "choices": [
+      "もっと強く足で水をけって、前に進みなさい。",
+      "水を怖がらずに、思い切ってすぐに飛び込みなさい。",
+      "プールの水を減らして、浅いところで練習しなさい。",
+      "力を入れてもがくのをやめて、水に体を任せなさい。",
+      "水泳の練習そのものを、もうやめにしなさい。"
+    ],
+    "answer": 3,
+    "explanation": "下線部はコーチの言葉「【Stop fighting the water】. Let it carry you.」（水と戦うのをやめなさい。水に運んでもらいなさい）。直前で筆者は「I kicked my legs and waved my arms as hard as I could, but the harder I moved, the faster I sank.」（必死に足をけり、腕を振り回したが、動けば動くほど早く沈んだ）と書いている。「水と戦う」とは、このように力いっぱいもがくことを指し、続く「Let it carry you.」は、力を抜いて水に体を任せることを表す。実際、コーチはこの後、あおむけになって体の力を抜き、ゆっくり息をする方法を教えている。よって「力を入れてもがくのをやめて、水に体を任せなさい」が最も適切。\n\n・もっと強く足で水をけって：強く動くほど沈んだという場面に対する助言として逆。\n・すぐに飛び込みなさい：飛び込みの話はしていない。\n・プールの水を減らして：「水と戦う」を字面だけで解釈したもので、本文に根拠がない。\n・練習そのものをやめにしなさい：Stop を「練習をやめる」と取った誤読。筆者はこの後も練習を続け、25メートルを泳げるようになっている。",
+    "tips": "比ゆ的な表現は、直前の場面（何に困っていたか）と直後の言葉（Let it carry you）を手がかりに意味を決める。字面どおりに訳した選択肢（練習をやめる、水を減らす）は、話の流れと合うかを必ず確かめる。"
+  },
+  {
+    "id": "en-chobun-059",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "When I was seven, I fell into a river during a family picnic and nearly drowned. My uncle pulled me out, but the fear stayed with me for the next twenty-seven years. On beach holidays, I sat on the sand with a book while everyone else swam. I told people that I simply did not enjoy the water. The truth was that I was afraid of it.\n\nThen last spring, my six-year-old daughter started swimming lessons. One evening, after showing me how she could float, she asked, \"Mom, why don't you ever swim?\" I did not know how to answer. I did not want her to learn fear from me. The next day, at the age of thirty-four, I signed up for a beginners' class for adults at the city pool.\n\nOur coach, Mr. Okafor, was an older man who had worked as a lifeguard for many years. At the first lesson, I was 【terrified】 even to put my face in the water. When I tried to float, I kicked my legs and waved my arms as hard as I could, but the harder I moved, the faster I sank.\n\nMr. Okafor watched me for a while and then said quietly, \"【Stop fighting the water】. Let it carry you.\" He showed me how to lie on my back, relax my body, and breathe slowly. To my surprise, I floated. It was the first time in my life that I had trusted the water.\n\nWeek by week, I practiced. Three months later, I swam the full length of the pool, twenty-five meters, without stopping. My daughter cheered louder than anyone.\n\nNow we swim together every Sunday morning. I still feel my heart beat faster when I step into deep water. Fear did not disappear. I learned to move with it.",
+    "groupId": "en-chobun-r3-3",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "筆者の娘が、筆者のために大人向けの初心者クラスに申し込んだ。",
+      "筆者は子どものころに川で溺れかけたことがきっかけで、長い間水を避けていた。",
+      "コーチの Mr. Okafor は、以前は水泳の選手として大会に出ていた。",
+      "筆者は練習を始めて1か月で、50メートルを泳げるようになった。",
+      "筆者は今では、深い水に入っても少しも怖さを感じない。"
+    ],
+    "answer": 1,
+    "explanation": "第1段落に「When I was seven, I fell into a river during a family picnic and nearly drowned. My uncle pulled me out, but the fear stayed with me for the next twenty-seven years.」（7歳のとき、家族でピクニックに行った際に川に落ちて溺れかけた。おじが助け出してくれたが、その恐怖はその後27年間消えなかった）とあり、海辺の休暇でも泳がずに砂浜にいたと書かれている。よって「筆者は子どものころに川で溺れかけたことがきっかけで、長い間水を避けていた」が一致する。\n\n・娘が申し込んだ：「The next day, at the age of thirty-four, I signed up for a beginners' class for adults」（次の日、34歳で、私は大人向けの初心者クラスに申し込んだ）とあり、申し込んだのは筆者自身。\n・コーチは元水泳選手：「an older man who had worked as a lifeguard for many years」（長年ライフガード〈水難救助員〉として働いていた年配の男性）とあり、選手ではない。\n・1か月で50メートル：「Three months later, I swam the full length of the pool, twenty-five meters」（3か月後、プールの端から端まで25メートルを泳いだ）とあり、期間も距離も違う。\n・少しも怖さを感じない：「I still feel my heart beat faster when I step into deep water.」（今でも深い水に入ると胸がどきどきする）とあり、恐怖は残っている。",
+    "tips": "体験談の一致問題は、「誰が」「何か月で」「何メートル」のような人物と数値を本文と照らし合わせると速い。最後の段落の内容（今の気持ち）を大げさに言い換えた選択肢にも注意する。"
+  },
+  {
+    "id": "en-chobun-060",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "When I was seven, I fell into a river during a family picnic and nearly drowned. My uncle pulled me out, but the fear stayed with me for the next twenty-seven years. On beach holidays, I sat on the sand with a book while everyone else swam. I told people that I simply did not enjoy the water. The truth was that I was afraid of it.\n\nThen last spring, my six-year-old daughter started swimming lessons. One evening, after showing me how she could float, she asked, \"Mom, why don't you ever swim?\" I did not know how to answer. I did not want her to learn fear from me. The next day, at the age of thirty-four, I signed up for a beginners' class for adults at the city pool.\n\nOur coach, Mr. Okafor, was an older man who had worked as a lifeguard for many years. At the first lesson, I was 【terrified】 even to put my face in the water. When I tried to float, I kicked my legs and waved my arms as hard as I could, but the harder I moved, the faster I sank.\n\nMr. Okafor watched me for a while and then said quietly, \"【Stop fighting the water】. Let it carry you.\" He showed me how to lie on my back, relax my body, and breathe slowly. To my surprise, I floated. It was the first time in my life that I had trusted the water.\n\nWeek by week, I practiced. Three months later, I swam the full length of the pool, twenty-five meters, without stopping. My daughter cheered louder than anyone.\n\nNow we swim together every Sunday morning. I still feel my heart beat faster when I step into deep water. Fear did not disappear. I learned to move with it.",
+    "groupId": "en-chobun-r3-3",
+    "stem": "本文の最後の2文「Fear did not disappear. I learned to move with it.」から読み取れる筆者の変化として最も適切なものを選びなさい。",
+    "choices": [
+      "水泳を続けるうちに、水への恐怖心はすっかり消えてなくなった。",
+      "水を怖がる自分のことを、今でも情けなく思っている。",
+      "恐怖心が完全に消えたわけではないが、恐怖を抱えたままでも行動できるようになった。",
+      "娘に泳ぎを教えることが、筆者の新しい目標になった。",
+      "怖さがどうしても消えないので、水泳はやめることにした。"
+    ],
+    "answer": 2,
+    "explanation": "最後の2文は「Fear did not disappear. I learned to move with it.」（恐怖は消えなかった。私は恐怖とともに動くことを覚えた）。直前に「I still feel my heart beat faster when I step into deep water.」（今でも深い水に入ると胸がどきどきする）とあり、恐怖が残っていることがわかる。一方で筆者は25メートルを泳ぎ切り、今では毎週日曜日に娘と一緒に泳いでいる。つまり、恐怖を消したのではなく、恐怖を抱えたままでも泳げる（行動できる）ようになったということである。コーチの「Stop fighting the water. Let it carry you.」（水と戦わず、水に任せなさい）という教えとも重なり、恐怖とも戦わずに付き合えるようになったと読める。よって「恐怖心が完全に消えたわけではないが、恐怖を抱えたままでも行動できるようになった」が最も適切。\n\n・恐怖心はすっかり消えてなくなった：「Fear did not disappear.」と正反対。\n・今でも情けなく思っている：自分を責める気持ちは書かれていない。\n・娘に泳ぎを教えることが新しい目標：娘とは一緒に泳いでいるだけで、教えることが目標だとは書かれていない。\n・水泳はやめることにした：今も毎週日曜日に泳いでいるので誤り。",
+    "tips": "筆者の変化を問う問題は、「変わらなかったこと」と「変わったこと」を分けて読む。「not A. B.（Aではない。Bだ）」の形の結びは、Aを打ち消したうえでBを主張しているので、Aを肯定する選択肢はすぐに消せる。"
+  },
+  {
+    "id": "en-chobun-061",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Every spring and fall, huge numbers of small birds travel thousands of kilometers between their summer and winter homes. Many of them fly at night, when the air is calmer and there are fewer enemies in the sky. To find their way in the dark, they rely on the stars and the moon.\n\nFor these night travelers, a modern city can be a dangerous place. Tall office buildings stay lit late into the night, and the bright lights ( A ) the birds, which lose track of the stars. Drawn toward the glow, many birds circle the buildings again and again until they are exhausted. Some fall to the ground, and others crash into the walls.\n\nGlass creates a second danger. Windows reflect the sky and nearby trees, so a bird may see what looks like open sky or a safe branch and fly straight into the glass.\n\nIn response, several cities now ask the owners of tall buildings to turn off or dim their lights after 11 p.m. during the spring and fall migration seasons. 【This simple step】 seems to work. Volunteers who walk through downtown streets at dawn and count the birds they find on the ground have reported far fewer birds on mornings after the lights were turned off. Building owners benefit, too, because they save money on electricity.\n\nYou do not need to own a tall building to help. At home, closing your curtains at night keeps light from shining outside, and putting stickers on large windows helps birds see the glass and avoid it. Small actions like these can help a tired traveler reach the end of its long journey.",
+    "groupId": "en-chobun-r3-4",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "feed",
+      "warm",
+      "guide",
+      "protect",
+      "confuse"
+    ],
+    "answer": 4,
+    "explanation": "空欄を含む文は「Tall office buildings stay lit late into the night, and the bright lights ( A ) the birds, which lose track of the stars.」（高いオフィスビルは夜遅くまで明かりがついていて、その明るい光が鳥を（　）、鳥は星を見失ってしまう）。第1段落で、鳥は暗い中で「rely on the stars and the moon」（星や月を頼りにする）とあり、明るい光のせいで頼りの星を見失う（lose track of）のだから、光は鳥を「混乱させる」と考えられる。続く文でも、鳥は光に引き寄せられて、疲れ果てるまで建物の周りを回り続けている。よって confuse（混乱させる）が入る。\n\n・guide（導く）：光が鳥を正しく導くなら星を見失うことはなく、後の内容と逆。\n・feed（えさを与える）／warm（暖める）：光が鳥にえさを与えたり、鳥を暖めたりするという話は書かれていない。\n・protect（守る）：都市は鳥にとって dangerous（危険な）場所だと述べている文脈と逆。",
+    "tips": "空欄の後ろの関係詞節（which lose track of the stars＝星を見失う）は、空欄の動作の結果を表している。「その結果どうなったか」から逆算すると、良い意味の語（guide, protect）はすぐに外せる。"
+  },
+  {
+    "id": "en-chobun-062",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Every spring and fall, huge numbers of small birds travel thousands of kilometers between their summer and winter homes. Many of them fly at night, when the air is calmer and there are fewer enemies in the sky. To find their way in the dark, they rely on the stars and the moon.\n\nFor these night travelers, a modern city can be a dangerous place. Tall office buildings stay lit late into the night, and the bright lights ( A ) the birds, which lose track of the stars. Drawn toward the glow, many birds circle the buildings again and again until they are exhausted. Some fall to the ground, and others crash into the walls.\n\nGlass creates a second danger. Windows reflect the sky and nearby trees, so a bird may see what looks like open sky or a safe branch and fly straight into the glass.\n\nIn response, several cities now ask the owners of tall buildings to turn off or dim their lights after 11 p.m. during the spring and fall migration seasons. 【This simple step】 seems to work. Volunteers who walk through downtown streets at dawn and count the birds they find on the ground have reported far fewer birds on mornings after the lights were turned off. Building owners benefit, too, because they save money on electricity.\n\nYou do not need to own a tall building to help. At home, closing your curtains at night keeps light from shining outside, and putting stickers on large windows helps birds see the glass and avoid it. Small actions like these can help a tired traveler reach the end of its long journey.",
+    "groupId": "en-chobun-r3-4",
+    "stem": "本文中の下線部【This simple step】が指す内容として最も適切なものを選びなさい。",
+    "choices": [
+      "夜明けに街の通りを歩いて、地面に落ちている鳥を数えること",
+      "渡りの季節に、夜遅くに高層ビルの明かりを消したり暗くしたりすること",
+      "家の大きな窓にシールを貼ること",
+      "夜に家のカーテンを閉めて、明かりが外にもれないようにすること",
+      "高層ビルの窓ガラスを、光を反射しないものに取り替えること"
+    ],
+    "answer": 1,
+    "explanation": "下線部の直前の文は「In response, several cities now ask the owners of tall buildings to turn off or dim their lights after 11 p.m. during the spring and fall migration seasons.」（そこで、いくつかの都市は、春と秋の渡りの季節に午後11時以降は明かりを消すか暗くするよう、高層ビルの所有者に求めている）。「【This simple step】 seems to work.」（この簡単な手だてには効果があるようだ）の後に、明かりを消した翌朝は落ちている鳥がずっと少なかったと続くので、This simple step は直前の「渡りの季節に、夜遅くに高層ビルの明かりを消したり暗くしたりすること」を指す。\n\n・落ちている鳥を数えること：ボランティアが効果を確かめるために行っていることで、対策そのものではない。\n・窓にシールを貼ること／カーテンを閉めること：最終段落で、家庭でできることとして別に紹介されている。下線部より後に出てくるので、This が指すことはできない。\n・窓ガラスを取り替えること：本文に書かれていない。",
+    "tips": "This＋名詞（This simple step）は、直前の文の内容をまとめて指すことが多い。下線部より後ろに出てくる別の対策は、内容が似ていても指示語の答えにならない。"
+  },
+  {
+    "id": "en-chobun-063",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Every spring and fall, huge numbers of small birds travel thousands of kilometers between their summer and winter homes. Many of them fly at night, when the air is calmer and there are fewer enemies in the sky. To find their way in the dark, they rely on the stars and the moon.\n\nFor these night travelers, a modern city can be a dangerous place. Tall office buildings stay lit late into the night, and the bright lights ( A ) the birds, which lose track of the stars. Drawn toward the glow, many birds circle the buildings again and again until they are exhausted. Some fall to the ground, and others crash into the walls.\n\nGlass creates a second danger. Windows reflect the sky and nearby trees, so a bird may see what looks like open sky or a safe branch and fly straight into the glass.\n\nIn response, several cities now ask the owners of tall buildings to turn off or dim their lights after 11 p.m. during the spring and fall migration seasons. 【This simple step】 seems to work. Volunteers who walk through downtown streets at dawn and count the birds they find on the ground have reported far fewer birds on mornings after the lights were turned off. Building owners benefit, too, because they save money on electricity.\n\nYou do not need to own a tall building to help. At home, closing your curtains at night keeps light from shining outside, and putting stickers on large windows helps birds see the glass and avoid it. Small actions like these can help a tired traveler reach the end of its long journey.",
+    "groupId": "en-chobun-r3-4",
+    "stem": "本文によると、都市で多くの渡り鳥が建物にぶつかってしまうのはなぜか。最も適切なものを選びなさい。",
+    "choices": [
+      "都市では星がよく見えすぎて方向を誤るうえ、窓ガラスが汚れていて見えないから。",
+      "ビルの熱で暖まろうとして近づくうえ、窓ガラスに映った空や木を本物と見誤るから。",
+      "明かりに引き寄せられて建物の周りを飛び回るうえ、窓が汚れていてガラスが見えないから。",
+      "明かりに引き寄せられて建物の周りを飛び回るうえ、ガラスに映った空や木を本物と見誤るから。",
+      "昼間に渡る鳥が増えたうえ、高い建物が増えて鳥の飛ぶ道がふさがれたから。"
+    ],
+    "answer": 3,
+    "explanation": "本文は、鳥が建物にぶつかる原因を2つ挙げている。1つ目は明かりで、「Drawn toward the glow, many birds circle the buildings again and again until they are exhausted. Some fall to the ground, and others crash into the walls.」（光に引き寄せられて、多くの鳥は疲れ果てるまで何度も建物の周りを回る。地面に落ちる鳥もいれば、壁にぶつかる鳥もいる）。2つ目はガラスで、「Glass creates a second danger. Windows reflect the sky and nearby trees, so a bird may see what looks like open sky or a safe branch and fly straight into the glass.」（ガラスは2つ目の危険を生む。窓は空や近くの木を映すので、鳥は広い空や安全な枝に見えるものに向かって、ガラスにまっすぐ飛び込んでしまう）。この2つを正しくまとめているのは「明かりに引き寄せられて建物の周りを飛び回るうえ、ガラスに映った空や木を本物と見誤るから」である。\n\n・星がよく見えすぎて方向を誤る：逆。明るい光のせいで星を見失う（lose track of the stars）と書かれている。ガラスが汚れているという記述もない。\n・ビルの熱で暖まろうとして近づく：鳥が近づくのは光に引き寄せられるからで、熱の話は書かれていない。\n・明かりに引き寄せられる＋窓が汚れていて見えない：前半は正しいが、後半が誤り。原因はガラスが空や木を映すことである。\n・昼間に渡る鳥が増えた：本文では多くの鳥は夜に渡ると書かれており、飛ぶ道がふさがれたという記述もない。",
+    "tips": "原因を2つ組み合わせた選択肢は、前半と後半を別々に本文と照らし合わせる。a second danger（2つ目の危険）のような列挙の目印を見つければ、2つの原因が書かれた場所がすぐにわかる。"
+  },
+  {
+    "id": "en-chobun-064",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Every spring and fall, huge numbers of small birds travel thousands of kilometers between their summer and winter homes. Many of them fly at night, when the air is calmer and there are fewer enemies in the sky. To find their way in the dark, they rely on the stars and the moon.\n\nFor these night travelers, a modern city can be a dangerous place. Tall office buildings stay lit late into the night, and the bright lights ( A ) the birds, which lose track of the stars. Drawn toward the glow, many birds circle the buildings again and again until they are exhausted. Some fall to the ground, and others crash into the walls.\n\nGlass creates a second danger. Windows reflect the sky and nearby trees, so a bird may see what looks like open sky or a safe branch and fly straight into the glass.\n\nIn response, several cities now ask the owners of tall buildings to turn off or dim their lights after 11 p.m. during the spring and fall migration seasons. 【This simple step】 seems to work. Volunteers who walk through downtown streets at dawn and count the birds they find on the ground have reported far fewer birds on mornings after the lights were turned off. Building owners benefit, too, because they save money on electricity.\n\nYou do not need to own a tall building to help. At home, closing your curtains at night keeps light from shining outside, and putting stickers on large windows helps birds see the glass and avoid it. Small actions like these can help a tired traveler reach the end of its long journey.",
+    "groupId": "en-chobun-r3-4",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "Turning Off the Lights to Save Migrating Birds",
+      "How Birds Use the Stars to Find Food",
+      "Why Tall Buildings Need More Windows",
+      "Saving Money on Your Electricity Bill",
+      "The Beauty of the Night Sky in Big Cities"
+    ],
+    "answer": 0,
+    "explanation": "本文は、夜に渡る小鳥が都市の明かりとガラスのせいで建物にぶつかるという問題を説明し、渡りの季節に夜遅くビルの明かりを消す取り組みが効果を上げていること、家庭でもカーテンやシールで鳥を助けられることを述べている。中心は「明かりを消して渡り鳥を救う」ことなので、Turning Off the Lights to Save Migrating Birds（明かりを消して渡り鳥を救う）が最も適切。\n\n・How Birds Use the Stars to Find Food：鳥が星を使うのは道を見つける（find their way）ためで、えさを探すためではない。また、本文の一部の話題にすぎない。\n・Why Tall Buildings Need More Windows：窓を増やすべきだという話ではなく、むしろガラスは危険だと述べている。\n・Saving Money on Your Electricity Bill：電気代の節約は、ビルの所有者にとっての副次的な利点として触れられているだけ。\n・The Beauty of the Night Sky in Big Cities：夜空の美しさは話題になっていない。",
+    "tips": "タイトル問題では、問題点（鳥が建物にぶつかる）と解決策（明かりを消す）の両方を含む選択肢を探す。副次的に触れられた話題（電気代）だけを取り上げた選択肢はひっかけになりやすい。"
+  },
+  {
+    "id": "en-chobun-065",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "When we choose a restaurant, a hotel, or a product online, many of us look first at the average star rating. A score of 4.8 out of 5 tells us 【at a glance】 that other people were pleased, and we often make our decision within seconds. Many of us trust a stranger's rating ( A ) we know nothing about who wrote it. But how much can an average really tell us?\n\nThe first problem is who writes reviews. Customers who are simply satisfied rarely bother to write one. The people who take the time are usually those who were either delighted or very angry. As a result, ratings tend to gather at five stars and one star, with few in between, and the average hides this pattern. An average of 3.0 might mean that most buyers found a product \"just okay,\" or that half of them loved it and half hated it.\n\nThe second problem is the number of reviews. A product rated 4.9 by only eight reviewers may look better than one rated 4.4 by 1,500 reviewers. Yet the second score is often more reliable, because a few happy friends of the seller cannot change it much. Some reviews, in fact, are written only because the seller asked for them.\n\nSo what should we do? First, check how many reviews there are, not just the average. Second, read a few two-, three-, and four-star reviews, since they often describe both good points and bad points. Third, look at what people are complaining about and ask whether it matters to you. A restaurant with many complaints about slow service may still be fine for someone who is not in a hurry. Finally, check the dates, because recent reviews show what a place is like now.",
+    "groupId": "en-chobun-r3-5",
+    "stem": "本文中の空欄 ( A ) に入る語句として最も適切なものを選びなさい。",
+    "choices": [
+      "so that",
+      "as long as",
+      "even though",
+      "because",
+      "in case"
+    ],
+    "answer": 2,
+    "explanation": "空欄を含む文は「Many of us trust a stranger's rating ( A ) we know nothing about who wrote it.」（私たちの多くは、誰が書いたのかについて何も知らない（　）、見知らぬ人の評価を信用する）。「信用する」と「書いた人について何も知らない」は、ふつうなら両立しにくい内容である。このように予想に反する内容を結ぶのは、譲歩を表す even though（〜にもかかわらず）である。続く「But how much can an average really tell us?」（しかし、平均点は本当はどれほどのことを教えてくれるのだろうか）という問いかけとも自然につながる。\n\n・so that（〜するように）：目的を表す。「何も知らないように信用する」では意味が通らない。\n・as long as（〜でさえあれば）：条件を表す。「何も知らないかぎり信用する」となり、不自然。\n・because（〜なので）：理由を表す。「何も知らないから信用する」では筋が通らない。\n・in case（〜するといけないから）：用心を表し、文意に合わない。",
+    "tips": "接続詞の空欄は、前後の内容が「順当（理由・目的・条件）」か「予想に反する（譲歩）」かをまず判断する。「信用する」と「何も知らない」のように食い違う内容なら、even though や although に絞れる。"
+  },
+  {
+    "id": "en-chobun-066",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "When we choose a restaurant, a hotel, or a product online, many of us look first at the average star rating. A score of 4.8 out of 5 tells us 【at a glance】 that other people were pleased, and we often make our decision within seconds. Many of us trust a stranger's rating ( A ) we know nothing about who wrote it. But how much can an average really tell us?\n\nThe first problem is who writes reviews. Customers who are simply satisfied rarely bother to write one. The people who take the time are usually those who were either delighted or very angry. As a result, ratings tend to gather at five stars and one star, with few in between, and the average hides this pattern. An average of 3.0 might mean that most buyers found a product \"just okay,\" or that half of them loved it and half hated it.\n\nThe second problem is the number of reviews. A product rated 4.9 by only eight reviewers may look better than one rated 4.4 by 1,500 reviewers. Yet the second score is often more reliable, because a few happy friends of the seller cannot change it much. Some reviews, in fact, are written only because the seller asked for them.\n\nSo what should we do? First, check how many reviews there are, not just the average. Second, read a few two-, three-, and four-star reviews, since they often describe both good points and bad points. Third, look at what people are complaining about and ask whether it matters to you. A restaurant with many complaints about slow service may still be fine for someone who is not in a hurry. Finally, check the dates, because recent reviews show what a place is like now.",
+    "groupId": "en-chobun-r3-5",
+    "stem": "本文中の下線部【at a glance】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "after careful study",
+      "from a long distance",
+      "at the end of the day",
+      "with one quick look",
+      "with the help of others"
+    ],
+    "answer": 3,
+    "explanation": "at a glance は「ひと目で・一見して」という意味で、with one quick look（さっと一度見ただけで）が最も近い。\n\n下線部を含む文は「A score of 4.8 out of 5 tells us 【at a glance】 that other people were pleased, and we often make our decision within seconds.」（5点中4.8点という点数は、ほかの人が満足したことをひと目で教えてくれるので、私たちは数秒のうちに決めてしまうことが多い）。within seconds（数秒のうちに）とあることからも、時間をかけずに見てわかるという意味だと判断できる。\n\n・after careful study（注意深く調べた後で）：「数秒で決める」と逆。\n・from a long distance（遠くから）：距離の意味に取った誤り。\n・at the end of the day（結局のところ）：at を含む別の熟語で、意味が違う。\n・with the help of others（他人の助けを借りて）：他人のつけた評価を見てはいるが、他人に手伝ってもらうという意味ではない。",
+    "tips": "熟語の言い換えは、同じ文にある時間の手がかり（within seconds＝数秒で）と矛盾しないものを選ぶ。glance（ちらっと見ること）の意味を知っていれば一瞬で解ける。"
+  },
+  {
+    "id": "en-chobun-067",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "When we choose a restaurant, a hotel, or a product online, many of us look first at the average star rating. A score of 4.8 out of 5 tells us 【at a glance】 that other people were pleased, and we often make our decision within seconds. Many of us trust a stranger's rating ( A ) we know nothing about who wrote it. But how much can an average really tell us?\n\nThe first problem is who writes reviews. Customers who are simply satisfied rarely bother to write one. The people who take the time are usually those who were either delighted or very angry. As a result, ratings tend to gather at five stars and one star, with few in between, and the average hides this pattern. An average of 3.0 might mean that most buyers found a product \"just okay,\" or that half of them loved it and half hated it.\n\nThe second problem is the number of reviews. A product rated 4.9 by only eight reviewers may look better than one rated 4.4 by 1,500 reviewers. Yet the second score is often more reliable, because a few happy friends of the seller cannot change it much. Some reviews, in fact, are written only because the seller asked for them.\n\nSo what should we do? First, check how many reviews there are, not just the average. Second, read a few two-, three-, and four-star reviews, since they often describe both good points and bad points. Third, look at what people are complaining about and ask whether it matters to you. A restaurant with many complaints about slow service may still be fine for someone who is not in a hurry. Finally, check the dates, because recent reviews show what a place is like now.",
+    "groupId": "en-chobun-r3-5",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "Most reviews give a rating of three stars.",
+      "A high average rating based on only a few reviews may not be reliable.",
+      "Reviews that sellers ask for are always easy to spot.",
+      "The author suggests reading only five-star reviews.",
+      "Old reviews are more useful than recent ones."
+    ],
+    "answer": 1,
+    "explanation": "第3段落に「A product rated 4.9 by only eight reviewers may look better than one rated 4.4 by 1,500 reviewers. Yet the second score is often more reliable, because a few happy friends of the seller cannot change it much.」（8人だけが4.9点をつけた商品は、1,500人が4.4点をつけた商品より良く見えるかもしれない。しかし、後者の点数のほうが当てになることが多い。売り手の友人が数人喜んで書いても、ほとんど変わらないからだ）とある。よって A high average rating based on only a few reviews may not be reliable.（少ないレビューにもとづく高い平均点は、当てにならないことがある）が一致する。\n\n・Most reviews give a rating of three stars.：「ratings tend to gather at five stars and one star, with few in between」（評価は5つ星と1つ星に集まり、その間は少ない）とあり、逆。\n・Reviews that sellers ask for are always easy to spot.：売り手に頼まれて書かれたレビューがあるとは述べているが、見分けやすいとは書かれていない。always も言い過ぎ。\n・The author suggests reading only five-star reviews.：筆者が勧めているのは2〜4つ星のレビューを読むことで、5つ星だけを読めとは言っていない。\n・Old reviews are more useful than recent ones.：「recent reviews show what a place is like now」（最近のレビューは今の様子を示す）とあり、逆。",
+    "tips": "数値の評価が出てくる評論では、「件数の少ない高得点」と「件数の多いやや低い点」のように、筆者が比べている2つのどちらを支持しているかを押さえる。本文と逆の内容（three stars, Old reviews）の選択肢から先に消すと速い。"
+  },
+  {
+    "id": "en-chobun-068",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "When we choose a restaurant, a hotel, or a product online, many of us look first at the average star rating. A score of 4.8 out of 5 tells us 【at a glance】 that other people were pleased, and we often make our decision within seconds. Many of us trust a stranger's rating ( A ) we know nothing about who wrote it. But how much can an average really tell us?\n\nThe first problem is who writes reviews. Customers who are simply satisfied rarely bother to write one. The people who take the time are usually those who were either delighted or very angry. As a result, ratings tend to gather at five stars and one star, with few in between, and the average hides this pattern. An average of 3.0 might mean that most buyers found a product \"just okay,\" or that half of them loved it and half hated it.\n\nThe second problem is the number of reviews. A product rated 4.9 by only eight reviewers may look better than one rated 4.4 by 1,500 reviewers. Yet the second score is often more reliable, because a few happy friends of the seller cannot change it much. Some reviews, in fact, are written only because the seller asked for them.\n\nSo what should we do? First, check how many reviews there are, not just the average. Second, read a few two-, three-, and four-star reviews, since they often describe both good points and bad points. Third, look at what people are complaining about and ask whether it matters to you. A restaurant with many complaints about slow service may still be fine for someone who is not in a hurry. Finally, check the dates, because recent reviews show what a place is like now.",
+    "groupId": "en-chobun-r3-5",
+    "stem": "出張で泊まるホテルを探しているAさんは、「静かな部屋でよく眠れること」を何よりも重視している。候補は、平均4.8点（レビュー12件）のホテルXと、平均4.3点（レビュー900件。低い評価の多くは「朝食の種類が少ない」という不満）のホテルYである。本文の筆者の考えにしたがうとき、Aさんの行動として最も適切なものを選びなさい。",
+    "choices": [
+      "平均点が高いホテルXを、レビューを読まずにすぐ予約する。",
+      "ホテルYの1つ星のレビューだけを読み、不満が多いのでYを候補から外す。",
+      "レビューは当てにならないので、どちらのレビューも見ずに料金だけで決める。",
+      "ホテルXの一番新しい5つ星のレビューを1件だけ読み、よければXに決める。",
+      "ホテルYの2〜4つ星のレビューを読み、不満が部屋の静かさに関するものかを確かめてから選ぶ。"
+    ],
+    "answer": 4,
+    "explanation": "筆者は第4段落で、平均点だけでなく件数を確かめること、長所と短所の両方が書かれやすい2〜4つ星のレビューを読むこと、不満の内容が自分にとって大事な点かを考えることを勧めている（「look at what people are complaining about and ask whether it matters to you」＝人々が何に不満を言っているかを見て、それが自分にとって重要かを考える）。Aさんが最も重視するのは部屋の静かさで、ホテルYの低い評価の多くは朝食の種類についての不満である。そこで、件数の多いホテルYの2〜4つ星のレビューを読み、不満が静かさに関するものかを確かめてから選ぶ、という行動が筆者の考えに合う。\n\n・ホテルXをすぐ予約する：Xのレビューは12件しかなく、筆者は件数の少ない高得点は当てにならないことがあると述べている。\n・Yの1つ星のレビューだけを読んで外す：1つ星は特に不満の強い人が書きやすく、筆者は中間の評価を読むよう勧めている。また、不満が朝食についてなら、Aさんにとっては重要でない可能性が高い。\n・どちらのレビューも見ない：筆者はレビューを見るなとは言っておらず、読み方を工夫するよう勧めている。\n・Xの新しい5つ星のレビュー1件だけで決める：日付を見ることは勧めているが、5つ星1件だけでは件数も評価の偏りも確かめられない。",
+    "tips": "場面への当てはめ問題は、本文の助言（件数・中間の評価・不満の中身・日付）を書き出し、選択肢の行動がそれに合うかを比べる。助言に1つでも反する行動は外してよい。"
+  },
+  {
+    "id": "en-chobun-069",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Dear Visitors,\n\nStarting in May, our museum will hold a special event on the first Sunday of every month, from 1 p.m. to 4 p.m. We call it \"Take Your Time Sundays.\"\n\nA recent survey of our visitors showed that most people spend less than one minute in front of each work of art, even though many of them say they come to the museum to relax. We would like to change 【that】. A great painting often shows its secrets only to those who stay with it.\n\nHere is how the event works. At the entrance, you will receive a list of twelve works from our collection. Choose up to four of them, and spend about ten minutes with each one. Look at the colors, the shapes, and the small details you might usually miss. Folding chairs can be borrowed at the information desk, so you can sit comfortably while you look. We also ask you to keep your phone in your bag, so that you see the works with your own eyes rather than through a screen.\n\nAt 3:30 p.m., one of our curators will give a 20-minute talk in the main hall, and participants will then share what they noticed. The talk is limited to 30 people, so please sign up at the information desk on the day.\n\nAdmission is $12 for adults. Students can enter free of charge by showing a student ID card, and children under 12 are also free. No reservation is needed for the event itself.\n\nWe hope you will join us and discover how much more you can see when you slow down.\n\nThe Education Team",
+    "groupId": "en-chobun-r3-6",
+    "stem": "本文の内容から、次の問いの答えとして最も適切なものを選びなさい。\nAccording to the notice, how long are visitors asked to spend with each work of art?",
+    "choices": [
+      "Less than one minute",
+      "Twenty minutes",
+      "About ten minutes",
+      "Three hours",
+      "Thirty minutes"
+    ],
+    "answer": 2,
+    "explanation": "イベントの進め方を説明した段落に「Choose up to four of them, and spend about ten minutes with each one.」（そのうち最大4点を選び、1点につき約10分を過ごしてください）とある。よって About ten minutes（約10分）が正しい。\n\n・Less than one minute：調査でわかった現状で、多くの来館者が今は1つの作品の前で1分足らずしか過ごしていないということ。\n・Twenty minutes：学芸員のトークの長さ（a 20-minute talk）。\n・Three hours：イベントの開催時間（午後1時〜4時）。\n・Thirty minutes：30はトークの定員（30 people）の数で、時間ではない。",
+    "tips": "設問の each work of art（各作品）を本文の each one（それぞれ）に結びつけて探す。お知らせ文の数値の問題では、選択肢の数字が本文の何の数字か（現状・トークの長さ・開催時間・定員）を一つずつ確かめる。"
+  },
+  {
+    "id": "en-chobun-070",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Dear Visitors,\n\nStarting in May, our museum will hold a special event on the first Sunday of every month, from 1 p.m. to 4 p.m. We call it \"Take Your Time Sundays.\"\n\nA recent survey of our visitors showed that most people spend less than one minute in front of each work of art, even though many of them say they come to the museum to relax. We would like to change 【that】. A great painting often shows its secrets only to those who stay with it.\n\nHere is how the event works. At the entrance, you will receive a list of twelve works from our collection. Choose up to four of them, and spend about ten minutes with each one. Look at the colors, the shapes, and the small details you might usually miss. Folding chairs can be borrowed at the information desk, so you can sit comfortably while you look. We also ask you to keep your phone in your bag, so that you see the works with your own eyes rather than through a screen.\n\nAt 3:30 p.m., one of our curators will give a 20-minute talk in the main hall, and participants will then share what they noticed. The talk is limited to 30 people, so please sign up at the information desk on the day.\n\nAdmission is $12 for adults. Students can enter free of charge by showing a student ID card, and children under 12 are also free. No reservation is needed for the event itself.\n\nWe hope you will join us and discover how much more you can see when you slow down.\n\nThe Education Team",
+    "groupId": "en-chobun-r3-6",
+    "stem": "本文中の下線部【that】が指す内容として最も適切なものを選びなさい。",
+    "choices": [
+      "来館者の多くが、1つの作品の前で1分足らずしか過ごさないこと",
+      "大人の入館料が12ドルかかること",
+      "入口で12点の作品のリストを配っていること",
+      "来館者の多くが、くつろぐために美術館に来ると答えていること",
+      "学芸員のトークの定員が30人であること"
+    ],
+    "answer": 0,
+    "explanation": "下線部を含む文は「We would like to change 【that】.」（私たちはそれを変えたいと思っています）。直前の文は「A recent survey of our visitors showed that most people spend less than one minute in front of each work of art, even though many of them say they come to the museum to relax.」（来館者への最近の調査で、多くの人が1つの作品の前に1分足らずしかいないことがわかった。くつろぐために美術館に来ると答えた人が多いにもかかわらず、である）。美術館が「変えたい」のは、このうち1つの作品の前で過ごす時間が短いことである。実際、イベントでは1点につき約10分かけて見るよう求めており、短い鑑賞時間を変えようとしていることがわかる。よって「来館者の多くが、1つの作品の前で1分足らずしか過ごさないこと」が正しい。\n\n・くつろぐために来ると答えていること：同じ文にある内容だが、美術館が変えたい点ではない。ゆっくり鑑賞するイベントは、むしろくつろぎたいという来館者の気持ちに合うものである。\n・入館料が12ドル／12点のリストを配る／トークの定員が30人：いずれも美術館自身が決めている内容で、しかも下線部より後に出てくる。変えたいと述べる対象にならない。",
+    "tips": "that が直前の文の一部だけを指すこともある。「変えたい」のような動詞と組み合わせて何を変えるのが筋が通るかを考え、後に続く具体策（1点に約10分）と照らし合わせて確かめる。"
+  },
+  {
+    "id": "en-chobun-071",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Dear Visitors,\n\nStarting in May, our museum will hold a special event on the first Sunday of every month, from 1 p.m. to 4 p.m. We call it \"Take Your Time Sundays.\"\n\nA recent survey of our visitors showed that most people spend less than one minute in front of each work of art, even though many of them say they come to the museum to relax. We would like to change 【that】. A great painting often shows its secrets only to those who stay with it.\n\nHere is how the event works. At the entrance, you will receive a list of twelve works from our collection. Choose up to four of them, and spend about ten minutes with each one. Look at the colors, the shapes, and the small details you might usually miss. Folding chairs can be borrowed at the information desk, so you can sit comfortably while you look. We also ask you to keep your phone in your bag, so that you see the works with your own eyes rather than through a screen.\n\nAt 3:30 p.m., one of our curators will give a 20-minute talk in the main hall, and participants will then share what they noticed. The talk is limited to 30 people, so please sign up at the information desk on the day.\n\nAdmission is $12 for adults. Students can enter free of charge by showing a student ID card, and children under 12 are also free. No reservation is needed for the event itself.\n\nWe hope you will join us and discover how much more you can see when you slow down.\n\nThe Education Team",
+    "groupId": "en-chobun-r3-6",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "イベントに参加するには、事前の予約が必要である。",
+      "参加者は、リストにある12点の作品をすべて見なければならない。",
+      "学芸員のトークには、人数の制限がない。",
+      "学生は、学生証を見せれば無料で入館できる。",
+      "折りたたみいすは、参加者が各自で持参する。"
+    ],
+    "answer": 3,
+    "explanation": "入館料について「Students can enter free of charge by showing a student ID card」（学生は学生証を見せれば無料で入館できる）とある。よって「学生は、学生証を見せれば無料で入館できる」が一致する。\n\n・事前の予約が必要：「No reservation is needed for the event itself.」（イベント自体に予約は必要ない）とあり、逆。トークも当日にインフォメーションで申し込む。\n・12点すべてを見なければならない：「Choose up to four of them」（そのうち最大4点を選ぶ）とあり、誤り。\n・トークに人数の制限がない：「The talk is limited to 30 people」（トークの定員は30人）とあり、誤り。\n・いすは各自で持参する：「Folding chairs can be borrowed at the information desk」（折りたたみいすはインフォメーションで借りられる）とあり、誤り。",
+    "tips": "お知らせ文の一致問題は、「必要か不要か」「全部か一部か」「制限があるか」「持参か貸し出しか」のような条件の向きを本文と照らし合わせると、ひっかけを速く消去できる。"
+  },
+  {
+    "id": "en-chobun-072",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Dear Visitors,\n\nStarting in May, our museum will hold a special event on the first Sunday of every month, from 1 p.m. to 4 p.m. We call it \"Take Your Time Sundays.\"\n\nA recent survey of our visitors showed that most people spend less than one minute in front of each work of art, even though many of them say they come to the museum to relax. We would like to change 【that】. A great painting often shows its secrets only to those who stay with it.\n\nHere is how the event works. At the entrance, you will receive a list of twelve works from our collection. Choose up to four of them, and spend about ten minutes with each one. Look at the colors, the shapes, and the small details you might usually miss. Folding chairs can be borrowed at the information desk, so you can sit comfortably while you look. We also ask you to keep your phone in your bag, so that you see the works with your own eyes rather than through a screen.\n\nAt 3:30 p.m., one of our curators will give a 20-minute talk in the main hall, and participants will then share what they noticed. The talk is limited to 30 people, so please sign up at the information desk on the day.\n\nAdmission is $12 for adults. Students can enter free of charge by showing a student ID card, and children under 12 are also free. No reservation is needed for the event itself.\n\nWe hope you will join us and discover how much more you can see when you slow down.\n\nThe Education Team",
+    "groupId": "en-chobun-r3-6",
+    "stem": "本文の内容から、次の問いの答えとして最も適切なものを選びなさい。\nWhat is the main purpose of this notice?",
+    "choices": [
+      "To announce the museum's new opening hours",
+      "To invite visitors to an event where they look at a few works slowly and carefully",
+      "To ask people to donate artworks to the museum",
+      "To explain why phones are not allowed in museums",
+      "To introduce the curator who gives the talk"
+    ],
+    "answer": 1,
+    "explanation": "お知らせは、来館者の多くが1つの作品の前で1分足らずしか過ごさない現状を変えたいと述べたうえで、毎月第1日曜日の午後に開く催しの内容（12点のリストから最大4点を選び、1点に約10分かけて見る、学芸員のトーク、入館料など）を説明し、最後に「We hope you will join us」（ご参加をお待ちしています）と呼びかけている。よって To invite visitors to an event where they look at a few works slowly and carefully（少数の作品をゆっくり丁寧に見る催しに来館者を誘うこと）が目的として最も適切。\n\n・To announce the museum's new opening hours：午後1時〜4時はイベントの時間で、美術館の開館時間が新しくなるという知らせではない。\n・To ask people to donate artworks to the museum：作品の寄付は求めていない。\n・To explain why phones are not allowed in museums：スマートフォンをかばんにしまうよう頼んでいるのは参加のしかたの一部で、美術館で禁止される理由を説明する文章ではない。\n・To introduce the curator who gives the talk：学芸員のトークは催しの一部にすぎず、学芸員本人の紹介もしていない。",
+    "tips": "お知らせ文の目的は、冒頭の告知（何を始めるか）と最後の呼びかけ（We hope you will join us）に表れる。途中の細かい案内（電話・トーク・料金）だけに当てはまる選択肢は、目的としては狭すぎる。"
   }
 ]

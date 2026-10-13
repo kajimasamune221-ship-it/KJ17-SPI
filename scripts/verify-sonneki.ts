@@ -245,4 +245,134 @@ const SET_PROFIT = (T_LIST + S_LIST) * (1 - 0.1) - (T_COST + S_COST)
   v.num('hg-sonneki-048', findInt(10000, (n) => n > 0 && 2000 * n - costOf(n) === 124000))
 }
 
+/** 条件を満たす最大の整数を max〜0 で探す */
+const findMaxInt = (max: number, pred: (x: number) => boolean) => {
+  for (let x = max; x >= 0; x--) if (pred(x)) return x
+  throw new Error('解が見つからない')
+}
+
+{ // hg-sonneki-049: 1kgあたり3,200円で仕入れ、100gあたり480円で売る。1.5kg売れた → 利益
+  const costPerKg = 3200, pricePer100g = 480, soldKg = 1.5
+  const pricePerKg = pricePer100g * (1000 / 100)
+  v.num('hg-sonneki-049', (pricePerKg - costPerKg) * soldKg)
+}
+{ // hg-sonneki-050: 25%値上げした値段を元に戻す → 値上げ後の値段から何%値下げ
+  const before = 1, after = before * (1 + 0.25)
+  v.num('hg-sonneki-050', ((after - before) / after) * 100)
+}
+{ // hg-sonneki-051: 定価1,200円、2本目は半額で2本 → 1本あたり定価の何%引き
+  const list = 1200
+  const pay = list + list * 0.5
+  v.num('hg-sonneki-051', (1 - pay / (list * 2)) * 100)
+}
+{ // hg-sonneki-052: 材料費200円、予定600円→実際540円、利益が4,800円少ない → 瓶数
+  const mat = 200, plan = 600, actual = 540, gap = 4800
+  v.num('hg-sonneki-052', findInt(100000, (n) => n > 0 && (plan - mat) * n - (actual - mat) * n === gap))
+}
+{ // hg-sonneki-053: 原価24,000円・25%の利益見込みの定価から4,000円引き → 損益
+  const cost = 24000
+  const list = cost * (1 + 0.25)
+  v.text('hg-sonneki-053', yenLabel(list - 4000 - cost))
+}
+{ // hg-sonneki-054: 定価6,000円、2割引と500円引きの順番 → 支払額の比較
+  const list = 6000, rate = 0.2, coupon = 500
+  const rateFirst = list * (1 - rate) - coupon
+  const couponFirst = (list - coupon) * (1 - rate)
+  const d = Math.round(couponFirst - rateFirst)
+  const label = d === 0 ? 'どちらも同じ金額になる'
+    : `${d > 0 ? '先に2割引する' : '先に500円引く'}ほうが${Math.abs(d).toLocaleString('en-US')}円安い`
+  v.text('hg-sonneki-054', label)
+}
+{ // hg-sonneki-055: 原価4,000円・25%見込み、実際の利益は見込みの半分 → 定価の何%引き
+  const cost = 4000
+  const list = cost * (1 + 0.25)
+  const sell = cost + (list - cost) / 2
+  v.num('hg-sonneki-055', ((list - sell) / list) * 100)
+}
+{ // hg-sonneki-056: 2割を廃棄、残りを原価の5割増しで完売 → 利益は仕入れ総額の何%
+  const total = 1
+  const sales = total * (1 - 0.2) * (1 + 0.5)
+  v.num('hg-sonneki-056', ((sales - total) / total) * 100)
+}
+{ // hg-sonneki-057: 利益が定価の25%、原価の8%の損失で売る → 定価の何%引き
+  const list = 1
+  const cost = list * (1 - 0.25)
+  const sell = cost * (1 - 0.08)
+  v.num('hg-sonneki-057', ((list - sell) / list) * 100)
+}
+{ // hg-sonneki-058: 60円×300本仕入れ、150円で250本売れ、残りは仕入れ値の半額で引き取り → 利益
+  const cost = 60, n = 300, price = 150, sold = 250
+  v.num('hg-sonneki-058', price * sold + cost * 0.5 * (n - sold) - cost * n)
+}
+{ // hg-sonneki-059: 300円の豆Aと500円の豆Bを3:2、100gあたり570円 → 利益は原価の何%
+  const avg = (300 * 3 + 500 * 2) / (3 + 2)
+  v.num('hg-sonneki-059', ((570 - avg) / avg) * 100)
+}
+{ // hg-sonneki-060: 原価の3割見込み、定価から260円引きで利益は原価の1割 → 原価
+  v.num('hg-sonneki-060', findInt(100000, (c) => c > 0 && Math.abs((c * (1 + 0.3) - 260) - c - c * 0.1) < 1e-6))
+}
+{ // hg-sonneki-061: 税込み4,400円（消費税10%）、利益が税抜き価格の20% → 原価
+  const taxIncluded = 4400, taxRate = 0.1, profitRate = 0.2
+  const exTax = taxIncluded / (1 + taxRate)
+  v.num('hg-sonneki-061', exTax * (1 - profitRate))
+}
+{ // hg-sonneki-062: 3,000円以上で送料600円を店が負担、1個1,000円（原価650円）2個と3個 → 利益の比較
+  const price = 1000, cost = 650, freeFrom = 3000, ship = 600
+  const profit = (k: number) => (price - cost) * k - (price * k >= freeFrom ? ship : 0)
+  const d = profit(2) - profit(3)
+  const label = d === 0 ? 'どちらも同じ' : `${d > 0 ? 2 : 3}個の注文のほうが${Math.abs(d).toLocaleString('en-US')}円多い`
+  v.text('hg-sonneki-062', label)
+}
+{ // hg-sonneki-063: 500円で100枚、10円下げるごとに10枚増、原価300円 → 利益最大の売価
+  let best = -Infinity, bestPrice = NaN
+  for (let k = 0; k <= 50; k++) {
+    const p = 500 - 10 * k
+    const profit = (p - 300) * (100 + 10 * k)
+    if (profit > best) { best = profit; bestPrice = p }
+  }
+  v.num('hg-sonneki-063', bestPrice)
+}
+{ // hg-sonneki-064: 医薬品35%・日用品20%・全体26% → 日用品の売上は医薬品の何倍
+  // 0.35x + 0.20y = 0.26(x + y) → y/x = (0.35 - 0.26) / (0.26 - 0.20)
+  const a = 0.35, b = 0.2, all = 0.26
+  v.num('hg-sonneki-064', (a - all) / (all - b))
+}
+{ // hg-sonneki-065: 300円で売ると6,000円の利益、240円で売ると1,200円の損失 → 仕入れ値
+  const n = (6000 + 1200) / (300 - 240)
+  v.num('hg-sonneki-065', (300 * n - 6000) / n)
+}
+{ // hg-sonneki-066: 原価が2割上がり値段据え置き、利益が半分 → 元の利益は原価の何%
+  v.num('hg-sonneki-066', findInt(100, (r) => Math.abs((1 + r / 100 - 1 * (1 + 0.2)) - r / 100 / 2) < 1e-9))
+}
+
+// 組問 sonneki-r3-1: ピアス 材料費240円・売価600円・出店料6,000円・手数料は売上の15%
+const PI_MAT = 240, PI_PRICE = 600, PI_STALL = 6000, PI_RATE = 0.15
+const piKeep = (price: number) => price - price * PI_RATE - PI_MAT
+{ // hg-sonneki-067: 1個売るごとに手元に残る金額
+  v.num('hg-sonneki-067', piKeep(PI_PRICE))
+}
+{ // hg-sonneki-068: 出店料も含めて損をしない最小の個数
+  v.num('hg-sonneki-068', findInt(10000, (n) => piKeep(PI_PRICE) * n - PI_STALL >= -1e-9))
+}
+{ // hg-sonneki-069: 50個売れる見込みで利益16,000円 → 売価
+  const n = 50, target = 16000
+  v.num('hg-sonneki-069', ((target + PI_STALL) / n + PI_MAT) / (1 - PI_RATE))
+}
+
+// 組問 sonneki-r3-2: メロン 1回目800円×30個、2回目1,000円×20個
+const ME_LOTS: [number, number][] = [[800, 30], [1000, 20]]
+const ME_TOTAL = ME_LOTS.reduce((s, [c, k]) => s + c * k, 0)
+const ME_N = ME_LOTS.reduce((s, [, k]) => s + k, 0)
+{ // hg-sonneki-070: 1個あたりの平均の仕入れ値
+  v.num('hg-sonneki-070', ME_TOTAL / ME_N)
+}
+{ // hg-sonneki-071: 全部定価で売って利益を仕入れ総額の25% → 定価
+  v.num('hg-sonneki-071', (ME_TOTAL * (1 + 0.25)) / ME_N)
+}
+{ // hg-sonneki-072: 定価1,200円で40個、残り10個を値引き、利益を仕入れ総額の20%以上 → 最大の値引き率
+  const list = 1200, soldAtList = 40, rest = ME_N - soldAtList
+  v.num('hg-sonneki-072', findMaxInt(100, (d) =>
+    list * soldAtList + rest * list * (1 - d / 100) - ME_TOTAL >= ME_TOTAL * 0.2 - 1e-6))
+}
+
 v.done()

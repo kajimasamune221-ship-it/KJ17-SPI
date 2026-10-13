@@ -280,4 +280,133 @@ const clearTime = (g: number) => f(QUEUE, GATE * g - JOIN)
   minutes('hg-shigoto-048', initial.div(f(n3).sub(inflow)))
 }
 
+// ---- 049〜072（第3回の追加分） ----
+
+/** 0時からの経過分を「午前11時」「正午」「午後2時20分」の形にする */
+function clock(min: number): string {
+  if (!Number.isInteger(min)) throw new Error(`時刻が分単位で割り切れない: ${min}`)
+  if (min === 12 * 60) return '正午'
+  const h = Math.floor(min / 60), m = min % 60
+  const head = h < 12 ? `午前${h}時` : `午後${h - 12}時`
+  return m ? `${head}${m}分` : head
+}
+
+{ // 049: 雪かき A40分、B1時間（60分） → 2人で（分）
+  minutes('hg-shigoto-049', ONE.div(sum(rate(40), rate(60))))
+}
+{ // 050: A10日、B14日の2人で最後まで → Aが受け持った割合（Aの1日分×2人の日数）
+  const a = rate(10), b = rate(14)
+  const days = ONE.div(sum(a, b))
+  const share = a.mul(days)
+  v.frac('hg-shigoto-050', share.n, share.d)
+}
+{ // 051: 栓だけで12分で空、蛇口だけで20分で満杯 → 両方で空になるまで（分）
+  minutes('hg-shigoto-051', ONE.div(rate(12).sub(rate(20))))
+}
+{ // 052: 6人×1日8時間×10日 → 5人×1日6時間で何日
+  const total = 6 * 8 * 10
+  v.num('hg-shigoto-052', total / (5 * 6))
+}
+{ // 053: Aは1日1/6、Bは1日1/15 → 2人で何日目
+  v.num('hg-shigoto-053', finishDay([sum(f(1, 6), f(1, 15))]))
+}
+{ // 054: A8日、B12日。Aが2日 → 残りをB1人。全体の日数
+  const a = rate(8), b = rate(12), solo = 2
+  v.num('hg-shigoto-054', ONE.sub(a.mul(solo)).div(b).add(solo).value)
+}
+{ // 055: 2人で3時間で3/4、A6時間 → B1人（時間）
+  const both = f(3, 4).div(3)
+  const b = both.sub(rate(6))
+  v.num('hg-shigoto-055', ONE.div(b).value)
+}
+{ // 056: はじめ360人、窓口1つ毎分12人、窓口2つで20分 → 毎分加わる人数
+  const initial = 360, perWindow = 12, windows = 2, t = 20
+  v.num('hg-shigoto-056', (perWindow * windows * t - initial) / t)
+}
+{ // 057: A2時間30分（150分）、B3時間45分（225分） → 2人で（分）
+  minutes('hg-shigoto-057', ONE.div(sum(rate(150), rate(225))))
+}
+{ // 058: A12日、B6日。2人で行うと各人の仕事量が2割減（0.8倍）
+  const r = sum(rate(12), rate(6)).mul(f(8, 10))
+  v.num('hg-shigoto-058', ONE.div(r).value)
+}
+{ // 059: A8日、B10日、C20日の3人 → 何日目
+  v.num('hg-shigoto-059', finishDay([sum(rate(8), rate(10), rate(20))]))
+}
+
+// 060〜062（組問 shigoto-r3-1）: 印刷機A10時間、B15時間、C30時間
+const PA = rate(10), PB = rate(15), PC = rate(30)
+{ // 060: 3台同時（時間→分）
+  minutes('hg-shigoto-060', ONE.div(sum(PA, PB, PC)).mul(60))
+}
+{ // 061: 3台で2時間 → Bが止まり残りをAとC。全体（時間→分）
+  const first = 2
+  const rest = ONE.sub(sum(PA, PB, PC).mul(first))
+  minutes('hg-shigoto-061', rest.div(sum(PA, PC)).add(first).mul(60))
+}
+{ // 062: Aだけが途中で止まり、BとCは7時間動き続けて終了 → Aが止まっていた時間（時間→分）
+  const total = 7
+  const aWork = ONE.sub(sum(PB, PC).mul(total)).div(PA)
+  minutes('hg-shigoto-062', f(total).sub(aWork).mul(60))
+}
+
+{ // 063: ベテラン＝新人1.5人分。ベテラン2人＋新人3人で8日 → 新人4人
+  const vet = f(3, 2)
+  const total = vet.mul(2).add(3).mul(8)
+  v.num('hg-shigoto-063', total.div(4).value)
+}
+{ // 064: A8時間、B16時間。午前9時に2人で開始、Aが途中で抜けて午後3時に終了 → Aが抜けた時刻
+  const start = 9 * 60, end = 15 * 60
+  const hours = (end - start) / 60
+  const aHours = ONE.sub(rate(16).mul(hours)).div(rate(8))
+  v.text('hg-shigoto-064', clock(start + aHours.mul(60).value))
+}
+{ // 065: A12日、B24日、C8日。A1人で開始、4日目からB、6日目からCも → 全体の日数
+  const a = rate(12), b = rate(24), c = rate(8)
+  const daily = (day: number) => (day >= 6 ? sum(a, b, c) : day >= 4 ? sum(a, b) : a)
+  let done = f(0), day = 0
+  while (!done.ge(ONE)) { day++; done = done.add(daily(day)) }
+  v.num('hg-shigoto-065', day)
+}
+{ // 066: 列に毎分10人。開場後は改札機3台（1台毎分15人）で12分で列がなくなる → 列ができ始めたのは何分前
+  const join = 10, gate = 15, gates = 3, t = 12
+  const atOpen = gate * gates * t - join * t
+  v.num('hg-shigoto-066', atOpen / join)
+}
+{ // 067: ABC6日、AB9日、BC12日 → B1人（(A+B)+(B+C)−(A+B+C)）
+  const abc = rate(6), ab = rate(9), bc = rate(12)
+  const b = ab.add(bc).sub(abc)
+  v.num('hg-shigoto-067', ONE.div(b).value)
+}
+{ // 068: A+B 18分、A−C 45分、B−C 90分 → Aだけ（分）
+  const ab = rate(18), ac = rate(45), bc = rate(90)
+  const a = ab.add(ac.sub(bc)).div(2) // (A+B)+(A−B) = 2A
+  minutes('hg-shigoto-068', ONE.div(a))
+}
+{ // 069: 通常20日、途中から能率2倍、14日で終了 → 通常の速さの日数
+  const normal = rate(20), fast = normal.mul(2), total = 14
+  // normal×x＋fast×(total−x)＝1
+  const x = fast.mul(total).sub(1).div(fast.sub(normal))
+  v.num('hg-shigoto-069', x.value)
+}
+{ // 070: A9日（毎日）、B12日（奇数日だけ） → 何日目
+  v.num('hg-shigoto-070', finishDay([sum(rate(9), rate(12)), rate(9)]))
+}
+{ // 071: 羊24頭で9日、18頭で15日 → 36頭（羊1頭1日分＝1）
+  const [h1, d1, h2, d2, h3] = [24, 9, 18, 15, 36]
+  const grow = f(h2 * d2 - h1 * d1, d2 - d1)
+  const initial = f(h1 * d1).sub(grow.mul(d1))
+  v.num('hg-shigoto-071', initial.div(f(h3).sub(grow)).value)
+}
+{ // 072: ロボット2台で6時間、3台で3時間 → 1時間20分以内に終える最少台数
+  const [n1, t1, n2, t2] = [2, 6, 3, 3]
+  const inflow = f(n1 * t1 - n2 * t2, t1 - t2)
+  const initial = f(n1 * t1).sub(inflow.mul(t1))
+  const limit = f(80, 60)
+  const ok = (n: number) => { const net = f(n).sub(inflow); return net.value > 0 && limit.ge(initial.div(net)) }
+  let n = 1
+  while (!ok(n)) n++
+  v.num('hg-shigoto-072', n)
+}
+
 v.done()

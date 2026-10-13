@@ -814,5 +814,413 @@
     "answer": 1,
     "explanation": "英文は「ほかの何かとまったく同じ時に」という意味で、simultaneously（副詞）「同時に、一斉に」が当てはまる。\n\n誤答の意味\n・subsequently（副詞）「その後、続いて」：あることの後に起こることを表す。\n・previously（副詞）「以前に、前もって」：あることの前に起こることを表す。\n・spontaneously（副詞）「自発的に、自然に」：計画や指示なしに起こる様子で、時の関係は表さない。-taneously の綴りが共通するので最も紛らわしい。\n・similarly（副詞）「同様に」：同じ「やり方で」を表し、同じ「時に」ではない。simi- の綴りが共通する。",
     "tips": "simul-（同時に）は simultaneous interpretation（同時通訳）にも含まれる語根。時の前後関係を表す副詞は previously（前）→ simultaneously（同時）→ subsequently（後）と時間軸に並べて覚える。"
+  },
+  {
+    "id": "en-eiei-049",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nsomeone who lives in the house or apartment next to yours, or very near it",
+    "choices": [
+      "relative",
+      "stranger",
+      "visitor",
+      "neighbor",
+      "neighborhood"
+    ],
+    "answer": 3,
+    "explanation": "英文は「あなたの家やアパートの隣、またはすぐ近くに住んでいる人」という意味で、neighbor（名詞）「隣人、近所の人」が当てはまる。\n\n誤答の意味\n・neighborhood（名詞）「近所、地域」：neighbor と同じ語から作られた語だが、人ではなく地域や場所を表す。\n・relative（名詞）「親戚、親族」：血縁や結婚でつながる人で、住んでいる場所とは関係がない。\n・stranger（名詞）「見知らぬ人」：会ったことのない人で、近くに住んでいる人とは限らない。\n・visitor（名詞）「訪問者、来客」：よそから訪ねてくる人で、近くに住んでいる人ではない。",
+    "tips": "定義文が someone（人）で始まるので、答えは人を表す名詞。-hood は「状態・集団・地域」を表す語尾（childhood, neighborhood）なので、人を問う問題では外せる。"
+  },
+  {
+    "id": "en-eiei-050",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na shop where bread and cakes are baked and sold",
+    "choices": [
+      "bakery",
+      "battery",
+      "grocery",
+      "butcher",
+      "factory"
+    ],
+    "answer": 0,
+    "explanation": "英文は「パンやケーキが焼かれ、売られている店」という意味で、bakery（名詞）「パン屋、ベーカリー」が当てはまる。bake（焼く）に場所を表す -ery が付いた語。\n\n誤答の意味\n・grocery（名詞）「食料雑貨店」：食料品や日用品を売る店で、店でパンを焼くわけではない。\n・butcher（名詞）「肉屋（の主人）」：肉を売る人で、パンやケーキは扱わない。\n・factory（名詞）「工場」：製品を大量に作る建物で、客に売る店ではない。\n・battery（名詞）「電池」：bakery と綴りが似ているだけで、場所ではない。",
+    "tips": "定義文の a shop（店）で場所の名詞とわかり、baked（焼かれる）が bake と直結する。-ery は「〜する場所・店」を表す語尾（bakery, brewery, winery）。"
+  },
+  {
+    "id": "en-eiei-051",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na piece of information that only one person or a few people know and that should not be told to others",
+    "choices": [
+      "rumor",
+      "news",
+      "message",
+      "sacred",
+      "secret"
+    ],
+    "answer": 4,
+    "explanation": "英文は「1人か少数の人だけが知っていて、ほかの人に話すべきではない情報」という意味で、secret（名詞）「秘密」が当てはまる。\n\n誤答の意味\n・rumor（名詞）「うわさ」：人から人へ広まっていく話で、秘密とは反対に多くの人に伝わる。\n・news（名詞）「知らせ、ニュース」：多くの人に伝えるための新しい情報。\n・message（名詞）「伝言、メッセージ」：相手に伝えるための言葉で、話してはいけない情報ではない。\n・sacred（形容詞）「神聖な」：secret と綴りの見た目が似ているだけで、名詞ではない。",
+    "tips": "should not be told to others（ほかの人に話すべきでない）が決め手。rumor / news / message はどれも「人に伝わる」情報なので、この部分で一度に外せる。"
+  },
+  {
+    "id": "en-eiei-052",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto ask someone to come to a party, a meal, or an event",
+    "choices": [
+      "invent",
+      "invite",
+      "visit",
+      "attend",
+      "accept"
+    ],
+    "answer": 1,
+    "explanation": "英文は「パーティーや食事、行事に来るよう人に頼む」という意味で、invite（動詞）「招待する、招く」が当てはまる。\n\n誤答の意味\n・visit（動詞）「訪ねる」：自分が出かけていく側の動作で、人に来るよう頼む動作ではない。\n・attend（動詞）「出席する」：招かれた行事に参加する側の動作。\n・accept（動詞）「受け入れる」：招待を受ける側が「行きます」と答える動作。\n・invent（動詞）「発明する」：invite と in- の綴りが共通するだけ。",
+    "tips": "to ask someone to come（人に来るよう頼む）は「呼ぶ側」の動作。visit / attend / accept は招かれる側の動作なので、誰が誰に働きかけているかを確かめると速く絞れる。"
+  },
+  {
+    "id": "en-eiei-053",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto see, hear, or feel something and become aware of it",
+    "choices": [
+      "notify",
+      "notion",
+      "hide",
+      "notice",
+      "nod"
+    ],
+    "answer": 3,
+    "explanation": "英文は「何かを見たり聞いたり感じたりして、それに気がつく」という意味で、notice（動詞）「気づく」が当てはまる。\n\n誤答の意味\n・notify（動詞）「知らせる、通知する」：ほかの人に情報を伝える動作で、自分が気づくことではない。\n・hide（動詞）「隠す」：人に気づかれないようにする動作で、反対に近い。\n・nod（動詞）「うなずく」：頭を縦に振る動作で、気づくこととは別。\n・notion（名詞）「考え、概念」：noti- の綴りが共通するが、動詞ではない。",
+    "tips": "become aware of（〜に気づく）は notice の定義の決まり文句。notice（自分が気づく）と notify（相手に知らせる）は綴りが似ているので、「誰の頭の中で起こるか」で区別する。"
+  },
+  {
+    "id": "en-eiei-054",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto choose what you are going to do after thinking about the different possibilities",
+    "choices": [
+      "divide",
+      "describe",
+      "decide",
+      "discuss",
+      "deliver"
+    ],
+    "answer": 2,
+    "explanation": "英文は「いくつかの可能性について考えたうえで、何をするかを選ぶ」という意味で、decide（動詞）「決める、決心する」が当てはまる。\n\n誤答の意味\n・discuss（動詞）「話し合う」：可能性について意見を出し合う段階の動作で、選んで決めることまでは含まない。\n・describe（動詞）「描写する、説明する」：様子を言葉で伝える動作。\n・divide（動詞）「分ける」：decide と綴りの見た目が似ているだけ。\n・deliver（動詞）「配達する、届ける」：d- で始まる別の動作。",
+    "tips": "定義文の中心の動詞は choose（選ぶ）。thinking about（考える）や discuss（話し合う）はその前の段階なので、「最後に何をするか」を表す語を選ぶ。"
+  },
+  {
+    "id": "en-eiei-055",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nalways telling the truth and never cheating or stealing",
+    "choices": [
+      "honored",
+      "clever",
+      "polite",
+      "proud",
+      "honest"
+    ],
+    "answer": 4,
+    "explanation": "英文は「いつも本当のことを言い、ごまかしや盗みを決してしない」という意味で、honest（形容詞）「正直な、誠実な」が当てはまる。\n\n誤答の意味\n・polite（形容詞）「礼儀正しい」：言葉づかいや態度がていねいなことで、うそをつかないこととは別。\n・clever（形容詞）「賢い、利口な」：頭の良さを表す。\n・proud（形容詞）「誇りに思う、高慢な」：自分や身近な人を誇らしく思う気持ちを表す。\n・honored（形容詞）「光栄に思う」：hon- の綴りが共通するだけ。",
+    "tips": "telling the truth（本当のことを言う）と never cheating（ごまかさない）は honest の定義の典型。性格を表す形容詞は、定義文のキーワードを日本語1語（ここでは「正直」）に置き換えてから選ぶと迷わない。"
+  },
+  {
+    "id": "en-eiei-056",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\non or to a higher floor of a building",
+    "choices": [
+      "upstairs",
+      "downstairs",
+      "upside",
+      "outside",
+      "overseas"
+    ],
+    "answer": 0,
+    "explanation": "英文は「建物の上の階で、または上の階へ」という意味で、upstairs（副詞）「上の階で、2階へ」が当てはまる。\n\n誤答の意味\n・downstairs（副詞）「下の階で、階下へ」：反対の意味。\n・outside（副詞）「外で、屋外へ」：建物の外を表し、上の階ではない。\n・overseas（副詞）「海外へ、海外で」：国の外を表す。\n・upside（名詞）「上側、上面」：up- が共通するが、場所の副詞ではない（upside down で「逆さまに」）。",
+    "tips": "on or to（〜で、〜へ）で始まる定義は場所を表す副詞。a higher floor（上の階）から up- と stairs（階段）を組み合わせた語を選ぶ。"
+  },
+  {
+    "id": "en-eiei-057",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person who offers to do a job without being paid, often to help other people or an organization",
+    "choices": [
+      "candidate",
+      "vendor",
+      "veteran",
+      "vocation",
+      "volunteer"
+    ],
+    "answer": 4,
+    "explanation": "英文は「報酬を受け取らずに仕事を引き受けることを自ら申し出る人で、多くはほかの人や団体を助けるために行う」という意味で、volunteer（名詞）「ボランティア、志願者」が当てはまる。\n\n誤答の意味\n・candidate（名詞）「候補者、志願者」：選挙や採用で選ばれるのを待つ人で、無報酬で働くことは表さない。\n・vendor（名詞）「売り手、行商人」：物を売ってお金を受け取る人で、無報酬とは反対。\n・veteran（名詞）「ベテラン、退役軍人」：長い経験を持つ人を表す。\n・vocation（名詞）「天職、職業」：v- / vo- の綴りが共通するが、人ではなく仕事そのものを表す。",
+    "tips": "without being paid（報酬なしで）と offers to（自分から申し出る）が決め手。volunteer は動詞「進んで引き受ける」としても使うので、「自分から」の意味を手がかりに覚える。"
+  },
+  {
+    "id": "en-eiei-058",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na large building at a school or university where students live and sleep",
+    "choices": [
+      "dormant",
+      "dormitory",
+      "cafeteria",
+      "auditorium",
+      "territory"
+    ],
+    "answer": 1,
+    "explanation": "英文は「学校や大学にある、学生が住んで寝泊まりする大きな建物」という意味で、dormitory（名詞）「寮、寄宿舎」が当てはまる。\n\n誤答の意味\n・cafeteria（名詞）「（セルフサービスの）食堂」：学生が食事をする場所で、住む場所ではない。\n・auditorium（名詞）「講堂、ホール」：講演や式典を行う大きな部屋で、寝泊まりはしない。\n・territory（名詞）「領土、領域」：-tory の語尾が共通するだけで、建物ではない。\n・dormant（形容詞）「休止中の、眠っている」：dorm-（眠る）の語根が共通するが、建物を表す名詞ではない。",
+    "tips": "dorm- は「眠る」を表す語根で、dormitory は「眠る場所」が元の意味。定義文の live and sleep（住んで寝る）が語根と直結する。会話では短く dorm とも言う。"
+  },
+  {
+    "id": "en-eiei-059",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nthe bags and suitcases that you carry with you when you travel",
+    "choices": [
+      "language",
+      "lounge",
+      "package",
+      "luggage",
+      "leggings"
+    ],
+    "answer": 3,
+    "explanation": "英文は「旅行のときに持ち運ぶかばんやスーツケース」という意味で、luggage（名詞）「手荷物、旅行かばん」が当てはまる。\n\n誤答の意味\n・package（名詞）「小包、包み」：郵送するために包んだ物で、旅行のときに自分で持ち歩くかばんではない。\n・lounge（名詞）「ラウンジ、待合室」：空港やホテルでくつろぐ場所で、物ではない。\n・language（名詞）「言語」：-uage の綴りが似ているだけ。\n・leggings（名詞）「レギンス」：衣類で、l- / -gg- の綴りが似ているだけ。",
+    "tips": "luggage は数えられない名詞で、a luggage / luggages とは言わず、a piece of luggage と数える。定義文が the bags and suitcases と複数のものをまとめて指しているのも、この「集合」の性質の表れ。"
+  },
+  {
+    "id": "en-eiei-060",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na mountain with a large opening at the top, through which hot melted rock, gas, and ash sometimes burst out",
+    "choices": [
+      "valley",
+      "volume",
+      "volcano",
+      "tornado",
+      "cliff"
+    ],
+    "answer": 2,
+    "explanation": "英文は「頂上に大きな開口部がある山で、そこから熱く溶けた岩やガス、灰がときどき噴き出す」という意味で、volcano（名詞）「火山」が当てはまる。\n\n誤答の意味\n・valley（名詞）「谷」：山と山の間の低い土地で、山そのものではない。\n・cliff（名詞）「がけ、絶壁」：切り立った岩の面で、何かが噴き出すことはない。\n・tornado（名詞）「竜巻」：激しく回転する風で、山ではない。語尾 -ado / -ano の響きが似ている。\n・volume（名詞）「量、音量、巻」：vol- の綴りが共通するだけ。",
+    "tips": "melted rock（溶けた岩＝溶岩）と ash（灰）が決め手。定義文の最初の名詞（a mountain）で地形だと押さえ、valley / cliff と区別する。形容詞は volcanic（火山の）。"
+  },
+  {
+    "id": "en-eiei-061",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nthe opinion that people generally have about someone or something, based on what they have done in the past",
+    "choices": [
+      "reputation",
+      "repetition",
+      "reception",
+      "regulation",
+      "reaction"
+    ],
+    "answer": 0,
+    "explanation": "英文は「過去にしてきたことにもとづいて、人々がある人や物について一般に持っている評価」という意味で、reputation（名詞）「評判、名声」が当てはまる。\n\n誤答の意味\n・reaction（名詞）「反応」：何かが起きたときにすぐ返す行動や気持ちで、過去の行いにもとづく評価ではない。\n・repetition（名詞）「繰り返し、反復」：rep- の綴りが同じで最も紛らわしい。\n・reception（名詞）「受付、歓迎会」：re- と語尾 -tion が共通するだけ。\n・regulation（名詞）「規則、規制」：re- と語尾 -tion が共通するだけ。",
+    "tips": "re- で始まり -tion で終わる名詞は見た目がそっくりなので、真ん中の部分（-put- / -pet- / -cep- / -gul- / -ac-）を見分ける。have a good reputation（評判がよい）の形で覚えておくと定義文と結び付けやすい。"
+  },
+  {
+    "id": "en-eiei-062",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto save a person or an animal from a dangerous or harmful situation, such as a fire, a flood, or deep water",
+    "choices": [
+      "resume",
+      "reserve",
+      "release",
+      "arrest",
+      "rescue"
+    ],
+    "answer": 4,
+    "explanation": "英文は「火事や洪水、深い水の中などの危険で有害な状況から、人や動物を救い出す」という意味で、rescue（動詞）「救助する、救う」が当てはまる。\n\n誤答の意味\n・release（動詞）「解放する、放す」：閉じ込めたりつないだりしていたものを自由にする動作で、危険から救い出すことは表さない。\n・arrest（動詞）「逮捕する」：警察が人を捕まえる動作で、方向が反対に近い。\n・reserve（動詞）「予約する、取っておく」：re- の綴りが共通するだけ。\n・resume（動詞）「再開する」：res- の綴りが共通するだけ。",
+    "tips": "save ... from a dangerous situation（危険な状況から救う）が rescue の定義の中心。後半の a fire, a flood（火事、洪水）は具体例なので、中心の動詞 save だけで選択肢を絞ってから例で確かめる。"
+  },
+  {
+    "id": "en-eiei-063",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto know who someone is or what something is because you have seen or heard them before",
+    "choices": [
+      "recommend",
+      "record",
+      "recover",
+      "recognize",
+      "realize"
+    ],
+    "answer": 3,
+    "explanation": "英文は「以前に見たり聞いたりしたことがあるので、ある人が誰か、ある物が何かがわかる」という意味で、recognize（動詞）「（見聞きして）それとわかる、見分ける」が当てはまる。\n\n誤答の意味\n・realize（動詞）「（事実や状況に）気づく、理解する」：知らなかったことに初めて気づくことで、以前に見聞きした人や物を見分けることではない。\n・recover（動詞）「回復する、取り戻す」：病気やけがから元に戻ること。\n・recommend（動詞）「勧める、推薦する」：よいものを人に勧めること。\n・record（動詞）「記録する、録音する」：re- の綴りが共通するだけ。",
+    "tips": "before（以前に）が決め手で、「前に見たことがある→だから誰だかわかる」が recognize。re-（再び）＋ cognize（知る）と分けると「もう一度知る」となり、定義と結び付く。realize（新しく気づく）との違いに注意する。"
+  },
+  {
+    "id": "en-eiei-064",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nlight and small enough to be carried or moved easily",
+    "choices": [
+      "profitable",
+      "portable",
+      "possible",
+      "comfortable",
+      "reportable"
+    ],
+    "answer": 1,
+    "explanation": "英文は「簡単に持ち運んだり動かしたりできるほど軽くて小さい」という意味で、portable（形容詞）「持ち運びできる、携帯用の」が当てはまる。\n\n誤答の意味\n・comfortable（形容詞）「快適な、心地よい」：使い心地のよさを表し、持ち運べるかどうかは関係ない。\n・profitable（形容詞）「利益になる、もうかる」：p- で始まり -table で終わる綴りが似ているだけで、持ち運びとは関係がない。\n・possible（形容詞）「可能な」：po- が共通するだけで、物の大きさや重さは表さない。\n・reportable（形容詞）「報告すべき、報告義務のある」：-port- と -able を含むので最も紛らわしいが、持ち運びとは関係がない。",
+    "tips": "port- は「運ぶ」を表す語根（transport, export, import）で、-able（〜できる）と合わせると「運べる」になる。語根と語尾を組み合わせて意味を推測すると、-able の語が並んでも速く選べる。"
+  },
+  {
+    "id": "en-eiei-065",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nfeeling unhappy or angry because someone else has something that you want, such as success, possessions, or another person's attention",
+    "choices": [
+      "zealous",
+      "nervous",
+      "jealous",
+      "gorgeous",
+      "cautious"
+    ],
+    "answer": 2,
+    "explanation": "英文は「成功や持ち物、ほかの人の関心など、自分が欲しいものをほかの誰かが持っているために、不満に思ったり腹を立てたりしている」という意味で、jealous（形容詞）「嫉妬して、ねたんで」が当てはまる。\n\n誤答の意味\n・nervous（形容詞）「緊張して、不安で」：これから起こることへの心配を表し、他人をうらやむ気持ちではない。\n・cautious（形容詞）「用心深い、慎重な」：危険を避けようとする態度を表す。\n・gorgeous（形容詞）「豪華な、とても美しい」：物や人の見た目をほめる語で、感情ではない。\n・zealous（形容詞）「熱心な、熱狂的な」：-ealous の綴りが jealous とほぼ同じなので最も紛らわしい。",
+    "tips": "because someone else has something that you want（自分が欲しいものを他人が持っているから）が決め手。-ous で終わる形容詞は多いので、語尾ではなく定義文の理由の部分で選ぶ。"
+  },
+  {
+    "id": "en-eiei-066",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nin a smooth and easy way, without stopping or making mistakes, especially when speaking a foreign language",
+    "choices": [
+      "frequently",
+      "fortunately",
+      "fairly",
+      "flatly",
+      "fluently"
+    ],
+    "answer": 4,
+    "explanation": "英文は「特に外国語を話すときに、つっかえたり間違えたりせず、なめらかに楽々と」という意味で、fluently（副詞）「流ちょうに、すらすらと」が当てはまる。\n\n誤答の意味\n・frequently（副詞）「頻繁に、たびたび」：回数の多さを表す頻度の副詞で、話し方の様子ではない。-ently の綴りが共通するので最も紛らわしい。\n・fortunately（副詞）「幸運にも」：話し手の気持ちを表す語。\n・fairly（副詞）「公平に、かなり」：公平さや程度を表す。\n・flatly（副詞）「きっぱりと、そっけなく」：断るときなどの強い言い方を表す。",
+    "tips": "especially when speaking a foreign language（特に外国語を話すとき）が決め手。speak English fluently（英語を流ちょうに話す）の形で覚えておく。fl- / fr- で始まる -ly の副詞が並ぶので、綴りを1文字ずつ確かめる。"
+  },
+  {
+    "id": "en-eiei-067",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person who is walking along a street or road in a town, rather than travelling in a car or on a bicycle",
+    "choices": [
+      "pediatrician",
+      "commuter",
+      "pedestrian",
+      "equestrian",
+      "predecessor"
+    ],
+    "answer": 2,
+    "explanation": "英文は「車や自転車で移動するのではなく、町の通りや道路を歩いている人」という意味で、pedestrian（名詞）「歩行者」が当てはまる。\n\n誤答の意味\n・commuter（名詞）「通勤者、通学者」：家と職場・学校の間を定期的に移動する人で、歩いているかどうかは問わない。\n・equestrian（名詞）「乗馬をする人、騎手」：-estrian の語尾が共通するが、歩くのではなく馬に乗る人。\n・pediatrician（名詞）「小児科医」：ped- の綴りが共通するだけで、医師を表す。\n・predecessor（名詞）「前任者」：pre- / -de- の綴りが似ているだけ。",
+    "tips": "ped- は「足」を表す語根（pedal ペダル、pedestrian 歩行者）。定義文の walking（歩いている）と rather than ... a car（車ではなく）から「足で移動する人」と結び付ける。pediatrician の ped- は「子ども」を表す別の語根なので注意する。"
+  },
+  {
+    "id": "en-eiei-068",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nthe main office or building from which a large company or organization is controlled and managed",
+    "choices": [
+      "branch",
+      "headline",
+      "outlet",
+      "headquarters",
+      "courthouse"
+    ],
+    "answer": 3,
+    "explanation": "英文は「大きな会社や組織の運営・管理が行われる、中心となる事務所や建物」という意味で、headquarters（名詞）「本社、本部」が当てはまる。\n\n誤答の意味\n・branch（名詞）「支店、支社」：本社の管理のもとで各地に置かれる事務所で、反対の立場。\n・outlet（名詞）「販売店、直営店、（電気の）コンセント」：商品を売る店で、組織を管理する場所ではない。\n・courthouse（名詞）「裁判所の建物」：裁判を行う建物で、会社を管理する場所ではない。\n・headline（名詞）「見出し」：head- が共通するだけで、場所ではない。",
+    "tips": "the main office（中心となる事務所）と controlled and managed（管理・運営される）が決め手。headquarters は語尾が -s でも単数・複数どちらの扱いもあり、HQ と略される。head-（頭、中心）が付く語でも headline のように場所でないものがあるので、品詞と種類を確かめる。"
+  },
+  {
+    "id": "en-eiei-069",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na long period of time when there is little or no rain, so that there is not enough water for crops, animals, or people",
+    "choices": [
+      "drought",
+      "flood",
+      "drizzle",
+      "drawback",
+      "thought"
+    ],
+    "answer": 0,
+    "explanation": "英文は「雨がほとんど、またはまったく降らず、作物や動物、人に十分な水がない長い期間」という意味で、drought（名詞）「干ばつ、日照り」が当てはまる。\n\n誤答の意味\n・flood（名詞）「洪水」：水があふれる状態で、水が足りない干ばつとは反対。\n・drizzle（名詞）「霧雨、小雨」：雨が降っている状態なので、little or no rain と合わない。\n・drawback（名詞）「欠点、不利な点」：dr- の綴りが共通するだけで、気象とは関係がない。\n・thought（名詞）「考え、思考」：-ought の綴りが共通するだけ。",
+    "tips": "drought は dry（乾いた）と同じ系統の語で、「乾いた期間」と考えると覚えやすい。発音は［dráut］（ドラウト）で、gh は読まない。little or no rain（ほとんど雨がない）から、雨や水の多い flood / drizzle はすぐ外せる。"
+  },
+  {
+    "id": "en-eiei-070",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto try to reach an agreement with another person or group by discussing a problem formally, especially in business or politics",
+    "choices": [
+      "neglect",
+      "nominate",
+      "navigate",
+      "meditate",
+      "negotiate"
+    ],
+    "answer": 4,
+    "explanation": "英文は「特にビジネスや政治の場で、問題について正式に話し合うことによって、ほかの人や集団と合意に達しようとする」という意味で、negotiate（動詞）「交渉する」が当てはまる。\n\n誤答の意味\n・nominate（動詞）「指名する、推薦する」：役職や賞の候補として人を選ぶこと。\n・neglect（動詞）「怠る、放置する」：するべきことをしないままにすることで、話し合いとは反対に近い。\n・navigate（動詞）「進路を決める、操縦する」：-ate の語尾と n- が共通し、綴りの見た目が似ているだけ。\n・meditate（動詞）「瞑想する、熟考する」：1人で静かに考えることで、相手との話し合いではない。",
+    "tips": "reach an agreement（合意に達する）と discussing ... formally（正式に話し合う）が決め手。negotiate の名詞形 negotiation（交渉）とあわせて覚える。n- で始まり -ate で終わる動詞が並ぶので、真ん中の -goti- を手がかりにする。"
+  },
+  {
+    "id": "en-eiei-071",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nsuitable or safe to be eaten",
+    "choices": [
+      "eligible",
+      "edible",
+      "audible",
+      "credible",
+      "legible"
+    ],
+    "answer": 1,
+    "explanation": "英文は「食べるのに適している、または食べても安全な」という意味で、edible（形容詞）「食べられる、食用の」が当てはまる。\n\n誤答の意味\n・eligible（形容詞）「資格のある、適任の」：-ible の語尾と e- が共通し、最も紛らわしい。\n・audible（形容詞）「聞き取れる」：音が耳に届くことを表す。\n・credible（形容詞）「信用できる」：話や人が信頼に値することを表す。\n・legible（形容詞）「（文字が）読みやすい」：手書きの文字などが判読できることを表す。",
+    "tips": "-ible は「〜できる」を表す語尾で、前の部分が意味を決める。ed-（食べる）、aud-（聞く：audio）、cred-（信じる：credit）、leg-（読む）のように語根を手がかりにすると、-ible の語が並んでも区別できる。edible mushrooms（食用きのこ）の形で覚える。"
+  },
+  {
+    "id": "en-eiei-072",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nvery carefully and completely, so that every detail is checked and nothing is missed",
+    "choices": [
+      "throughout",
+      "thoughtlessly",
+      "roughly",
+      "thoroughly",
+      "partially"
+    ],
+    "answer": 3,
+    "explanation": "英文は「すべての細かい点が確かめられ、何も見落とされないように、とても注意深く完全に」という意味で、thoroughly（副詞）「徹底的に、念入りに」が当てはまる。\n\n誤答の意味\n・roughly（副詞）「おおざっぱに、およそ」：細部を気にしないやり方で、反対の意味。\n・partially（副詞）「部分的に」：一部だけで完全ではないことを表し、completely と合わない。\n・thoughtlessly（副詞）「軽率に、考えなしに」：注意が足りない様子で、反対に近い。thou- の綴りが似ている。\n・throughout（前置詞・副詞）「〜の間ずっと、至るところに」：thorough- の部分と綴りがよく似ているが、場所や時間の広がりを表し、注意深さは表さない。",
+    "tips": "carefully and completely（注意深く完全に）が決め手で、反対の roughly / partially はすぐ外せる。thorough（徹底的な）、through（〜を通って）、though（〜だけれども）、thought（考え）は綴りが似ているので、母音の並び（thor-ough）で見分ける。"
   }
 ]
