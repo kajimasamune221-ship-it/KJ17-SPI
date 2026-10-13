@@ -9,10 +9,11 @@
     "preview": "vite preview",
     "validate": "tsx scripts/validate.ts",
     "verify": "tsx scripts/verify-all.ts",
-    "check": "npm run validate && npm run verify && npm run build",
+    "check": "npm run validate && npm run verify && npm run diversity && npm run build",
     "serve:caddy": "SITE_ROOT=dist PORT=8080 caddy run --config deploy/Caddyfile --adapter caddyfile",
     "test:e2e": "playwright test",
-    "test:e2e:caddy": "bash scripts/e2e-caddy.sh"
+    "test:e2e:caddy": "bash scripts/e2e-caddy.sh",
+    "diversity": "tsx scripts/diversity.ts --strict"
   },
   "dependencies": {
     "lucide-react": "^1.55.0",
