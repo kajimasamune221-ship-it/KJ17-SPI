@@ -9,7 +9,8 @@
     "taio": "対応関係（人と物・日・係の組合せ）",
     "seisu": "整数の性質（倍数・余り・目の数・約数）",
     "hatsugen": "発言の真偽（〜が正しければ必ず…・うそつき）",
-    "joho": "情報の過不足・追加情報（どの情報で決まるか）"
+    "joho": "情報の過不足・追加情報（どの情報で決まるか）",
+    "hogaku": "方角・距離（地図上の位置関係）"
   },
   "assign": {
     "hg-suiron-001": "juni",
@@ -59,6 +60,30 @@
     "hg-suiron-045": "seisu",
     "hg-suiron-046": "hatsugen",
     "hg-suiron-047": "joho",
-    "hg-suiron-048": "joho"
+    "hg-suiron-048": "joho",
+    "hg-suiron-049": "juni",
+    "hg-suiron-050": "hogaku",
+    "hg-suiron-051": "hatsugen",
+    "hg-suiron-052": "uchiwake",
+    "hg-suiron-053": "heikin",
+    "hg-suiron-054": "wariai",
+    "hg-suiron-055": "taio",
+    "hg-suiron-056": "hogaku",
+    "hg-suiron-057": "hogaku",
+    "hg-suiron-058": "hogaku",
+    "hg-suiron-059": "ichi",
+    "hg-suiron-060": "seisu",
+    "hg-suiron-061": "hatsugen",
+    "hg-suiron-062": "hogaku",
+    "hg-suiron-063": "joho",
+    "hg-suiron-064": "heikin",
+    "hg-suiron-065": "ichi",
+    "hg-suiron-066": "shohai",
+    "hg-suiron-067": "shohai",
+    "hg-suiron-068": "joho",
+    "hg-suiron-069": "juni",
+    "hg-suiron-070": "uchiwake",
+    "hg-suiron-071": "seisu",
+    "hg-suiron-072": "hogaku"
   }
 }
