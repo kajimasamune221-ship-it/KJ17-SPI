@@ -7,7 +7,9 @@
     "kanyo": "慣用句・ことわざ・四字熟語",
     "go_kumi": "語の組合せ（対になる語・抽象語の2か所）",
     "bun": "文章中の空欄に入る1文",
-    "ketsuron": "結論・言い換えの句（文章の趣旨を踏まえて結ぶ）"
+    "ketsuron": "結論・言い換えの句（文章の趣旨を踏まえて結ぶ）",
+    "chobun_kuran": "長文中の複数の空欄（組問：接続語・語句・文・結論を補う）",
+    "kahi": "空欄に入れても文意が通る語の判定（ア・イ・ウの組合せ）"
   },
   "assign": {
     "gg-kuran-001": "setsu",
@@ -57,6 +59,30 @@
     "gg-kuran-045": "kanyo",
     "gg-kuran-046": "go_kumi",
     "gg-kuran-047": "bun",
-    "gg-kuran-048": "ketsuron"
+    "gg-kuran-048": "ketsuron",
+    "gg-kuran-049": "setsu_kumi",
+    "gg-kuran-050": "goku",
+    "gg-kuran-051": "fukushi",
+    "gg-kuran-052": "kanyo",
+    "gg-kuran-053": "kahi",
+    "gg-kuran-054": "kahi",
+    "gg-kuran-055": "kahi",
+    "gg-kuran-056": "goku",
+    "gg-kuran-057": "kanyo",
+    "gg-kuran-058": "go_kumi",
+    "gg-kuran-059": "bun",
+    "gg-kuran-060": "ketsuron",
+    "gg-kuran-061": "kahi",
+    "gg-kuran-062": "kahi",
+    "gg-kuran-063": "kahi",
+    "gg-kuran-064": "kahi",
+    "gg-kuran-065": "chobun_kuran",
+    "gg-kuran-066": "chobun_kuran",
+    "gg-kuran-067": "chobun_kuran",
+    "gg-kuran-068": "chobun_kuran",
+    "gg-kuran-069": "chobun_kuran",
+    "gg-kuran-070": "chobun_kuran",
+    "gg-kuran-071": "chobun_kuran",
+    "gg-kuran-072": "chobun_kuran"
   }
 }
