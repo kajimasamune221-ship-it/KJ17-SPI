@@ -15,6 +15,7 @@ type Saved = Partial<Record<Field, Omit<PracticeSetup, 'field'>>>
 export function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
+      aria-pressed={active}
       onClick={onClick}
       className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
         active ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white text-slate-600 hover:border-indigo-300'
@@ -25,11 +26,12 @@ export function Chip({ active, onClick, children }: { active: boolean; onClick: 
   )
 }
 
-export function Switch({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
+export function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
     <button
       role="switch"
       aria-checked={checked}
+      aria-label={label}
       onClick={() => onChange(!checked)}
       className={`relative h-7 w-12 shrink-0 rounded-full transition ${checked ? 'bg-indigo-600' : 'bg-slate-300'}`}
     >
@@ -53,6 +55,8 @@ function FieldSetup({ field }: { field: Field }) {
 
   const saved = readJSON<Saved>(SETTINGS_KEY, {})[field]
   const [pool, setPool] = useState<Question[] | null>(null)
+  const [loadError, setLoadError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [selectedCats, setSelectedCats] = useState<string[]>(saved?.categories ?? [])
   const [difficulties, setDifficulties] = useState<(1 | 2 | 3)[]>(saved?.difficulties ?? [1, 2, 3])
   const [count, setCount] = useState(saved?.count ?? 10)
@@ -61,9 +65,12 @@ function FieldSetup({ field }: { field: Field }) {
 
   useEffect(() => {
     let alive = true
-    loadCategories(field, categoriesOf(field).map((c) => c.id)).then((qs) => alive && setPool(qs))
+    setLoadError(false)
+    loadCategories(field, categoriesOf(field).map((c) => c.id))
+      .then((qs) => alive && setPool(qs))
+      .catch(() => alive && setLoadError(true))
     return () => { alive = false }
-  }, [field])
+  }, [field, attempt])
 
   const countOf = useMemo(() => {
     const m = new Map<string, number>()
@@ -102,7 +109,12 @@ function FieldSetup({ field }: { field: Field }) {
             {allSelected ? 'すべて外す' : 'すべて選ぶ'}
           </button>
         </div>
-        {pool === null ? (
+        {loadError ? (
+          <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-sm text-rose-700">
+            <p>問題を読み込めませんでした。通信状態を確認してください。</p>
+            <button onClick={() => setAttempt((n) => n + 1)} className="mt-2 rounded-lg bg-rose-500 px-4 py-2 font-bold text-white">もう一度読み込む</button>
+          </div>
+        ) : pool === null ? (
           <p className="py-6 text-center text-sm text-slate-400">読み込み中…</p>
         ) : (
           <ul className="grid gap-2 sm:grid-cols-2">
@@ -113,6 +125,7 @@ function FieldSetup({ field }: { field: Field }) {
                 <li key={c.id}>
                   <button
                     disabled={!has}
+                    aria-pressed={on}
                     onClick={() => toggleCat(c.id)}
                     className={`flex w-full items-start gap-3 rounded-xl border-2 p-3 text-left transition disabled:opacity-40 ${
                       on ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white'
@@ -164,10 +177,10 @@ function FieldSetup({ field }: { field: Field }) {
             <p className="text-xs text-slate-500">テストセンターは電卓不可・WEBテスティングは使用可</p>
           </div>
         </div>
-        <Switch checked={calculator} onChange={setCalculator} />
+        <Switch checked={calculator} onChange={setCalculator} label="電卓を使う" />
       </section>
 
-      <div className="sticky bottom-20 sm:bottom-4">
+      <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-4">
         <button
           disabled={matching === 0}
           onClick={start}

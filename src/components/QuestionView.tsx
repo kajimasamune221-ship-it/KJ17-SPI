@@ -62,6 +62,8 @@ export default function QuestionView({ question: q, selected, revealed, onSelect
             <li key={i}>
               <button
                 disabled={revealed || !onSelect}
+                aria-pressed={isSelected}
+                aria-label={`${LABELS[i]}：${c}${revealed && isAnswer ? '（正答）' : ''}`}
                 onClick={() => onSelect?.(i)}
                 className={`flex w-full items-start gap-3 rounded-xl border-2 p-3 text-left text-[15px] transition ${tone}`}
               >
