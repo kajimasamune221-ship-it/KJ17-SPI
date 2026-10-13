@@ -55,13 +55,17 @@ export default function Calculator() {
 
   if (!open) {
     return (
-      <button
-        onClick={() => setOpen(true)}
-        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 text-white shadow-lg sm:bottom-6"
-        aria-label="電卓を開く"
-      >
-        <CalcIcon className="h-6 w-6" />
-      </button>
+      <>
+        {/* 閉じたボタンが最後の選択肢・「次の問題へ」に重ならないよう、その分の余白を足す */}
+        <div aria-hidden className="h-16" />
+        <button
+          onClick={() => setOpen(true)}
+          className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 text-white shadow-lg sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]"
+          aria-label="電卓を開く"
+        >
+          <CalcIcon className="h-6 w-6" />
+        </button>
+      </>
     )
   }
 
@@ -69,7 +73,7 @@ export default function Calculator() {
   return (
     <>
       <div aria-hidden className="h-96" />
-      <div role="group" aria-label="電卓" className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 w-64 rounded-2xl bg-slate-800 p-3 shadow-2xl sm:bottom-6">
+      <div role="group" aria-label="電卓" className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 w-64 rounded-2xl bg-slate-800 p-3 shadow-2xl sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]">
         <div className="mb-1 flex items-center justify-between text-xs text-slate-300">
           <span>電卓{op ? `（${op}）` : ''}</span>
           <button onClick={() => setOpen(false)} aria-label="電卓を閉じる" className="-mr-2 flex h-9 w-9 items-center justify-center rounded-lg hover:bg-slate-700"><X className="h-5 w-5" /></button>

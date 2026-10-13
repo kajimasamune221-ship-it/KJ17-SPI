@@ -122,6 +122,7 @@ export default function HistoryPage() {
             return (
               <button
                 key={f}
+                aria-pressed={reviewField === f}
                 onClick={() => setReviewField(f)}
                 className={`rounded-full border px-3 py-1 text-xs font-medium ${reviewField === f ? 'border-rose-500 bg-rose-500 text-white' : 'border-rose-200 bg-white text-rose-700'}`}
               >
