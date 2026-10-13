@@ -1,0 +1,410 @@
+[
+  {
+    "id": "en-hanigo-001",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　expensive",
+    "choices": [
+      "costly",
+      "expansive",
+      "cheap",
+      "extensive",
+      "chip"
+    ],
+    "answer": 2,
+    "explanation": "expensive（形容詞）は「（値段が）高い、高価な」という意味で、反対の意味を持つのは cheap（形容詞）「安い」である。\n\n誤答の意味\n・costly（形容詞）「高価な、費用のかかる」：同じ意味（同意語）なので誤り。\n・expansive（形容詞）「広々とした、広がりのある」：expensive と1文字違いで紛らわしい。\n・extensive（形容詞）「広範囲の」：ex- と -nsive が共通するだけ。\n・chip（名詞）「かけら、小片」：cheap と発音・綴りが似ているだけ。",
+    "tips": "反意語問題には、同意語（costly）がわなとして混ぜられることが多い。「反対」を選ぶ問題だと意識し、同じ意味の語を真っ先に消す。expensive の反意語には inexpensive（安い）もある。"
+  },
+  {
+    "id": "en-hanigo-002",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　ancient",
+    "choices": [
+      "modern",
+      "old",
+      "anxious",
+      "antique",
+      "model"
+    ],
+    "answer": 0,
+    "explanation": "ancient（形容詞）は「古代の、大昔の」という意味で、反対の意味を持つのは modern（形容詞）「現代の、近代的な」である。\n\n誤答の意味\n・old（形容詞）「古い」、antique（形容詞）「骨董の、古風な」：どちらも「古い」側で、ancient に近い意味。\n・anxious（形容詞）「心配して」：an- で始まり綴りが似ているだけ。\n・model（名詞）「模型、手本」：modern と綴りが似ているだけで品詞も違う。",
+    "tips": "時代を表す語は ancient（古代の）→ medieval（中世の）→ modern（近代の）→ contemporary（現代の）の順に並べて覚えると、反意語・同意語の判断が速くなる。"
+  },
+  {
+    "id": "en-hanigo-003",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　accept",
+    "choices": [
+      "receive",
+      "except",
+      "access",
+      "expect",
+      "refuse"
+    ],
+    "answer": 4,
+    "explanation": "accept（動詞）は「受け入れる、受け取る」という意味で、反対の意味を持つのは refuse（動詞）「拒む、断る」である。\n\n誤答の意味\n・receive（動詞）「受け取る」：accept に近い意味。\n・except（前置詞）「〜を除いて」：accept と発音・綴りが似ているが、品詞も意味も違う。\n・access（名詞）「接近、利用（する権利）」：acc- が共通するだけ。\n・expect（動詞）「予期する、期待する」：綴りが似ているだけ。",
+    "tips": "accept / except / expect は綴りの似た頻出の組。accept の反意語は refuse のほか reject（拒絶する）、decline（丁寧に断る）もあわせて覚えておく。"
+  },
+  {
+    "id": "en-hanigo-004",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　victory",
+    "choices": [
+      "triumph",
+      "defeat",
+      "history",
+      "factory",
+      "battle"
+    ],
+    "answer": 1,
+    "explanation": "victory（名詞）は「勝利」という意味で、反対の意味を持つのは defeat（名詞）「敗北」である。defeat は動詞では「負かす」の意味になる。\n\n誤答の意味\n・triumph（名詞）「大勝利、成功」：victory と同じ意味。\n・battle（名詞）「戦い」：勝ち負けに関連するが、反対の意味ではない。\n・history（名詞）「歴史」、factory（名詞）「工場」：語尾 -tory が共通するだけ。",
+    "tips": "反意語は「同じ品詞」で探すのが原則。victory（名詞）なら名詞の defeat、win（動詞）なら lose（動詞）のように、品詞をそろえて考えると選択肢を絞りやすい。"
+  },
+  {
+    "id": "en-hanigo-005",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　wide",
+    "choices": [
+      "broad",
+      "wild",
+      "wise",
+      "narrow",
+      "near"
+    ],
+    "answer": 3,
+    "explanation": "wide（形容詞）は「（幅が）広い」という意味で、反対の意味を持つのは narrow（形容詞）「狭い、細い」である。\n\n誤答の意味\n・broad（形容詞）「（幅が）広い」：wide と同じ意味。\n・wild（形容詞）「野生の、荒々しい」、wise（形容詞）「賢い」：wi- で始まり綴りが似ているだけ。\n・near（形容詞）「近い」：n で始まる語だが、距離の近さを表すので意味が違う。",
+    "tips": "日本語の「広い」には wide（幅が広い）と large / spacious（面積が広い）がある。wide の反意語は narrow、large の反意語は small のように、どの意味の「広い」かを考える。"
+  },
+  {
+    "id": "en-hanigo-006",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　borrow",
+    "choices": [
+      "lend",
+      "burrow",
+      "owe",
+      "sorrow",
+      "return"
+    ],
+    "answer": 0,
+    "explanation": "borrow（動詞）は「借りる」という意味で、反対の意味を持つのは lend（動詞）「貸す」である。\n\n誤答の意味\n・owe（動詞）「借りがある、負っている」：借りた結果の状態を表し、borrow 側の意味。\n・return（動詞）「返す」：借りた物を戻すことで、「貸す」とは違う。\n・burrow（動詞・名詞）「穴を掘る、巣穴」、sorrow（名詞）「悲しみ」：-rrow の綴りが共通するだけ。",
+    "tips": "貸し借りの語は、借りる＝borrow、貸す＝lend、（有料で）借りる・貸す＝rent、返す＝return、借りがある＝owe と整理しておく。lend − lent − lent の活用もあわせて覚える。"
+  },
+  {
+    "id": "en-hanigo-007",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　arrive",
+    "choices": [
+      "reach",
+      "derive",
+      "depart",
+      "depend",
+      "apart"
+    ],
+    "answer": 2,
+    "explanation": "arrive（動詞）は「到着する」という意味で、反対の意味を持つのは depart（動詞）「出発する」である。\n\n誤答の意味\n・reach（動詞）「到着する、届く」：arrive と同じ意味。\n・derive（動詞）「由来する、引き出す」：-rive の綴りが arrive と共通するだけ。\n・depend（動詞）「頼る、〜次第である」：de- が depart と共通するだけ。\n・apart（副詞）「離れて」：-part の綴りが共通し「離れる」点も似ているが、副詞であり「出発する」という動詞の意味は持たない。",
+    "tips": "名詞形の arrival（到着）と departure（出発）も反意語の組。空港の Arrivals / Departures の表示と結びつけて覚えるとよい。"
+  },
+  {
+    "id": "en-hanigo-008",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　guilty",
+    "choices": [
+      "guilt",
+      "ashamed",
+      "gilded",
+      "innovative",
+      "innocent"
+    ],
+    "answer": 4,
+    "explanation": "guilty（形容詞）は「有罪の、罪を犯した」という意味で、反対の意味を持つのは innocent（形容詞）「無罪の、潔白な」である。\n\n誤答の意味\n・guilt（名詞）「罪、罪悪感」：guilty の名詞形で、反対ではない。\n・ashamed（形容詞）「恥じて」：罪悪感に関連し、guilty（後ろめたい）に近い側の意味。\n・gilded（形容詞）「金めっきの」：gu- / gi- の見た目が似ているだけ。\n・innovative（形容詞）「革新的な」：inn- の綴りが innocent と共通するだけ。",
+    "tips": "innocent は in-（否定）＋nocent（害を与える）で「害がない」→「無罪の、無邪気な」と分解できる。法律の場面では guilty（有罪の）↔ innocent（無罪の）が対になる。"
+  },
+  {
+    "id": "en-hanigo-009",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　abundant",
+    "choices": [
+      "plentiful",
+      "redundant",
+      "abandon",
+      "scarce",
+      "scared"
+    ],
+    "answer": 3,
+    "explanation": "abundant（形容詞）は「豊富な、たくさんある」という意味で、反対の意味を持つのは scarce（形容詞）「乏しい、不足している」である。\n\n誤答の意味\n・plentiful（形容詞）「豊富な」：abundant と同じ意味。\n・redundant（形容詞）「余分な、冗長な」：-undant の綴りが共通するだけ。\n・abandon（動詞）「見捨てる」：aban- / abun- の見た目が似ているだけで品詞も違う。\n・scared（形容詞）「怖がった」：scarce と綴りがよく似ているので注意。",
+    "tips": "名詞形 abundance（豊富）↔ scarcity（不足）も対で覚える。-ful（〜に満ちた）が付いた plentiful は「たくさんある」側の意味だと語尾から判断できる。"
+  },
+  {
+    "id": "en-hanigo-010",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　temporary",
+    "choices": [
+      "contemporary",
+      "permanent",
+      "brief",
+      "tempting",
+      "prominent"
+    ],
+    "answer": 1,
+    "explanation": "temporary（形容詞）は「一時的な、臨時の」という意味で、反対の意味を持つのは permanent（形容詞）「永久の、恒久的な、常設の」である。\n\n誤答の意味\n・brief（形容詞）「短時間の、簡潔な」：短い間という点で temporary に近い意味。\n・contemporary（形容詞）「現代の、同時代の」：-temporary の綴りがそのまま含まれるので紛らわしい。\n・tempting（形容詞）「心をそそる」：temp- が共通するだけ。\n・prominent（形容詞）「目立つ、著名な」：語尾 -nent が permanent と似ているだけ。",
+    "tips": "tempor- は「時」を表す語根（temporary＝その時だけの）。con-（共に）＋tempor（時）＋-ary で contemporary は「同じ時代の」。語根を知っていると、綴りの似た語の意味の違いを見分けやすい。"
+  },
+  {
+    "id": "en-hanigo-011",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　optimistic",
+    "choices": [
+      "hopeful",
+      "optional",
+      "pessimistic",
+      "artistic",
+      "optimal"
+    ],
+    "answer": 2,
+    "explanation": "optimistic（形容詞）は「楽観的な」という意味で、反対の意味を持つのは pessimistic（形容詞）「悲観的な」である。\n\n誤答の意味\n・hopeful（形容詞）「希望を持った、有望な」：optimistic に近い意味。\n・optional（形容詞）「任意の」、optimal（形容詞）「最適な」：opt- の綴りが共通するだけ。\n・artistic（形容詞）「芸術的な」：語尾 -istic が共通するだけ。",
+    "tips": "名詞は optimism（楽観主義）↔ pessimism（悲観主義）、人は optimist ↔ pessimist。-ism（主義）、-ist（人）、-istic（形容詞）の語尾をそろえて覚えると、品詞違いの選択肢にも惑わされない。"
+  },
+  {
+    "id": "en-hanigo-012",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　voluntary",
+    "choices": [
+      "compulsory",
+      "volunteer",
+      "willing",
+      "vulnerable",
+      "complimentary"
+    ],
+    "answer": 0,
+    "explanation": "voluntary（形容詞）は「自発的な、任意の」という意味で、反対の意味を持つのは compulsory（形容詞）「義務的な、強制的な」である。\n\n誤答の意味\n・willing（形容詞）「進んで〜する」：自分から行うという点で voluntary に近い意味。\n・volunteer（名詞・動詞）「志願者、進んで申し出る」：voluntary と同じ語源で、意味も近い側。\n・vulnerable（形容詞）「傷つきやすい、弱い」：v で始まり綴りの印象が似ているだけ。\n・complimentary（形容詞）「無料の、称賛の」：com- で始まり compulsory と綴りが似ているだけ。",
+    "tips": "compulsory の動詞は compel（強いる）で、com-（強意）＋pel（押す）が語源。「押しつけられる」→「強制的な」と覚えるとよい。同じ意味の語に mandatory / obligatory もある。"
+  },
+  {
+    "id": "en-hanigo-013",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　generous",
+    "choices": [
+      "generic",
+      "liberal",
+      "genuine",
+      "gorgeous",
+      "stingy"
+    ],
+    "answer": 4,
+    "explanation": "generous（形容詞）は「気前のよい、寛大な」という意味で、反対の意味を持つのは stingy（形容詞）「けちな」である。\n\n誤答の意味\n・liberal（形容詞）「気前のよい、寛大な、自由主義の」：generous に近い意味。\n・generic（形容詞）「一般的な、ノーブランドの」、genuine（形容詞）「本物の」：gen- の綴りが共通するだけ。\n・gorgeous（形容詞）「豪華な、すばらしい」：g で始まり語尾 -ous が似ているだけ。",
+    "tips": "人の性格を表す反意語は generous（気前のよい）↔ stingy（けちな）、modest（謙虚な）↔ arrogant（傲慢な）、diligent（勤勉な）↔ lazy（怠惰な）のように組で覚えておくと、本番で迷わない。"
+  },
+  {
+    "id": "en-hanigo-014",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　superior",
+    "choices": [
+      "superb",
+      "interior",
+      "senior",
+      "inferior",
+      "exterior"
+    ],
+    "answer": 3,
+    "explanation": "superior（形容詞）は「（〜より）優れた、上位の」という意味（superior to 〜）で、反対の意味を持つのは inferior（形容詞）「劣った、下位の」である。\n\n誤答の意味\n・superb（形容詞）「見事な、すばらしい」：super- が共通し、優れている側の意味。\n・interior（形容詞・名詞）「内部の、室内」：inferior と1文字違いで紛らわしい。\n・exterior（形容詞・名詞）「外部の、外観」：interior の反意語で、優劣とは関係ない。\n・senior（形容詞）「年上の、上級の」：語尾 -ior が共通するだけで、反意語は junior（年下の）。",
+    "tips": "-ior で終わる superior / inferior / senior / junior は、比較の相手を than ではなく to で表す（superior to 〜）。「上」と「下」の組で覚え、1文字違いの interior（内部の）と混同しないこと。"
+  },
+  {
+    "id": "en-hanigo-015",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　reveal",
+    "choices": [
+      "disclose",
+      "conceal",
+      "revive",
+      "cancel",
+      "consent"
+    ],
+    "answer": 1,
+    "explanation": "reveal（動詞）は「明らかにする、（秘密などを）暴露する」という意味で、反対の意味を持つのは conceal（動詞）「隠す」である。\n\n誤答の意味\n・disclose（動詞）「公開する、暴露する」：reveal と同じ意味。dis-（反対）が付いているので反意語と誤解しやすい。\n・revive（動詞）「生き返る、復活させる」：re- と -v- の綴りが似ているだけ。\n・cancel（動詞）「取り消す」、consent（動詞）「同意する」：c- / con- が conceal と似ているだけ。",
+    "tips": "disclose は dis-（反対）＋close（閉じる）で「閉じた状態の反対」→「明らかにする」。否定・反対の接頭辞が付いているからといって、問題の語の反意語になるとは限らない。元の語（close）との関係を考える。"
+  },
+  {
+    "id": "en-hanigo-016",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　praise",
+    "choices": [
+      "admire",
+      "prize",
+      "criticize",
+      "raise",
+      "apologize"
+    ],
+    "answer": 2,
+    "explanation": "praise（動詞）は「ほめる、称賛する」という意味で、反対の意味を持つのは criticize（動詞）「批判する、非難する」である。\n\n誤答の意味\n・admire（動詞）「称賛する、感心する」：praise に近い意味。\n・prize（名詞）「賞、賞品」：praise と発音・綴りが似ているが、品詞も意味も違う。\n・raise（動詞）「上げる、育てる」：-raise の綴りがそのまま含まれるだけ。\n・apologize（動詞）「謝罪する」：語尾 -ize が criticize と同じだけ。",
+    "tips": "praise の反意語には criticize のほか blame（責める）、condemn（非難する）もある。praise A for B（BのことでAをほめる）↔ criticize A for B（BのことでAを批判する）のように、同じ形で使えることも反意語の目安になる。"
+  },
+  {
+    "id": "en-hanigo-017",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　ascend",
+    "choices": [
+      "descend",
+      "climb",
+      "assent",
+      "attend",
+      "decent"
+    ],
+    "answer": 0,
+    "explanation": "ascend（動詞）は「登る、上昇する」という意味で、反対の意味を持つのは descend（動詞）「降りる、下る」である。\n\n誤答の意味\n・climb（動詞）「登る」：ascend と同じ意味。\n・assent（動詞・名詞）「同意する、同意」：as- と綴りの印象が似ているだけ。\n・attend（動詞）「出席する」：a- と -end が共通するだけ。\n・decent（形容詞）「きちんとした、まともな」：descend と綴りが似ているが意味は無関係。",
+    "tips": "a-（〜へ）＋scend（よじ登る）が ascend、de-（下へ）＋scend が descend。de- は decrease（減る）、decline（下がる）のように「下へ」を表すことが多い。名詞は ascent（上昇）↔ descent（下降）。"
+  },
+  {
+    "id": "en-hanigo-018",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　major",
+    "choices": [
+      "mayor",
+      "main",
+      "mature",
+      "minor",
+      "miner"
+    ],
+    "answer": 3,
+    "explanation": "major（形容詞）は「主要な、大きいほうの」という意味で、反対の意味を持つのは minor（形容詞）「小さいほうの、重要でない」である。\n\n誤答の意味\n・main（形容詞）「主な」：major に近い意味。\n・mayor（名詞）「市長」：major と発音・綴りが似ているだけ。\n・miner（名詞）「鉱山労働者」：minor と同じ発音で綴りも似ているが、意味は無関係。\n・mature（形容詞）「成熟した」：ma- と綴りの印象が似ているだけ。",
+    "tips": "major / minor は名詞 majority（大多数）↔ minority（少数派）としても頻出。発音の似た mayor（市長）・miner（鉱山労働者）は名詞なので、形容詞の major と品詞が合わない点からも外せる。"
+  },
+  {
+    "id": "en-hanigo-019",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　expand",
+    "choices": [
+      "extend",
+      "contact",
+      "expend",
+      "explain",
+      "contract"
+    ],
+    "answer": 4,
+    "explanation": "expand（動詞）は「広げる、膨張する、拡大する」という意味で、反対の意味を持つのは contract（動詞）「縮む、収縮する」である。contract は名詞では「契約」だが、動詞では「縮む、縮める」の意味もある。\n\n誤答の意味\n・extend（動詞）「延長する、広げる」：expand に近い意味。\n・expend（動詞）「（時間・金・労力を）費やす」：expand と1文字違いで紛らわしい。\n・contact（動詞）「連絡をとる」：contract と綴りがよく似ているだけ。\n・explain（動詞）「説明する」：ex- で始まるだけ。",
+    "tips": "contract は con-（共に）＋tract（引く）で「引き寄せる」→「縮む」。名詞の「契約」しか知らないと選べないので、多義語の動詞の意味に注意する。金属は熱で expand し、冷えると contract する、という理科の文脈で覚えるとよい。"
+  },
+  {
+    "id": "en-hanigo-020",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　modest",
+    "choices": [
+      "humble",
+      "arrogant",
+      "moderate",
+      "elegant",
+      "modern"
+    ],
+    "answer": 1,
+    "explanation": "modest（形容詞）は「謙虚な、控えめな」という意味で、反対の意味を持つのは arrogant（形容詞）「傲慢な、横柄な」である。\n\n誤答の意味\n・humble（形容詞）「謙虚な、つつましい」：modest と同じ意味。\n・moderate（形容詞）「適度な、穏健な」：mod- の綴りが共通し、modest にも「適度な」の意味があるので近い側の語。\n・elegant（形容詞）「上品な」：語尾 -gant が arrogant と共通するだけ。\n・modern（形容詞）「現代の」：mod- が共通するだけ。",
+    "tips": "反意語を探すときは、まず問題の語と同じ意味の語（humble）を見つけ、その反対の意味を考えるとよい。arrogant と同じ意味の haughty（尊大な）もあわせて覚える。"
+  },
+  {
+    "id": "en-hanigo-021",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　deliberate",
+    "choices": [
+      "accidental",
+      "intentional",
+      "liberal",
+      "delicate",
+      "desperate"
+    ],
+    "answer": 0,
+    "explanation": "deliberate（形容詞）は「故意の、意図的な」（または「慎重な」）という意味で、反対の意味を持つのは accidental（形容詞）「偶然の、思いがけない」である。\n\n誤答の意味\n・intentional（形容詞）「意図的な」：deliberate と同じ意味。\n・liberal（形容詞）「自由な、寛大な」：-liber- の綴りが含まれるだけ。\n・delicate（形容詞）「繊細な、壊れやすい」：del- と語尾 -ate が共通するだけ。\n・desperate（形容詞）「必死の、絶望的な」：de- と -rate が共通するだけ。",
+    "tips": "deliberate は動詞（熟考する）と形容詞（故意の、慎重な）の両方を持つ多義語。副詞にした deliberately（わざと）↔ accidentally / by accident（偶然に）の組で考えると反意語を選びやすい。"
+  },
+  {
+    "id": "en-hanigo-022",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　vague",
+    "choices": [
+      "ambiguous",
+      "vogue",
+      "implicit",
+      "valuable",
+      "explicit"
+    ],
+    "answer": 4,
+    "explanation": "vague（形容詞）は「あいまいな、漠然とした」という意味で、反対の意味を持つのは explicit（形容詞）「明確な、はっきり述べられた」である。\n\n誤答の意味\n・ambiguous（形容詞）「あいまいな、2通りに解釈できる」：vague に近い意味。\n・implicit（形容詞）「暗黙の、それとなく示された」：explicit と語頭だけが違う反意語で、はっきり言わない側なので vague に近い。\n・vogue（名詞）「流行」：vague と1文字違いなだけ。\n・valuable（形容詞）「貴重な」：va- が共通するだけ。",
+    "tips": "ex-（外へ）と im-（中へ）は対になる接頭辞。explicit は「たたんだものを外へ広げた」→「明確な」、implicit は「中に折り込んだ」→「暗黙の」。export ↔ import、exterior ↔ interior も同じ構造。"
+  },
+  {
+    "id": "en-hanigo-023",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　sparse",
+    "choices": [
+      "scattered",
+      "spare",
+      "dense",
+      "tense",
+      "sparkling"
+    ],
+    "answer": 2,
+    "explanation": "sparse（形容詞）は「まばらな、（人口・毛などが）薄い」という意味で、反対の意味を持つのは dense（形容詞）「密集した、濃い」である。\n\n誤答の意味\n・scattered（形容詞）「散らばった、点在する」：sparse に近い意味。\n・spare（形容詞）「予備の、余分の」：sparse と1文字違いで紛らわしい。\n・tense（形容詞）「緊張した、張りつめた」：dense と1文字違いなだけ。\n・sparkling（形容詞）「きらめく、発泡性の」：spar- が共通するだけ。",
+    "tips": "a sparse population（人口がまばら）↔ a dense population（人口が密集）、a dense forest（うっそうとした森）のように、名詞と組み合わせた形で覚えると意味を取り違えにくい。名詞 density（密度）も頻出。"
+  },
+  {
+    "id": "en-hanigo-024",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　hinder",
+    "choices": [
+      "obstruct",
+      "fabricate",
+      "hesitate",
+      "facilitate",
+      "render"
+    ],
+    "answer": 3,
+    "explanation": "hinder（動詞）は「妨げる、邪魔をする」という意味で、反対の意味を持つのは facilitate（動詞）「容易にする、促進する」である。\n\n誤答の意味\n・obstruct（動詞）「妨害する、ふさぐ」：hinder と同じ意味。\n・fabricate（動詞）「でっちあげる、組み立てる」：fa- と語尾 -ate が facilitate と似ているだけ。\n・hesitate（動詞）「ためらう」：h で始まり語尾 -ate が共通するだけ。\n・render（動詞）「〜にする、与える」：語尾 -nder が hinder と共通するだけ。",
+    "tips": "facilitate は facile（容易な）と同じ語源で「やりやすくする」。会議の進行役 facilitator（ファシリテーター）を思い出すと、「物事が進むのを助ける」という意味が推測できる。"
+  }
+]
