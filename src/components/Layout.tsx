@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { BarChart3, Home, RefreshCw, Timer } from 'lucide-react'
+import { useIsSessionActive } from '../lib/sessionGuard'
 import { usePendingUpdate } from '../pwa'
 
 const navItems = [
@@ -11,6 +12,8 @@ const navItems = [
 export default function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation()
   const updatePending = usePendingUpdate()
+  // 解答中は下部メニューを隠す（うっかりタップで練習・模試を抜けないように）
+  const inSession = useIsSessionActive()
   const isActive = (path: string) => (path === '/' ? location.pathname === '/' || location.pathname.startsWith('/field') : location.pathname.startsWith(path))
 
   return (
@@ -21,24 +24,26 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-8 w-8" />
             <span className="text-base font-bold tracking-tight">SPI練習ドリル</span>
           </Link>
-          <nav className="hidden items-center gap-1 sm:flex">
-            {navItems.map(({ path, label, icon: Icon }) => (
-              <Link
-                key={path}
-                to={path}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium ${
-                  isActive(path) ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                {label}
-              </Link>
-            ))}
-          </nav>
+          <div className="flex items-center gap-2">
+            <nav className={`hidden items-center gap-1 ${inSession ? '' : 'sm:flex'}`}>
+              {navItems.map(({ path, label, icon: Icon }) => (
+                <Link
+                  key={path}
+                  to={path}
+                  className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium ${
+                    isActive(path) ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 pb-28 pt-5 sm:pb-10">
+      <main className={`mx-auto max-w-3xl px-4 pt-5 sm:pb-10 ${inSession ? 'pb-[calc(2.5rem+env(safe-area-inset-bottom))]' : 'pb-[calc(7rem+env(safe-area-inset-bottom))]'}`}>
         {updatePending && (
           <div className="mb-4 flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs text-sky-800">
             <RefreshCw className="h-3.5 w-3.5 shrink-0" />
@@ -49,6 +54,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       <nav
+        hidden={inSession}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white sm:hidden"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >

@@ -52,4 +52,6 @@ export interface SessionResult {
   totalMs: number
   /** 「同じ条件でもう一度」用の URL */
   retryUrl?: string
+  /** 電卓を使っていたか（解き直しでも同じにする） */
+  calculator?: boolean
 }

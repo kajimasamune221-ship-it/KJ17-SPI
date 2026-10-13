@@ -4,6 +4,7 @@ import { ArrowRight, X } from 'lucide-react'
 import Calculator from '../components/Calculator'
 import QuestionView, { Explanation } from '../components/QuestionView'
 import { fieldInfo } from '../data/categories'
+import { useSessionGuard } from '../lib/sessionGuard'
 import { loadAllQuestions, loadCategories, pickQuestions } from '../lib/questions'
 import { queryToSetup, type AnswerItem, type SessionResult } from '../lib/session'
 import type { Question } from '../lib/types'
@@ -25,11 +26,35 @@ export default function QuizPage() {
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [items, setItems] = useState<AnswerItem[]>([])
-  const shownAt = useRef(Date.now())
-  const startedAt = useRef(Date.now())
+  const [loadError, setLoadError] = useState(false)
+  // 経過時間は端末の時計の変更に影響されない performance.now() で測る
+  const shownAt = useRef(performance.now())
+  const startedAt = useRef(performance.now())
   const query = params.toString()
+  const inSession = questions !== null && questions.length > 0
 
-  useHoldReload(questions !== null && questions.length > 0)
+  useHoldReload(inSession)
+
+  const finish = (done: AnswerItem[]) => {
+    allowLeave()
+    const result: SessionResult = {
+      mode: isReview ? 'review' : 'practice',
+      title: isReview || !setup ? '間違えた問題の復習' : `${fieldInfo(setup.field).name}の練習`,
+      items: done,
+      totalMs: performance.now() - startedAt.current,
+      retryUrl: `/quiz?${query}`,
+      calculator,
+    }
+    navigate('/result', { state: result, replace: true })
+  }
+
+  // 1問でも解いたら、画面を離れる前に確認し、離れるならそこまでの結果を出す
+  const allowLeave = useSessionGuard({
+    active: inSession,
+    block: items.length > 0,
+    message: '練習を終了しますか？ ここまでの結果を表示します。',
+    onConfirmLeave: () => finish(items),
+  })
 
   useEffect(() => {
     const p = new URLSearchParams(query)
@@ -37,6 +62,7 @@ export default function QuizPage() {
     const s = queryToSetup(p)
     if (!s && ids.length === 0) return
     let alive = true
+    setLoadError(false)
     const load = ids.length
       ? loadAllQuestions().then((all) => {
           const byId = new Map(all.map((q) => [q.id, q]))
@@ -52,13 +78,14 @@ export default function QuizPage() {
       setIndex(0)
       setSelected(null)
       setItems([])
-      shownAt.current = Date.now()
-      startedAt.current = Date.now()
-    })
+      shownAt.current = performance.now()
+      startedAt.current = performance.now()
+    }).catch(() => alive && setLoadError(true))
     return () => { alive = false }
   }, [query])
 
   if (!setup && !isReview) return <p className="py-10 text-center">出題条件が正しくありません。<Link to="/" className="text-indigo-600 underline">ホームへ</Link></p>
+  if (loadError) return <p className="py-10 text-center text-rose-600">問題を読み込めませんでした。通信状態を確認して、<button onClick={() => window.location.reload()} className="underline">再読み込み</button>してください。</p>
   if (!questions) return <p className="py-10 text-center text-slate-500">読み込み中…</p>
   if (questions.length === 0) return <p className="py-10 text-center text-slate-500">条件に合う問題がありません。<Link to={setup ? `/field/${setup.field}` : '/'} className="text-indigo-600 underline">戻る</Link></p>
 
@@ -68,32 +95,23 @@ export default function QuizPage() {
 
   const choose = (i: number) => {
     if (revealed) return
+    const timeMs = Math.round(performance.now() - shownAt.current)
+    const correct = i === q.answer
     setSelected(i)
-    setItems((cur) => [...cur, { question: q, selected: i, correct: i === q.answer, timeMs: Date.now() - shownAt.current }])
-  }
-
-  const finish = (done: AnswerItem[]) => {
-    const result: SessionResult = {
-      mode: isReview ? 'review' : 'practice',
-      title: isReview || !setup ? '間違えた問題の復習' : `${fieldInfo(setup.field).name}の練習`,
-      items: done,
-      totalMs: Date.now() - startedAt.current,
-      retryUrl: `/quiz?${query}`,
-    }
-    navigate('/result', { state: result, replace: true })
+    setItems((cur) => [...cur, { question: q, selected: i, correct, timeMs }])
   }
 
   const next = () => {
     if (isLast) return finish(items)
     setIndex(index + 1)
     setSelected(null)
-    shownAt.current = Date.now()
+    shownAt.current = performance.now()
     window.scrollTo({ top: 0 })
   }
 
   const quit = () => {
     if (items.length === 0) return navigate(setup ? `/field/${setup.field}` : '/')
-    if (window.confirm('ここで終了して結果を表示しますか？')) finish(items)
+    if (window.confirm('練習を終了しますか？ ここまでの結果を表示します。')) finish(items)
   }
 
   const correctCount = items.filter((it) => it.correct).length

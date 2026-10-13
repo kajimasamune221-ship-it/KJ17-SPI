@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Outlet, type RouteObject } from 'react-router-dom'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
 import FieldPage from './pages/FieldPage'
@@ -8,18 +8,26 @@ import MockPage from './pages/MockPage'
 import HistoryPage from './pages/HistoryPage'
 import NotFoundPage from './pages/NotFoundPage'
 
-export default function App() {
+function Root() {
   return (
     <Layout>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/field/:field" element={<FieldPage />} />
-        <Route path="/quiz" element={<QuizPage />} />
-        <Route path="/result" element={<ResultPage />} />
-        <Route path="/mock" element={<MockPage />} />
-        <Route path="/history" element={<HistoryPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+      <Outlet />
     </Layout>
   )
 }
+
+// 解答中に画面を離れるときの確認（useBlocker）を使うため、データルーターで組む
+export const routes: RouteObject[] = [
+  {
+    element: <Root />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'field/:field', element: <FieldPage /> },
+      { path: 'quiz', element: <QuizPage /> },
+      { path: 'result', element: <ResultPage /> },
+      { path: 'mock', element: <MockPage /> },
+      { path: 'history', element: <HistoryPage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]
