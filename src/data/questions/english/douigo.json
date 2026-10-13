@@ -1,0 +1,410 @@
+[
+  {
+    "id": "en-douigo-001",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　purchase",
+    "choices": [
+      "sell",
+      "buy",
+      "borrow",
+      "pursue",
+      "purpose"
+    ],
+    "answer": 1,
+    "explanation": "purchase（動詞）は「購入する、買い入れる」という意味で、最も意味が近いのは buy（動詞）「買う」である。purchase は名詞「購入（品）」としても使う。\n\n誤答の意味\n・sell（動詞）「売る」：反対の意味。\n・borrow（動詞）「借りる」：物を手に入れる点は似ているが、返す前提で一時的に使うことで「買う」ではない。\n・pursue（動詞）「追い求める、追跡する」、purpose（名詞）「目的」：綴りが pur- で似ているだけで意味は無関係。",
+    "tips": "同意語問題は、まず反意語（ここでは sell）と、綴りが似ているだけの語（pursue, purpose）を消すと選択肢が一気に減る。purchase は pur-（〜を求めて）＋chase（追う）が語源で、「追い求めて手に入れる」→「買う」と覚えるとよい。"
+  },
+  {
+    "id": "en-douigo-002",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　huge",
+    "choices": [
+      "tiny",
+      "heavy",
+      "hug",
+      "enormous",
+      "humid"
+    ],
+    "answer": 3,
+    "explanation": "huge（形容詞）は「巨大な、ばく大な」という意味で、最も近いのは enormous（形容詞）「巨大な、非常に大きい」である。\n\n誤答の意味\n・tiny（形容詞）「とても小さい」：反対の意味。\n・heavy（形容詞）「重い」：大きいものは重いことが多いが、重さを表す語で大きさの意味ではない。\n・hug（動詞）「抱きしめる」：綴りが似ているだけ。\n・humid（形容詞）「湿気の多い」：hu- で始まるだけで意味は無関係。",
+    "tips": "enormous は e-（外へ）＋norm（基準）で「基準を外れて大きい」が原義。大きさを表す huge / enormous / vast / immense / giant はまとめて覚えておくと速く選べる。"
+  },
+  {
+    "id": "en-douigo-003",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　reply",
+    "choices": [
+      "answer",
+      "repeat",
+      "rely",
+      "ask",
+      "apply"
+    ],
+    "answer": 0,
+    "explanation": "reply（動詞）は「返事をする、答える」という意味で、最も近いのは answer（動詞）「答える、返事をする」である。どちらも名詞「返事、答え」としても使える。\n\n誤答の意味\n・ask（動詞）「尋ねる」：質問する側の動作で、反対の関係。\n・repeat（動詞）「繰り返す」：re- で始まるだけで意味が違う。\n・rely（動詞）「頼る（rely on 〜）」、apply（動詞）「申し込む、当てはめる」：-ly / -ply の綴りが似ているだけ。",
+    "tips": "reply to 〜（〜に返事をする）と answer 〜（前置詞なし）のように、語法が違っても意味が同じなら同意語になる。綴りの似た rely / apply に引っかからないよう、意味を確かめてから選ぶ。"
+  },
+  {
+    "id": "en-douigo-004",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　permit",
+    "choices": [
+      "forbid",
+      "permanent",
+      "allow",
+      "perform",
+      "submit"
+    ],
+    "answer": 2,
+    "explanation": "permit（動詞）は「許可する、許す」という意味で、最も近いのは allow（動詞）「許す、許可する」である。\n\n誤答の意味\n・forbid（動詞）「禁止する」：反対の意味。\n・permanent（形容詞）「永久の」、perform（動詞）「演じる、実行する」：per- の綴りが共通するだけ。\n・submit（動詞）「提出する」：-mit の部分が共通するだけで意味は違う。",
+    "tips": "-mit はラテン語の「送る、行かせる」に由来し、permit（通して行かせる→許可する）、submit（下に送る→提出する）、admit（中に入れる→認める）、emit（外へ出す→放出する）のように使われる。語根が同じでも接頭辞で意味が大きく変わるので、接頭辞まで見て判断する。"
+  },
+  {
+    "id": "en-douigo-005",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　rapid",
+    "choices": [
+      "slow",
+      "solid",
+      "timid",
+      "ripe",
+      "fast"
+    ],
+    "answer": 4,
+    "explanation": "rapid（形容詞）は「速い、急速な」という意味で、最も近いのは fast（形容詞）「速い」である。\n\n誤答の意味\n・slow（形容詞）「遅い」：反対の意味。\n・solid（形容詞）「固体の、頑丈な」、timid（形容詞）「臆病な」：語尾 -id が共通するだけ。\n・ripe（形容詞）「熟した」：r で始まる短い語で紛らわしいが意味は無関係。",
+    "tips": "「速い」を表す語には fast / quick / swift / speedy などがあり、反意語の slow とセットで覚えるとよい。rapid の副詞は rapidly（急速に）、名詞は rapidity（速さ）。"
+  },
+  {
+    "id": "en-douigo-006",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　vacant",
+    "choices": [
+      "occupied",
+      "vacation",
+      "empty",
+      "valid",
+      "vague"
+    ],
+    "answer": 2,
+    "explanation": "vacant（形容詞）は「（席・部屋・土地などが）空いている、使われていない」という意味で、最も近いのは empty（形容詞）「空の、誰もいない」である。\n\n誤答の意味\n・occupied（形容詞）「使用中の、ふさがっている」：反対の意味。トイレの表示などで vacant と対で使われる。\n・vacation（名詞）「休暇」：vac- が共通する同じ語源の語だが、品詞も意味も違う。\n・valid（形容詞）「有効な」、vague（形容詞）「あいまいな」：va- の綴りが似ているだけ。",
+    "tips": "vac- は「空（から）の」を表す語根で、vacant（空いている）、vacuum（真空）、vacation（仕事から離れた空き時間→休暇）、evacuate（空にする→避難させる）などに共通する。語根から意味を推測できる。"
+  },
+  {
+    "id": "en-douigo-007",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　gather",
+    "choices": [
+      "collect",
+      "scatter",
+      "rather",
+      "greet",
+      "gaze"
+    ],
+    "answer": 0,
+    "explanation": "gather（動詞）は「集める、集まる」という意味で、最も近いのは collect（動詞）「集める」である。\n\n誤答の意味\n・scatter（動詞）「まき散らす、散らばる」：反対の意味。\n・rather（副詞）「むしろ、かなり」：-ather の綴りが似ているだけで品詞も違う。\n・greet（動詞）「あいさつする、迎える」、gaze（動詞）「じっと見つめる」：g で始まるだけで意味は無関係。",
+    "tips": "同意語問題には反意語（scatter）が入っていることが多い。反意語を見つけたら、その反対の意味がそのまま正答の意味になると考えて残りの選択肢を確認すると速い。"
+  },
+  {
+    "id": "en-douigo-008",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　frequently",
+    "choices": [
+      "rarely",
+      "freely",
+      "frankly",
+      "often",
+      "recently"
+    ],
+    "answer": 3,
+    "explanation": "frequently（副詞）は「しばしば、頻繁に」という意味で、最も近いのは often（副詞）「しばしば、よく」である。\n\n誤答の意味\n・rarely（副詞）「めったに〜ない」：反対の意味。\n・freely（副詞）「自由に」、frankly（副詞）「率直に」：fr- / fre- の綴りが似ているだけ。\n・recently（副詞）「最近」：語尾 -ently が共通するだけで、時期を表す語。",
+    "tips": "頻度の副詞は always ＞ usually ＞ often（frequently）＞ sometimes ＞ rarely（seldom）＞ never の順に並べて覚えると、同意語・反意語のどちらにも対応できる。frequently は形容詞 frequent（頻繁な）に -ly が付いた語。"
+  },
+  {
+    "id": "en-douigo-009",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　abandon",
+    "choices": [
+      "adopt",
+      "desert",
+      "maintain",
+      "dessert",
+      "abound"
+    ],
+    "answer": 1,
+    "explanation": "abandon（動詞）は「（人・場所・物を）見捨てる、放棄する、（計画などを）断念する」という意味で、最も近いのは desert（動詞）「見捨てる、置き去りにする」である。desert は名詞では「砂漠」だが、動詞ではアクセントが後ろに来て「見捨てる」の意味になる。\n\n誤答の意味\n・dessert（名詞）「デザート」：s が2つ。desert と綴りが似ているだけ。\n・adopt（動詞）「採用する、養子にする」：取り入れる側の動作で、反対に近い。\n・maintain（動詞）「維持する」：保ち続けることで、反対の意味。\n・abound（動詞）「たくさんある」：ab- の綴りが似ているだけ。",
+    "tips": "desert（砂漠＝人に見捨てられた土地）と結びつけると、動詞の「見捨てる」を思い出しやすい。名詞の意味しか知らない語が動詞の意味で正答になるのは同意語問題の定番なので、「動詞の意味はないか」を考える習慣をつける。"
+  },
+  {
+    "id": "en-douigo-010",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　accurate",
+    "choices": [
+      "accuse",
+      "vague",
+      "accumulate",
+      "previous",
+      "precise"
+    ],
+    "answer": 4,
+    "explanation": "accurate（形容詞）は「正確な、精密な」という意味で、最も近いのは precise（形容詞）「正確な、精密な」である。\n\n誤答の意味\n・vague（形容詞）「あいまいな、ぼんやりした」：反対に近い意味。\n・accuse（動詞）「告発する、責める」、accumulate（動詞）「蓄積する」：acc- の綴りが共通するだけで、品詞も違う。\n・previous（形容詞）「以前の」：pre- の綴りが precise と似ているだけ。",
+    "tips": "accurate の反意語は inaccurate（不正確な）、precise の反意語は imprecise。in- / im- を付けると反対の意味になる形容詞は多いので、反意語の形から同意語を逆算することもできる。"
+  },
+  {
+    "id": "en-douigo-011",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　reluctant",
+    "choices": [
+      "unwilling",
+      "eager",
+      "relevant",
+      "reliable",
+      "relaxed"
+    ],
+    "answer": 0,
+    "explanation": "reluctant（形容詞）は「気が進まない、しぶしぶの」という意味（be reluctant to do で「〜したがらない」）で、最も近いのは unwilling（形容詞）「気が進まない、不本意な」である。\n\n誤答の意味\n・eager（形容詞）「熱心な、しきりに〜したがる」：反対の意味。\n・relevant（形容詞）「関連のある」、reliable（形容詞）「信頼できる」、relaxed（形容詞）「くつろいだ」：いずれも rel- で始まり綴りが似ているだけ。",
+    "tips": "unwilling は un-（否定）＋willing（進んで〜する）で「進んで〜しない」。否定の接頭辞を外して元の語の意味を考えると、知らない語でも意味を推測できる。反意語の eager / willing とまとめて覚える。"
+  },
+  {
+    "id": "en-douigo-012",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　obvious",
+    "choices": [
+      "obscure",
+      "obedient",
+      "evident",
+      "envious",
+      "oblivious"
+    ],
+    "answer": 2,
+    "explanation": "obvious（形容詞）は「明らかな、見てすぐわかる」という意味で、最も近いのは evident（形容詞）「明白な、はっきりした」である。\n\n誤答の意味\n・obscure（形容詞）「はっきりしない、無名の」：反対の意味。\n・obedient（形容詞）「従順な」：ob- で始まるだけ。\n・oblivious（形容詞）「気づいていない、忘れている」：obvious と綴りがよく似ているので注意。\n・envious（形容詞）「うらやましがる」：語尾 -vious が共通するだけ。",
+    "tips": "evident は e-（外へ）＋vid（見る）で「外から見てわかる」→「明白な」。vid / vis は「見る」の語根で、video、visible（目に見える）、evidence（証拠）などに共通する。"
+  },
+  {
+    "id": "en-douigo-013",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　diminish",
+    "choices": [
+      "increase",
+      "dominate",
+      "decorate",
+      "decrease",
+      "diminutive"
+    ],
+    "answer": 3,
+    "explanation": "diminish（動詞）は「減らす、減少する、小さくなる」という意味で、最も近いのは decrease（動詞）「減る、減らす」である。\n\n誤答の意味\n・increase（動詞）「増える、増やす」：反対の意味。\n・diminutive（形容詞）「とても小さい」：diminish と同じ語源で意味も関連するが、形容詞であり「減らす」という動作は表さない。\n・dominate（動詞）「支配する」：綴りの一部（d-、-min-）が似ているだけ。\n・decorate（動詞）「飾る」：dec- で始まり decrease と見た目が似ているだけ。",
+    "tips": "min- は「小さい」を表し、minimum（最小）、minor（小さいほうの）、diminish（小さくする）などに共通する。また -crease は「成長する」を意味するラテン語に由来し、de-（下へ）が付くと decrease「減る」、in- が付くと increase「増える」になる。"
+  },
+  {
+    "id": "en-douigo-014",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　vital",
+    "choices": [
+      "optional",
+      "essential",
+      "visual",
+      "vertical",
+      "trivial"
+    ],
+    "answer": 1,
+    "explanation": "vital（形容詞）は「極めて重要な、不可欠な」という意味（「生命の」という意味もある）で、最も近いのは essential（形容詞）「不可欠な、本質的な」である。\n\n誤答の意味\n・trivial（形容詞）「ささいな、取るに足らない」：反対の意味。\n・optional（形容詞）「任意の、選択できる」：「なくてもよい」ということで反対に近い。\n・visual（形容詞）「視覚の」、vertical（形容詞）「垂直の」：v で始まり綴りが似ているだけ。",
+    "tips": "vit- は「生命」を表す語根で、vitamin（ビタミン）、vitality（活力）と同じ仲間。「生きるのに欠かせない」→「不可欠な」と考えると essential に結びつく。"
+  },
+  {
+    "id": "en-douigo-015",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　conceal",
+    "choices": [
+      "reveal",
+      "cancel",
+      "conceive",
+      "seal",
+      "hide"
+    ],
+    "answer": 4,
+    "explanation": "conceal（動詞）は「隠す、秘密にする」という意味で、最も近いのは hide（動詞）「隠す、隠れる」である。\n\n誤答の意味\n・reveal（動詞）「明らかにする、暴露する」：反対の意味。\n・seal（動詞）「封をする、密閉する」：-ceal と綴り・発音が似ており「閉じる」点で関連もあるが、「隠す」の意味ではない。\n・cancel（動詞）「取り消す」、conceive（動詞）「考えつく、想像する」：c- / con- の綴りが似ているだけ。",
+    "tips": "conceal ↔ reveal は反意語の頻出ペア。同意語の問題で反意語が選択肢にあるときは、それを手がかりに意味の方向を確かめるとよい。"
+  },
+  {
+    "id": "en-douigo-016",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　sufficient",
+    "choices": [
+      "enough",
+      "efficient",
+      "scarce",
+      "suffering",
+      "superficial"
+    ],
+    "answer": 0,
+    "explanation": "sufficient（形容詞）は「十分な、足りる」という意味で、最も近いのは enough（形容詞）「十分な」である。\n\n誤答の意味\n・scarce（形容詞）「乏しい、不足している」：反対の意味。\n・efficient（形容詞）「効率的な」：-fficient の綴りが同じで最も紛らわしい。\n・suffering（名詞）「苦しみ」：suf- の綴りが似ているだけで品詞も違う。\n・superficial（形容詞）「表面的な、浅い」：su- と -ficial が似ているだけ。",
+    "tips": "sufficient の反意語は insufficient（不十分な）、efficient の反意語は inefficient（非効率な）。似た綴りの語は、反意語や名詞形（sufficiency / efficiency）まで含めて区別しておくと迷わない。"
+  },
+  {
+    "id": "en-douigo-017",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　anticipate",
+    "choices": [
+      "participate",
+      "antique",
+      "expect",
+      "recall",
+      "accept"
+    ],
+    "answer": 2,
+    "explanation": "anticipate（動詞）は「予期する、予想する、（予想して）備える」という意味で、最も近いのは expect（動詞）「予期する、期待する」である。\n\n誤答の意味\n・participate（動詞）「参加する（participate in 〜）」：-cipate の綴りが同じで紛らわしい。\n・antique（形容詞・名詞）「骨董の、骨董品」：ant- が共通するだけ。\n・recall（動詞）「思い出す」：過去のことを思い出す語で、先のことを考える anticipate とは時の向きが逆。\n・accept（動詞）「受け入れる」：expect と綴り・発音が似ているが意味は違う。",
+    "tips": "anticipate は anti-（＝ante-、前に）＋cip（取る）で「前もってつかむ」→「予期する」。anti- は「反対」の意味が有名だが、この語では「前に」の意味なので注意する。"
+  },
+  {
+    "id": "en-douigo-018",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　postpone",
+    "choices": [
+      "hurry",
+      "delay",
+      "deny",
+      "post",
+      "propose"
+    ],
+    "answer": 1,
+    "explanation": "postpone（動詞）は「延期する、後回しにする」という意味で、最も近いのは delay（動詞）「遅らせる、延期する」である。\n\n誤答の意味\n・hurry（動詞）「急ぐ、急がせる」：早める方向で、反対の意味。\n・deny（動詞）「否定する」：de- で始まり delay と見た目が似ているだけ。\n・post（動詞）「郵送する、掲示する」：postpone の前半と同じ綴りだが意味は違う。\n・propose（動詞）「提案する」：-pose / -pone の綴りが似ているだけ。",
+    "tips": "post-（後に）＋pone（置く）で「後に置く」→「延期する」。post- は postwar（戦後の）、postscript（追伸、P.S.）のように「後」を表す。熟語では put off も同じ意味。"
+  },
+  {
+    "id": "en-douigo-019",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　meticulous",
+    "choices": [
+      "careless",
+      "ridiculous",
+      "meaningless",
+      "careful",
+      "conspicuous"
+    ],
+    "answer": 3,
+    "explanation": "meticulous（形容詞）は「細部まで注意を払う、きわめて念入りな」という意味で、最も近いのは careful（形容詞）「注意深い、慎重な」である。\n\n誤答の意味\n・careless（形容詞）「不注意な」：反対の意味。care- が共通するので選び間違えやすい。\n・ridiculous（形容詞）「ばかげた」：語尾 -iculous が共通するだけ。\n・meaningless（形容詞）「無意味な」：me- で始まるだけ。\n・conspicuous（形容詞）「目立つ」：語尾 -cuous が似ているだけ。",
+    "tips": "-ful（〜に満ちた）と -less（〜がない）は意味が正反対になる接尾辞。careful / careless、useful / useless のように、語根が同じでも接尾辞で反意語になるので、最後まで綴りを確認する。"
+  },
+  {
+    "id": "en-douigo-020",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　candid",
+    "choices": [
+      "candidate",
+      "deceptive",
+      "timid",
+      "rigid",
+      "frank"
+    ],
+    "answer": 4,
+    "explanation": "candid（形容詞）は「率直な、遠慮のない」という意味で、最も近いのは frank（形容詞）「率直な、ざっくばらんな」である。\n\n誤答の意味\n・candidate（名詞）「候補者」：cand- の綴りが同じで紛らわしいが、品詞も意味も違う。\n・deceptive（形容詞）「人を欺くような、見かけと違う」：反対に近い意味。\n・timid（形容詞）「臆病な」、rigid（形容詞）「堅い、融通の利かない」：語尾 -id が共通するだけ。",
+    "tips": "candid と candidate は、どちらもラテン語の「白い、輝く」に由来する（古代ローマの候補者は白い衣を着た）。「白＝隠し事がない」→「率直な」と覚えるとよい。"
+  },
+  {
+    "id": "en-douigo-021",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　tentative",
+    "choices": [
+      "permanent",
+      "attentive",
+      "provisional",
+      "tense",
+      "tender"
+    ],
+    "answer": 2,
+    "explanation": "tentative（形容詞）は「仮の、暫定的な、試験的な」という意味で、最も近いのは provisional（形容詞）「仮の、暫定的な」である。\n\n誤答の意味\n・permanent（形容詞）「永久の、恒久的な」：反対の意味。\n・attentive（形容詞）「注意深い」：-tentive の綴りが同じで紛らわしい。\n・tense（形容詞）「緊張した」、tender（形容詞）「やわらかい、優しい」：ten- で始まるだけで意味は無関係。",
+    "tips": "tentative は tempt（試みる、誘惑する）と同じ語源で「試しの」→「仮の」。ビジネスの場面では a tentative schedule（仮の予定）、a provisional agreement（仮合意）のように使う。"
+  },
+  {
+    "id": "en-douigo-022",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　scrutinize",
+    "choices": [
+      "examine",
+      "ignore",
+      "scramble",
+      "summarize",
+      "scream"
+    ],
+    "answer": 0,
+    "explanation": "scrutinize（動詞）は「綿密に調べる、精査する」という意味で、最も近いのは examine（動詞）「調べる、検査する」である。\n\n誤答の意味\n・ignore（動詞）「無視する」：反対の意味。\n・summarize（動詞）「要約する」：語尾 -ize が同じだけで、調べることではない。\n・scramble（動詞）「よじ登る、かき混ぜる」、scream（動詞）「悲鳴を上げる」：scr- の綴りが共通するだけ。",
+    "tips": "名詞 scrutiny（精査）とあわせて覚える。-ize は「〜にする、〜化する」を表す動詞の語尾にすぎず、語尾が同じでも意味の手がかりにならないので、語幹（scrutin-）で判断する。"
+  },
+  {
+    "id": "en-douigo-023",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　inevitable",
+    "choices": [
+      "avoidable",
+      "invisible",
+      "inventive",
+      "unavoidable",
+      "irrelevant"
+    ],
+    "answer": 3,
+    "explanation": "inevitable（形容詞）は「避けられない、必然の」という意味で、最も近いのは unavoidable（形容詞）「避けられない」である。\n\n誤答の意味\n・avoidable（形容詞）「避けられる」：un- がないため反対の意味になる。\n・invisible（形容詞）「目に見えない」、inventive（形容詞）「独創的な」：in- で始まり綴りが似ているだけ。\n・irrelevant（形容詞）「無関係な」：否定の ir- が付いた語だが意味は違う。",
+    "tips": "in- / un- / ir- / im- はいずれも否定の接頭辞。inevitable は in-（否定）＋evitable（避けられる）と分解でき、un-（否定）＋avoidable と同じ構造になっている。否定の接頭辞の有無で正誤が分かれるので、選択肢の語頭を必ず確認する。"
+  },
+  {
+    "id": "en-douigo-024",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　deteriorate",
+    "choices": [
+      "improve",
+      "worsen",
+      "determine",
+      "deliberate",
+      "widen"
+    ],
+    "answer": 1,
+    "explanation": "deteriorate（動詞）は「（質・状態が）悪化する、低下する」という意味で、最も近いのは worsen（動詞）「悪化する、悪くする」である。\n\n誤答の意味\n・improve（動詞）「改善する、良くなる」：反対の意味。\n・determine（動詞）「決定する」：det- の綴りが共通するだけ。\n・deliberate（形容詞・動詞）「故意の、熟考する」：de- で始まり語尾 -ate が共通するだけ。\n・widen（動詞）「広げる、広がる」：worsen と同じく -en で終わる動詞だが意味が違う。",
+    "tips": "-en は形容詞に付いて「〜にする、〜になる」という動詞を作る（worse → worsen、wide → widen、short → shorten）。元の形容詞の意味がわかれば動詞の意味も推測できる。"
+  }
+]
