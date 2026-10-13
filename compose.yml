@@ -1,0 +1,11 @@
+# ローカル確認用: docker compose up --build → http://localhost:8080
+# サブパス（例: kajims.com/spi/）向けにビルドするときは BASE_PATH=/spi/ docker compose up --build
+services:
+  web:
+    build:
+      context: .
+      args:
+        BASE_PATH: ${BASE_PATH:-/}
+    ports:
+      - "8080:80"
+    restart: unless-stopped

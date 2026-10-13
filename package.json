@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "validate": "tsx scripts/validate.ts",
     "verify": "tsx scripts/verify-all.ts",
-    "check": "npm run validate && npm run verify && npm run build"
+    "check": "npm run validate && npm run verify && npm run build",
+    "serve:caddy": "SITE_ROOT=dist PORT=8080 caddy run --config deploy/Caddyfile --adapter caddyfile"
   },
   "dependencies": {
     "lucide-react": "^1.55.0",
