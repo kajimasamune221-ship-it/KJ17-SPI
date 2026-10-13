@@ -814,5 +814,413 @@
     "answer": 2,
     "explanation": "各組の2語の関係を1つずつ確かめる。ample（形容詞）「十分な、たっぷりある」と plentiful（形容詞）「豊富な、たくさんある」はどちらも「量が十分にある」という意味なので、最も意味が近い組合せである。\n\n誤答の組\n・hostile（敵意のある）— friendly（友好的な）、flexible（柔軟な、曲げやすい）— stiff（硬い、曲がらない）：反対の意味の組。\n・eminent（形容詞「著名な、優れた」）— imminent（形容詞「差し迫った」）：綴りと発音が似ているが、意味は無関係。\n・compliment（名詞「褒め言葉」）— complement（名詞「補足するもの、補完物」）：i と e の1文字違いで、意味は無関係。",
     "tips": "ample は ample time（十分な時間）、ample evidence（十分な証拠）のように、必要な量を上回ってたっぷりある様子を表す。eminent / imminent、compliment / complement は綴りの似た混同語の代表なので、ペアのまま意味を覚えておくと組合せ形式で迷わない。"
+  },
+  {
+    "id": "en-douigo-049",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　honest",
+    "choices": [
+      "dishonest",
+      "truthful",
+      "honorary",
+      "jealous",
+      "modest"
+    ],
+    "answer": 1,
+    "explanation": "honest（形容詞）は「正直な、誠実な、うそをつかない」という意味で、最も意味が近いのは truthful（形容詞）「うそのない、正直な」である。an honest answer ＝ a truthful answer（正直な答え）のように言い換えられる。truthful は truth（真実）＋-ful（〜に満ちた）で「真実を語る」と考えるとよい。\n\n誤答の意味\n・dishonest（形容詞）「不正直な、不誠実な」：否定の接頭辞 dis- が付いた、反対の意味の語。\n・honorary（形容詞）「名誉として与えられる、名誉職の」：hon- の綴りが似ているが、honor（名誉）から来た語で意味は違う。\n・jealous（形容詞）「嫉妬深い、ねたんでいる」：人の性格・心情を表す語だが、意味は無関係。\n・modest（形容詞）「謙虚な、控えめな」：好ましい性格を表す語なので迷いやすいが、「正直な」とは違う。",
+    "tips": "人の性格を表す語では、まず dis- / un- / in- などの否定の接頭辞が付いた反意語を消す。honest は h を発音しない語で、honor（名誉）、honorary（名誉職の）と綴りの前半が同じなので、語の後半（-est / -orary）まで見て区別する。"
+  },
+  {
+    "id": "en-douigo-050",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　glad",
+    "choices": [
+      "sad",
+      "worried",
+      "pleased",
+      "angry",
+      "glassy"
+    ],
+    "answer": 2,
+    "explanation": "glad（形容詞）は「うれしい、喜んでいる」という意味で、最も意味が近いのは pleased（形容詞）「喜んでいる、満足している」である。I'm glad to see you. ＝ I'm pleased to see you.（お会いできてうれしいです）のように言い換えられる。glad は主に be glad to 〜 / be glad that 〜 の形で使う。\n\n誤答の意味\n・sad（形容詞）「悲しい」：反対の意味。\n・worried（形容詞）「心配している」、angry（形容詞）「怒っている」：心情を表す語だが、どちらも喜びとは逆のつらい気持ち。\n・glassy（形容詞）「ガラスのような、（目が）うつろな」：gla- の綴りが似ているだけで意味は無関係。",
+    "tips": "心情を表す形容詞は、まず「うれしい側（プラス）か、つらい側（マイナス）か」で分けると速い。glad はプラスなので、マイナスの sad・worried・angry を消し、綴りだけ似た glassy を除けば pleased が残る。"
+  },
+  {
+    "id": "en-douigo-051",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　shop",
+    "choices": [
+      "stop",
+      "store",
+      "ship",
+      "price",
+      "clerk"
+    ],
+    "answer": 1,
+    "explanation": "shop（名詞）は「店、小売店」という意味で、最も意味が近いのは store（名詞）「店、商店」である。主にイギリス英語では shop、アメリカ英語では store をよく使うが、どちらも商品を売る店を指す。a flower shop ＝ a flower store（花屋）のように言い換えられる。store は動詞では「蓄える、保管する」という意味にもなる。\n\n誤答の意味\n・stop（名詞）「停止、停留所」：shop と1文字違い（h と t）の綴りで、意味は無関係。\n・ship（名詞）「船」：sh- で始まり、母音が1つ違うだけの語。\n・price（名詞）「値段、価格」、clerk（名詞）「店員、事務員」：店から連想される語だが、「店」そのものではない。",
+    "tips": "名詞の同意語問題では、「そのもの」を表す語か、「関係するもの（値段・人）」を表す語かを分ける。shop と store、autumn と fall のように、イギリス英語とアメリカ英語で好まれる語が違う組は、同意語問題で狙われやすい。"
+  },
+  {
+    "id": "en-douigo-052",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nI need to 【finish】 this report before the meeting at noon.",
+    "choices": [
+      "begin",
+      "compete",
+      "check",
+      "complete",
+      "print"
+    ],
+    "answer": 3,
+    "explanation": "finish（動詞）は「終える、仕上げる」という意味で、最も近いのは complete（動詞）「完成させる、終える」である。英文は「正午の会議の前に、この報告書を仕上げる必要がある。」という意味になる。\n\n誤答の意味\n・begin（動詞）「始める」：反対の意味。\n・compete（動詞）「競争する」：complete と l の有無だけが違う綴りで、意味は無関係。\n・check（動詞）「確認する」、print（動詞）「印刷する」：報告書の場面から連想しやすく文にも入るが、「仕上げる」とは意味が違う。",
+    "tips": "下線部の語を選択肢と入れ替えて、文の意味が変わらないものを選ぶ。check や print も文には入るが、「会議の前に報告書を確認する／印刷する」となり意味が変わる。complete と compete のように1文字違いの語は、l の有無まで見て区別する。"
+  },
+  {
+    "id": "en-douigo-053",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　perhaps",
+    "choices": [
+      "certainly",
+      "maybe",
+      "hardly",
+      "partly",
+      "happily"
+    ],
+    "answer": 1,
+    "explanation": "perhaps（副詞）は「もしかすると、ひょっとすると」という意味で、半分くらいの確信で推量するときに使う。最も意味が近いのは maybe（副詞）「もしかすると、たぶん」である。Perhaps he is right. ＝ Maybe he is right.（もしかすると彼が正しいのかもしれない）のように言い換えられる。\n\n誤答の意味\n・certainly（副詞）「確かに、きっと」：ほぼ確実だと考えるときの語で、確信の度合いが大きく違う。\n・hardly（副詞）「ほとんど〜ない」：否定に近い意味を表す語。\n・partly（副詞）「部分的に、一部は」：程度を表す語で、推量の意味はない。\n・happily（副詞）「幸せに、楽しく」：perhaps の -haps と happily の happ- は、どちらも hap（偶然、運）から来た綴りで連想しやすいが、意味は違う。",
+    "tips": "推量の副詞は確信の度合いで並べて覚える：certainly / surely（ほぼ確実）＞ probably（おそらく）＞ perhaps / maybe（もしかすると）。perhaps は per（〜によって）＋haps（偶然）で「偶然によっては」→「ひょっとすると」と覚えるとよい。"
+  },
+  {
+    "id": "en-douigo-054",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語句と最も意味が近いものを選びなさい。　find out",
+    "choices": [
+      "discover",
+      "invent",
+      "hide",
+      "lose",
+      "decide"
+    ],
+    "answer": 0,
+    "explanation": "find out 〜（句動詞）は「（調べたり聞いたりして）〜を知る、〜を突き止める」という意味で、最も近いのは discover（動詞）「（知らなかったことを）発見する、知る」である。He found out that the meeting had been moved to Monday. ＝ He discovered that the meeting had been moved to Monday.（彼は会議が月曜日に移ったことを知った）のように言い換えられる。\n\n誤答の意味\n・invent（動詞）「発明する」：discover（すでにあるものを見つける）と invent（まだないものを作り出す）は取り違えやすい定番の組。\n・hide（動詞）「隠す」、lose（動詞）「失う、なくす」：「見つける、知る」とは反対の向きの語。\n・decide（動詞）「決める」：意味は無関係。",
+    "tips": "句動詞は後ろの副詞に注目する。out には「外に出す→明らかにする」の意味があり、find out は「見つけて明らかにする」→「知る、突き止める」。discover は dis-（取り除く）＋cover（覆い）で「覆いを取る」→「発見する」と覚えると、invent と混同しない。"
+  },
+  {
+    "id": "en-douigo-055",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nYou look pale. What's the 【matter】 with you?",
+    "choices": [
+      "material",
+      "importance",
+      "problem",
+      "manner",
+      "medicine"
+    ],
+    "answer": 2,
+    "explanation": "matter には、名詞で「物質」「事柄、問題」、動詞で「重要である」などの意味がある。What's the matter (with you)? は「どうしたの、何か困ったことがあるの」と相手を気づかう決まった言い方で、この matter は「困ったこと、問題」の意味である。最も近いのは problem（名詞）「問題、困ったこと」で、英文は「顔色が悪いですね。どうかしたのですか。」という意味になる。\n\n誤答の意味\n・material（名詞）「物質、材料」：名詞 matter の「物質」の意味からの連想。\n・importance（名詞）「重要性」：動詞 matter「重要である」（It doesn't matter.＝それはどうでもよい）からの連想。\n・manner（名詞）「方法、態度」：-atter / -anner の綴りが似ているだけ。\n・medicine（名詞）「薬」：顔色が悪いという場面から連想しやすいが、意味は違う。",
+    "tips": "多義語は、文の中での働き（名詞か動詞か）と前後の語句で意味を決める。What's the matter? は What's wrong? とほぼ同じ意味の決まり文句なので、まとめて覚えておくと一瞬で解ける。"
+  },
+  {
+    "id": "en-douigo-056",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次のうち、2語の意味が最も近い組合せを選びなさい。",
+    "choices": [
+      "rise — fall",
+      "weather — whether",
+      "accept — except",
+      "smart — clever",
+      "awake — asleep"
+    ],
+    "answer": 3,
+    "explanation": "各組の2語の関係を1つずつ確かめる。smart（形容詞）「賢い、頭のよい」と clever（形容詞）「賢い、利口な」はどちらも「頭の働きがよい」という意味なので、最も意味が近い組合せである。\n\n誤答の組\n・rise（上がる）— fall（下がる）、awake（目が覚めている）— asleep（眠っている）：反対の意味の組。\n・weather（名詞「天気」）— whether（接続詞「〜かどうか」）：発音が同じで綴りが違う語（同音異義語）で、意味は無関係。\n・accept（動詞「受け入れる」）— except（前置詞「〜を除いて」）：綴りと発音が似ているが、意味は無関係。",
+    "tips": "英語の smart は主に「賢い、頭の回転が速い」の意味で、日本語の「スマート（細身の）」に当たるのは slim。カタカナ語の意味で判断せず、組合せ形式では「反意語の組」「綴り・発音が似ているだけの組」を先に消すと、残った組が正答になる。"
+  },
+  {
+    "id": "en-douigo-057",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　considerate",
+    "choices": [
+      "thoughtful",
+      "considerable",
+      "consistent",
+      "selfish",
+      "thoughtless"
+    ],
+    "answer": 0,
+    "explanation": "considerate（形容詞）は「思いやりのある、（他人への）気配りができる」という意味で、最も意味が近いのは thoughtful（形容詞）「思いやりのある、よく考えた」である。It was considerate of you to call me. ＝ It was thoughtful of you to call me.（電話をくれるなんて、思いやりがありますね）のように言い換えられる。\n\n誤答の意味\n・considerable（形容詞）「かなりの、相当な」：consider から来た語で綴りが似ているが、量や程度を表す語で、人の性格には使わない。\n・consistent（形容詞）「一貫した、矛盾のない」：con- で始まる綴りが似ているだけ。\n・selfish（形容詞）「わがままな、自分勝手な」：他人を気にかけない性格で、反対の意味。\n・thoughtless（形容詞）「思いやりのない、軽率な」：thoughtful と同じ thought に「〜のない」を表す -less が付いた、反対の意味の語。",
+    "tips": "consider から来た形容詞は2つあり、considerate＝「（人のことを）よく考えてあげる」→思いやりのある、considerable＝「考慮に値するほどの」→かなりの、と区別する。-ful（ある）と -less（ない）は意味が逆になるので、thoughtful と thoughtless は語尾まで見る。"
+  },
+  {
+    "id": "en-douigo-058",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　obstacle",
+    "choices": [
+      "advantage",
+      "observation",
+      "miracle",
+      "barrier",
+      "support"
+    ],
+    "answer": 3,
+    "explanation": "obstacle（名詞）は「障害（物）、妨げ」という意味で、物事の進行をじゃまするものを表す。最も意味が近いのは barrier（名詞）「障壁、障害（物）」である。a major obstacle to growth ＝ a major barrier to growth（成長の大きな妨げ）のように言い換えられる。\n\n誤答の意味\n・advantage（名詞）「有利な点、利点」、support（名詞）「支え、支援」：どちらも物事を進めやすくするもので、妨げとは逆の意味。\n・observation（名詞）「観察、観測」：ob- で始まる綴りが似ているだけ。\n・miracle（名詞）「奇跡」：-acle の語尾が同じだけで、意味は無関係。",
+    "tips": "obstacle は ob-（〜に逆らって）＋sta（立つ）で「行く手に立ちはだかるもの」→「障害物」。barrier も language barrier（言葉の壁）のように比喩的な「壁、障害」に使う。プラスの語（advantage, support）かマイナスの語かの向きで先に絞ると速い。"
+  },
+  {
+    "id": "en-douigo-059",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　expense",
+    "choices": [
+      "income",
+      "profit",
+      "expanse",
+      "experience",
+      "cost"
+    ],
+    "answer": 4,
+    "explanation": "expense（名詞）は「費用、出費、支出」という意味で、何かのためにお金を使うことを表す。最も意味が近いのは cost（名詞）「費用、経費」である。travel expenses ＝ travel costs（旅費、交通費）のように言い換えられる。形容詞 expensive（高価な）と同じ仲間の語。\n\n誤答の意味\n・income（名詞）「収入」、profit（名詞）「利益、もうけ」：お金が入ってくる側の語で、出ていく expense とは向きが逆。\n・expanse（名詞）「（陸・海などの）広がり、広々とした空間」：e と a の1文字違いの綴りで、expand（広げる）の仲間の語。\n・experience（名詞）「経験」：ex- で始まる綴りが似ているだけ。",
+    "tips": "お金の名詞は「出ていく（expense, cost, expenditure）」か「入ってくる（income, profit, revenue）」かの向きで分けると速い。expense と expanse は1文字違いなので、-ense（費用）か -anse（広がり）かを確かめる。"
+  },
+  {
+    "id": "en-douigo-060",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nThe company plans to 【hire】 three new engineers next spring.",
+    "choices": [
+      "dismiss",
+      "rent",
+      "employ",
+      "retire",
+      "admire"
+    ],
+    "answer": 2,
+    "explanation": "hire（動詞）は人を目的語にとると「雇う、採用する」という意味になる。最も近いのは employ（動詞）「雇う、雇用する」で、英文は「その会社は、来春3人の新しい技術者を雇う予定だ。」という意味になる。\n\n誤答の意味\n・dismiss（動詞）「解雇する、退ける」：雇うのとは反対の意味。\n・rent（動詞）「（料金を払って）借りる、貸す」：hire には主にイギリス英語で「（車・部屋などを）料金を払って借りる」という別の意味もあり、そこからの連想だが、目的語が engineers（人）なのでこの意味にはならない。\n・retire（動詞）「退職する、引退する」：-ire の綴りが似ていて、会社・仕事の場面から連想しやすいが、意味は違う。\n・admire（動詞）「称賛する、感心する」：-ire の綴りが似ているだけ。",
+    "tips": "同じ動詞でも目的語で意味が決まる。hire＋人＝雇う（＝employ）、hire＋物（a car, a boat）＝料金を払って借りる（＝rent）。「雇う」の反対は dismiss / fire（解雇する）とセットで覚える。"
+  },
+  {
+    "id": "en-douigo-061",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nPlease 【inform】 us of any change to the delivery schedule.",
+    "choices": [
+      "inquire",
+      "conform",
+      "perform",
+      "ignore",
+      "notify"
+    ],
+    "answer": 4,
+    "explanation": "inform（動詞）は inform A of B の形で「A に B を知らせる、通知する」という意味。最も近いのは notify（動詞）「知らせる、通知する」で、notify A of B と同じ形でも使える。英文は「配送予定に変更があれば、私たちにお知らせください。」という意味になる。\n\n誤答の意味\n・inquire（動詞）「尋ねる、問い合わせる」：情報をもらう側の動作で、知らせる（情報を渡す）のとは向きが逆。in- で始まる綴りも似ている。\n・conform（動詞）「（規則などに）従う、合わせる」、perform（動詞）「行う、演じる」：-form の綴りが同じだけで、意味は違う。\n・ignore（動詞）「無視する」：変更を知らせるのとは逆の意味。",
+    "tips": "inform は information（情報）の動詞形で、「情報を相手に渡す」動作。inform と notify はどちらも〈動詞＋人＋of＋事柄〉の形で「人に事柄を知らせる」なので、形ごと覚えておくと文脈問題で迷わない。in- / -form の綴りの似た語（inquire, conform, perform）は語の中心部分で区別する。"
+  },
+  {
+    "id": "en-douigo-062",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　occasionally",
+    "choices": [
+      "always",
+      "constantly",
+      "sometimes",
+      "accidentally",
+      "officially"
+    ],
+    "answer": 2,
+    "explanation": "occasionally（副詞）は「時々、たまに」という意味で、頻度がそれほど高くないことを表す。最も意味が近いのは sometimes（副詞）「時々」である。I occasionally eat out. ＝ I sometimes eat out.（私は時々外食する）のように言い換えられる。名詞 occasion（場合、機会）から来た語で、「機会があるごとに」→「時々」と考えるとよい。\n\n誤答の意味\n・always（副詞）「いつも」、constantly（副詞）「絶えず、しょっちゅう」：頻度がほぼ100%の語で、「時々」とは頻度が大きく違う。\n・accidentally（副詞）「偶然に、うっかり」：-ccasion- / -ccident- の綴りが似ていて「たまたま」と取り違えやすいが、頻度ではなく「意図せずに」という様子を表す。\n・officially（副詞）「公式に、正式に」：-ally で終わる綴りが似ているだけ。",
+    "tips": "頻度の副詞は度合いで並べて覚える：always（いつも）＞ usually（たいてい）＞ often / frequently（よく）＞ sometimes / occasionally（時々）＞ seldom / rarely（めったに〜ない）＞ never（決して〜ない）。綴りの似た accidentally は「偶然に」で、頻度の語ではない。"
+  },
+  {
+    "id": "en-douigo-063",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近いものを選びなさい。　investigate",
+    "choices": [
+      "look after",
+      "look out",
+      "look back",
+      "look like",
+      "look into"
+    ],
+    "answer": 4,
+    "explanation": "investigate（動詞）は「（原因・事実を）調査する、詳しく調べる」という意味で、最も近いのは look into 〜（句動詞）「〜を調べる、〜を調査する」である。The police are investigating the accident. ＝ The police are looking into the accident.（警察がその事故を調べている）のように言い換えられる。\n\n誤答の意味\n・look after 〜「〜の世話をする」\n・look out「気をつける、用心する」（Look out! で「危ない！」）\n・look back「振り返る、（過去を）回想する」\n・look like 〜「〜に似ている、〜のように見える」\nいずれも look を使った句動詞で形が似ているが、「調査する」の意味はない。",
+    "tips": "look の句動詞は後ろの語のイメージで判断する。into は「〜の中へ」なので、look into は「中をのぞき込む」→「詳しく調べる」。back（後ろ→振り返る）のように、前置詞・副詞の基本イメージから意味を推測できる。"
+  },
+  {
+    "id": "en-douigo-064",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nThe driver had to pay a 【fine】 for parking in a no-parking zone.",
+    "choices": [
+      "excellent",
+      "healthy",
+      "thin",
+      "penalty",
+      "refund"
+    ],
+    "answer": 3,
+    "explanation": "fine は形容詞では「すばらしい」「元気な」「細い、細かい」などの意味があるが、この文では a fine と冠詞が付き、pay（支払う）の目的語になっているので、名詞「罰金」の意味である。最も近いのは penalty（名詞）「罰、罰金」で、英文は「その運転手は駐車禁止区域に車を止めたため、罰金を払わなければならなかった。」という意味になる。\n\n誤答の意味\n・excellent（すばらしい）、healthy（健康な、元気な）、thin（細い、薄い）：いずれも形容詞 fine の別の意味（fine weather、I'm fine.、a fine line）からの連想で、この文の fine の意味ではない。\n・refund（名詞）「払い戻し、返金」：お金に関わる語だが、お金を返してもらう側の語で、罰として払う fine とは向きが逆。",
+    "tips": "多義語は品詞から決める。冠詞 a が付いて pay の目的語になっていれば名詞で、「払うもの」＝罰金だとわかる。fine は動詞でも「罰金を科す」の意味があり、be fined（罰金を科される）の形でよく使う。"
+  },
+  {
+    "id": "en-douigo-065",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次のうち、2語の意味が最も近い組合せを選びなさい。",
+    "choices": [
+      "humid — arid",
+      "though — through",
+      "principal — principle",
+      "tame — wild",
+      "rude — impolite"
+    ],
+    "answer": 4,
+    "explanation": "各組の2語の関係を1つずつ確かめる。rude（形容詞）「失礼な、無作法な」と impolite（形容詞）「無礼な、行儀の悪い」はどちらも「礼儀に欠ける」という意味なので、最も意味が近い組合せである。impolite は polite（礼儀正しい）に否定の im- が付いた語。\n\n誤答の組\n・humid（湿気の多い）— arid（乾燥した）、tame（飼いならされた、おとなしい）— wild（野生の）：反対の意味の組。\n・though（接続詞「〜だけれども」）— through（前置詞「〜を通って」）：-ough の綴りが似ていて混同しやすいが、意味は無関係。\n・principal（形容詞「主な」、名詞「校長」）— principle（名詞「原理、原則」）：発音が同じで綴りが似ている混同語で、意味は無関係。",
+    "tips": "否定の接頭辞（im- / in- / un- / dis-）が付いた語は、元の語の反意語になる（polite ⇔ impolite）。そのため「rude の同意語＝polite の反意語＝impolite」と考えるとすぐ組が見つかる。principal / principle のような同音の混同語は、綴りの違う部分（-al / -le）で見分ける。"
+  },
+  {
+    "id": "en-douigo-066",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次のうち、2語の意味が最も近い組合せを選びなさい。",
+    "choices": [
+      "loyal — royal",
+      "rival — competitor",
+      "guest — host",
+      "stationary — stationery",
+      "former — latter"
+    ],
+    "answer": 1,
+    "explanation": "各組の2語の関係を1つずつ確かめる。rival（名詞）「競争相手、好敵手」と competitor（名詞）「競争相手、競合する人・会社」はどちらも「張り合う相手」という意味なので、最も意味が近い組合せである。competitor は compete（競争する）に「〜する人」を表す -or が付いた語。\n\n誤答の組\n・loyal（形容詞「忠実な、誠実な」）— royal（形容詞「王の、王室の」）：l と r の1文字違いで、意味は無関係。\n・guest（客）— host（主人、主催者）：「もてなされる側」と「もてなす側」という対になる語で、意味は同じではない。\n・stationary（形容詞「静止した、動かない」）— stationery（名詞「文房具」）：a と e の1文字違いの混同語で、意味は無関係。\n・former（前者、以前の）— latter（後者、後の）：反対の意味の組。",
+    "tips": "組合せ形式では、guest — host や teacher — student のような「立場が逆の対になる語」も意味が近く見えるが誤答になる。反意語と同じく先に消す。stationary（静止した）と stationery（文房具）は、文房具の e を envelope（封筒）の e と結び付けて覚えるとよい。"
+  },
+  {
+    "id": "en-douigo-067",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　prudent",
+    "choices": [
+      "reckless",
+      "prominent",
+      "proud",
+      "sensible",
+      "curious"
+    ],
+    "answer": 3,
+    "explanation": "prudent（形容詞）は「慎重な、分別のある、賢明な」という意味で、先のことまでよく考えて危険や失敗を避ける様子を表す。最も意味が近いのは sensible（形容詞）「分別のある、賢明な」である。a prudent decision ＝ a sensible decision（賢明な判断）のように言い換えられる。\n\n誤答の意味\n・reckless（形容詞）「向こう見ずな、無謀な」：後先を考えない様子で、反対の意味。\n・prominent（形容詞）「目立つ、著名な」：pr- で始まる綴りが似ているだけ。\n・proud（形容詞）「誇りに思っている、高慢な」：pru- / prou- の綴りと発音が似ているが、意味は違う。\n・curious（形容詞）「好奇心の強い」：人の性格を表す語だが、「慎重な」とは無関係。",
+    "tips": "prudent は「よく考えて慎重に行動する」ことで、名詞は prudence（慎重さ、分別）。迷ったら反対の意味の reckless を手がかりに、「その逆の性質」を表す語を選ぶ。なお sensible（分別のある）と sensitive（敏感な、傷つきやすい）は綴りの似た混同語なので、取り違えないようにする。"
+  },
+  {
+    "id": "en-douigo-068",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　fatigue",
+    "choices": [
+      "exhaustion",
+      "vigor",
+      "frustration",
+      "intrigue",
+      "fame"
+    ],
+    "answer": 0,
+    "explanation": "fatigue（名詞）は「（心身の）疲労、疲れ」という意味で、最も意味が近いのは exhaustion（名詞）「（ひどい）疲労、疲れ果てること」である。physical fatigue ＝ physical exhaustion（肉体的な疲労）のように言い換えられる。exhaustion は動詞 exhaust（疲れ果てさせる、使い果たす）の名詞形。\n\n誤答の意味\n・vigor（名詞）「活力、元気」：疲労とは反対の意味。\n・frustration（名詞）「欲求不満、いらだち」：疲れたときの気分と近く思えるが、思いどおりにならないいらだちで、疲労ではない。\n・intrigue（名詞）「陰謀、策略」：-igue の語尾が同じだけで、意味は無関係。\n・fame（名詞）「名声」：fa- の綴りが似ているだけ。",
+    "tips": "fatigue の -gue は intrigue や league と同じく「グ」と読む（ファティーグ）。metal fatigue（金属疲労）のように物の疲労にも使う。「疲れ」の名詞は fatigue / tiredness / weariness / exhaustion とまとめて覚えておく。"
+  },
+  {
+    "id": "en-douigo-069",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nThe government introduced new measures to 【curb】 rising food prices.",
+    "choices": [
+      "restrain",
+      "raise",
+      "curve",
+      "cure",
+      "forecast"
+    ],
+    "answer": 0,
+    "explanation": "curb（動詞）は「（好ましくないものを）抑える、抑制する」という意味で、最も近いのは restrain（動詞）「抑える、抑制する」である。英文は「政府は、上昇する食料品の価格を抑えるための新たな対策を導入した。」という意味になる。curb は名詞では「抑制」「（歩道の）縁石」の意味もある。\n\n誤答の意味\n・raise（動詞）「上げる」：価格を上げる方向で、反対の意味。\n・curve（動詞）「曲がる、曲げる」：curb と発音が似ているだけで、意味は違う。\n・cure（動詞）「（病気を）治す」：cur- の綴りが似ているだけ。\n・forecast（動詞）「予測する、予報する」：価格の話題から連想しやすく文にも入るが、「抑える」の意味はない。",
+    "tips": "下線部の語が難しくても、文脈から意味を推測できる。政府の対策（measures）が「上昇する価格（rising prices）」をどうするかを考えれば、「抑える」方向の語だとわかる。curb は curb inflation（インフレを抑える）、curb spending（支出を抑える）のように経済の話題でよく使う。"
+  },
+  {
+    "id": "en-douigo-070",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　consequently",
+    "choices": [
+      "however",
+      "moreover",
+      "conversely",
+      "consistently",
+      "therefore"
+    ],
+    "answer": 4,
+    "explanation": "consequently（副詞）は「その結果、したがって」という意味で、前に述べたことの結果を続けるときに使う。最も意味が近いのは therefore（副詞）「それゆえ、したがって」である。The train was delayed; consequently, we missed the opening speech.（電車が遅れた。その結果、開会のあいさつを聞き逃した）の consequently を therefore に置き換えても意味は変わらない。名詞 consequence（結果）の副詞形。\n\n誤答の意味\n・however（副詞）「しかしながら」：逆接で、前の内容と反する内容を続ける。\n・moreover（副詞）「さらに、そのうえ」：追加で、同じ方向の情報を付け足す。\n・conversely（副詞）「逆に、反対に」：前の内容を逆の立場から述べる。\n・consistently（副詞）「一貫して、常に」：con- で始まる綴りが似ているだけで、文と文をつなぐ語ではない。",
+    "tips": "文と文をつなぐ副詞は、働きで分類して覚える：結果（therefore, consequently, thus）、逆接（however, nevertheless）、追加（moreover, furthermore, besides）、対比（conversely, on the other hand）。見出し語と同じグループの語を選べばよい。"
+  },
+  {
+    "id": "en-douigo-071",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近いものを選びなさい。　eliminate",
+    "choices": [
+      "get over",
+      "get rid of",
+      "get along with",
+      "get through",
+      "get on with"
+    ],
+    "answer": 1,
+    "explanation": "eliminate（動詞）は「（不要なもの・問題を）取り除く、除去する、排除する」という意味で、最も近いのは get rid of 〜（熟語）「〜を取り除く、〜を処分する」である。We need to eliminate unnecessary steps. ＝ We need to get rid of unnecessary steps.（不要な手順を取り除く必要がある）のように言い換えられる。\n\n誤答の意味\n・get over 〜「〜を克服する、（病気などから）回復する」：困難を乗り越えることで、取り除くこととは違う。\n・get along with 〜「〜と仲良くやっていく」\n・get through 〜「〜を切り抜ける、〜をやり終える」\n・get on with 〜「〜を続ける、〜と仲良くやっていく」\nいずれも get を使った句動詞で形が似ているが、「取り除く」の意味はない。",
+    "tips": "get rid of は rid（取り除く）を使った熟語で、remove（取り除く）、do away with（廃止する、なくす）と同じグループで覚える。eliminate は e-（外へ）＋limin（敷居）で「敷居の外へ出す」→「排除する」。get の句動詞は後ろの語まで読んで区別する。"
+  },
+  {
+    "id": "en-douigo-072",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nThe new factory will help us 【meet】 the growing demand for batteries.",
+    "choices": [
+      "satisfy",
+      "encounter",
+      "greet",
+      "introduce",
+      "assemble"
+    ],
+    "answer": 0,
+    "explanation": "meet の基本の意味は「会う」だが、demand（需要）、needs（必要）、requirements（条件）などを目的語にとると「（要求・条件を）満たす」という意味になる。最も近いのは satisfy（動詞）「満たす、満足させる」で、英文は「新しい工場は、高まる電池の需要を私たちが満たす助けになるだろう。」という意味になる。\n\n誤答の意味\n・encounter（動詞）「（偶然）出会う、（困難などに）直面する」、greet（動詞）「あいさつする、出迎える」、introduce（動詞）「紹介する、導入する」：いずれも「人と会う」という meet の基本の意味からの連想で、需要を目的語にとる meet の意味ではない。\n・assemble（動詞）「組み立てる、集める」：工場や電池の場面から連想しやすいが、「満たす」の意味はない。",
+    "tips": "多義語は目的語を見て意味を決める。meet＋人＝会う、meet＋demand / needs / requirements＝満たす（＝satisfy, fulfill）、meet a deadline＝締め切りに間に合わせる。ビジネスの英文では「満たす」の意味でよく出る。"
   }
 ]
