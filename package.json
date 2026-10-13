@@ -10,7 +10,9 @@
     "validate": "tsx scripts/validate.ts",
     "verify": "tsx scripts/verify-all.ts",
     "check": "npm run validate && npm run verify && npm run build",
-    "serve:caddy": "SITE_ROOT=dist PORT=8080 caddy run --config deploy/Caddyfile --adapter caddyfile"
+    "serve:caddy": "SITE_ROOT=dist PORT=8080 caddy run --config deploy/Caddyfile --adapter caddyfile",
+    "test:e2e": "playwright test",
+    "test:e2e:caddy": "bash scripts/e2e-caddy.sh"
   },
   "dependencies": {
     "lucide-react": "^1.55.0",
@@ -19,6 +21,7 @@
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
+    "@playwright/test": "1.56.1",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^26.6.5",
     "@types/react": "^18.3.31",

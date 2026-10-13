@@ -1,0 +1,17 @@
+# kajims.com のエッジ Caddy の代わり（ローカル確認用）。docs/deploy.md の「サブパス」の設定例と同じ形で、
+# プレフィックス /spi を外してから、アプリの Caddy（deploy/Caddyfile。既定 :18082）へ渡す。
+#   EDGE_PORT=18081 APP_PORT=18082 caddy run --config deploy/edge.local.Caddyfile --adapter caddyfile
+{
+	admin off
+	auto_https off
+}
+
+:{$EDGE_PORT:18081} {
+	redir /spi /spi/ 308
+	handle_path /spi/* {
+		reverse_proxy localhost:{$APP_PORT:18082}
+	}
+	handle {
+		respond "edge: no app here" 404
+	}
+}

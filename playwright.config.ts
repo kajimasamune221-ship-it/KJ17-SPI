@@ -1,0 +1,79 @@
+import { existsSync } from 'node:fs'
+import { defineConfig, devices } from '@playwright/test'
+
+/**
+ * E2E テスト（Playwright）。kajims.com で配信するのと同じ形で、ビルド成果物を確かめる。
+ *
+ *   npm run test:e2e
+ *     → npm run build してから vite preview（http://localhost:4173）を立ててテストする
+ *
+ *   E2E_BASE_URL=http://localhost:8080 npm run test:e2e
+ *     → すでに起動しているサーバー（npm run serve:caddy・docker compose など）に対してテストする。
+ *       このときはサーバーを立てない。サブパス配信なら E2E_BASE_URL=http://localhost:8081/spi/ のように渡す
+ *
+ * テストの URL はすべて baseURL からの相対パス（'./'・'history' など）で書くので、
+ * ルート直下でもサブパス（BASE_PATH=/spi/）でも同じテストがそのまま通る。
+ */
+
+const PREVIEW_PORT = 4173
+
+// この環境に入っている Chromium を優先して使う（無ければ Playwright の既定のブラウザ）
+const DEFAULT_CHROMIUM = '/opt/pw-browsers/chromium'
+const executablePath = process.env.PW_CHROMIUM_PATH || (existsSync(DEFAULT_CHROMIUM) ? DEFAULT_CHROMIUM : undefined)
+
+const external = process.env.E2E_BASE_URL
+const basePath = normalizeBase(process.env.BASE_PATH ?? '/')
+// 末尾の / が無いと、相対パスが1つ上の階層に解決されてしまう（/spi + history → /history）
+const baseURL = withTrailingSlash(external ?? `http://localhost:${PREVIEW_PORT}${basePath}`)
+
+function normalizeBase(p: string): string {
+  const withLead = p.startsWith('/') ? p : `/${p}`
+  return withLead.endsWith('/') ? withLead : `${withLead}/`
+}
+
+function withTrailingSlash(url: string): string {
+  return url.endsWith('/') ? url : `${url}/`
+}
+
+export default defineConfig({
+  testDir: './e2e',
+  outputDir: './test-results',
+  timeout: 90_000,
+  expect: { timeout: 15_000 },
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]] : 'list',
+  use: {
+    baseURL,
+    locale: 'ja-JP',
+    timezoneId: 'Asia/Tokyo',
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+  },
+  projects: [
+    {
+      // スマホ優先のアプリなので、スマホの画面サイズで確かめる
+      name: 'phone',
+      use: {
+        ...devices['Pixel 7'],
+        browserName: 'chromium',
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 3,
+        isMobile: true,
+        hasTouch: true,
+        launchOptions: executablePath ? { executablePath } : {},
+      },
+    },
+  ],
+  webServer: external
+    ? undefined
+    : {
+        command: `npm run build && npx vite preview --port ${PREVIEW_PORT} --strictPort`,
+        url: baseURL,
+        reuseExistingServer: !process.env.CI,
+        timeout: 180_000,
+        stdout: 'ignore',
+        stderr: 'pipe',
+      },
+})

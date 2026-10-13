@@ -4,3 +4,8 @@ dev-dist
 *.tsbuildinfo
 .DS_Store
 .vercel
+# Playwright（E2E）の出力
+test-results
+playwright-report
+blob-report
+playwright/.cache
