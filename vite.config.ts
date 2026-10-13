@@ -101,6 +101,9 @@ export default defineConfig({
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // 共有用の URL に付くパラメータ（LINE の ?openExternalBrowser=1、広告・SNS の utm_*・fbclid）があっても、
+        // 機内モードで同じプリキャッシュの画面を返す（既定の [/^utm_/, /^fbclid$/] に LINE 用を足したもの）
+        ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^openExternalBrowser$/],
       },
     }),
   ],
