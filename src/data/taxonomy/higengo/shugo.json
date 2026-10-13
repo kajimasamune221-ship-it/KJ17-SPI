@@ -1,6 +1,6 @@
 {
   "subtypes": {
-    "kihon": "2集合の基本（両方・どちらでもない・一方だけを求める）",
+    "kihon": "2集合の基本（両方・どちらでもない・一方だけ・一方の全体を求める）",
     "hyo": "2×2のクロス集計（属性2つの表・文章から空欄の人数を求める）",
     "san": "3集合のベン図（すべて・ちょうど1つ／2つ・欠けた重なりの逆算）",
     "minmax": "最大・最小（少なくとも・最も多くて・考えられる範囲）",
@@ -58,6 +58,30 @@
     "hg-shugo-045": "fukusu",
     "hg-shugo-046": "hyo",
     "hg-shugo-047": "gyaku",
-    "hg-shugo-048": "fukusu"
+    "hg-shugo-048": "fukusu",
+    "hg-shugo-049": "kihon",
+    "hg-shugo-050": "seisu",
+    "hg-shugo-051": "hyo",
+    "hg-shugo-052": "san",
+    "hg-shugo-053": "wariai",
+    "hg-shugo-054": "fukusu",
+    "hg-shugo-055": "minmax",
+    "hg-shugo-056": "kihon",
+    "hg-shugo-057": "kihon",
+    "hg-shugo-058": "hyo",
+    "hg-shugo-059": "san",
+    "hg-shugo-060": "minmax",
+    "hg-shugo-061": "wariai",
+    "hg-shugo-062": "gyaku",
+    "hg-shugo-063": "fukusu",
+    "hg-shugo-064": "seisu",
+    "hg-shugo-065": "kihon",
+    "hg-shugo-066": "gyaku",
+    "hg-shugo-067": "hyo",
+    "hg-shugo-068": "san",
+    "hg-shugo-069": "minmax",
+    "hg-shugo-070": "wariai",
+    "hg-shugo-071": "fukusu",
+    "hg-shugo-072": "seisu"
   }
 }
