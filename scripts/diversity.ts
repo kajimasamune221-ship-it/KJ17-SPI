@@ -14,6 +14,8 @@
  *       カテゴリの半数以上に出てくる決まり文句の 3-gram は除いて比べる）
  *     - 非言語: 問題文・本文に出てくる数値の組み合わせ（3つ以上）が同じで、文面の類似度も 0.5 を超える組
  *
+ *  5. 並び順で正答がわかってしまわない（数値の選択肢で、正答だけが大小の並びから外れていない）
+ *
  * --strict を付けないときは、taxonomy ファイルが無いカテゴリは警告にとどめる。
  */
 import { existsSync, readFileSync } from 'node:fs'
@@ -51,6 +53,23 @@ function numberSignature(q: Question): string | null {
   const nums = `${q.passage ?? ''} ${q.stem}`.replace(/,/g, '').match(/\d+(?:\.\d+)?/g) ?? []
   if (nums.length < 3) return null
   return [...nums].sort().join('|')
+}
+
+/** 選択肢の数値（比 a:b は a/b、分数 a/b、「1時間30分」「2分30秒」は秒に直す）。数値が読めなければ null */
+function choiceValue(c: string): number | null {
+  const t = c.replace(/,/g, '').replace(/−/g, '-')
+  const time = t.match(/^(?:(\d+)時間)?(?:(\d+)分)?(?:(\d+(?:\.\d+)?)秒)?/)
+  if (time && (time[1] || time[2] || time[3])) return (Number(time[1] ?? 0) * 60 + Number(time[2] ?? 0)) * 60 + Number(time[3] ?? 0)
+  const ratio = t.match(/(-?\d+(?:\.\d+)?)\s*[:：]\s*(\d+(?:\.\d+)?)/)
+  if (ratio) return Number(ratio[1]) / Number(ratio[2])
+  const frac = t.match(/(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/)
+  if (frac) return Number(frac[1]) / Number(frac[2])
+  const m = t.match(/-?\d+(?:\.\d+)?/)
+  return m ? Number(m[0]) : null
+}
+
+function isMonotone(v: number[]): boolean {
+  return v.every((x, i) => i === 0 || x > v[i - 1]) || v.every((x, i) => i === 0 || x < v[i - 1])
 }
 
 const errors: string[] = []
@@ -134,6 +153,19 @@ for (const file of loadAll()) {
         const sim = jaccard(grams[i], grams[j])
         if (sim > 0.5) err(`${qs[i].id} と ${qs[j].id} は数値の組み合わせが同じで文面も似ている（類似度 ${sim.toFixed(2)}）`)
       }
+    }
+  }
+
+  // 5. 並び順で正答がわかってしまう問題（数値の選択肢で、正答だけが大小の並びから外れている）
+  for (const q of qs) {
+    const vals = q.choices.map(choiceValue)
+    // 数値の部分（分数・比を含む）と「約」を除いた残りが同じ形の選択肢どうしだけを比べる
+    const templates = new Set(q.choices.map((c) => c.replace(/約/g, '').replace(/[\d,.]+(?:\s*[\/:：]\s*[\d.]+)?/g, '#')))
+    // 「40円安い／80円高い」のように数値以外の部分が選択肢ごとに違うものは、数値だけでは比べられないので見ない
+    if (vals.some((v) => v === null) || templates.size > 1 || new Set(vals).size < vals.length) continue
+    const others = vals.filter((_, i) => i !== q.answer) as number[]
+    if (others.length >= 3 && isMonotone(others) && !isMonotone(vals as number[])) {
+      err(`${q.id} は正答だけが選択肢の大小の並びから外れていて、並び順で答えがわかる（選択肢を順に並べ直す）`)
     }
   }
 
