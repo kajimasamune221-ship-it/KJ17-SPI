@@ -190,7 +190,7 @@ export default function HistoryPage() {
 
       <section className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4">
         <h2 className="text-sm font-bold text-slate-600">記録の移行（エクスポート／インポート）</h2>
-        <p className="text-xs text-slate-500">記録はこの端末のブラウザにだけ保存されています。機種変更などのときは JSON ファイルに書き出して、新しい端末で読み込んでください。</p>
+        <p className="text-xs text-slate-500">記録はいま開いているブラウザ（またはホーム画面のアプリ）にだけ保存されています。機種変更や、別のブラウザ・ホーム画面のアプリに移るときは、JSON ファイルに書き出して移った先で読み込んでください。</p>
         <div className="grid grid-cols-2 gap-2">
           <button onClick={doExport} disabled={total === 0} className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 py-2.5 text-sm font-bold disabled:opacity-40">
             <Download className="h-4 w-4" />書き出す
