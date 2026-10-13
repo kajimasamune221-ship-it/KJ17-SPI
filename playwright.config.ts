@@ -17,6 +17,9 @@ import { defineConfig, devices } from '@playwright/test'
 
 const PREVIEW_PORT = 4173
 
+// Service Worker が出す通信も context.route で扱えるようにする（初回の保存が途中で失敗する場面を再現するため）
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS ??= '1'
+
 // この環境に入っている Chromium を優先して使う（無ければ Playwright の既定のブラウザ）
 const DEFAULT_CHROMIUM = '/opt/pw-browsers/chromium'
 const executablePath = process.env.PW_CHROMIUM_PATH || (existsSync(DEFAULT_CHROMIUM) ? DEFAULT_CHROMIUM : undefined)

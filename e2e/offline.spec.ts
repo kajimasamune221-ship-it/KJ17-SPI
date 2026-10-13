@@ -1,5 +1,5 @@
 import {
-  FIELDS, answer, categoriesWithData, categoryButton, choiceButtons, expect, openField, progress, startPractice, test, waitForServiceWorker,
+  FIELDS, answer, categoriesWithData, categoryButton, choiceButtons, expect, goOfflineStrict, openField, progress, startPractice, test, waitForServiceWorker,
 } from './fixtures'
 
 test('オフライン：一度開いたあとは機内モードでも全分野の問題データが読める（全チャンクがプリキャッシュ済み）', async ({ page, context }) => {
@@ -9,7 +9,7 @@ test('オフライン：一度開いたあとは機内モードでも全分野�
   await expect(page.locator('main a[href*="/field/"]')).toHaveCount(4)
   await waitForServiceWorker(page)
 
-  await context.setOffline(true)
+  const leaks = await goOfflineStrict(page, context)
   // 本当に通信できないこと（プリキャッシュに無い URL は取れない）を先に確かめる
   const probe = await page.evaluate(() =>
     fetch(`./__offline-probe-${Date.now()}`, { cache: 'no-store' }).then(() => 'online', () => 'offline'),
@@ -49,6 +49,8 @@ test('オフライン：一度開いたあとは機内モードでも全分野�
   await page.getByRole('button', { name: '模試を始める' }).click()
   await expect(progress(page, '1/10')).toBeVisible()
   await expect(choiceButtons(page).first()).toBeVisible()
+  // すべてプリキャッシュから読めている（HTTP キャッシュ頼みのファイルが無い）
+  expect(leaks).toEqual([])
 })
 
 test('機内モード：準備が済むと「機内モードOK」と出て、アプリを閉じたあと電波なしで開き直しても各画面の URL から直接使える', async ({ page, context }) => {
@@ -58,11 +60,11 @@ test('機内モード：準備が済むと「機内モードOK」と出て、ア
   await page.goto('./')
   await waitForServiceWorker(page)
   await expect(page.getByRole('status').filter({ hasText: '機内モードOK' })).toBeVisible()
-  await expect(page.getByText(/全問題をこの端末に保存済みです/)).toBeVisible()
-  await page.close()
+  await expect(page.getByText(/全問題をこのブラウザに保存済みです/)).toBeVisible()
 
   // 機内モードにしてから、アプリ（タブ）を開き直す
-  await context.setOffline(true)
+  const leaks = await goOfflineStrict(page, context)
+  await page.close()
   const p = await context.newPage()
   for (const path of ['./', 'field/higengo', 'field/english', 'mock', 'history', 'quiz?field=gengo&cats=nigo&diff=123&n=5&calc=0']) {
     await p.goto(path)
@@ -73,6 +75,8 @@ test('機内モード：準備が済むと「機内モードOK」と出て、ア
   // 最後に開いた出題画面で、そのまま解答・採点できる
   await expect(progress(p, '1/5')).toBeVisible()
   await answer(p, 0)
+
+  expect(leaks).toEqual([])
 
   // 電波が戻ると表示も戻る
   await context.setOffline(false)
@@ -90,4 +94,30 @@ test('ヘッダーのロゴでホームに戻ったあと、機内モードで�
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByRole('heading', { level: 1, name: '分野を選んで練習' })).toBeVisible()
+})
+
+test('初回の保存が途中で失敗しても、通信が戻れば開いたまま保存し直して「機内モードOK」になる', async ({ page, context }) => {
+  test.slow()
+  // Service Worker の保存（プリキャッシュ）のうち、問題データ1つの取得を失敗させる（空港の Wi-Fi が途中で切れたような状態）
+  let fail = true
+  let aborted = 0
+  await context.route(/\/assets\/sonneki-[^/]+\.js$/, (route) => {
+    if (fail && route.request().serviceWorker()) {
+      aborted++
+      return route.abort('internetdisconnected')
+    }
+    return route.continue()
+  })
+  await page.goto('./')
+  await expect(page.getByRole('status').filter({ hasText: 'オフライン準備中' })).toBeVisible()
+  // Service Worker の保存の通信を実際に止められたこと
+  await expect.poll(() => aborted, { timeout: 30_000 }).toBeGreaterThan(0)
+  // 保存に失敗すると、ブラウザは Service Worker の登録ごと消す
+  await page.waitForFunction(async () => !(await navigator.serviceWorker.getRegistration()), null, { timeout: 30_000 })
+  await expect(page.getByRole('status').filter({ hasText: 'オフライン準備中' })).toBeVisible()
+
+  // 通信が戻る → 再読み込みしなくても保存し直して準備完了になる
+  fail = false
+  await page.evaluate(() => window.dispatchEvent(new Event('online')))
+  await expect(page.getByRole('status').filter({ hasText: '機内モードOK' })).toBeVisible({ timeout: 60_000 })
 })
