@@ -5,12 +5,13 @@
     "jissu": "割合・単価・平均から実数を求める",
     "zogen": "増減率・変化率（前年比・何%増し）",
     "bairitsu": "2つの数量の倍率（AはBの何倍か）",
-    "heikin": "全体の平均・合計の割合（加重平均）",
+    "heikin": "複数の項目を合わせた全体の平均・割合（合計÷合計、加重平均）",
     "shisu": "指数（基準を100とした表）の読み取り",
     "ryokin": "料金表・規則の適用（区分・割引・加算）",
     "seigo": "表から確実にいえるもの（5択の記述から選ぶ）",
     "kumiawase": "ア・イ（・ウ）の記述の正誤の組合せ",
-    "gyaku": "逆算・空欄補充・条件の変化（未知の値を求める）"
+    "gyaku": "逆算・空欄補充・条件の変化（未知の値を求める）",
+    "tanni": "1つの項目について単位量あたりの値を求める（燃費・人口密度・100mLあたりの価格・1人あたりの額など）"
   },
   "assign": {
     "hg-hyo-001": "juni",
@@ -60,6 +61,30 @@
     "hg-hyo-045": "seigo",
     "hg-hyo-046": "zogen",
     "hg-hyo-047": "ryokin",
-    "hg-hyo-048": "kumiawase"
+    "hg-hyo-048": "kumiawase",
+    "hg-hyo-049": "tanni",
+    "hg-hyo-050": "juni",
+    "hg-hyo-051": "jissu",
+    "hg-hyo-052": "heikin",
+    "hg-hyo-053": "kosei",
+    "hg-hyo-054": "heikin",
+    "hg-hyo-055": "kumiawase",
+    "hg-hyo-056": "tanni",
+    "hg-hyo-057": "juni",
+    "hg-hyo-058": "zogen",
+    "hg-hyo-059": "heikin",
+    "hg-hyo-060": "tanni",
+    "hg-hyo-061": "juni",
+    "hg-hyo-062": "bairitsu",
+    "hg-hyo-063": "bairitsu",
+    "hg-hyo-064": "ryokin",
+    "hg-hyo-065": "tanni",
+    "hg-hyo-066": "seigo",
+    "hg-hyo-067": "shisu",
+    "hg-hyo-068": "zogen",
+    "hg-hyo-069": "kumiawase",
+    "hg-hyo-070": "jissu",
+    "hg-hyo-071": "seigo",
+    "hg-hyo-072": "gyaku"
   }
 }
