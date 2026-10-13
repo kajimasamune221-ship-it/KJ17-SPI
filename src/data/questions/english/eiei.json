@@ -406,5 +406,413 @@
     "answer": 2,
     "explanation": "英文は「親が亡くなったり世話ができなかったりする子どもの面倒を見る、法的な責任を負う人」という意味で、guardian（名詞）「後見人、保護者」が当てはまる。\n\n誤答の意味\n・guard（名詞）「警備員、見張り」：守る人だが、建物や人を警備する仕事で、子どもの法的な責任者ではない。\n・parent（名詞）「親」：定義文は親が世話をできない場合の説明なので当てはまらない。\n・guarantee（名詞）「保証」：guar- の綴りが共通するだけで、人ではない。\n・gardener（名詞）「庭師」：ga- / gu- と語尾の見た目が似ているだけ。",
     "tips": "guardian は guard（守る）と同じ語源で「守る人」と考えると、定義文の a person who is legally responsible に結びつく。-ian で終わる語は librarian、musician のように人を表すことが多い。"
+  },
+  {
+    "id": "en-eiei-025",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nthe room in a house or restaurant where food is prepared and cooked",
+    "choices": [
+      "bedroom",
+      "chicken",
+      "kitchen",
+      "garage",
+      "kitten"
+    ],
+    "answer": 2,
+    "explanation": "英文は「家やレストランの中で、食べ物を下ごしらえして調理する部屋」という意味で、kitchen（名詞）「台所、キッチン、調理場」が当てはまる。\n\n誤答の意味\n・bedroom（名詞）「寝室」：家の中の部屋だが、眠るための部屋。\n・garage（名詞）「車庫、ガレージ」：車を置いておく場所で、料理はしない。\n・chicken（名詞）「鶏、鶏肉」：料理の材料になる語だが、部屋ではない。語尾 -chen / -cken の綴りと発音が kitchen に似ている。\n・kitten（名詞）「子猫」：kit- の綴りが共通するだけ。",
+    "tips": "定義文の the room（部屋）で「部屋を表す語」に絞り、where 以下（food is prepared and cooked）で何をする部屋かを確かめる。家の部屋は living room（居間）、bedroom（寝室）、bathroom（浴室）、kitchen（台所）とまとめて覚える。"
+  },
+  {
+    "id": "en-eiei-026",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na printed chart, usually put up on a wall, that lets you see every date of the year at a glance",
+    "choices": [
+      "clock",
+      "diary",
+      "calculator",
+      "colander",
+      "calendar"
+    ],
+    "answer": 4,
+    "explanation": "英文は「たいてい壁に貼られ、1年のすべての日付をひと目で確かめられる印刷された表」という意味で、calendar（名詞）「カレンダー、暦」が当てはまる。\n\n誤答の意味\n・clock（名詞）「（掛け・置き）時計」：壁に掛けることはあるが、示すのは時刻で、日付ではない。\n・diary（名詞）「日記、手帳」：その日の出来事や予定を自分で書き込み、1ページずつめくって使う冊子で、壁に貼って1年の日付をひと目で見るものではない。\n・calculator（名詞）「計算機、電卓」：cal- の綴りが共通するだけ。\n・colander（名詞）「（料理用の）水切りボウル、ざる」：c で始まり、l・n・d の並びが calendar とよく似ているだけ。",
+    "tips": "綴りの似た語（calendar / colander / calculator）が並ぶときは、母音まで確かめて選ぶ（cal-en-dar と col-an-der）。時に関わる道具は「時刻＝clock / watch」「日付＝calendar」「記録＝diary」と、何を示すかで区別する。"
+  },
+  {
+    "id": "en-eiei-027",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nsomething that you do regularly, often without thinking about it",
+    "choices": [
+      "habit",
+      "hobby",
+      "rabbit",
+      "effort",
+      "reason"
+    ],
+    "answer": 0,
+    "explanation": "英文は「しばしば意識しないまま、いつも決まって行うこと」という意味で、habit（名詞）「習慣、癖」が当てはまる。\n\n誤答の意味\n・hobby（名詞）「趣味」：自由な時間に楽しみのために行う活動で、自分で選んで意識的に行うもの。「考えずにしてしまう」という説明に合わない。\n・effort（名詞）「努力」：意識して力を注ぐことで、「考えずに」とは反対に近い。\n・reason（名詞）「理由」：行動の原因を表す語で、行動そのものではない。\n・rabbit（名詞）「うさぎ」：-bit の綴りと発音が habit に似ているだけ。",
+    "tips": "without thinking about it（考えずに）が habit と hobby を分ける決め手。have a habit of -ing（〜する癖がある）、break a habit（癖をやめる）の形で覚えておくと、定義文と結びつきやすい。"
+  },
+  {
+    "id": "en-eiei-028",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto be unable to remember a fact, a name, or something that you were supposed to do",
+    "choices": [
+      "remember",
+      "regret",
+      "forbid",
+      "forget",
+      "ignore"
+    ],
+    "answer": 3,
+    "explanation": "英文は「事実や名前、またはするはずだったことを思い出せない」という意味で、forget（動詞）「忘れる」が当てはまる。\n\n誤答の意味\n・remember（動詞）「覚えている、思い出す」：定義文の中に出てくる語で、unable to（〜できない）が付いているので、答えはその反対の意味になる。\n・ignore（動詞）「無視する」：わざと注意を払わないことで、思い出せないこととは違う。\n・regret（動詞）「後悔する」：してしまったことを残念に思うこと。\n・forbid（動詞）「禁止する」：for- の綴りが共通するだけ。",
+    "tips": "be unable to 〜 / fail to 〜 を含む定義文は、「〜」の反対の意味の語が答えになる。forget to do（〜するのを忘れる）と forget doing（〜したことを忘れる）の違いも文法問題で頻出。"
+  },
+  {
+    "id": "en-eiei-029",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nmaking a lot of loud or unpleasant sound",
+    "choices": [
+      "nosy",
+      "noisy",
+      "quiet",
+      "crowded",
+      "lazy"
+    ],
+    "answer": 1,
+    "explanation": "英文は「大きな音や不快な音をたくさん立てている」という意味で、noisy（形容詞）「騒がしい、うるさい」が当てはまる。\n\n誤答の意味\n・quiet（形容詞）「静かな」：反対の意味。\n・crowded（形容詞）「混雑した」：人が多い状態を表し、音を立てることは表さない。\n・nosy（形容詞）「詮索好きな」：noisy から i を除いた綴りで、他人のことを知りたがる性格を表す。\n・lazy（形容詞）「怠惰な」：意味は無関係。",
+    "tips": "noisy は noise（騒音）＋-y で「騒音の多い」と分解できる。名詞に -y が付いて形容詞になる語（rain→rainy、cloud→cloudy、noise→noisy）は、綴りの変化とあわせて覚える。"
+  },
+  {
+    "id": "en-eiei-030",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nfeeling unhappy because you spend your time by yourself and miss having friends or other people around you",
+    "choices": [
+      "lovely",
+      "lively",
+      "friendly",
+      "silly",
+      "lonely"
+    ],
+    "answer": 4,
+    "explanation": "英文は「ひとりで時間を過ごしていて、友人やほかの人がそばにいないのを物足りなく感じ、悲しい気持ちである」という意味で、lonely（形容詞）「寂しい、孤独な」が当てはまる。\n\n誤答の意味\n・friendly（形容詞）「友好的な、親しみやすい」：定義文の friends と同じ語源で、人と仲良くする様子を表す。寂しい気持ちとは反対に近い。\n・lovely（形容詞）「すてきな、かわいらしい」、lively（形容詞）「元気のよい、活気のある」：lo- / li- と語尾 -ly が lonely に似ているだけ。\n・silly（形容詞）「ばかげた、愚かな」：-ly で終わる形容詞というだけ。",
+    "tips": "alone は「ひとりで（いる）」という状態だけを表し、寂しいという気持ちは含まない。定義文に unhappy（悲しい）のような気持ちを表す語があれば lonely と判断する。-ly で終わっても副詞ではなく形容詞の語（lonely, lovely, friendly, lively）に注意。"
+  },
+  {
+    "id": "en-eiei-031",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nat all times, or on every occasion without exception",
+    "choices": [
+      "already",
+      "almost",
+      "always",
+      "seldom",
+      "sometimes"
+    ],
+    "answer": 2,
+    "explanation": "英文は「どんなときも、または例外なく毎回」という意味で、always（副詞）「いつも、常に」が当てはまる。\n\n誤答の意味\n・sometimes（副詞）「ときどき」：毎回ではなく、ときどき起こることを表す。\n・seldom（副詞）「めったに〜ない」：ほとんど起こらないことを表し、反対に近い。\n・already（副詞）「すでに、もう」：時を表す語で、頻度ではない。\n・almost（副詞）「ほとんど、もう少しで」：程度を表す語。always と al- が共通するだけ。",
+    "tips": "without exception（例外なく）は「100%」を表す手がかり。al- で始まる副詞 already（すでに）、almost（ほとんど）、also（〜もまた）、always（いつも）は意味がまったく違うので、まとめて区別して覚える。"
+  },
+  {
+    "id": "en-eiei-032",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nin or to a foreign country",
+    "choices": [
+      "abroad",
+      "aboard",
+      "ahead",
+      "aside",
+      "broad"
+    ],
+    "answer": 0,
+    "explanation": "英文は「外国で、または外国へ」という意味で、abroad（副詞）「外国で、外国へ、海外に」が当てはまる。\n\n誤答の意味\n・aboard（副詞）「（船・飛行機・列車などに）乗って」：abroad と同じ文字で r の位置だけが違う綴りで、最も紛らわしい。\n・ahead（副詞）「前方に、先に」、aside（副詞）「わきへ、離れて」：a- で始まる場所・方向の副詞というだけ。\n・broad（形容詞）「幅の広い」：abroad から a を除いた語で、品詞も意味も違う。",
+    "tips": "abroad は副詞なので、go abroad / study abroad のように前に to を付けない（× go to abroad）。aboard は on board（乗って）と同じ意味と覚えると、abroad と区別しやすい。"
+  },
+  {
+    "id": "en-eiei-033",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person who works with you in the same company or organization, usually at a similar level",
+    "choices": [
+      "college",
+      "competitor",
+      "supervisor",
+      "colleague",
+      "collector"
+    ],
+    "answer": 3,
+    "explanation": "英文は「同じ会社や組織で一緒に働く人で、ふつう地位が自分と同じくらいの人」という意味で、colleague（名詞）「同僚」が当てはまる。\n\n誤答の意味\n・supervisor（名詞）「監督者、上司」：同じ組織の人だが、自分を指導・管理する立場なので、「地位が同じくらい」に合わない。\n・competitor（名詞）「競争相手、競合他社」：争う相手で、一緒に働く人ではない。\n・collector（名詞）「収集家、集金人」：col- の綴りが共通するだけ。\n・college（名詞）「大学、単科大学」：colleague と綴り・発音が似ているが、人ではない。",
+    "tips": "col- / co- は「共に」を表す接頭辞（cooperate、coworker、colleague）。同じ職場の人は、地位の上下で boss / supervisor（上司）、colleague（同僚）、subordinate（部下）と整理しておくと、定義文の at a similar level（同じくらいの地位）で迷わない。"
+  },
+  {
+    "id": "en-eiei-034",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na large building where goods are stored before they are sold or sent to shops",
+    "choices": [
+      "workshop",
+      "warehouse",
+      "greenhouse",
+      "wardrobe",
+      "warfare"
+    ],
+    "answer": 1,
+    "explanation": "英文は「商品が売られたり店に送られたりする前に保管される、大きな建物」という意味で、warehouse（名詞）「倉庫」が当てはまる。\n\n誤答の意味\n・workshop（名詞）「作業場、工房」（研修会の意味もある）：物を作ったり修理したりする場所で、保管する場所ではない。\n・greenhouse（名詞）「温室」：植物を育てるためのガラス張りの建物。-house が共通するだけ。\n・wardrobe（名詞）「洋服だんす、衣装戸棚」：物をしまう点は似ているが、衣服を入れる家具で、建物ではない。\n・warfare（名詞）「戦争、戦闘」：war- の綴りが共通するだけ。",
+    "tips": "warehouse は ware（商品。software や kitchenware の ware）＋house（建物）と分解できる。where goods are stored（商品が保管される）の stored が決め手で、made（作られる）なら workshop や factory になる。"
+  },
+  {
+    "id": "en-eiei-035",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nan area of water next to the coast that is protected from the open sea, where ships and boats can stay safely",
+    "choices": [
+      "airport",
+      "highway",
+      "harvest",
+      "island",
+      "harbor"
+    ],
+    "answer": 4,
+    "explanation": "英文は「外海から守られた海岸沿いの水域で、船やボートが安全にとどまることができる場所」という意味で、harbor（名詞）「港」（イギリス英語の綴りは harbour）が当てはまる。\n\n誤答の意味\n・airport（名詞）「空港」：乗り物が発着する施設だが、船ではなく飛行機のための場所。\n・island（名詞）「島」：海に囲まれた陸地で、水域ではない。\n・highway（名詞）「幹線道路」：車が通る道路。\n・harvest（名詞）「収穫」：har- の綴りが共通するだけ。",
+    "tips": "定義文の中心の語 an area of water（水域）を押さえれば、陸地（island）や陸上の施設（airport, highway）は外せる。港を表す語には port もあり、harbor は「船が安全に停泊できる水域」、port は「船が人や荷物を積み降ろしする港町・施設」に重点がある。"
+  },
+  {
+    "id": "en-eiei-036",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\none of the foods or substances that are mixed together to make a particular dish",
+    "choices": [
+      "ingredient",
+      "recipe",
+      "nutrient",
+      "equipment",
+      "incident"
+    ],
+    "answer": 0,
+    "explanation": "英文は「特定の料理を作るために混ぜ合わせる食品や物質の1つ」という意味で、ingredient（名詞）「（料理の）材料、成分」が当てはまる。\n\n誤答の意味\n・recipe（名詞）「調理法、レシピ」：料理の作り方を説明したもので、材料そのものではない。\n・nutrient（名詞）「栄養素」：体が必要とする物質（たんぱく質やビタミンなど）で、料理を作るために混ぜるものではない。\n・equipment（名詞）「設備、用具」：鍋や包丁など料理に使う道具で、食べ物ではない。\n・incident（名詞）「出来事、事件」：in- と語尾 -ent が共通するだけ。",
+    "tips": "one of the 〜（〜の1つ）で始まる定義文は、全体を構成する「1つ1つの要素」を表す語が答え。料理に関わる語は ingredient（材料）、recipe（作り方）、utensil（調理器具）と役割で分けて覚える。"
+  },
+  {
+    "id": "en-eiei-037",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\neasily broken or damaged, and needing to be handled with care",
+    "choices": [
+      "flexible",
+      "fertile",
+      "fragile",
+      "fragrant",
+      "solid"
+    ],
+    "answer": 2,
+    "explanation": "英文は「壊れたり傷ついたりしやすく、注意して扱う必要がある」という意味で、fragile（形容詞）「壊れやすい、もろい」が当てはまる。\n\n誤答の意味\n・solid（形容詞）「固い、頑丈な」：反対の意味。\n・flexible（形容詞）「曲げやすい、柔軟な」：力を加えても曲がるだけで壊れないことを表すので、反対に近い。\n・fragrant（形容詞）「香りのよい」：frag- の綴りが共通するので最も紛らわしい。\n・fertile（形容詞）「（土地が）肥えた」：f で始まり、語尾 -ile が共通するだけ。",
+    "tips": "割れ物の荷物には FRAGILE（取り扱い注意）と書いたラベルを貼る。fragile の frag- は「割れる、砕ける」を表す語根で、fragment（破片）にも含まれる。fragrant は語根が違う（「香る」の意味）ので注意。"
+  },
+  {
+    "id": "en-eiei-038",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nallowing light to pass through, so that you can see clearly what is on the other side",
+    "choices": [
+      "apparent",
+      "transferable",
+      "parental",
+      "transparent",
+      "reflective"
+    ],
+    "answer": 3,
+    "explanation": "英文は「光を通すので、向こう側にあるものがはっきり見える」という意味で、transparent（形容詞）「透明な、透き通った」が当てはまる。\n\n誤答の意味\n・reflective（形容詞）「（光を）反射する」：光を通さずにはね返すので、反対の性質。\n・apparent（形容詞）「明らかな、見かけ上の」：-parent の綴りがそのまま含まれ、「はっきり見える」からの連想でも紛らわしいが、物が光を通す性質は表さない。\n・transferable（形容詞）「移すことができる、譲渡できる」：trans- が共通するだけ。\n・parental（形容詞）「親の」：parent が含まれるだけ。",
+    "tips": "transparent は trans-（通して）＋parent（見える、現れる）で「通して見える」と分解できる。apparent も同じ「見える」の語根を持つが、定義文の pass through（通り抜ける）に当たる trans- が付くのは transparent だけ。"
+  },
+  {
+    "id": "en-eiei-039",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\narriving or doing something at exactly the time that was agreed or expected; never late",
+    "choices": [
+      "punctuation",
+      "punctual",
+      "practical",
+      "casual",
+      "eventual"
+    ],
+    "answer": 1,
+    "explanation": "英文は「約束した、または予定された時刻ちょうどに到着したり物事をしたりする。決して遅れない」という意味で、punctual（形容詞）「時間を守る、時間に正確な」が当てはまる。\n\n誤答の意味\n・punctuation（名詞）「句読点、句読法」：同じ語源で綴りが似ているが、名詞で意味も違う。\n・casual（形容詞）「気楽な、くだけた」：形式にこだわらない態度を表し、時間を厳守する様子とは反対に近い。\n・practical（形容詞）「実用的な、現実的な」、eventual（形容詞）「最終的な、結果として起こる」：語尾 -al の形容詞というだけ。",
+    "tips": "定義文の書き出し arriving or doing（到着する・〜する）と末尾の never late から、人の行動の性質を表す形容詞と判断できる。名詞は punctuality（時間厳守）で、be punctual for 〜（〜に時間どおりに来る）の形でも使う。"
+  },
+  {
+    "id": "en-eiei-040",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nfeeling uncomfortable or shy because you think other people are looking at you or thinking badly of you",
+    "choices": [
+      "embarrassed",
+      "embraced",
+      "encouraged",
+      "exhausted",
+      "relieved"
+    ],
+    "answer": 0,
+    "explanation": "英文は「ほかの人に見られている、または悪く思われていると感じて、居心地が悪かったり恥ずかしかったりする」という意味で、embarrassed（形容詞）「恥ずかしい思いをして、きまりが悪い」が当てはまる。\n\n誤答の意味\n・relieved（形容詞）「ほっとした、安心した」：心配がなくなって楽になった気持ちで、反対に近い。\n・encouraged（形容詞）「励まされた、勇気づけられた」：前向きな気持ちを表す。\n・exhausted（形容詞）「疲れ果てた」：体の疲れを表し、人の目を気にする気持ちではない。\n・embraced：動詞 embrace（抱きしめる、受け入れる）の過去形・過去分詞。emb- の綴りが共通するだけ。",
+    "tips": "感情を表す -ed 形容詞は「（人が）〜させられた気持ち」を表す。embarrassed（人が恥ずかしい思いをしている）と embarrassing（物事が人に恥ずかしい思いをさせるような）の区別は文法問題でも出る。綴りは r と s が2つずつ（em-ba-rr-a-ss-ed）。"
+  },
+  {
+    "id": "en-eiei-041",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nslowly and in small stages over a period of time, rather than all at once",
+    "choices": [
+      "suddenly",
+      "gratefully",
+      "immediately",
+      "gradually",
+      "graduate"
+    ],
+    "answer": 3,
+    "explanation": "英文は「一度にではなく、ある期間をかけて少しずつ段階的に」という意味で、gradually（副詞）「徐々に、だんだんと」が当てはまる。\n\n誤答の意味\n・suddenly（副詞）「突然に」、immediately（副詞）「直ちに、すぐに」：一度に・すぐに起こる様子で、反対の意味。\n・gratefully（副詞）「感謝して」：gra- と語尾 -ly が共通するだけ。\n・graduate（動詞・名詞）「卒業する、卒業生」：同じ語根 grad-（段階、一歩）を持つが、副詞ではない。",
+    "tips": "grad- は「段階・一歩」を表す語根で、grade（等級、学年）、graduate（段階を終える→卒業する）、gradual（段階的な）に共通する。rather than all at once（一度にではなく）の部分から、suddenly / immediately はすぐ外せる。"
+  },
+  {
+    "id": "en-eiei-042",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nused before a number or amount to show that it is close to the real figure but not exactly correct",
+    "choices": [
+      "appropriately",
+      "exactly",
+      "approximately",
+      "accurately",
+      "approvingly"
+    ],
+    "answer": 2,
+    "explanation": "英文は「数や量の前に置いて、その数値が実際の数に近いが正確ではないことを示す」という意味で、approximately（副詞）「おおよそ、約」が当てはまる。\n\n誤答の意味\n・exactly（副詞）「正確に、ちょうど」：定義文の中に出てくる語で、not exactly（正確ではない）の否定を見落とすと選んでしまう。反対の意味。\n・accurately（副詞）「正確に、精密に」：exactly と同じく反対の意味。\n・appropriately（副詞）「適切に」：appro- の綴りが共通するので最も紛らわしい。\n・approvingly（副詞）「満足そうに、賛成して」：appro- の綴りが共通するだけ。",
+    "tips": "approximately は「約」を表す改まった語で、approximately 30 people のように数の前に置く。定義文の close to（〜に近い）と not exactly（正確ではない）の両方に合う語を選ぶ。形容詞は approximate（おおよその）。"
+  },
+  {
+    "id": "en-eiei-043",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na place you can go to in order to be safe from something dangerous or unpleasant, such as a storm or an attack",
+    "choices": [
+      "refugee",
+      "refuge",
+      "resort",
+      "reservoir",
+      "revenue"
+    ],
+    "answer": 1,
+    "explanation": "英文は「嵐や襲撃など、危険なものや嫌なものから逃れて安全でいるために行くことのできる場所」という意味で、refuge（名詞）「避難所、逃げ場」が当てはまる。\n\n誤答の意味\n・refugee（名詞）「難民、避難者」：refuge に人を表す -ee が付いた語で、避難する「人」を表す。定義文は a place（場所）なので合わない。\n・resort（名詞）「行楽地、リゾート」：休暇を楽しむために行く場所で、危険から逃れて身を守るための場所ではない。\n・reservoir（名詞）「貯水池、ため池」：水をためておく場所。\n・revenue（名詞）「収入、歳入」：re- の綴りが共通するだけで、場所ではない。",
+    "tips": "-ee は「〜される人・〜する人」を表す語尾（trainee、interviewee、refugee）。定義文が a place か a person かを最初に確かめれば、refuge と refugee の取り違えを防げる。take refuge（避難する）の形でもよく使われる。"
+  },
+  {
+    "id": "en-eiei-044",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nan instrument used for measuring how hot or cold something or someone is",
+    "choices": [
+      "thermostat",
+      "barometer",
+      "speedometer",
+      "thermometer",
+      "temperature"
+    ],
+    "answer": 3,
+    "explanation": "英文は「物や人がどれくらい熱いか冷たいかを測るために使う器具」という意味で、thermometer（名詞）「温度計、体温計」が当てはまる。\n\n誤答の意味\n・thermostat（名詞）「サーモスタット、温度調節装置」：温度を自動で一定に保つ装置で、測ることが目的の器具ではない。thermo- が共通するので最も紛らわしい。\n・barometer（名詞）「気圧計」：-meter（計器）が共通するが、測るのは気圧。\n・speedometer（名詞）「速度計」：測るのは速さ。\n・temperature（名詞）「温度、体温」：測られる量そのもので、器具ではない。",
+    "tips": "thermometer は thermo-（熱）＋-meter（測る器具）と分解できる。-meter の語は前半で何を測るかが分かる（baro-＝気圧、speedo-＝速さ）。-stat は「一定に保つ」を表し、thermostat は「温度を一定に保つ装置」。"
+  },
+  {
+    "id": "en-eiei-045",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto make someone agree to do or believe something by giving them good reasons",
+    "choices": [
+      "persuade",
+      "dissuade",
+      "compel",
+      "pursue",
+      "presume"
+    ],
+    "answer": 0,
+    "explanation": "英文は「十分な理由を示して、人に何かをすることや何かを信じることに同意させる」という意味で、persuade（動詞）「説得する、納得させる」が当てはまる。\n\n誤答の意味\n・dissuade（動詞）「（説得して）思いとどまらせる」：理由を示して人を動かす点は同じだが、「しないように」させるので向きが反対。\n・compel（動詞）「強制する、無理に〜させる」：理由を示して同意させるのではなく、力や規則で従わせる。\n・pursue（動詞）「追い求める、追跡する」、presume（動詞）「推定する、仮定する」：pur- / pre- と綴りが似ているだけ。",
+    "tips": "persuade 人 to do（人を説得して〜させる）、dissuade 人 from doing（人を説得して〜を思いとどまらせる）と、後ろに続く形（to / from）の違いで向きを覚える。定義文の by giving them good reasons（理由を示して）が compel（強制する）との違い。"
+  },
+  {
+    "id": "en-eiei-046",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nno longer used because something newer and better has replaced it",
+    "choices": [
+      "absolute",
+      "obscure",
+      "obstinate",
+      "durable",
+      "obsolete"
+    ],
+    "answer": 4,
+    "explanation": "英文は「もっと新しくて優れたものに取って代わられたため、もはや使われていない」という意味で、obsolete（形容詞）「すたれた、時代遅れの」が当てはまる。\n\n誤答の意味\n・durable（形容詞）「耐久性のある、長持ちする」：長く使い続けられることを表し、使われなくなったという意味とは反対に近い。\n・obscure（形容詞）「あまり知られていない、不明瞭な」：知られていないことと、新しいものに取って代わられたこととは別。\n・obstinate（形容詞）「頑固な」：人の性格を表す語で、物の状態ではない。\n・absolute（形容詞）「絶対的な、完全な」：ab-so-l / ob-so-l と綴りが obsolete によく似ているので最も紛らわしい。",
+    "tips": "no longer（もはや〜ない）は「以前は使われていたが今は違う」ことを表す手がかり。obsolete technology（すたれた技術）のように、技術・機械・製品について使うことが多い。ob- で始まる難語（obscure, obstinate, obsolete）は綴りが似ているので、意味とセットで覚える。"
+  },
+  {
+    "id": "en-eiei-047",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nnot interested in someone or something and not caring about them at all",
+    "choices": [
+      "different",
+      "diligent",
+      "indifferent",
+      "indignant",
+      "independent"
+    ],
+    "answer": 2,
+    "explanation": "英文は「人や物事に関心がなく、まったく気にかけていない」という意味で、indifferent（形容詞）「無関心な、どうでもよいと思っている」が当てはまる。\n\n誤答の意味\n・indignant（形容詞）「（不正などに）憤慨した」：強い関心をもって怒っている状態で、無関心とは反対。\n・independent（形容詞）「独立した、自立した」：他人に頼らないことで、関心の有無は表さない。\n・diligent（形容詞）「勤勉な」：熱心に取り組む態度で、反対に近い。\n・different（形容詞）「違う、異なる」：indifferent から in- を除いた語だが、「無関心」の意味は含まない。",
+    "tips": "indifferent は in-（〜ない）＋different（違う）で、「どれでも違いがない（と思う）→無関心な」と考える。be indifferent to 〜（〜に無関心である）の形で使い、to の後ろに関心の対象がくる。"
+  },
+  {
+    "id": "en-eiei-048",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nat exactly the same time as something else",
+    "choices": [
+      "subsequently",
+      "simultaneously",
+      "spontaneously",
+      "similarly",
+      "previously"
+    ],
+    "answer": 1,
+    "explanation": "英文は「ほかの何かとまったく同じ時に」という意味で、simultaneously（副詞）「同時に、一斉に」が当てはまる。\n\n誤答の意味\n・subsequently（副詞）「その後、続いて」：あることの後に起こることを表す。\n・previously（副詞）「以前に、前もって」：あることの前に起こることを表す。\n・spontaneously（副詞）「自発的に、自然に」：計画や指示なしに起こる様子で、時の関係は表さない。-taneously の綴りが共通するので最も紛らわしい。\n・similarly（副詞）「同様に」：同じ「やり方で」を表し、同じ「時に」ではない。simi- の綴りが共通する。",
+    "tips": "simul-（同時に）は simultaneous interpretation（同時通訳）にも含まれる語根。時の前後関係を表す副詞は previously（前）→ simultaneously（同時）→ subsequently（後）と時間軸に並べて覚える。"
   }
 ]
