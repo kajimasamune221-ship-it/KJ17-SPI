@@ -1,0 +1,39 @@
+{
+  "subtypes": {
+    "kango": "漢語（二字熟語）",
+    "wago": "和語の動詞",
+    "yosu": "様子・性質を表す語（形容詞・形容動詞・名詞）",
+    "fukushi": "副詞",
+    "kanyoku": "慣用句",
+    "kotowaza": "ことわざ・故事成語",
+    "yoji": "四字熟語",
+    "goyo": "誤用・混同しやすい語",
+    "kasen": "下線部の言い換え（文中の語句に合う語を選ぶ）"
+  },
+  "assign": {
+    "gg-goku-imi-001": "kango",
+    "gg-goku-imi-002": "kotowaza",
+    "gg-goku-imi-003": "kanyoku",
+    "gg-goku-imi-004": "kango",
+    "gg-goku-imi-005": "yosu",
+    "gg-goku-imi-006": "kanyoku",
+    "gg-goku-imi-007": "wago",
+    "gg-goku-imi-008": "kango",
+    "gg-goku-imi-009": "kango",
+    "gg-goku-imi-010": "fukushi",
+    "gg-goku-imi-011": "yosu",
+    "gg-goku-imi-012": "kanyoku",
+    "gg-goku-imi-013": "goyo",
+    "gg-goku-imi-014": "kanyoku",
+    "gg-goku-imi-015": "kanyoku",
+    "gg-goku-imi-016": "kango",
+    "gg-goku-imi-017": "kango",
+    "gg-goku-imi-018": "kasen",
+    "gg-goku-imi-019": "goyo",
+    "gg-goku-imi-020": "kasen",
+    "gg-goku-imi-021": "goyo",
+    "gg-goku-imi-022": "kango",
+    "gg-goku-imi-023": "kasen",
+    "gg-goku-imi-024": "kasen"
+  }
+}

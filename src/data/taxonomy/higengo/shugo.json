@@ -1,0 +1,39 @@
+{
+  "subtypes": {
+    "kihon": "2集合の基本（両方・どちらでもない・一方だけを求める）",
+    "hyo": "2×2のクロス集計（属性2つの表・文章から空欄の人数を求める）",
+    "san": "3集合のベン図（すべて・ちょうど1つ／2つ・欠けた重なりの逆算）",
+    "minmax": "最大・最小（少なくとも・最も多くて・考えられる範囲）",
+    "wariai": "割合・分数で与えられる集合（%・分数から人数や全体を求める）",
+    "gyaku": "条件の連立・逆算（「だけ」の差や比・条件付きの割合・人数の変化）",
+    "fukusu": "複数回答・延べ数（回答数の合計・兼部・1人2票の投票）",
+    "seisu": "整数の集合（倍数・数字の条件を満たす数の個数）",
+    "kumi": "組問（1つの調査結果に複数の設問）"
+  },
+  "assign": {
+    "hg-shugo-001": "kihon",
+    "hg-shugo-002": "kihon",
+    "hg-shugo-003": "kihon",
+    "hg-shugo-004": "wariai",
+    "hg-shugo-005": "kihon",
+    "hg-shugo-006": "minmax",
+    "hg-shugo-007": "kihon",
+    "hg-shugo-008": "kumi",
+    "hg-shugo-009": "kumi",
+    "hg-shugo-010": "san",
+    "hg-shugo-011": "kumi",
+    "hg-shugo-012": "kumi",
+    "hg-shugo-013": "kumi",
+    "hg-shugo-014": "minmax",
+    "hg-shugo-015": "hyo",
+    "hg-shugo-016": "wariai",
+    "hg-shugo-017": "wariai",
+    "hg-shugo-018": "minmax",
+    "hg-shugo-019": "wariai",
+    "hg-shugo-020": "minmax",
+    "hg-shugo-021": "san",
+    "hg-shugo-022": "gyaku",
+    "hg-shugo-023": "hyo",
+    "hg-shugo-024": "gyaku"
+  }
+}

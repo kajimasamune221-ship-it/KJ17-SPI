@@ -1,0 +1,40 @@
+{
+  "subtypes": {
+    "kintou": "頭金と均等払い（1回分の割合・%）",
+    "nidan": "購入時・引き渡し時などの多段階払い（残額基準を含む）",
+    "zangaku": "途中時点の未払い額・支払済み額",
+    "gyakusan": "逆算（頭金・回数・購入時の支払額・手数料率を求める）",
+    "tesuryo": "手数料付きの分割払い（1回分・支払総額）",
+    "kingaku": "金額（円）で答える・金額から逆算する",
+    "bonus": "ボーナス併用払い",
+    "toutatsu": "何回目に基準の額に達するか（不等式）",
+    "fukinto": "回ごとに額が異なる支払い（初回だけ多い・途中で変わる・端数の最終回）",
+    "hikaku": "支払い方法の比較（一括と分割・2つのプラン）"
+  },
+  "assign": {
+    "hg-bunkatsu-001": "kintou",
+    "hg-bunkatsu-002": "kintou",
+    "hg-bunkatsu-003": "nidan",
+    "hg-bunkatsu-004": "nidan",
+    "hg-bunkatsu-005": "zangaku",
+    "hg-bunkatsu-006": "gyakusan",
+    "hg-bunkatsu-007": "tesuryo",
+    "hg-bunkatsu-008": "kingaku",
+    "hg-bunkatsu-009": "nidan",
+    "hg-bunkatsu-010": "tesuryo",
+    "hg-bunkatsu-011": "tesuryo",
+    "hg-bunkatsu-012": "bonus",
+    "hg-bunkatsu-013": "gyakusan",
+    "hg-bunkatsu-014": "gyakusan",
+    "hg-bunkatsu-015": "toutatsu",
+    "hg-bunkatsu-016": "tesuryo",
+    "hg-bunkatsu-017": "tesuryo",
+    "hg-bunkatsu-018": "zangaku",
+    "hg-bunkatsu-019": "fukinto",
+    "hg-bunkatsu-020": "hikaku",
+    "hg-bunkatsu-021": "gyakusan",
+    "hg-bunkatsu-022": "bonus",
+    "hg-bunkatsu-023": "gyakusan",
+    "hg-bunkatsu-024": "toutatsu"
+  }
+}

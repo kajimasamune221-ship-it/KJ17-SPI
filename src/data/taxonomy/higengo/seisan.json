@@ -1,0 +1,40 @@
+{
+  "subtypes": {
+    "tatekae": "1人が全額を立て替え（均等割り）",
+    "fukusu": "複数人が立て替え（均等割り・誰が誰にいくら）",
+    "kashikari": "費用の精算＋事前の貸し借り",
+    "sousai": "貸し借り・立て替えのやりとりだけを相殺",
+    "hiritsu": "負担の割合が異なる（比・大人と子ども・先輩と後輩）",
+    "bubun": "費用ごとに負担する人が違う・個人分を除く",
+    "henko": "人数の変更・追加費用による精算のやり直し",
+    "gyaku": "逆算（精算の結果や集金の過不足から元の金額・人数を求める）",
+    "houhou": "精算方法の組合せを選ぶ（誰が誰にいくら）",
+    "hyo": "支払いの表を使う組問"
+  },
+  "assign": {
+    "hg-seisan-001": "tatekae",
+    "hg-seisan-002": "fukusu",
+    "hg-seisan-003": "fukusu",
+    "hg-seisan-004": "fukusu",
+    "hg-seisan-005": "kashikari",
+    "hg-seisan-006": "hiritsu",
+    "hg-seisan-007": "houhou",
+    "hg-seisan-008": "fukusu",
+    "hg-seisan-009": "fukusu",
+    "hg-seisan-010": "kashikari",
+    "hg-seisan-011": "hiritsu",
+    "hg-seisan-012": "henko",
+    "hg-seisan-013": "houhou",
+    "hg-seisan-014": "sousai",
+    "hg-seisan-015": "hiritsu",
+    "hg-seisan-016": "bubun",
+    "hg-seisan-017": "hyo",
+    "hg-seisan-018": "hyo",
+    "hg-seisan-019": "hiritsu",
+    "hg-seisan-020": "kashikari",
+    "hg-seisan-021": "gyaku",
+    "hg-seisan-022": "houhou",
+    "hg-seisan-023": "bubun",
+    "hg-seisan-024": "gyaku"
+  }
+}

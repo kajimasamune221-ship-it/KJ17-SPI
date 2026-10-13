@@ -1,0 +1,39 @@
+{
+  "subtypes": {
+    "sai": "さいころの目（和・差・積・最大の目・目のそろい方）",
+    "toridashi": "同時に取り出す（くじ・玉・カード・人を組合せで数える）",
+    "jun": "順に引く・取り出す（戻す／戻さない・前の結果で条件が変わる）",
+    "yoji": "余事象（「少なくとも」を1から引いて求める）",
+    "dokuritsu": "独立な事象と場合分け（人・試合・部品・工場などの確率を掛けて足す）",
+    "hanpuku": "反復試行・優勝決定（n回中k回・先にm勝・点の移動）",
+    "seisu": "数字カード・整数の条件（倍数・約数・素数・偶奇・並べてできる数）",
+    "narabi": "並び方・硬貨・じゃんけん・コマの移動（等しく起こる出方を数え上げる）",
+    "kumi": "組問（1つの設定・本文に複数の設問）"
+  },
+  "assign": {
+    "hg-kakuritsu-001": "sai",
+    "hg-kakuritsu-002": "toridashi",
+    "hg-kakuritsu-003": "yoji",
+    "hg-kakuritsu-004": "jun",
+    "hg-kakuritsu-005": "toridashi",
+    "hg-kakuritsu-006": "sai",
+    "hg-kakuritsu-007": "narabi",
+    "hg-kakuritsu-008": "seisu",
+    "hg-kakuritsu-009": "sai",
+    "hg-kakuritsu-010": "jun",
+    "hg-kakuritsu-011": "yoji",
+    "hg-kakuritsu-012": "hanpuku",
+    "hg-kakuritsu-013": "toridashi",
+    "hg-kakuritsu-014": "yoji",
+    "hg-kakuritsu-015": "hanpuku",
+    "hg-kakuritsu-016": "seisu",
+    "hg-kakuritsu-017": "yoji",
+    "hg-kakuritsu-018": "narabi",
+    "hg-kakuritsu-019": "sai",
+    "hg-kakuritsu-020": "jun",
+    "hg-kakuritsu-021": "dokuritsu",
+    "hg-kakuritsu-022": "toridashi",
+    "hg-kakuritsu-023": "narabi",
+    "hg-kakuritsu-024": "hanpuku"
+  }
+}

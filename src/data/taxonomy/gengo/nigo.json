@@ -1,0 +1,40 @@
+{
+  "subtypes": {
+    "hogan": "包含（AはBの一種・大小の向き）",
+    "bubun": "部分と全体（AはBの一部・一種との区別）",
+    "doui": "同意語",
+    "hani": "反意語",
+    "yougu": "道具と用途（役割・対象との区別）",
+    "shigoto": "人と仕事（仕事内容・仕事場・使う道具）",
+    "genryo": "製品と原料（向き・加工の段階）",
+    "heiretsu": "並列・一対（同じ仲間／組で使うもの）",
+    "kumi": "ア〜ウの組合せ形式（同じ関係の対をすべて選ぶ）",
+    "anaume": "空欄補充形式（同じ関係になる語を（　）に入れる）"
+  },
+  "assign": {
+    "gg-nigo-001": "hogan",
+    "gg-nigo-002": "hani",
+    "gg-nigo-003": "yougu",
+    "gg-nigo-004": "genryo",
+    "gg-nigo-005": "shigoto",
+    "gg-nigo-006": "doui",
+    "gg-nigo-007": "heiretsu",
+    "gg-nigo-008": "heiretsu",
+    "gg-nigo-009": "hogan",
+    "gg-nigo-010": "bubun",
+    "gg-nigo-011": "kumi",
+    "gg-nigo-012": "genryo",
+    "gg-nigo-013": "shigoto",
+    "gg-nigo-014": "kumi",
+    "gg-nigo-015": "yougu",
+    "gg-nigo-016": "hani",
+    "gg-nigo-017": "kumi",
+    "gg-nigo-018": "doui",
+    "gg-nigo-019": "genryo",
+    "gg-nigo-020": "kumi",
+    "gg-nigo-021": "hogan",
+    "gg-nigo-022": "kumi",
+    "gg-nigo-023": "shigoto",
+    "gg-nigo-024": "kumi"
+  }
+}

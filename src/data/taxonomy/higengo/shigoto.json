@@ -1,0 +1,39 @@
+{
+  "subtypes": {
+    "doji": "同時に作業（2〜3人で一緒に行う日数・時間）",
+    "gyakusan": "1人分の逆算（合計の日数や2通りのやり方から）",
+    "suiso": "水槽・プール（給水と排水）",
+    "ninzu": "同じ能力の人数・台数（延べ人数・大人と子どもの換算）",
+    "kotai": "途中で加入・離脱・交代がある（かかる日数の合計）",
+    "tochu": "途中の日数・時間を逆算（休み・交代・止めた時刻）",
+    "hasu": "何日目に終わるか（端数の切り上げ・交互作業・曜日）",
+    "hiwari": "仕事量の割合・能力の比（残りの割合・速さの比・能率の変化）",
+    "newton": "ニュートン算（行列・湧き水など増え続ける量の処理）"
+  },
+  "assign": {
+    "hg-shigoto-001": "doji",
+    "hg-shigoto-002": "doji",
+    "hg-shigoto-003": "doji",
+    "hg-shigoto-004": "suiso",
+    "hg-shigoto-005": "gyakusan",
+    "hg-shigoto-006": "hiwari",
+    "hg-shigoto-007": "ninzu",
+    "hg-shigoto-008": "hasu",
+    "hg-shigoto-009": "kotai",
+    "hg-shigoto-010": "kotai",
+    "hg-shigoto-011": "ninzu",
+    "hg-shigoto-012": "kotai",
+    "hg-shigoto-013": "doji",
+    "hg-shigoto-014": "suiso",
+    "hg-shigoto-015": "hiwari",
+    "hg-shigoto-016": "suiso",
+    "hg-shigoto-017": "suiso",
+    "hg-shigoto-018": "suiso",
+    "hg-shigoto-019": "tochu",
+    "hg-shigoto-020": "gyakusan",
+    "hg-shigoto-021": "tochu",
+    "hg-shigoto-022": "hasu",
+    "hg-shigoto-023": "tochu",
+    "hg-shigoto-024": "kotai"
+  }
+}

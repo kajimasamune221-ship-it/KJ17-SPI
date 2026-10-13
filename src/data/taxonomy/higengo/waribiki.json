@@ -1,0 +1,40 @@
+{
+  "subtypes": {
+    "choka": "超えた分だけの割引（団体・数量の○人／○個を超えた分）",
+    "zenin": "条件を満たすと全員・全額が割引（一律割引・定額引き）",
+    "kaisu": "回数券・定期券・スタンプカード",
+    "juryo": "基本料金＋従量加算（単位・端数・上限）",
+    "kingaku": "購入金額・点数による割引（区分・○円ごと・送料・セット）",
+    "jufuku": "割引の重ね掛け（順序・併用）",
+    "hikaku": "料金プランの比較・損益分岐（どちらが得か）",
+    "jikan": "時間帯・曜日・季節で変わる料金",
+    "gyakusan": "料金からの逆算（人数・時間・距離・定価・割引率）",
+    "kumi": "料金表の組問（1つの料金表に複数の設問）"
+  },
+  "assign": {
+    "hg-waribiki-001": "choka",
+    "hg-waribiki-002": "zenin",
+    "hg-waribiki-003": "kaisu",
+    "hg-waribiki-004": "juryo",
+    "hg-waribiki-005": "juryo",
+    "hg-waribiki-006": "kingaku",
+    "hg-waribiki-007": "zenin",
+    "hg-waribiki-008": "jikan",
+    "hg-waribiki-009": "choka",
+    "hg-waribiki-010": "gyakusan",
+    "hg-waribiki-011": "kaisu",
+    "hg-waribiki-012": "gyakusan",
+    "hg-waribiki-013": "hikaku",
+    "hg-waribiki-014": "jufuku",
+    "hg-waribiki-015": "jufuku",
+    "hg-waribiki-016": "gyakusan",
+    "hg-waribiki-017": "kumi",
+    "hg-waribiki-018": "kumi",
+    "hg-waribiki-019": "kumi",
+    "hg-waribiki-020": "hikaku",
+    "hg-waribiki-021": "gyakusan",
+    "hg-waribiki-022": "jufuku",
+    "hg-waribiki-023": "kaisu",
+    "hg-waribiki-024": "hikaku"
+  }
+}

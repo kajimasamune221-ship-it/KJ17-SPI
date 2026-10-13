@@ -1,0 +1,38 @@
+{
+  "subtypes": {
+    "setsu": "接続語（1か所：順接・逆接・例示・補足・転換など）",
+    "setsu_kumi": "接続語の組合せ（2〜3か所）",
+    "goku": "文脈に合う語（動詞・名詞・形容詞の使い分け）",
+    "fukushi": "副詞・副詞句（呼応・程度・評価）",
+    "kanyo": "慣用句・ことわざ・四字熟語",
+    "go_kumi": "語の組合せ（対になる語・抽象語の2か所）",
+    "bun": "文章中の空欄に入る1文",
+    "ketsuron": "結論・言い換えの句（文章の趣旨を踏まえて結ぶ）"
+  },
+  "assign": {
+    "gg-kuran-001": "setsu",
+    "gg-kuran-002": "setsu",
+    "gg-kuran-003": "setsu",
+    "gg-kuran-004": "setsu",
+    "gg-kuran-005": "setsu",
+    "gg-kuran-006": "setsu",
+    "gg-kuran-007": "goku",
+    "gg-kuran-008": "setsu",
+    "gg-kuran-009": "setsu_kumi",
+    "gg-kuran-010": "fukushi",
+    "gg-kuran-011": "bun",
+    "gg-kuran-012": "kanyo",
+    "gg-kuran-013": "setsu",
+    "gg-kuran-014": "go_kumi",
+    "gg-kuran-015": "bun",
+    "gg-kuran-016": "setsu_kumi",
+    "gg-kuran-017": "fukushi",
+    "gg-kuran-018": "bun",
+    "gg-kuran-019": "setsu_kumi",
+    "gg-kuran-020": "ketsuron",
+    "gg-kuran-021": "ketsuron",
+    "gg-kuran-022": "go_kumi",
+    "gg-kuran-023": "go_kumi",
+    "gg-kuran-024": "ketsuron"
+  }
+}
