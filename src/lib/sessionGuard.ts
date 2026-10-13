@@ -7,6 +7,9 @@ import { useBlocker, type BlockerFunction } from 'react-router-dom'
  *  - 戻る操作やリンクで画面を離れようとしたら確認する。確認後は onConfirmLeave（結果の表示など）を呼ぶ
  *  - タブを閉じる・再読み込みするときもブラウザの確認を出す
  */
+/** ルーターの basename（BASE_URL の末尾の / を除いたもの。ルート直下なら空文字） */
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
+
 let active = 0
 const listeners = new Set<() => void>()
 const emit = () => { for (const fn of listeners) fn() }
@@ -42,21 +45,20 @@ export function useSessionGuard({ active: isActive, block, message, onConfirmLea
   }, [isActive])
 
   const lastAction = useRef<string>('PUSH')
+  // 止めたときの「解答中の画面」の URL（ルーターの状態から取る。戻る操作のあと、ブラウザの履歴がここへ戻り終わったかを見る）
+  const sessionPath = useRef('')
   const shouldBlock = useCallback<BlockerFunction>(
     ({ currentLocation, nextLocation, historyAction }) => {
       const blocked = block && !leaving.current && (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search)
-      if (blocked) lastAction.current = historyAction
+      if (blocked) {
+        lastAction.current = historyAction
+        sessionPath.current = `${BASE}${currentLocation.pathname}${currentLocation.search}`
+      }
       return blocked
     },
     [block],
   )
   const blocker = useBlocker(shouldBlock)
-
-  // 解答中の画面の URL（戻る操作を止めたあと、ブラウザの履歴がここへ戻り終わったかを見るため）
-  const sessionHref = useRef(window.location.href)
-  useEffect(() => {
-    if (blocker.state === 'unblocked') sessionHref.current = window.location.href
-  })
 
   useEffect(() => {
     if (blocker.state !== 'blocked') return
@@ -82,7 +84,7 @@ export function useSessionGuard({ active: isActive, block, message, onConfirmLea
       const started = performance.now()
       const waitBack = () => {
         if (cancelled) return
-        if (window.location.href === sessionHref.current || performance.now() - started > 3000) decide()
+        if (window.location.pathname + window.location.search === sessionPath.current || performance.now() - started > 3000) decide()
         else timer = window.setTimeout(waitBack, 20)
       }
       waitBack()
@@ -94,7 +96,12 @@ export function useSessionGuard({ active: isActive, block, message, onConfirmLea
 
   useEffect(() => {
     if (!block) return
-    const handler = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = '' }
+    const handler = (e: BeforeUnloadEvent) => {
+      // 自分から離れる途中（結果画面へ進んだあとの更新の再読み込みなど）は確認しない
+      if (leaving.current) return
+      e.preventDefault()
+      e.returnValue = ''
+    }
     window.addEventListener('beforeunload', handler)
     return () => window.removeEventListener('beforeunload', handler)
   }, [block])

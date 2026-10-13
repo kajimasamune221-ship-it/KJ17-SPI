@@ -29,7 +29,8 @@ function notify() {
 }
 
 function applyWhenIdle() {
-  if (pending && holders === 0) window.location.reload();
+  // 画面を閉じるときの後片付け（離脱確認の解除など）がすべて済んでから読み込み直す
+  if (pending && holders === 0) setTimeout(() => { if (pending && holders === 0) window.location.reload(); }, 0);
 }
 
 // ---- オフライン（機内モード）で使えるかどうか ----
