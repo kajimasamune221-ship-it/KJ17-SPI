@@ -293,11 +293,14 @@ const festTotal = Object.values(festPaid).reduce((a, b) => a + b, 0)
   const bal = balances(paid, equal(['A', 'B', 'C', 'D'], 6400 + 9200 + 2400), [['A', 'C', 1500], ['D', 'B', 3000]])
   v.text('hg-seisan-044', signed(bal.D))
 }
-{ // hg-seisan-045: 送別会。食事22,500(A)はA〜E、二次会6,900(B)はA・B・C、Fは負担なし → Aが受け取る
-  const names = ['A', 'B', 'C', 'D', 'E', 'F']
-  const bal = balances({ A: 22500, B: 6900 }, shares(names, [[22500, ['A', 'B', 'C', 'D', 'E']], [6900, ['A', 'B', 'C']]]))
-  if (!(bal.A > 0 && Math.abs(bal.F) < 1e-9)) throw new Error('hg-seisan-045: 前提が崩れている')
-  v.num('hg-seisan-045', bal.A)
+{ // hg-seisan-045: 貸し別荘。利用料30,000(A)は5人、夕食7,600(B)はC以外の4人、乗船料10,800(D)はB・C・E → Dの差し引き
+  const names = ['A', 'B', 'C', 'D', 'E']
+  const boat: [number, string[]] = [10800, ['B', 'C', 'E']]
+  const items: [number, string[]][] = [[30000, names], [7600, names.filter((k) => k !== 'C')], boat]
+  if (boat[1].includes('D')) throw new Error('hg-seisan-045: 乗船料を支払ったDは負担しない前提')
+  const bal = balances({ A: 30000, B: 7600, C: 0, D: boat[0], E: 0 }, shares(names, items))
+  if (Math.abs(Object.values(bal).reduce((a, b) => a + b, 0)) > 1e-9) throw new Error('hg-seisan-045: 合計が0でない')
+  v.text('hg-seisan-045', signed(bal.D))
 }
 { // hg-seisan-046: バス63,000(A)、9人予定でB〜Eは支払い済み、未払いのうち2人が不参加で7人に → Aが受け取る
   const total = 63000

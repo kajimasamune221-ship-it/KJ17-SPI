@@ -406,5 +406,413 @@
     "answer": 1,
     "explanation": "deteriorate（動詞）は「（質・状態が）悪化する、低下する」という意味で、最も近いのは worsen（動詞）「悪化する、悪くする」である。\n\n誤答の意味\n・improve（動詞）「改善する、良くなる」：反対の意味。\n・determine（動詞）「決定する」：det- の綴りが共通するだけ。\n・deliberate（形容詞・動詞）「故意の、熟考する」：de- で始まり語尾 -ate が共通するだけ。\n・widen（動詞）「広げる、広がる」：worsen と同じく -en で終わる動詞だが意味が違う。",
     "tips": "-en は形容詞に付いて「〜にする、〜になる」という動詞を作る（worse → worsen、wide → widen、short → shorten）。元の形容詞の意味がわかれば動詞の意味も推測できる。"
+  },
+  {
+    "id": "en-douigo-025",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　journey",
+    "choices": [
+      "journal",
+      "destination",
+      "trip",
+      "luggage",
+      "junior"
+    ],
+    "answer": 2,
+    "explanation": "journey（名詞）は「旅、旅行（ある場所から別の場所への移動）」という意味で、最も近いのは trip（名詞）「旅行、出かけること」である。journey は長い道のりの移動、trip は短めの旅行や出張に使うことが多いが、どちらも「旅」を表す。\n\n誤答の意味\n・journal（名詞）「日誌、専門誌」：jour- の綴りが同じで紛らわしいが、旅の意味はない。\n・destination（名詞）「目的地、行き先」：旅に関係する語だが、旅そのものではなく到着する場所を表す。\n・luggage（名詞）「（旅行の）手荷物」：旅で持ち歩く物で、旅そのものではない。\n・junior（形容詞・名詞）「年下の（人）、後輩」：j で始まり綴りが似ているだけ。",
+    "tips": "「旅」を表す名詞は journey（長い移動）、trip（短めの旅行・出張）、tour（周遊）、voyage（船旅）とまとめて覚える。destination・luggage のように同じ場面の語が並んだら、「語そのものの意味」か「場面からの連想」かを区別する。"
+  },
+  {
+    "id": "en-douigo-026",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　error",
+    "choices": [
+      "terror",
+      "success",
+      "era",
+      "method",
+      "mistake"
+    ],
+    "answer": 4,
+    "explanation": "error（名詞）は「誤り、間違い」という意味で、最も近いのは mistake（名詞）「誤り、間違い」である。a spelling error ＝ a spelling mistake（つづりの誤り）のように言い換えられる。\n\n誤答の意味\n・terror（名詞）「恐怖」：-rror の綴りが同じだけで意味は無関係。\n・success（名詞）「成功」：うまくいくことで、間違いとは反対に近い意味。\n・era（名詞）「時代」：er- で始まる短い語で、綴りが似ているだけ。\n・method（名詞）「方法」：意味は無関係。",
+    "tips": "error の動詞形は err（誤る）、形容詞は erroneous（誤った）。「間違い」を表す名詞 error / mistake / fault / slip をまとめて覚え、綴りの似た terror（恐怖）・era（時代）は形だけの罠と見抜く。"
+  },
+  {
+    "id": "en-douigo-027",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語と最も意味が近い語を選びなさい。　nearly",
+    "choices": [
+      "almost",
+      "nearby",
+      "barely",
+      "clearly",
+      "completely"
+    ],
+    "answer": 0,
+    "explanation": "nearly（副詞）は「ほとんど、もう少しで」という意味で、最も近いのは almost（副詞）「ほとんど、もう少しで」である。It is nearly ten o'clock. ＝ It is almost ten o'clock.（もうすぐ10時だ）のように言い換えられる。\n\n誤答の意味\n・nearby（形容詞・副詞）「近くの、近くに」：near を含むが、場所が近いことを表す。\n・barely（副詞）「かろうじて、ほとんど〜ない」：nearly は「あと少しで届く」、barely は「やっと届く・ほとんど足りない」で、否定に近い意味を持つ。\n・clearly（副詞）「はっきりと」：語尾 -ly が同じだけ。\n・completely（副詞）「完全に」：程度を表す副詞だが「100%そろっている」ことで、「あと少し足りない」nearly とは違う。",
+    "tips": "nearly / almost は「100%の一歩手前」。completely（完全に）や barely（かろうじて、ほとんど〜ない）と程度の数直線に並べると区別しやすい。hard（熱心に）→ hardly（ほとんど〜ない）と同じく、near に -ly が付くと「近くに」ではなく「ほとんど」になる点に注意。"
+  },
+  {
+    "id": "en-douigo-028",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の語句と最も意味が近いものを選びなさい。　look for",
+    "choices": [
+      "find",
+      "watch",
+      "overlook",
+      "seek",
+      "forget"
+    ],
+    "answer": 3,
+    "explanation": "look for 〜（句動詞）は「〜を探す」という意味で、最も近いのは seek（動詞）「探し求める、捜す」である。look for a job ＝ seek a job（仕事を探す）のように言い換えられる。\n\n誤答の意味\n・find（動詞）「見つける」：探した結果の動作で、「探す」とは違う。I looked for my key, but I couldn't find it.（鍵を探したが見つからなかった）のように並べて使う。\n・watch（動詞）「じっと見る、見守る」、overlook（動詞）「見落とす、見渡す」：look からの連想で選びやすいが、「探す」の意味はない。\n・forget（動詞）「忘れる」：意味は無関係。",
+    "tips": "look for（探す＝過程）と find（見つける＝結果）の取り違えは定番の罠。句動詞は動詞（look）よりも後ろの前置詞（for＝〜を求めて）に注目すると意味をつかみやすい。seek はやや硬い語で、seek advice（助言を求める）のようにも使う。"
+  },
+  {
+    "id": "en-douigo-029",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nCould you 【repair】 the broken chair by Friday?",
+    "choices": [
+      "replace",
+      "fix",
+      "prepare",
+      "break",
+      "paint"
+    ],
+    "answer": 1,
+    "explanation": "repair（動詞）は「修理する、直す」という意味で、最も近いのは fix（動詞）「修理する、直す」である。英文は「金曜日までに、壊れた椅子を修理してもらえますか。」という意味になる。\n\n誤答の意味\n・replace（動詞）「取り替える」：壊れた物の場面から連想しやすく文にも入るが、「新しい物と交換する」ことで「直す」とは意味が違う。\n・prepare（動詞）「準備する」：-pare / -pair の綴りが似ているだけ。\n・break（動詞）「壊す」：反対の意味。\n・paint（動詞）「塗る」：家具の手入れという場面からの連想にすぎない。",
+    "tips": "文中の語の言い換えは、「その語を入れて文が成り立つか」ではなく「下線部の語と意味が同じか」で選ぶ。replace も paint も文には入るが、意味が変わってしまう。fix には「固定する、（日時を）決める」の意味もあるが、壊れた物が目的語なら「修理する」。"
+  },
+  {
+    "id": "en-douigo-030",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nI'd like to 【book】 a table for four at seven tonight.",
+    "choices": [
+      "read",
+      "publish",
+      "record",
+      "preserve",
+      "reserve"
+    ],
+    "answer": 4,
+    "explanation": "book は名詞「本」がよく知られているが、ここでは to の後ろの動詞の位置にあり、a table（テーブル席）を目的語にとっているので、動詞「（席・部屋・切符などを）予約する」の意味である。最も近いのは reserve（動詞）「予約する、取っておく」である。英文は「今夜7時に4人分の席を予約したいのですが。」という意味になる。\n\n誤答の意味\n・read（動詞）「読む」、publish（動詞）「出版する」：名詞 book「本」からの連想で、席を取る意味はない。\n・record（動詞）「記録する」：book には「帳簿に記入する」の意味もあるが、この文の「席を取る」場面には合わない。\n・preserve（動詞）「保存する、保護する」：-serve の綴りが reserve と同じで紛らわしいが、「予約する」の意味はない。",
+    "tips": "多義語は品詞と目的語で意味を決める。book が動詞なら「予約する」で、book a table / a room / a flight の形で出る。re-（後のために）＋serve（保つ）で「取っておく」→ reserve、pre-（前もって）＋serve（保つ）で「保存する」→ preserve と分解すると区別できる。"
+  },
+  {
+    "id": "en-douigo-031",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次のうち、2語の意味が最も近い組合せを選びなさい。",
+    "choices": [
+      "push — pull",
+      "choose — select",
+      "win — lose",
+      "dairy — diary",
+      "enter — exit"
+    ],
+    "answer": 1,
+    "explanation": "各組の2語の関係を1つずつ確かめる。choose（動詞）「選ぶ」と select（動詞）「（多くの中から）選び出す」はどちらも「選ぶ」という意味なので、最も意味が近い組合せである。\n\n誤答の組\n・push（押す）— pull（引く）、win（勝つ）— lose（負ける）、enter（入る）— exit（出る）：いずれも反対の意味の組（反意語）。\n・dairy（名詞・形容詞「乳製品（の）、酪農の」）— diary（名詞「日記」）：a と i の順番が入れ替わっただけの綴りで、意味は無関係。",
+    "tips": "組合せ形式は、各組を「同じ意味」「反対の意味」「綴りが似ているだけ」に分類する。反意語の組と綴りだけの組を先に消せば、残った組が正答になる。dairy / diary のように文字が入れ替わった組は、1文字ずつ確かめる。"
+  },
+  {
+    "id": "en-douigo-032",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 1,
+    "stem": "次のうち、2語の意味が最も近い組合せを選びなさい。",
+    "choices": [
+      "quiet — quite",
+      "thin — thick",
+      "shut — close",
+      "lend — land",
+      "early — late"
+    ],
+    "answer": 2,
+    "explanation": "各組の2語の関係を1つずつ確かめる。shut（動詞）「閉める、閉じる」と close（動詞）「閉める、閉じる」はどちらも「閉める」という意味なので、最も意味が近い組合せである。close は形容詞では「近い」の意味もあるが、shut と組になっているので動詞「閉める」と判断できる。\n\n誤答の組\n・quiet（形容詞「静かな」）— quite（副詞「かなり、まったく」）：e と t の順番が違うだけの綴りで、意味は無関係。\n・lend（動詞「貸す」）— land（名詞「土地」、動詞「着陸する」）：母音が1文字違うだけで、意味は無関係。\n・thin（薄い、細い）— thick（厚い、太い）、early（早い）— late（遅い）：反対の意味の組。",
+    "tips": "綴りが似た組（quiet / quite、lend / land）は、見た目が似ているほど「同じ意味かも」と錯覚しやすい。2語を並べたら、まず語尾と母音を1文字ずつ見比べ、意味を日本語に置き換えてから判断する。"
+  },
+  {
+    "id": "en-douigo-033",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　outcome",
+    "choices": [
+      "result",
+      "income",
+      "cause",
+      "outlet",
+      "origin"
+    ],
+    "answer": 0,
+    "explanation": "outcome（名詞）は「結果、成果」という意味で、最も近いのは result（名詞）「結果」である。the outcome of the election（選挙の結果）のように、ある出来事から最終的に生じたものを表す。\n\n誤答の意味\n・income（名詞）「収入」：-come が共通するだけで意味は違う。\n・cause（名詞）「原因」：結果を生み出す元で、因果関係の反対側にあたる。\n・outlet（名詞）「出口、（電気の）コンセント、販売店」：out- が共通するだけ。\n・origin（名詞）「起源、始まり」：物事のはじめを表し、最後に生じる「結果」とは逆。",
+    "tips": "outcome は out（外へ）＋come（出てくる）で「最後に出てきたもの」→「結果」と分解して覚える。cause（原因）と result / outcome / consequence（結果）の対比は同意語・反意語の両方でよく問われる。"
+  },
+  {
+    "id": "en-douigo-034",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　immediately",
+    "choices": [
+      "eventually",
+      "intimately",
+      "gradually",
+      "instantly",
+      "previously"
+    ],
+    "answer": 3,
+    "explanation": "immediately（副詞）は「すぐに、ただちに」という意味で、最も近いのは instantly（副詞）「すぐに、即座に」である。\n\n誤答の意味\n・eventually（副詞）「最終的に、結局は」：時間がたってから起こることを表し、「すぐに」とは違う。\n・intimately（副詞）「親密に、詳しく」：in- / im- で始まり語尾 -ately が同じで、綴りが似ているだけ。\n・gradually（副詞）「徐々に、だんだんと」：時間をかけて少しずつ変化することで、「すぐに」とは反対。\n・previously（副詞）「以前に、前もって」：時を表す副詞だが、「その場ですぐ」ではなく「それより前に」の意味。",
+    "tips": "immediately は im-（否定）＋mediate（間に入る）で「間に何も入らない」→「ただちに」。時を表す副詞は previously（以前に）→ immediately / instantly（すぐに）→ gradually（徐々に）→ eventually（最終的に）と時間の流れに沿って並べて覚えると取り違えにくい。"
+  },
+  {
+    "id": "en-douigo-035",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近い語を選びなさい。　diligent",
+    "choices": [
+      "lazy",
+      "intelligent",
+      "indulgent",
+      "negligent",
+      "hardworking"
+    ],
+    "answer": 4,
+    "explanation": "diligent（形容詞）は「勤勉な、熱心に努力する」という意味で、最も近いのは hardworking（形容詞）「勤勉な、よく働く」である。a diligent student（勤勉な学生）のように、人の性格や仕事ぶりを表す。\n\n誤答の意味\n・lazy（形容詞）「怠惰な、なまけた」：反対の意味。\n・intelligent（形容詞）「知能の高い、聡明な」：語尾 -igent が共通するが、勤勉さではなく頭の良さを表す。\n・indulgent（形容詞）「（人に）甘い、寛大すぎる」：語尾 -gent が共通するだけ。\n・negligent（形容詞）「怠慢な、不注意な」：語尾 -igent が同じで紛らわしいうえに、意味は反対に近い。",
+    "tips": "-ent で終わる性格の形容詞は綴りが似ていて間違えやすい。diligent（勤勉な）と negligent（怠慢な）は反意語の組として覚えておくと、同意語でも反意語でも速く判断できる。"
+  },
+  {
+    "id": "en-douigo-036",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語と最も意味が近いものを選びなさい。　tolerate",
+    "choices": [
+      "put off",
+      "put up with",
+      "put on",
+      "make up for",
+      "look up to"
+    ],
+    "answer": 1,
+    "explanation": "tolerate（動詞）は「（不快なことを）我慢する、耐える、大目に見る」という意味で、最も近いのは put up with 〜（句動詞）「〜を我慢する」である。I can't tolerate the noise. ＝ I can't put up with the noise.（その騒音には我慢できない）のように言い換えられる。\n\n誤答の意味\n・put off（延期する）、put on（着る、身に着ける）：put を使った別の句動詞で、「我慢する」の意味はない。\n・make up for（〜の埋め合わせをする）：up と for を含む句動詞で形が似ているだけ。\n・look up to（〜を尊敬する）：up を含む3語の句動詞で形が似ているが、意味は違う。",
+    "tips": "「我慢する」は tolerate = put up with = stand = bear = endure とまとめて覚える。put を含む句動詞は後ろの語で意味が決まる（put off 延期する、put on 着る、put up with 我慢する）ので、最後の語まで見て判断する。"
+  },
+  {
+    "id": "en-douigo-037",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の語句と最も意味が近いものを選びなさい。　carry out",
+    "choices": [
+      "transport",
+      "omit",
+      "conduct",
+      "reject",
+      "include"
+    ],
+    "answer": 2,
+    "explanation": "carry out（句動詞）は「（計画・調査・命令などを）実行する、行う」という意味で、最も近いのは conduct（動詞）「（調査・実験などを）行う、実施する」である。carry out a survey ＝ conduct a survey（調査を行う）のように言い換えられる。\n\n誤答の意味\n・transport（動詞）「（物や人を別の場所へ）輸送する」：carry の字義「運ぶ」からの連想で選びやすいが、「実行する」の意味はない。\n・omit（動詞）「省く、省略する」：するべきことをしないことで、「実行する」とは反対に近い。\n・reject（動詞）「拒否する、却下する」：計画などを受け入れないことで、逆の方向の意味。\n・include（動詞）「含む」：意味は無関係。",
+    "tips": "carry out の out は「最後まで、すっかり」の意味（find out 見つけ出す、sell out 売り切れる と同じ）で、「最後まで運ぶ」→「やり遂げる、実行する」。句動詞は動詞の字義（carry＝運ぶ）だけで判断しないことが大切。"
+  },
+  {
+    "id": "en-douigo-038",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nOur manager 【emphasized】 the importance of checking the data twice.",
+    "choices": [
+      "stressed",
+      "ignored",
+      "embarrassed",
+      "reduced",
+      "doubted"
+    ],
+    "answer": 0,
+    "explanation": "emphasize（動詞）は「強調する、力説する」という意味で、最も近いのは stressed（stress の過去形）「強調した」である。英文は「上司はデータを2回確認することの大切さを強調した。」という意味になる。ここでの stressed は、形容詞「ストレスを感じた」ではなく、the importance を目的語にとる動詞 stress の過去形である。\n\n誤答の意味\n・ignored（動詞 ignore の過去形）「無視した」：反対の意味。\n・embarrassed（動詞 embarrass の過去形）「恥ずかしい思いをさせた、当惑させた」：em- で始まり -ssed で終わる綴りが似ているだけ。\n・reduced（動詞 reduce の過去形）「減らした」：大切さを小さく扱う方向で、強調とは逆に近い。\n・doubted（動詞 doubt の過去形）「疑った」：大切さを疑うことで、強調とは逆に近い。",
+    "tips": "stress には名詞「ストレス、圧力」のほかに、動詞「強調する」、名詞「強勢（アクセント）」の意味がある。emphasize / stress / highlight は「強調する」の言い換えとしてまとめて覚える。選択肢が過去形なら、下線部と同じ時制・品詞で置き換えて確かめる。"
+  },
+  {
+    "id": "en-douigo-039",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nEveryone in the office was 【astonished】 by the sudden announcement.",
+    "choices": [
+      "ashamed",
+      "disappointed",
+      "bored",
+      "delighted",
+      "surprised"
+    ],
+    "answer": 4,
+    "explanation": "astonished（形容詞）は「（ひどく）驚いた、びっくりした」という意味で、最も近いのは surprised（形容詞）「驚いた」である。英文は「事務所の全員が、突然の発表にとても驚いた。」という意味になる。astonished は surprised よりも驚きの程度が強い。\n\n誤答の意味\n・ashamed（形容詞）「恥じている」：as- / a- で始まる綴りが似ているが、恥ずかしさの感情を表す。\n・disappointed（形容詞）「がっかりした」、bored（形容詞）「退屈した」：感情を表す形容詞で文には入るが、驚きとは違う感情。\n・delighted（形容詞）「とても喜んだ」：突然の発表の場面から「喜んだ」と想像しやすいが、下線部の「驚いた」とは別の感情。",
+    "tips": "感情の形容詞が並ぶ問題は、場面から気持ちを想像せず、下線部の語そのものの意味で選ぶ。「驚いた」を表す surprised / amazed / astonished / startled はまとめて覚えておく。astonish は「仰天させる」で、surprise より強い驚きを表す。"
+  },
+  {
+    "id": "en-douigo-040",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nMy uncle 【runs】 a small bakery near the station.",
+    "choices": [
+      "races",
+      "escapes",
+      "visits",
+      "manages",
+      "leaves"
+    ],
+    "answer": 3,
+    "explanation": "run は「走る」が基本の意味だが、a small bakery（小さなパン屋）のような店・会社を目的語にとると「経営する、運営する」という意味になる。最も近いのは manages（manage の3人称単数現在形）「経営する、管理する」である。英文は「私のおじは駅の近くで小さなパン屋を経営している。」という意味になる。\n\n誤答の意味\n・races（race）「競走する、疾走する」：run の基本の意味「走る」からの連想。\n・escapes（escape）「逃げる」：run away（逃げる）からの連想。\n・visits（visit）「訪れる」、leaves（leave）「去る、出発する」：パン屋という場所を目的語にとれるので文には入るが、「経営する」の意味はない。",
+    "tips": "run は目的語で意味が変わる多義語で、「動かし続ける」がイメージの中心。run a store / a company（経営する）、run a machine（動かす）、run a test（行う）のように、下線の語が何を目的語にとっているかを先に確認する。"
+  },
+  {
+    "id": "en-douigo-041",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nAll drivers must 【observe】 the speed limit.",
+    "choices": [
+      "watch",
+      "follow",
+      "remark",
+      "exceed",
+      "study"
+    ],
+    "answer": 1,
+    "explanation": "observe は「観察する」の意味がよく知られているが、the speed limit（制限速度）のような規則・法律を目的語にとると「（規則などを）守る、従う」という意味になる。最も近いのは follow（動詞）「（規則・指示に）従う」である。英文は「すべての運転者は制限速度を守らなければならない。」という意味になる。\n\n誤答の意味\n・watch（動詞）「じっと見る、観察する」、study（動詞）「調べる、研究する」：observe の「観察する」の意味からの連想で、規則を守る意味はない。\n・remark（動詞）「述べる」：observe には that 節を伴って「〜と述べる」の意味もあるが、この文には合わない。\n・exceed（動詞）「超える」：制限速度の場面から連想しやすいが、規則を破る方向で反対に近い意味。",
+    "tips": "observe の意味は目的語で見分ける。人・動物・現象 → 観察する、規則・法律・習慣 → 守る、that 節 → 「〜だと気づく」（notice）と「〜と述べる」（remark）の両方があり、文脈で判断する。名詞形も observation（観察、意見）と observance（規則の遵守）に分かれる。"
+  },
+  {
+    "id": "en-douigo-042",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 2,
+    "stem": "次のうち、2語の意味が最も近い組合せを選びなさい。",
+    "choices": [
+      "assist — help",
+      "admit — deny",
+      "loose — lose",
+      "maximum — minimum",
+      "affect — effect"
+    ],
+    "answer": 0,
+    "explanation": "各組の2語の関係を1つずつ確かめる。assist（動詞）「手伝う、援助する」と help（動詞）「手伝う、助ける」はどちらも「手を貸す」という意味なので、最も意味が近い組合せである。\n\n誤答の組\n・admit（認める）— deny（否定する）、maximum（最大）— minimum（最小）：反対の意味の組。\n・loose（形容詞「緩い、ほどけた」）— lose（動詞「失う」）：o が1つ多いか少ないかの違いで、意味は無関係。\n・affect（動詞「影響を及ぼす」）— effect（名詞「影響、効果」）：関連のある語だが動詞と名詞で、互いに言い換えることはできない。",
+    "tips": "assist は名詞 assistance（援助）、assistant（助手）とあわせて覚える。loose / lose、affect / effect は英語で特に混同しやすい組の代表なので、品詞と意味をセットで確認しておくと組合せ形式で迷わない。"
+  },
+  {
+    "id": "en-douigo-043",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　consensus",
+    "choices": [
+      "census",
+      "conscience",
+      "agreement",
+      "dispute",
+      "sensation"
+    ],
+    "answer": 2,
+    "explanation": "consensus（名詞）は「（意見の）一致、合意、総意」という意味で、最も近いのは agreement（名詞）「合意、一致」である。reach a consensus（合意に達する）のように使う。\n\n誤答の意味\n・census（名詞）「国勢調査、人口調査」：後半の -ensus が同じで見た目が似ているが、意味は無関係。\n・conscience（名詞）「良心」：con-s- の綴りが似ているだけ。\n・dispute（名詞）「論争、紛争」：意見が対立することで、反対の意味。\n・sensation（名詞）「感覚、大評判」：sens- の綴りが共通するだけで、合意の意味はない。",
+    "tips": "consensus は con-（共に）＋sens（感じる）で「皆が同じように感じる」→「意見の一致」と分解して覚える。census（国勢調査）は後半の綴りが consensus と同じなので、語頭の con- まで確かめて判断する。"
+  },
+  {
+    "id": "en-douigo-044",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近い語を選びなさい。　abruptly",
+    "choices": [
+      "smoothly",
+      "absolutely",
+      "politely",
+      "abroad",
+      "suddenly"
+    ],
+    "answer": 4,
+    "explanation": "abruptly（副詞）は「突然に、不意に」という意味で、最も近いのは suddenly（副詞）「突然、急に」である。The car stopped abruptly.（車は急に止まった）のように、予告なく急に起こる様子を表す。abruptly には「ぶっきらぼうに、無愛想に」の意味もある。\n\n誤答の意味\n・smoothly（副詞）「滑らかに、順調に」：途切れなく進む様子で、急に途切れる abruptly とは反対の意味。\n・absolutely（副詞）「まったく、絶対に」：ab- で始まり -ly で終わる綴りが似ているだけ。\n・politely（副詞）「丁寧に、礼儀正しく」：abruptly の「ぶっきらぼうに」の意味とは反対。\n・abroad（副詞）「外国へ、海外で」：ab- で始まるだけで、意味は無関係。",
+    "tips": "abrupt は ab-（離れて）＋rupt（破れる）で「急に断ち切られた」→「突然の」。rupt は「破る」を表す語根で、interrupt（中断する）、erupt（噴火する）、bankrupt（破産した）にも共通する。"
+  },
+  {
+    "id": "en-douigo-045",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の語と最も意味が近いものを選びなさい。　resemble",
+    "choices": [
+      "take over",
+      "take off",
+      "look after",
+      "take after",
+      "go after"
+    ],
+    "answer": 3,
+    "explanation": "resemble（動詞）は「〜に似ている」という意味で、最も近いのは take after 〜（句動詞）「（親・祖父母など年上の血縁者）に似ている」である。She takes after her mother. ＝ She resembles her mother.（彼女は母親似だ）のように言い換えられる。take after は家族について使うのが普通だが、選択肢の中で「似ている」の意味を持つのはこれだけである。\n\n誤答の意味\n・take over（引き継ぐ、乗っ取る）、take off（離陸する、脱ぐ）：take を使った別の句動詞。\n・look after（世話をする）：after を含み take after と形が似ていて最も間違えやすいが、意味は違う。\n・go after（追いかける、手に入れようとする）：after を含む句動詞で形が似ているだけ。",
+    "tips": "take after の after は「〜の後を追って」で、「親の後を追う」→「親に似る」とイメージする。look after（世話をする）と混同しやすいので、take after ＝ resemble、look after ＝ take care of とペアで覚える。"
+  },
+  {
+    "id": "en-douigo-046",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nThe new bypass is expected to 【alleviate】 traffic congestion downtown.",
+    "choices": [
+      "elevate",
+      "ease",
+      "intensify",
+      "evaluate",
+      "alienate"
+    ],
+    "answer": 1,
+    "explanation": "alleviate（動詞）は「（苦痛・問題などを）和らげる、軽減する」という意味で、最も近いのは ease（動詞）「和らげる、楽にする」である。英文は「新しいバイパスは、中心街の交通渋滞を緩和すると期待されている。」という意味になる。\n\n誤答の意味\n・elevate（動詞）「持ち上げる、高める」：-eviate / -evate の綴りが似ているだけ。\n・intensify（動詞）「強める、激しくする」：渋滞をひどくする方向で、反対の意味。\n・evaluate（動詞）「評価する」：-ate で終わる動詞で文には入るが、「和らげる」の意味はない。\n・alienate（動詞）「遠ざける、疎外する」：al- で始まり -ate で終わる綴りが似ているだけ。",
+    "tips": "alleviate は al-（〜へ）＋lev（軽い）で「軽くする」→「和らげる」。-ate で終わる動詞（elevate / evaluate / alienate）は綴りの罠になりやすいので、語の中心部分で区別する。下線部が不明でも、「バイパスが渋滞をどうすると期待されるか」と文脈から推測すれば ease に絞れる。"
+  },
+  {
+    "id": "en-douigo-047",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nWe must 【address】 the shortage of staff before the busy season.",
+    "choices": [
+      "deal with",
+      "talk to",
+      "write to",
+      "settle in",
+      "dress up"
+    ],
+    "answer": 0,
+    "explanation": "address は名詞「住所」、動詞「（人に）話しかける、演説する」「（手紙に）宛名を書く」などの意味を持つ多義語である。ここでは the shortage of staff（人手不足）という問題を目的語にとっているので、「（問題に）取り組む、対処する」という意味になる。最も近いのは deal with 〜（句動詞）「〜に対処する、〜を処理する」である。英文は「繁忙期の前に、人手不足に対処しなければならない。」という意味になる。\n\n誤答の意味\n・talk to（〜に話しかける）：address の「（人に）話しかける、演説する」の意味からの連想で、問題を目的語にとる意味ではない。\n・write to（〜に手紙を書く）：「（手紙に）宛名を書く」の意味からの連想。\n・settle in（新しい場所に落ち着く、なじむ）：名詞「住所」からの連想。\n・dress up（着飾る）：-dress の綴りが同じだけ。",
+    "tips": "address は目的語で意味を見分ける。人・聴衆 → 話しかける・演説する、手紙・封筒 → 宛名を書く、問題・課題 → 取り組む。ビジネス英語では address the issue（問題に取り組む）の形でよく使われる。"
+  },
+  {
+    "id": "en-douigo-048",
+    "field": "english",
+    "category": "douigo",
+    "difficulty": 3,
+    "stem": "次のうち、2語の意味が最も近い組合せを選びなさい。",
+    "choices": [
+      "hostile — friendly",
+      "eminent — imminent",
+      "ample — plentiful",
+      "flexible — stiff",
+      "compliment — complement"
+    ],
+    "answer": 2,
+    "explanation": "各組の2語の関係を1つずつ確かめる。ample（形容詞）「十分な、たっぷりある」と plentiful（形容詞）「豊富な、たくさんある」はどちらも「量が十分にある」という意味なので、最も意味が近い組合せである。\n\n誤答の組\n・hostile（敵意のある）— friendly（友好的な）、flexible（柔軟な、曲げやすい）— stiff（硬い、曲がらない）：反対の意味の組。\n・eminent（形容詞「著名な、優れた」）— imminent（形容詞「差し迫った」）：綴りと発音が似ているが、意味は無関係。\n・compliment（名詞「褒め言葉」）— complement（名詞「補足するもの、補完物」）：i と e の1文字違いで、意味は無関係。",
+    "tips": "ample は ample time（十分な時間）、ample evidence（十分な証拠）のように、必要な量を上回ってたっぷりある様子を表す。eminent / imminent、compliment / complement は綴りの似た混同語の代表なので、ペアのまま意味を覚えておくと組合せ形式で迷わない。"
   }
 ]

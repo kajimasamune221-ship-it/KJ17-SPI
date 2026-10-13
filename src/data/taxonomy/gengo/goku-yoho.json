@@ -6,7 +6,8 @@
     "hinshi": "同じ形の語の品詞識別（ない・で・ある・な など）",
     "doshi": "多義語（動詞）",
     "keiyo": "多義語（形容詞・名詞）",
-    "hojo": "補助動詞・形式名詞（てみる・ておく・ところ・こと など）"
+    "hojo": "補助動詞・形式名詞（てみる・ておく・ところ・こと など）",
+    "fukushi": "多義語（副詞・接続詞）（まだ・もう・ちょっと など）"
   },
   "assign": {
     "gg-goku-yoho-001": "kaku",
@@ -32,6 +33,30 @@
     "gg-goku-yoho-021": "doshi",
     "gg-goku-yoho-022": "doshi",
     "gg-goku-yoho-023": "doshi",
-    "gg-goku-yoho-024": "keiyo"
+    "gg-goku-yoho-024": "keiyo",
+    "gg-goku-yoho-025": "kaku",
+    "gg-goku-yoho-026": "kaku",
+    "gg-goku-yoho-027": "fuku",
+    "gg-goku-yoho-028": "fuku",
+    "gg-goku-yoho-029": "fuku",
+    "gg-goku-yoho-030": "fuku",
+    "gg-goku-yoho-031": "jodoshi",
+    "gg-goku-yoho-032": "jodoshi",
+    "gg-goku-yoho-033": "hinshi",
+    "gg-goku-yoho-034": "hinshi",
+    "gg-goku-yoho-035": "hinshi",
+    "gg-goku-yoho-036": "hinshi",
+    "gg-goku-yoho-037": "keiyo",
+    "gg-goku-yoho-038": "keiyo",
+    "gg-goku-yoho-039": "keiyo",
+    "gg-goku-yoho-040": "keiyo",
+    "gg-goku-yoho-041": "keiyo",
+    "gg-goku-yoho-042": "keiyo",
+    "gg-goku-yoho-043": "hojo",
+    "gg-goku-yoho-044": "hojo",
+    "gg-goku-yoho-045": "hojo",
+    "gg-goku-yoho-046": "hojo",
+    "gg-goku-yoho-047": "hojo",
+    "gg-goku-yoho-048": "hojo"
   }
 }

@@ -209,4 +209,191 @@ function tableRows(id: string): string[][] {
   v.num('hg-shugo-024', unique('hg-shugo-024', r.map((r) => r.none)))
 }
 
+// ---- 第2回の追加分（025〜048） ----
+
+/** 1〜n の整数のうち条件を満たすものの個数（数え上げ） */
+const countIf = (lo: number, hi: number, pred: (k: number) => boolean) => range(lo, hi).filter(pred).length
+
+/**
+ * 3集合のベン図。3つの人数・2つずつの重なり（3つすべてを含む）・3つすべてから7つの部分を出す。
+ * 負の部分があれば null。
+ */
+function venn3(a: number, b: number, c: number, ab: number, bc: number, ca: number, abc: number) {
+  const abOnly = ab - abc, bcOnly = bc - abc, caOnly = ca - abc
+  const aOnly = a - abOnly - caOnly - abc, bOnly = b - abOnly - bcOnly - abc, cOnly = c - bcOnly - caOnly - abc
+  const parts = [aOnly, bOnly, cOnly, abOnly, bcOnly, caOnly, abc]
+  if (parts.some((p) => p < 0)) return null
+  return { aOnly, bOnly, cOnly, abOnly, bcOnly, caOnly, abc, union: parts.reduce((s, p) => s + p, 0) }
+}
+
+{ // hg-shugo-025: 整理券1〜100、4の倍数 or 5の倍数 → 少なくとも一方
+  v.num('hg-shugo-025', countIf(1, 100, (k) => k % 4 === 0 || k % 5 === 0))
+}
+{ // hg-shugo-026: 64人が1つか2つ選ぶ、延べ100 → 2つ選んだ人
+  const n = 64, total = 100
+  const sols = range(0, n).filter((two) => (n - two) * 1 + two * 2 === total)
+  v.num('hg-shugo-026', unique('hg-shugo-026', sols))
+}
+{ // hg-shugo-027: 部署×在宅勤務の表 → 開発部で利用なし
+  const rows = tableRows('hg-shugo-027')
+  const want = [
+    ['営業部', '18', '', '45'],
+    ['開発部', '', '', '55'],
+    ['計', '52', '', '100'],
+  ]
+  if (JSON.stringify(rows) !== JSON.stringify(want)) throw new Error(`hg-shugo-027: 表が一致しない ${JSON.stringify(rows)}`)
+  const N = 100, salesYes = 18, sales = 45, dev = 55, yes = 52
+  // 未知のマス（営業部で利用なし p、開発部で利用あり q、開発部で利用なし r）を総当たり
+  const sols: number[] = []
+  for (const p of range(0, N)) for (const q of range(0, N)) for (const r of range(0, N)) {
+    if (salesYes + p !== sales || q + r !== dev || salesYes + q !== yes) continue
+    if (salesYes + p + q + r !== N) continue
+    sols.push(r)
+  }
+  v.num('hg-shugo-027', unique('hg-shugo-027', sols))
+}
+{ // hg-shugo-028: 50人、帽子32、日焼け止め27 → 帽子だけの最少
+  v.num('hg-shugo-028', Math.min(...venn2(50, 32, 27).map((r) => r.aOnly)))
+}
+{ // hg-shugo-029: 90人、物理30・化学40・生物35、物理∩化学12、生物∩化学15、物理と生物は同時に選べない → どれも受講しない
+  const sols: number[] = []
+  for (const pb of range(0, 30)) for (const pcb of range(0, 12)) {
+    if (pb + pcb !== 0) continue // 物理と生物の両方を選ぶ人はいない
+    const r = venn3(30, 40, 35, 12, 15, pb + pcb, pcb) // a=物理 b=化学 c=生物、ab=物理∩化学 bc=化学∩生物 ca=生物∩物理
+    if (!r) continue
+    const none = 90 - r.union
+    if (none >= 0) sols.push(none)
+  }
+  v.num('hg-shugo-029', unique('hg-shugo-029', sols))
+}
+{ // hg-shugo-030: 250人、ジム44%、保養所32%、両方18% → どちらも使わない（人数）
+  const r = venn2(100, 44, 32).filter((r) => r.both === 18)
+  v.num('hg-shugo-030', (250 * unique('hg-shugo-030', r.map((r) => r.none))) / 100)
+}
+{ // hg-shugo-031: 1〜99号室、数字7を含む
+  v.num('hg-shugo-031', countIf(1, 99, (k) => String(k).includes('7')))
+}
+
+// 水族館の組問（Web予約×音声ガイド）
+{
+  const passage = v.get('hg-shugo-032').passage ?? ''
+  const N = 250, web = 150, guide = 90, none = 60
+  for (const s of [`${N}人`, `${web}人`, `${guide}人`, `${none}人`]) {
+    if (!passage.includes(s)) throw new Error(`shugo-r2-01: 本文に ${s} がない`)
+  }
+  const r = unique('shugo-r2-01', venn2(N, web, guide).filter((r) => r.none === none))
+  v.num('hg-shugo-032', r.both)
+  // Web予約なしの人のうち音声ガイドを借りた人の割合
+  v.num('hg-shugo-033', (r.bOnly / (N - web)) * 100)
+  // 年間パスポート70人（全員Web予約なし）のうち音声ガイドを借りた人の最少：
+  // Web予約なしの人（ガイドあり bOnly・ガイドなし none）からパスポートの70人をどう選ぶかを総当たり
+  const pass = 70
+  const gs: number[] = []
+  for (const g of range(0, r.bOnly)) for (const h of range(0, r.none)) if (g + h === pass) gs.push(g)
+  v.num('hg-shugo-034', Math.min(...gs))
+}
+
+{ // hg-shugo-035: 会員番号1〜200、6の倍数 or 8の倍数 → どちらももらえない
+  v.num('hg-shugo-035', countIf(1, 200, (k) => k % 6 !== 0 && k % 8 !== 0))
+}
+{ // hg-shugo-036: 90人、延べ126、1つだけ50、どれもない8 → 3つすべて
+  const sols: number[] = []
+  for (const two of range(0, 90)) for (const three of range(0, 90)) {
+    if (50 + two + three + 8 !== 90) continue
+    if (50 * 1 + two * 2 + three * 3 !== 126) continue
+    sols.push(three)
+  }
+  v.num('hg-shugo-036', unique('hg-shugo-036', sols))
+}
+{ // hg-shugo-037: 120人、カレー58・唐揚げ49・ハンバーグ41、重なり21・17・15、3つとも8 → ちょうど1つ
+  const r = venn3(58, 49, 41, 21, 17, 15, 8)
+  if (!r || r.union > 120) throw new Error('hg-shugo-037: ベン図が成り立たない')
+  v.num('hg-shugo-037', r.aOnly + r.bOnly + r.cOnly)
+}
+{ // hg-shugo-038: 出席者90人、大人は子どもより30人多い、招待状52人（うち子ども9人）→ 持参しなかった大人
+  const sols: number[] = []
+  for (const adult of range(0, 90)) {
+    const child = 90 - adult
+    if (adult - child !== 30) continue
+    const adultInv = 52 - 9
+    if (adultInv < 0 || adultInv > adult || 9 > child) continue
+    sols.push(adult - adultInv)
+  }
+  v.num('hg-shugo-038', unique('hg-shugo-038', sols))
+}
+{ // hg-shugo-039: 75人、両方9、どちらもない＝両方×2、小説だけ＝雑誌だけ＋14 → 小説を借りた人
+  const both = 9, none = both * 2
+  const sols: number[] = []
+  for (const nOnly of range(0, 75)) for (const mOnly of range(0, 75)) {
+    if (nOnly + mOnly + both + none !== 75) continue
+    if (nOnly - mOnly !== 14) continue
+    sols.push(nOnly + both)
+  }
+  v.num('hg-shugo-039', unique('hg-shugo-039', sols))
+}
+{ // hg-shugo-040: 100〜300ページ、5で割り切れて7で割り切れない
+  v.num('hg-shugo-040', countIf(100, 300, (k) => k % 5 === 0 && k % 7 !== 0))
+}
+{ // hg-shugo-041: 延べ96人、ちょうど2つ18人、3つ5人 → 実人数
+  const sols = range(0, 96).filter((one) => one * 1 + 18 * 2 + 5 * 3 === 96).map((one) => one + 18 + 5)
+  v.num('hg-shugo-041', unique('hg-shugo-041', sols))
+}
+{ // hg-shugo-042: 160世帯、92・64・58、夏∩運38、運∩清26、3つ15、どれもない22 → 夏∩清
+  const sols: number[] = []
+  for (const x of range(0, 58)) {
+    const r = venn3(92, 64, 58, 38, 26, x, 15) // a=夏祭り b=運動会 c=清掃、ca=清掃∩夏祭り
+    if (r && 160 - r.union === 22) sols.push(x)
+  }
+  v.num('hg-shugo-042', unique('hg-shugo-042', sols))
+}
+{ // hg-shugo-043: 36人、英和20・国語15・両方6 → 英和だけ4人が国語を買い、どちらもなし3人が英和を買う → 一方だけ
+  const r0 = unique('hg-shugo-043', venn2(36, 20, 15).filter((r) => r.both === 6))
+  const now = { aOnly: r0.aOnly - 4 + 3, bOnly: r0.bOnly, both: r0.both + 4, none: r0.none - 3 }
+  if (Object.values(now).some((x) => x < 0)) throw new Error('hg-shugo-043: 移動後に負の部分がある')
+  v.num('hg-shugo-043', now.aOnly + now.bOnly)
+}
+{ // hg-shugo-044: 1〜120で2でも3でも5でも割り切れない
+  v.num('hg-shugo-044', countIf(1, 120, (k) => k % 2 !== 0 && k % 3 !== 0 && k % 5 !== 0))
+}
+{ // hg-shugo-045: 全員がちょうど2つ選ぶ、工場42・博物館35・植物園31 → 工場と博物館
+  const sols: number[] = []
+  for (const fm of range(0, 42)) for (const fp of range(0, 42)) for (const mp of range(0, 35)) {
+    if (fm + fp === 42 && fm + mp === 35 && fp + mp === 31) sols.push(fm)
+  }
+  v.num('hg-shugo-045', unique('hg-shugo-045', sols))
+}
+{ // hg-shugo-046: 160人、平日の3/8・週末の1/2が女性、女性66人 → 平日の男性
+  const sols: number[] = []
+  for (const m of range(0, 160)) {
+    const w = 160 - m
+    if ((m * 3) % 8 || w % 2) continue
+    if ((m * 3) / 8 + w / 2 === 66) sols.push(m - (m * 3) / 8)
+  }
+  v.num('hg-shugo-046', unique('hg-shugo-046', sols))
+}
+{ // hg-shugo-047: 家計簿60%（そのうち2/3は日記も）、家計簿なしで日記30人・どちらもない18人 → 日記
+  const sols: number[] = []
+  for (const n of range(1, 2000)) {
+    if ((n * 60) % 100) continue
+    const kakei = (n * 60) / 100
+    if ((kakei * 2) % 3) continue
+    if (n - kakei !== 30 + 18) continue
+    sols.push((kakei * 2) / 3 + 30)
+  }
+  v.num('hg-shugo-047', unique('hg-shugo-047', sols))
+}
+{ // hg-shugo-048: 30人が異なる2人に投票、A22・B18・C12・D8 → AとBの両方の最少
+  // 6通りの組（AB, AC, AD, BC, BD, CD）の人数を総当たり
+  let best = Infinity
+  for (const ab of range(0, 30)) for (const ac of range(0, 30)) for (const bc of range(0, 30)) {
+    const ad = 22 - ab - ac, bd = 18 - ab - bc
+    if (ad < 0 || bd < 0) continue
+    const cd = 30 - ab - ac - ad - bc - bd
+    if (cd < 0) continue
+    if (ac + bc + cd !== 12 || ad + bd + cd !== 8) continue
+    best = Math.min(best, ab)
+  }
+  v.num('hg-shugo-048', best)
+}
+
 v.done()

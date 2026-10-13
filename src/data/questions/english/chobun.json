@@ -454,5 +454,461 @@
     "answer": 1,
     "explanation": "筆者が勧めるのは「retrieval practice」（想起練習：記憶から情報を取り出す練習）で、その手順は第2段落の「close the book and try to write down or say what you remember. Then open the book and check what you missed.」（本を閉じて、覚えていることを書き出すか口に出してみる。それから本を開いて、抜けていた点を確かめる）である。「ノートを見ずに覚えていることを書き出し、その後ノートで抜けている点を確かめる」はこの手順そのものなので、これが正しい。\n\n・教科書を3回読み返す：第1段落で、なじみがあると感じるだけで思い出せるようにはならないとされた方法で、「Instead of reading a page for the third time」（あるページを3回目に読む代わりに）と、まさに避けるべき例として挙げられている。\n・確実に答えられる問題だけを解く：「Yet the struggle is exactly what makes the method work.」（その苦労こそがこの方法を効果的にしている）に反する。\n・解答を見ながら書き写す：思い出す努力をしないので、「When the brain has to make an effort to recall something, it treats that information as important and holds on to it.」（脳は思い出すのに努力しなければならないとき、その情報を重要なものとして扱い、保持する）という説明に反する。\n・勉強時間を延ばす：最終段落の「studying effectively is not about how many hours you spend with your books open」（効果的に勉強するとは、本を開いている時間の長さの問題ではない）に反する。",
     "tips": "応用問題では、本文で勧められている手順（何を・どの順で行うか）を確認し、それと同じ構造の行動を選ぶ。本文で否定された方法（読み返し・時間の長さ）を含む選択肢はすぐに外せる。"
+  },
+  {
+    "id": "en-chobun-025",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Subject: Borrow, Don't Buy: Our New Tool Library\n\nDear Neighbors,\n\nHere is a surprising fact: in many homes, an electric drill is used for only a few minutes in its whole life. Families buy drills, ladders, and saws for one small job, and then most of 【them】 sit in a garage or closet for years. We believe our neighborhood can do better by sharing.\n\nStarting next month, the Northside Community Center will open a \"tool library.\" It works much like a library for books. Members pay a small yearly ( A ) of $15 and receive a membership card. With this card, you can borrow up to three tools at a time and keep them for seven days.\n\nWhen a tool comes back, one of our volunteers will check it carefully, so the next person can be sure it is clean and safe to use. We do not charge fines for late returns. However, if you bring a tool back late, you will not be able to borrow anything for the next two weeks. We think this rule is fair to other members who may be waiting for the same tool.\n\nWe also welcome donations. If you have tools at home that you no longer use, please bring them to the front desk on weekdays between 10 a.m. and 6 p.m. Your old hammer could help a neighbor finish a project.\n\nIf you have any questions, simply reply to this email.\n\nBest regards,\nNorthside Community Center",
+    "groupId": "en-chobun-r2-1",
+    "stem": "本文の内容から、次の問いの答えとして最も適切なものを選びなさい。\nAccording to the email, what happens if a member returns a tool late?",
+    "choices": [
+      "The member must pay a fine of $15.",
+      "The member loses his or her membership card.",
+      "The member has to buy the same tool.",
+      "The member cannot borrow any tools for two weeks.",
+      "The member can borrow only one tool at a time after that."
+    ],
+    "answer": 3,
+    "explanation": "返却の規則を説明した段落に「We do not charge fines for late returns. However, if you bring a tool back late, you will not be able to borrow anything for the next two weeks.」（返却が遅れても罰金はいただきません。ただし、道具の返却が遅れた場合は、その後2週間、何も借りられなくなります）とある。よって The member cannot borrow any tools for two weeks.（その会員は2週間、道具を借りられない）が正しい。\n\n・must pay a fine of $15：罰金は取らないと書かれている。15ドルは年会費の金額で、数値の取り違え。\n・loses his or her membership card：会員証を失うという記述はない。\n・has to buy the same tool：道具を買い取らせるという記述はない。\n・can borrow only one tool at a time after that：一度に借りられるのは3点までという規則が書かれているだけで、返却が遅れると1点に減るという記述はない。",
+    "tips": "英語の設問は、設問のキーワード（ここでは late）を本文で探し、その前後だけを読めばよい。お知らせ文では、However の後に例外や注意事項が書かれることが多い。"
+  },
+  {
+    "id": "en-chobun-026",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Subject: Borrow, Don't Buy: Our New Tool Library\n\nDear Neighbors,\n\nHere is a surprising fact: in many homes, an electric drill is used for only a few minutes in its whole life. Families buy drills, ladders, and saws for one small job, and then most of 【them】 sit in a garage or closet for years. We believe our neighborhood can do better by sharing.\n\nStarting next month, the Northside Community Center will open a \"tool library.\" It works much like a library for books. Members pay a small yearly ( A ) of $15 and receive a membership card. With this card, you can borrow up to three tools at a time and keep them for seven days.\n\nWhen a tool comes back, one of our volunteers will check it carefully, so the next person can be sure it is clean and safe to use. We do not charge fines for late returns. However, if you bring a tool back late, you will not be able to borrow anything for the next two weeks. We think this rule is fair to other members who may be waiting for the same tool.\n\nWe also welcome donations. If you have tools at home that you no longer use, please bring them to the front desk on weekdays between 10 a.m. and 6 p.m. Your old hammer could help a neighbor finish a project.\n\nIf you have any questions, simply reply to this email.\n\nBest regards,\nNorthside Community Center",
+    "groupId": "en-chobun-r2-1",
+    "stem": "本文中の下線部【them】が指すものとして最も適切なものを選びなさい。",
+    "choices": [
+      "家庭が一つの作業のために買ったドリルやはしごなどの道具",
+      "道具を買った近所の家庭の人たち",
+      "道具を使って行うちょっとした作業",
+      "返却された道具を点検するボランティアたち",
+      "道具の図書館の会員に配られる会員証"
+    ],
+    "answer": 0,
+    "explanation": "下線部を含む文は「Families buy drills, ladders, and saws for one small job, and then most of 【them】 sit in a garage or closet for years.」（家庭は一つのちょっとした作業のためにドリルやはしご、のこぎりを買い、その後、そのほとんどが何年も車庫や物置に置かれたままになる）。them は複数のものを指し、「何年も車庫や物置に置かれたままになる」のは、買われたドリル・はしご・のこぎりなどの道具である。直前の文の「an electric drill is used for only a few minutes in its whole life」（電動ドリルは一生のうちほんの数分しか使われない）ともつながる。\n\n・家庭の人たち：Families も複数形だが、人が何年も車庫や物置に置かれたままになるのでは意味が通らない。\n・ちょっとした作業：one small job は単数で、them では受けられない。\n・ボランティアたち／会員証：下線部より後の段落に出てくる語で、この文の them が指すことはできない。",
+    "tips": "指示語の問題は、候補の名詞を下線部に当てはめて文の意味が通るかを確かめる。them なら複数形の名詞に絞り、述語（ここでは sit in a garage）と組み合わせて自然かどうかで判断する。"
+  },
+  {
+    "id": "en-chobun-027",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Subject: Borrow, Don't Buy: Our New Tool Library\n\nDear Neighbors,\n\nHere is a surprising fact: in many homes, an electric drill is used for only a few minutes in its whole life. Families buy drills, ladders, and saws for one small job, and then most of 【them】 sit in a garage or closet for years. We believe our neighborhood can do better by sharing.\n\nStarting next month, the Northside Community Center will open a \"tool library.\" It works much like a library for books. Members pay a small yearly ( A ) of $15 and receive a membership card. With this card, you can borrow up to three tools at a time and keep them for seven days.\n\nWhen a tool comes back, one of our volunteers will check it carefully, so the next person can be sure it is clean and safe to use. We do not charge fines for late returns. However, if you bring a tool back late, you will not be able to borrow anything for the next two weeks. We think this rule is fair to other members who may be waiting for the same tool.\n\nWe also welcome donations. If you have tools at home that you no longer use, please bring them to the front desk on weekdays between 10 a.m. and 6 p.m. Your old hammer could help a neighbor finish a project.\n\nIf you have any questions, simply reply to this email.\n\nBest regards,\nNorthside Community Center",
+    "groupId": "en-chobun-r2-1",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "salary",
+      "discount",
+      "prize",
+      "receipt",
+      "fee"
+    ],
+    "answer": 4,
+    "explanation": "空欄を含む文は「Members pay a small yearly ( A ) of $15 and receive a membership card.」（会員は15ドルという少額の年間の（　）を払い、会員証を受け取る）。会員になるために毎年払うお金なので、fee（料金・会費）が入る。yearly fee で「年会費」。\n\n・salary（給料）：働いた人が受け取るお金で、会員が払うものではない。\n・discount（割引）：値引きを表す語で、pay（払う）の対象にならない。\n・prize（賞品・賞金）：もらうもので、払うものではない。\n・receipt（領収書）：お金を払ったときに受け取る紙で、払う対象ではない。",
+    "tips": "空欄の前後の動詞（pay）や修飾語（yearly, of $15）と組み合わせて意味が通るかを確かめる。「払う」「毎年」「金額」の3つがそろうのは fee だけである。"
+  },
+  {
+    "id": "en-chobun-028",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Subject: Borrow, Don't Buy: Our New Tool Library\n\nDear Neighbors,\n\nHere is a surprising fact: in many homes, an electric drill is used for only a few minutes in its whole life. Families buy drills, ladders, and saws for one small job, and then most of 【them】 sit in a garage or closet for years. We believe our neighborhood can do better by sharing.\n\nStarting next month, the Northside Community Center will open a \"tool library.\" It works much like a library for books. Members pay a small yearly ( A ) of $15 and receive a membership card. With this card, you can borrow up to three tools at a time and keep them for seven days.\n\nWhen a tool comes back, one of our volunteers will check it carefully, so the next person can be sure it is clean and safe to use. We do not charge fines for late returns. However, if you bring a tool back late, you will not be able to borrow anything for the next two weeks. We think this rule is fair to other members who may be waiting for the same tool.\n\nWe also welcome donations. If you have tools at home that you no longer use, please bring them to the front desk on weekdays between 10 a.m. and 6 p.m. Your old hammer could help a neighbor finish a project.\n\nIf you have any questions, simply reply to this email.\n\nBest regards,\nNorthside Community Center",
+    "groupId": "en-chobun-r2-1",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "会員は、一度に7点まで道具を借りることができ、3日間手元に置ける。",
+      "家で使わなくなった道具の寄付を受け付けている。",
+      "返却された道具は、借りた会員が自分で点検することになっている。",
+      "会員になるのに費用はかからない。",
+      "道具の図書館は、今月からすでに利用できる。"
+    ],
+    "answer": 1,
+    "explanation": "寄付について述べた段落に「We also welcome donations. If you have tools at home that you no longer use, please bring them to the front desk」（寄付も歓迎します。家に使わなくなった道具があれば、受付までお持ちください）とあり、「家で使わなくなった道具の寄付を受け付けている」が一致する。\n\n・一度に7点まで、3日間：本文は「borrow up to three tools at a time and keep them for seven days」（一度に3点まで借りられ、7日間手元に置ける）で、点数と日数が入れ替わっている。\n・会員が自分で点検：「one of our volunteers will check it carefully」（ボランティアの一人が丁寧に点検する）とあり、点検するのはボランティア。\n・費用はかからない：「Members pay a small yearly ( A ) of $15」（会員は年に15ドルを払う）とあり、誤り。\n・今月からすでに利用できる：「Starting next month」（来月から）とあり、誤り。",
+    "tips": "お知らせ文の一致問題は、数値（点数・日数・金額）、担当者（誰が行うか）、時期（いつから）の3点を本文と照合すると速く消去できる。"
+  },
+  {
+    "id": "en-chobun-029",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "On a hot summer afternoon, the center of a large city can be several degrees warmer than the countryside around it. Scientists call this the \"urban heat island\" effect. One major cause is the surface of the city itself. Dark asphalt roads and roofs 【absorb】 heat from the sun during the day and slowly release it at night, so the city stays warm long after sunset.\n\nTrees are one of the most effective ways to fight this problem. First, they provide shade. A street under the branches of large trees receives much less direct sunlight, so the road and the buildings beside it stay cooler. ( A ), trees cool the air in a second way. They pull water up from the ground and release it through their leaves. As this water evaporates, it carries heat away from the surrounding air, just as sweat cools our skin.\n\nFor this reason, temperatures can differ greatly even within the same city. Neighborhoods with few trees and wide paved areas, such as parking lots, often become much hotter in summer than neighborhoods near parks. Residents of these hotter areas, especially older people, are more likely to suffer from heat-related illnesses.\n\nSome cities have begun to act. One city has started a program to plant thousands of trees along its streets, beginning with its hottest neighborhoods. It also offers money to building owners who paint their roofs white, because light colors reflect sunlight instead of absorbing it. Of course, planting a tree does not cool a street overnight. A young tree may need many years to grow wide enough to give real shade. Still, for cities facing hotter summers every year, trees may be one of the wisest investments they can make.",
+    "groupId": "en-chobun-r2-2",
+    "stem": "本文中の下線部【absorb】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "reflect",
+      "release",
+      "take in",
+      "avoid",
+      "produce"
+    ],
+    "answer": 2,
+    "explanation": "absorb は「吸収する」という意味で、take in（取り込む）が最も近い。\n\n下線部を含む文は「Dark asphalt roads and roofs 【absorb】 heat from the sun during the day and slowly release it at night」（黒っぽいアスファルトの道路や屋根は、日中に太陽の熱を吸収し、夜にゆっくりとそれを放出する）。夜に放出する（release）ためには、日中に熱を取り込んでいなければならない。最終段落の「light colors reflect sunlight instead of absorbing it」（明るい色は日光を吸収せずに反射する）でも、absorb が reflect と対比されている。\n\n・reflect（反射する）：最終段落で absorb と対比されている語で、逆の意味。\n・release（放出する）：同じ文で夜の働きとして述べられている語。昼と夜の働きを取り違えた誤り。\n・avoid（避ける）／produce（生み出す）：太陽の熱を「避ける」「生み出す」では、夜にその熱を放出するという文脈と合わない。",
+    "tips": "同じ文の中で and でつながれた動詞（absorb ... and release）は、対になる動作であることが多い。対の相手の意味（放出する）がわかれば、下線部の意味（取り込む）が推測できる。"
+  },
+  {
+    "id": "en-chobun-030",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "On a hot summer afternoon, the center of a large city can be several degrees warmer than the countryside around it. Scientists call this the \"urban heat island\" effect. One major cause is the surface of the city itself. Dark asphalt roads and roofs 【absorb】 heat from the sun during the day and slowly release it at night, so the city stays warm long after sunset.\n\nTrees are one of the most effective ways to fight this problem. First, they provide shade. A street under the branches of large trees receives much less direct sunlight, so the road and the buildings beside it stay cooler. ( A ), trees cool the air in a second way. They pull water up from the ground and release it through their leaves. As this water evaporates, it carries heat away from the surrounding air, just as sweat cools our skin.\n\nFor this reason, temperatures can differ greatly even within the same city. Neighborhoods with few trees and wide paved areas, such as parking lots, often become much hotter in summer than neighborhoods near parks. Residents of these hotter areas, especially older people, are more likely to suffer from heat-related illnesses.\n\nSome cities have begun to act. One city has started a program to plant thousands of trees along its streets, beginning with its hottest neighborhoods. It also offers money to building owners who paint their roofs white, because light colors reflect sunlight instead of absorbing it. Of course, planting a tree does not cool a street overnight. A young tree may need many years to grow wide enough to give real shade. Still, for cities facing hotter summers every year, trees may be one of the wisest investments they can make.",
+    "groupId": "en-chobun-r2-2",
+    "stem": "本文中の空欄 ( A ) に入る語句として最も適切なものを選びなさい。",
+    "choices": [
+      "Nevertheless",
+      "Otherwise",
+      "In other words",
+      "Even so",
+      "Moreover"
+    ],
+    "answer": 4,
+    "explanation": "空欄の前で「First, they provide shade.」（第一に、木は日陰を作る）と木の冷却効果の1つ目が述べられ、空欄の後では「trees cool the air in a second way」（木は2つ目の方法でも空気を冷やす）として、葉から水分を蒸発させる働きが説明されている。1つ目の効果に2つ目の効果を付け加えているので、追加を表す Moreover（さらに）が入る。\n\n・Nevertheless／Even so（それにもかかわらず）：前の内容と反する内容を続ける逆接。日陰の効果と水分の蒸発の効果は対立していない。\n・Otherwise（そうでなければ）：前の内容が成り立たない場合を述べる語で、文意が通らない。\n・In other words（言い換えれば）：前の内容を言い換える語。後に続くのは日陰とは別の新しい働きなので合わない。",
+    "tips": "First（第一に）が出てきたら、その後に2つ目を付け加える語が来ると予想できる。空欄の後の in a second way（2つ目の方法で）のような「追加」を示す語句も手がかりになる。"
+  },
+  {
+    "id": "en-chobun-031",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "On a hot summer afternoon, the center of a large city can be several degrees warmer than the countryside around it. Scientists call this the \"urban heat island\" effect. One major cause is the surface of the city itself. Dark asphalt roads and roofs 【absorb】 heat from the sun during the day and slowly release it at night, so the city stays warm long after sunset.\n\nTrees are one of the most effective ways to fight this problem. First, they provide shade. A street under the branches of large trees receives much less direct sunlight, so the road and the buildings beside it stay cooler. ( A ), trees cool the air in a second way. They pull water up from the ground and release it through their leaves. As this water evaporates, it carries heat away from the surrounding air, just as sweat cools our skin.\n\nFor this reason, temperatures can differ greatly even within the same city. Neighborhoods with few trees and wide paved areas, such as parking lots, often become much hotter in summer than neighborhoods near parks. Residents of these hotter areas, especially older people, are more likely to suffer from heat-related illnesses.\n\nSome cities have begun to act. One city has started a program to plant thousands of trees along its streets, beginning with its hottest neighborhoods. It also offers money to building owners who paint their roofs white, because light colors reflect sunlight instead of absorbing it. Of course, planting a tree does not cool a street overnight. A young tree may need many years to grow wide enough to give real shade. Still, for cities facing hotter summers every year, trees may be one of the wisest investments they can make.",
+    "groupId": "en-chobun-r2-2",
+    "stem": "本文によると、同じ市の中でも地区によって夏の暑さに差が出るのはなぜか。最も適切なものを選びなさい。",
+    "choices": [
+      "木が少なく、駐車場などの舗装された面が広い地区ほど熱がこもりやすいから。",
+      "海から遠い地区ほど、涼しい風が届きにくいから。",
+      "人口の多い地区ほど、エアコンから出る熱が多いから。",
+      "高齢の住民が多い地区ほど熱による病気が増え、気温が上がるから。",
+      "公園の近くの地区ほど、木が日光をさえぎって熱をためこむから。"
+    ],
+    "answer": 0,
+    "explanation": "第3段落に「Neighborhoods with few trees and wide paved areas, such as parking lots, often become much hotter in summer than neighborhoods near parks.」（木が少なく、駐車場のような広い舗装面のある地区は、公園の近くの地区よりも夏にずっと暑くなることが多い）とある。段落の初めの「For this reason」（こうした理由で）は、第1・2段落で説明された「舗装面や屋根が熱を吸収して夜に放出する」「木が日陰を作り、水分の蒸発で空気を冷やす」を受けている。よって「木が少なく、駐車場などの舗装された面が広い地区ほど熱がこもりやすいから」が適切。\n\n・海から遠い：海との距離は本文で述べられていない。\n・エアコンから出る熱：一般にはありうる話だが、本文には書かれていない。\n・高齢の住民が多いから気温が上がる：本文は、暑い地区では高齢者などが熱による病気になりやすいと述べており、原因と結果が逆。\n・公園の近くの地区ほど熱をためこむ：本文では公園の近くの地区のほうが涼しいとされており、逆。",
+    "tips": "理由を問う設問では、For this reason や because など因果を示す語を探し、それが何を受けているかを確かめる。常識的には正しくても本文に書かれていない選択肢は選ばない。"
+  },
+  {
+    "id": "en-chobun-032",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "On a hot summer afternoon, the center of a large city can be several degrees warmer than the countryside around it. Scientists call this the \"urban heat island\" effect. One major cause is the surface of the city itself. Dark asphalt roads and roofs 【absorb】 heat from the sun during the day and slowly release it at night, so the city stays warm long after sunset.\n\nTrees are one of the most effective ways to fight this problem. First, they provide shade. A street under the branches of large trees receives much less direct sunlight, so the road and the buildings beside it stay cooler. ( A ), trees cool the air in a second way. They pull water up from the ground and release it through their leaves. As this water evaporates, it carries heat away from the surrounding air, just as sweat cools our skin.\n\nFor this reason, temperatures can differ greatly even within the same city. Neighborhoods with few trees and wide paved areas, such as parking lots, often become much hotter in summer than neighborhoods near parks. Residents of these hotter areas, especially older people, are more likely to suffer from heat-related illnesses.\n\nSome cities have begun to act. One city has started a program to plant thousands of trees along its streets, beginning with its hottest neighborhoods. It also offers money to building owners who paint their roofs white, because light colors reflect sunlight instead of absorbing it. Of course, planting a tree does not cool a street overnight. A young tree may need many years to grow wide enough to give real shade. Still, for cities facing hotter summers every year, trees may be one of the wisest investments they can make.",
+    "groupId": "en-chobun-r2-2",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "Painting Roofs White: A Costly Choice",
+      "Global Warming and the Future of Our Planet",
+      "Paved Streets Keep Cities Cool",
+      "Trees as a City's Natural Air Conditioner",
+      "Caring for Older People in Hot Weather"
+    ],
+    "answer": 3,
+    "explanation": "本文は、都市の中心部が周りより暑くなる「urban heat island」（ヒートアイランド現象）の原因を述べたうえで、木が日陰を作り、葉から水分を蒸発させて空気を冷やす働きを説明し、木の多さによる地区ごとの差と、植樹に取り組む市の例を挙げている。全体として、木が都市を冷やす天然の冷房の役割を果たすことを述べているので、Trees as a City's Natural Air Conditioner（都市の天然の冷房としての木）が最も適切。\n\n・Painting Roofs White: A Costly Choice：白い屋根は最終段落で補助の対象として触れられるだけで、費用が高いという話もない。\n・Global Warming and the Future of Our Planet：本文は都市の暑さと木の話で、地球温暖化全体を扱ってはおらず、範囲が広すぎる。\n・Paved Streets Keep Cities Cool：舗装面は熱を吸収して都市を暑くする原因とされており、逆。\n・Caring for Older People in Hot Weather：高齢者の健康被害は第3段落で触れられるだけで、主題ではない。",
+    "tips": "タイトルは、段落ごとの話題（原因 → 木の働き → 地区の差 → 市の取り組み）に共通するものを探すとよい。この本文では第2段落以降のどの段落にも trees が関わっている。"
+  },
+  {
+    "id": "en-chobun-033",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Today, when it is noon in one town, it is also noon in the towns nearby. We rarely stop to think about this, but it was not always true. Until the nineteenth century, most towns set their clocks by the sun: when the sun reached its highest point in the sky, it was noon. Because this moment comes a little later as you travel west, a town only a short ride away might keep a time several minutes different from its neighbor's. A country was, in effect, 【a patchwork of local times】.\n\nFor most people, this caused no trouble. Few traveled far from home, and on a slow horse-drawn coach a difference of a few minutes hardly mattered. The arrival of the railway changed that. Trains moved quickly through many towns, and each railway company usually ran its trains by the time of its own home city. Timetables became confusing, and passengers often missed their connections. At some large stations, several clocks hung side by side, each showing the time used by a different railway company.\n\nTo solve the problem, railway companies agreed to use one standard time across each wide region. Station clocks, and soon clocks in homes and offices, were set to this shared time rather than to the local sun. Only later did governments make standard time official by law. Not everyone welcomed the change. Some people complained that they were being told to live by the railway instead of by the sun, and a few towns refused to change their clocks for years.\n\nToday, standard time seems as natural as sunrise. Yet it is not a fact of nature at all. It is an agreement that people made because a new technology required them to share the same clock. The time shown on our phones is, in the end, a human invention.",
+    "groupId": "en-chobun-r2-3",
+    "stem": "本文中の下線部【a patchwork of local times】の意味として最も適切なものを選びなさい。",
+    "choices": [
+      "国じゅうで一つにそろえられた時刻",
+      "町ごとに少しずつ異なる時刻が入り混じった状態",
+      "鉄道会社が作った細かい時刻表",
+      "太陽の動きを正確に記録した暦",
+      "地方の町だけで使われていた古い時計"
+    ],
+    "answer": 1,
+    "explanation": "patchwork は、色や柄の違う布切れを縫い合わせたもの（つぎはぎ細工）を表す語で、a patchwork of ～ で「さまざまな～の寄せ集め」という意味になる。下線部の前に「most towns set their clocks by the sun」（ほとんどの町は太陽に合わせて時計を合わせていた）、「a town only a short ride away might keep a time several minutes different from its neighbor's」（少し離れただけの町が、隣の町と数分違う時刻を使っていることもあった）とあり、国の中に町ごとに少しずつ違う時刻が入り混じっていた状態を表している。よって「町ごとに少しずつ異なる時刻が入り混じった状態」が適切。\n\n・国じゅうで一つにそろえられた時刻：標準時ができた後の状態で、逆。\n・鉄道会社が作った細かい時刻表：鉄道は次の段落で初めて登場するもので、下線部の時点ではまだ話題になっていない。\n・太陽の動きを記録した暦／地方の町だけで使われた古い時計：local times（地方ごとの時刻）を「暦」や「時計」という物と取り違えている。",
+    "tips": "比喩的な表現は、直前の具体的な説明（ここでは「町ごとに数分ずつ違う時刻」）をまとめたものであることが多い。in effect（事実上）は、前の内容をまとめ直す合図になる。"
+  },
+  {
+    "id": "en-chobun-034",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Today, when it is noon in one town, it is also noon in the towns nearby. We rarely stop to think about this, but it was not always true. Until the nineteenth century, most towns set their clocks by the sun: when the sun reached its highest point in the sky, it was noon. Because this moment comes a little later as you travel west, a town only a short ride away might keep a time several minutes different from its neighbor's. A country was, in effect, 【a patchwork of local times】.\n\nFor most people, this caused no trouble. Few traveled far from home, and on a slow horse-drawn coach a difference of a few minutes hardly mattered. The arrival of the railway changed that. Trains moved quickly through many towns, and each railway company usually ran its trains by the time of its own home city. Timetables became confusing, and passengers often missed their connections. At some large stations, several clocks hung side by side, each showing the time used by a different railway company.\n\nTo solve the problem, railway companies agreed to use one standard time across each wide region. Station clocks, and soon clocks in homes and offices, were set to this shared time rather than to the local sun. Only later did governments make standard time official by law. Not everyone welcomed the change. Some people complained that they were being told to live by the railway instead of by the sun, and a few towns refused to change their clocks for years.\n\nToday, standard time seems as natural as sunrise. Yet it is not a fact of nature at all. It is an agreement that people made because a new technology required them to share the same clock. The time shown on our phones is, in the end, a human invention.",
+    "groupId": "en-chobun-r2-3",
+    "stem": "本文の内容から、次の問いの答えとして最も適切なものを選びなさい。\nAccording to the passage, why did some stations have more than one clock?",
+    "choices": [
+      "Because the clocks often broke down and needed to be replaced.",
+      "Because travelers wanted to know the time in their hometowns.",
+      "Because the clocks were used to decorate the stations.",
+      "Because the government required every station to have several clocks.",
+      "Because different railway companies used different times."
+    ],
+    "answer": 4,
+    "explanation": "第2段落の最後に「At some large stations, several clocks hung side by side, each showing the time used by a different railway company.」（いくつかの大きな駅では、複数の時計が並んでかけられ、それぞれが別々の鉄道会社の使う時刻を示していた）とある。その前の文の「each railway company usually ran its trains by the time of its own home city」（それぞれの鉄道会社は、たいてい自社の本拠地の町の時刻で列車を走らせていた）とあわせると、会社ごとに使う時刻が違っていたことがわかる。よって Because different railway companies used different times.（鉄道会社ごとに違う時刻を使っていたから）が正しい。\n\n・the clocks often broke down：時計の故障は述べられていない。\n・travelers wanted to know the time in their hometowns：時計が示していたのは旅行者の故郷の時刻ではなく、鉄道会社ごとの時刻である。\n・to decorate the stations：飾りのためという記述はない。\n・the government required：政府が登場するのは第3段落で、標準時を法律で正式なものにしたという話であり、駅の時計の数とは関係がない。",
+    "tips": "why の設問では、設問の語句（more than one clock）を本文の言い換え（several clocks）で探す。本文では設問と同じ語がそのまま使われるとは限らない。"
+  },
+  {
+    "id": "en-chobun-035",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Today, when it is noon in one town, it is also noon in the towns nearby. We rarely stop to think about this, but it was not always true. Until the nineteenth century, most towns set their clocks by the sun: when the sun reached its highest point in the sky, it was noon. Because this moment comes a little later as you travel west, a town only a short ride away might keep a time several minutes different from its neighbor's. A country was, in effect, 【a patchwork of local times】.\n\nFor most people, this caused no trouble. Few traveled far from home, and on a slow horse-drawn coach a difference of a few minutes hardly mattered. The arrival of the railway changed that. Trains moved quickly through many towns, and each railway company usually ran its trains by the time of its own home city. Timetables became confusing, and passengers often missed their connections. At some large stations, several clocks hung side by side, each showing the time used by a different railway company.\n\nTo solve the problem, railway companies agreed to use one standard time across each wide region. Station clocks, and soon clocks in homes and offices, were set to this shared time rather than to the local sun. Only later did governments make standard time official by law. Not everyone welcomed the change. Some people complained that they were being told to live by the railway instead of by the sun, and a few towns refused to change their clocks for years.\n\nToday, standard time seems as natural as sunrise. Yet it is not a fact of nature at all. It is an agreement that people made because a new technology required them to share the same clock. The time shown on our phones is, in the end, a human invention.",
+    "groupId": "en-chobun-r2-3",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "Governments were the first to introduce standard time, and railway companies followed.",
+      "Before railways, the difference of a few minutes between towns caused serious problems for most people.",
+      "Some people were unhappy about setting their clocks by a shared time instead of the sun.",
+      "All towns changed their clocks as soon as standard time was introduced.",
+      "Standard time is based on the sun's highest point in each town."
+    ],
+    "answer": 2,
+    "explanation": "第3段落に「Not everyone welcomed the change. Some people complained that they were being told to live by the railway instead of by the sun」（誰もがその変化を歓迎したわけではない。太陽ではなく鉄道に合わせて暮らせと言われていると不満を言う人もいた）とある。これを言い換えた Some people were unhappy about setting their clocks by a shared time instead of the sun.（太陽ではなく共通の時刻に時計を合わせることに不満をもつ人もいた）が一致する。\n\n・Governments were the first to introduce standard time：標準時を使うことを最初に決めたのは「railway companies agreed to use one standard time」（鉄道会社が合意した）で、政府については「Only later did governments make standard time official by law.」（政府が標準時を法律で正式なものにしたのは、その後になってからだった）とある。主語と順序が入れ替わっている。\n・the difference of a few minutes ... caused serious problems for most people：鉄道以前については「For most people, this caused no trouble.」（たいていの人にとって、これは何の問題にもならなかった）とあり、逆。\n・All towns changed their clocks as soon as ...：「a few towns refused to change their clocks for years」（何年も時計を変えるのを拒んだ町もいくつかあった）とあり、all（すべて）と as soon as（すぐに）は言い過ぎ。\n・Standard time is based on the sun's highest point in each town：町ごとに太陽が最も高くなる時を正午とするのは、標準時より前の地方時の決め方である。標準時は、それをやめて広い地域で共通の時刻にしたもの。",
+    "tips": "Only later did ～（～したのは後になってからだった）のような倒置の文は、出来事の順序を問う選択肢の根拠になりやすい。all や as soon as など強い語を含む選択肢は、本文の例外（a few towns refused）と照らし合わせる。"
+  },
+  {
+    "id": "en-chobun-036",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Today, when it is noon in one town, it is also noon in the towns nearby. We rarely stop to think about this, but it was not always true. Until the nineteenth century, most towns set their clocks by the sun: when the sun reached its highest point in the sky, it was noon. Because this moment comes a little later as you travel west, a town only a short ride away might keep a time several minutes different from its neighbor's. A country was, in effect, 【a patchwork of local times】.\n\nFor most people, this caused no trouble. Few traveled far from home, and on a slow horse-drawn coach a difference of a few minutes hardly mattered. The arrival of the railway changed that. Trains moved quickly through many towns, and each railway company usually ran its trains by the time of its own home city. Timetables became confusing, and passengers often missed their connections. At some large stations, several clocks hung side by side, each showing the time used by a different railway company.\n\nTo solve the problem, railway companies agreed to use one standard time across each wide region. Station clocks, and soon clocks in homes and offices, were set to this shared time rather than to the local sun. Only later did governments make standard time official by law. Not everyone welcomed the change. Some people complained that they were being told to live by the railway instead of by the sun, and a few towns refused to change their clocks for years.\n\nToday, standard time seems as natural as sunrise. Yet it is not a fact of nature at all. It is an agreement that people made because a new technology required them to share the same clock. The time shown on our phones is, in the end, a human invention.",
+    "groupId": "en-chobun-r2-3",
+    "stem": "本文の最終段落から読み取れる筆者の考えとして最も適切なものを選びなさい。",
+    "choices": [
+      "私たちが当たり前だと思っている時刻は、自然に決まったものではなく、社会の必要から人々が取り決めたものである。",
+      "鉄道は、人々の暮らしを便利にした最も重要な発明である。",
+      "標準時は人々を鉄道の都合に従わせるものなので、廃止すべきである。",
+      "太陽に合わせた地方の時刻のほうが正確なので、元に戻すべきである。",
+      "スマートフォンの時刻は不正確なことが多いので、注意して使う必要がある。"
+    ],
+    "answer": 0,
+    "explanation": "最終段落に「Today, standard time seems as natural as sunrise. Yet it is not a fact of nature at all. It is an agreement that people made because a new technology required them to share the same clock.」（今日、標準時は日の出と同じくらい自然なものに思える。しかし、それはまったく自然の事実ではない。新しい技術が同じ時刻を共有することを求めたために、人々が結んだ取り決めなのである）とある。最後の「a human invention」（人間が発明したもの）もこれをまとめている。よって「私たちが当たり前だと思っている時刻は、自然に決まったものではなく、社会の必要から人々が取り決めたものである」が筆者の考えに合う。\n\n・鉄道は最も重要な発明：本文は鉄道が標準時のきっかけになったことを述べているが、ほかの発明と重要さを比べてはいない。\n・標準時は廃止すべき：筆者は標準時が取り決めであることを指摘しているだけで、廃止は主張していない。第3段落で反対した人々の意見と、筆者の考えを混同した誤り。\n・太陽の時刻のほうが正確なので元に戻すべき：時刻の正確さは比べられておらず、元に戻すべきという主張もない。\n・スマートフォンの時刻は不正確：phones は「時刻は人間の発明だ」という結論を身近な例で示したもので、正確さの話ではない。",
+    "tips": "筆者の考えは、Yet や however の後、または最終段落のまとめの文に表れやすい。「～すべきだ」という強い主張の選択肢は、本文に筆者自身のその主張があるかを必ず確かめる。"
+  },
+  {
+    "id": "en-chobun-037",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Imagine that you have just asked a colleague a question, and she does not answer right away. One second passes, then two, then three. How do you feel? Your answer may depend on where you grew up.\n\nResearchers who study conversation have found that the length of the pause between speakers differs from culture to culture. In some cultures, people tend to start talking almost the moment the other person stops. There, a silence of even one second can feel 【awkward】, as if something has gone wrong. In other cultures, a longer pause is normal and even polite. It shows that the listener is thinking carefully about what has just been said, rather than preparing an answer while the other person is still talking.\n\nThese differences can lead to misunderstandings, especially at international meetings. A speaker from a \"quick\" culture may take a long silence as a sign that the listener disagrees or is not interested, and may hurry to change the subject or offer a new proposal. Meanwhile, the listener from a \"slow\" culture may feel that the speaker is impatient and does not value his or her opinion. Neither side is being rude. They are simply following different rules.\n\nSo what should we do when a conversation suddenly goes quiet? My advice is simple: do not 【rush to fill the silence】. Wait a few seconds longer than you normally would, and give the other person time to think. If you are still unsure what the silence means, you can ask a gentle question afterward, such as \"How does this idea sound to you?\" A pause is not always an empty space. Often, it is where the most careful thinking happens.",
+    "groupId": "en-chobun-r2-4",
+    "stem": "本文中の下線部【awkward】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "polite",
+      "natural",
+      "brief",
+      "honest",
+      "uncomfortable"
+    ],
+    "answer": 4,
+    "explanation": "awkward は「気まずい、居心地の悪い」という意味で、uncomfortable（心地よくない、落ち着かない）が最も近い。\n\n下線部を含む文は「There, a silence of even one second can feel 【awkward】, as if something has gone wrong.」（そうした文化では、わずか1秒の沈黙でも、何かがおかしくなったかのように気まずく感じられることがある）。as if something has gone wrong（何かまずいことが起きたかのように）から、否定的な気持ちを表す語だとわかる。\n\n・polite（礼儀正しい）／natural（自然な）：次の文の「In other cultures, a longer pause is normal and even polite.」（ほかの文化では、長めの間はふつうのことで、礼儀正しいことでさえある）のように、反対側の文化での受け取り方を表す語で、逆。\n・brief（短い）：1秒という長さから連想される語だが、「何かがおかしくなったかのように感じる」という気持ちを表さない。\n・honest（正直な）：沈黙の感じ方を述べる文脈に合わない。",
+    "tips": "対比の文章では、下線部と反対側の評価（ここでは normal and even polite）を見つけると、下線部はその逆の意味だと判断できる。"
+  },
+  {
+    "id": "en-chobun-038",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Imagine that you have just asked a colleague a question, and she does not answer right away. One second passes, then two, then three. How do you feel? Your answer may depend on where you grew up.\n\nResearchers who study conversation have found that the length of the pause between speakers differs from culture to culture. In some cultures, people tend to start talking almost the moment the other person stops. There, a silence of even one second can feel 【awkward】, as if something has gone wrong. In other cultures, a longer pause is normal and even polite. It shows that the listener is thinking carefully about what has just been said, rather than preparing an answer while the other person is still talking.\n\nThese differences can lead to misunderstandings, especially at international meetings. A speaker from a \"quick\" culture may take a long silence as a sign that the listener disagrees or is not interested, and may hurry to change the subject or offer a new proposal. Meanwhile, the listener from a \"slow\" culture may feel that the speaker is impatient and does not value his or her opinion. Neither side is being rude. They are simply following different rules.\n\nSo what should we do when a conversation suddenly goes quiet? My advice is simple: do not 【rush to fill the silence】. Wait a few seconds longer than you normally would, and give the other person time to think. If you are still unsure what the silence means, you can ask a gentle question afterward, such as \"How does this idea sound to you?\" A pause is not always an empty space. Often, it is where the most careful thinking happens.",
+    "groupId": "en-chobun-r2-4",
+    "stem": "本文中の下線部【rush to fill the silence】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "sit quietly and wait for the other person",
+      "leave the room when no one is speaking",
+      "hurry to say something so that there is no silence",
+      "ask everyone to stop talking",
+      "speak more slowly than usual"
+    ],
+    "answer": 2,
+    "explanation": "rush to ～ は「急いで～する」、fill the silence は「沈黙を埋める」という意味で、下線部は「沈黙を埋めようと急いで何かを言う」ということ。最も近いのは hurry to say something so that there is no silence（沈黙ができないよう、急いで何かを言う）。\n\n下線部を含む文の直後に「Wait a few seconds longer than you normally would, and give the other person time to think.」（ふだんより数秒長く待ち、相手に考える時間を与えなさい）とあり、筆者は下線部の行動をしないよう勧めている。第3段落の、沈黙を反対や無関心のしるしと受け取って「hurry to change the subject or offer a new proposal」（急いで話題を変えたり新しい提案を出したりする）話し手の行動も、下線部の具体例にあたる。\n\n・sit quietly and wait for the other person：筆者が勧めている行動そのもので、下線部とは逆。\n・leave the room／ask everyone to stop talking：本文に根拠がない。\n・speak more slowly than usual：話す速さの話ではない。",
+    "tips": "do not ～ の形で否定されている下線部は、直後の「代わりにこうしなさい」という文と逆の内容になる。後ろの文を読んで、その反対を選べばよい。"
+  },
+  {
+    "id": "en-chobun-039",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Imagine that you have just asked a colleague a question, and she does not answer right away. One second passes, then two, then three. How do you feel? Your answer may depend on where you grew up.\n\nResearchers who study conversation have found that the length of the pause between speakers differs from culture to culture. In some cultures, people tend to start talking almost the moment the other person stops. There, a silence of even one second can feel 【awkward】, as if something has gone wrong. In other cultures, a longer pause is normal and even polite. It shows that the listener is thinking carefully about what has just been said, rather than preparing an answer while the other person is still talking.\n\nThese differences can lead to misunderstandings, especially at international meetings. A speaker from a \"quick\" culture may take a long silence as a sign that the listener disagrees or is not interested, and may hurry to change the subject or offer a new proposal. Meanwhile, the listener from a \"slow\" culture may feel that the speaker is impatient and does not value his or her opinion. Neither side is being rude. They are simply following different rules.\n\nSo what should we do when a conversation suddenly goes quiet? My advice is simple: do not 【rush to fill the silence】. Wait a few seconds longer than you normally would, and give the other person time to think. If you are still unsure what the silence means, you can ask a gentle question afterward, such as \"How does this idea sound to you?\" A pause is not always an empty space. Often, it is where the most careful thinking happens.",
+    "groupId": "en-chobun-r2-4",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "沈黙は、どの文化でも失礼なものとして受け取られる。",
+      "筆者は、相手の話が終わるとすぐに話し始める文化のほうが優れていると考えている。",
+      "長い沈黙を同意のしるしと受け取り、話を先に進める人が多い。",
+      "同じ長さの沈黙でも、文化によって受け取られ方が異なる。",
+      "間を長くとる文化の人は、相手が話している間に答えを準備している。"
+    ],
+    "answer": 3,
+    "explanation": "第2段落に「the length of the pause between speakers differs from culture to culture」（話し手が交代するときの間の長さは、文化によって異なる）とあり、1秒の沈黙が気まずく感じられる文化もあれば、長めの間が礼儀正しいとされる文化もあると説明されている。よって「同じ長さの沈黙でも、文化によって受け取られ方が異なる」が一致する。\n\n・どの文化でも失礼：長めの間が「polite」（礼儀正しい）とされる文化もあり、誤り。\n・すぐに話し始める文化のほうが優れている：筆者は「Neither side is being rude. They are simply following different rules.」（どちらの側も失礼なわけではない。単に異なる規則に従っているだけだ）と述べ、優劣をつけていない。\n・長い沈黙を同意のしるしと受け取る：本文では、長い沈黙を「a sign that the listener disagrees or is not interested」（聞き手が反対している、または関心がないしるし）と受け取るとされており、逆。\n・相手が話している間に答えを準備している：本文は「rather than preparing an answer while the other person is still talking」（相手がまだ話している間に答えを準備するのではなく）で、逆。",
+    "tips": "2つの文化や立場を比べる文章では、「どちらの側の特徴か」を入れ替えた選択肢がひっかけになる。選択肢ごとに、どちらの側の話かを本文で確かめる。"
+  },
+  {
+    "id": "en-chobun-040",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Imagine that you have just asked a colleague a question, and she does not answer right away. One second passes, then two, then three. How do you feel? Your answer may depend on where you grew up.\n\nResearchers who study conversation have found that the length of the pause between speakers differs from culture to culture. In some cultures, people tend to start talking almost the moment the other person stops. There, a silence of even one second can feel 【awkward】, as if something has gone wrong. In other cultures, a longer pause is normal and even polite. It shows that the listener is thinking carefully about what has just been said, rather than preparing an answer while the other person is still talking.\n\nThese differences can lead to misunderstandings, especially at international meetings. A speaker from a \"quick\" culture may take a long silence as a sign that the listener disagrees or is not interested, and may hurry to change the subject or offer a new proposal. Meanwhile, the listener from a \"slow\" culture may feel that the speaker is impatient and does not value his or her opinion. Neither side is being rude. They are simply following different rules.\n\nSo what should we do when a conversation suddenly goes quiet? My advice is simple: do not 【rush to fill the silence】. Wait a few seconds longer than you normally would, and give the other person time to think. If you are still unsure what the silence means, you can ask a gentle question afterward, such as \"How does this idea sound to you?\" A pause is not always an empty space. Often, it is where the most careful thinking happens.",
+    "groupId": "en-chobun-r2-4",
+    "stem": "海外の取引先とのオンライン会議で、あなたが新しい提案を説明し終えた直後に、相手が数秒間黙ってしまった。本文の筆者の考えにしたがうとき、最も適切な対応を選びなさい。",
+    "choices": [
+      "相手は提案に反対しているのだと考え、すぐに提案を取り下げる。",
+      "すぐに話を続けず、相手が考える時間を少し長めに待ち、必要ならあとで意見を尋ねる。",
+      "相手が興味を失わないよう、すぐに別の話題を出して場をつなぐ。",
+      "沈黙は不満のしるしなので、その場で価格を下げる案を示す。",
+      "相手が自分から話し始めるまでは、会議が終わっても一切質問しない。"
+    ],
+    "answer": 1,
+    "explanation": "筆者は最終段落で「do not 【rush to fill the silence】」（沈黙を埋めようと急いではいけない）と述べ、「Wait a few seconds longer than you normally would, and give the other person time to think.」（ふだんより数秒長く待ち、相手に考える時間を与えなさい）、「If you are still unsure what the silence means, you can ask a gentle question afterward」（それでも沈黙の意味がわからなければ、後で穏やかに質問すればよい）と勧めている。提案を説明した直後の沈黙は、相手が提案をよく考えているしるしかもしれないので、「すぐに話を続けず、相手が考える時間を少し長めに待ち、必要ならあとで意見を尋ねる」が最も適切。\n\n・反対していると考えて取り下げる／不満のしるしと考えて値下げする：第3段落では、沈黙を反対のしるしと受け取って「hurry to change the subject or offer a new proposal」（急いで話題を変えたり新しい提案を出したりする）ことが、誤解の例として挙げられている。筆者の勧めと逆。\n・別の話題で場をつなぐ：まさに下線部の「沈黙を埋めようと急ぐ」行動にあたる。\n・会議が終わっても一切質問しない：筆者は、意味がわからなければ後で穏やかに質問してよいと述べており、言い過ぎ。",
+    "tips": "場面への当てはめ問題は、本文の具体例（国際会議で沈黙を誤解する話し手）と問題の場面を重ねて考える。本文で「誤解の例」として挙げられた行動に似た選択肢は外せる。"
+  },
+  {
+    "id": "en-chobun-041",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "In parts of Africa and Asia, elephants and farmers often come into conflict. A single elephant can eat or trample a whole field of crops in one night, destroying a family's income for the season. Farmers have tried many ways to keep the animals away, such as lighting fires or beating pots and pans to make loud noises. These methods may work for a while, but elephants are intelligent. They soon learn that fire and noise cannot actually hurt them, and they return.\n\nResearchers searching for a better solution noticed something interesting: elephants seem to dislike the buzzing sound of bees. Although an elephant's skin is thick, bees can sting the soft skin around its eyes and inside its trunk. As a result, elephants tend to ( A ) areas where bees are active. 【This discovery】 led to a simple idea: a fence made of beehives.\n\nIn a beehive fence, hives hang from a long wire about eight meters apart, around the edge of a field. When an elephant pushes against the wire, the hives swing, and angry bees fly out. Most elephants turn back before they reach the crops. The fence has another advantage, too. Farmers can collect honey from the hives and sell it, which gives them a second source of income.\n\nThe method is not perfect, however. Bees need flowers to survive, so in the dry season, when few plants are in bloom, the bees may leave the hives ( B ) there are enough flowers nearby. The hives also cost money to build, and farmers must check them regularly to keep the bees healthy. For these reasons, some projects encourage farmers to plant flowering crops near their fences and to share the work of caring for the hives with their neighbors.",
+    "groupId": "en-chobun-r2-5",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "avoid",
+      "prefer",
+      "visit",
+      "protect",
+      "damage"
+    ],
+    "answer": 0,
+    "explanation": "空欄の前に「elephants seem to dislike the buzzing sound of bees」（ゾウはハチの羽音を嫌うようだ）、「bees can sting the soft skin around its eyes and inside its trunk」（ハチはゾウの目の周りや鼻の内側の柔らかい皮膚を刺すことができる）とある。その結果（As a result）として自然なのは、ゾウがハチのいる場所を避けることなので、avoid（避ける）が入る。次の文で、この発見がハチの巣箱で作る柵という考えにつながったと述べられていることとも合う。\n\n・prefer（好む）／visit（訪れる）：ハチを嫌うという内容と逆。\n・protect（守る）：ゾウがハチのいる場所を守る理由が本文にない。\n・damage（荒らす）：ゾウが畑を荒らすことは第1段落に出てくるが、ハチを嫌う・刺されるという原因からは導けない。",
+    "tips": "As a result の後の空欄は、直前に書かれた原因から自然に導ける結果を選ぶ。「嫌う → 避ける」のように、原因と結果の向きをそろえる。"
+  },
+  {
+    "id": "en-chobun-042",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "In parts of Africa and Asia, elephants and farmers often come into conflict. A single elephant can eat or trample a whole field of crops in one night, destroying a family's income for the season. Farmers have tried many ways to keep the animals away, such as lighting fires or beating pots and pans to make loud noises. These methods may work for a while, but elephants are intelligent. They soon learn that fire and noise cannot actually hurt them, and they return.\n\nResearchers searching for a better solution noticed something interesting: elephants seem to dislike the buzzing sound of bees. Although an elephant's skin is thick, bees can sting the soft skin around its eyes and inside its trunk. As a result, elephants tend to ( A ) areas where bees are active. 【This discovery】 led to a simple idea: a fence made of beehives.\n\nIn a beehive fence, hives hang from a long wire about eight meters apart, around the edge of a field. When an elephant pushes against the wire, the hives swing, and angry bees fly out. Most elephants turn back before they reach the crops. The fence has another advantage, too. Farmers can collect honey from the hives and sell it, which gives them a second source of income.\n\nThe method is not perfect, however. Bees need flowers to survive, so in the dry season, when few plants are in bloom, the bees may leave the hives ( B ) there are enough flowers nearby. The hives also cost money to build, and farmers must check them regularly to keep the bees healthy. For these reasons, some projects encourage farmers to plant flowering crops near their fences and to share the work of caring for the hives with their neighbors.",
+    "groupId": "en-chobun-r2-5",
+    "stem": "本文中の空欄 ( B ) に入る語句として最も適切なものを選びなさい。",
+    "choices": [
+      "because",
+      "so that",
+      "unless",
+      "as soon as",
+      "since"
+    ],
+    "answer": 2,
+    "explanation": "空欄を含む文は「Bees need flowers to survive, so in the dry season, when few plants are in bloom, the bees may leave the hives ( B ) there are enough flowers nearby.」（ハチは生きるのに花を必要とするので、花の咲く植物が少ない乾季には、近くに十分な花が（　）、ハチが巣箱を離れてしまうことがある）。花が足りないとハチは巣箱を離れるのだから、「近くに十分な花がない限り」という条件を表す unless（～しない限り、～でなければ）が入る。\n\n・because／since（～なので）：「近くに十分な花があるので巣箱を離れる」となり、ハチが花を必要とするという内容と矛盾する。\n・so that（～するように）：目的を表すが、「十分な花があるように巣箱を離れる」では意味が通らない。\n・as soon as（～するとすぐに）：「十分な花があるとすぐに離れる」となり、花が少ない乾季の問題を述べる文脈と逆。",
+    "tips": "unless A は「A でない限り」（if not A）という意味。空欄の後を「十分な花がなければ」と否定して読んで意味が通るかどうかで判断できる。"
+  },
+  {
+    "id": "en-chobun-043",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "In parts of Africa and Asia, elephants and farmers often come into conflict. A single elephant can eat or trample a whole field of crops in one night, destroying a family's income for the season. Farmers have tried many ways to keep the animals away, such as lighting fires or beating pots and pans to make loud noises. These methods may work for a while, but elephants are intelligent. They soon learn that fire and noise cannot actually hurt them, and they return.\n\nResearchers searching for a better solution noticed something interesting: elephants seem to dislike the buzzing sound of bees. Although an elephant's skin is thick, bees can sting the soft skin around its eyes and inside its trunk. As a result, elephants tend to ( A ) areas where bees are active. 【This discovery】 led to a simple idea: a fence made of beehives.\n\nIn a beehive fence, hives hang from a long wire about eight meters apart, around the edge of a field. When an elephant pushes against the wire, the hives swing, and angry bees fly out. Most elephants turn back before they reach the crops. The fence has another advantage, too. Farmers can collect honey from the hives and sell it, which gives them a second source of income.\n\nThe method is not perfect, however. Bees need flowers to survive, so in the dry season, when few plants are in bloom, the bees may leave the hives ( B ) there are enough flowers nearby. The hives also cost money to build, and farmers must check them regularly to keep the bees healthy. For these reasons, some projects encourage farmers to plant flowering crops near their fences and to share the work of caring for the hives with their neighbors.",
+    "groupId": "en-chobun-r2-5",
+    "stem": "本文中の下線部【This discovery】が指す内容として最も適切なものを選びなさい。",
+    "choices": [
+      "農家が火をたいたり大きな音を立てたりして、ゾウを追い払おうとしてきたこと",
+      "ゾウは賢く、火や音が自分を傷つけないことをすぐに覚えてしまうこと",
+      "巣箱から集めたハチミツを売ると、農家の2つ目の収入になること",
+      "巣箱を作るのに費用がかかり、定期的な点検も必要なこと",
+      "ゾウがハチの羽音を嫌い、ハチに刺されるのをいやがること"
+    ],
+    "answer": 4,
+    "explanation": "下線部を含む文は「【This discovery】 led to a simple idea: a fence made of beehives.」（この発見が、ハチの巣箱で作る柵という簡単な考えにつながった）。This discovery（この発見）は、同じ段落の初めで研究者が気づいた（noticed）内容、つまり「elephants seem to dislike the buzzing sound of bees」（ゾウはハチの羽音を嫌うようだ）と、ハチがゾウの目の周りや鼻の内側の柔らかい皮膚を刺せることを指す。だからこそ、ハチの巣箱で柵を作るという考えにつながったのである。よって「ゾウがハチの羽音を嫌い、ハチに刺されるのをいやがること」が適切。\n\n・火や大きな音で追い払おうとしてきたこと：第1段落の、農家がこれまで試してきた方法で、研究者の発見ではない。\n・火や音が害を与えないことを覚えてしまうこと：これまでの方法がうまくいかない理由で、柵の考えにはつながらない。\n・ハチミツが収入になること／巣箱に費用がかかること：いずれも下線部より後の段落で述べられる柵の利点と課題で、柵を思いつくきっかけではない。",
+    "tips": "This ＋名詞（This discovery など）は、その名詞に合う内容を直前から探す。discovery（発見）なら、noticed（気づいた）や found（わかった）の後に書かれた内容を指すことが多い。"
+  },
+  {
+    "id": "en-chobun-044",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "In parts of Africa and Asia, elephants and farmers often come into conflict. A single elephant can eat or trample a whole field of crops in one night, destroying a family's income for the season. Farmers have tried many ways to keep the animals away, such as lighting fires or beating pots and pans to make loud noises. These methods may work for a while, but elephants are intelligent. They soon learn that fire and noise cannot actually hurt them, and they return.\n\nResearchers searching for a better solution noticed something interesting: elephants seem to dislike the buzzing sound of bees. Although an elephant's skin is thick, bees can sting the soft skin around its eyes and inside its trunk. As a result, elephants tend to ( A ) areas where bees are active. 【This discovery】 led to a simple idea: a fence made of beehives.\n\nIn a beehive fence, hives hang from a long wire about eight meters apart, around the edge of a field. When an elephant pushes against the wire, the hives swing, and angry bees fly out. Most elephants turn back before they reach the crops. The fence has another advantage, too. Farmers can collect honey from the hives and sell it, which gives them a second source of income.\n\nThe method is not perfect, however. Bees need flowers to survive, so in the dry season, when few plants are in bloom, the bees may leave the hives ( B ) there are enough flowers nearby. The hives also cost money to build, and farmers must check them regularly to keep the bees healthy. For these reasons, some projects encourage farmers to plant flowering crops near their fences and to share the work of caring for the hives with their neighbors.",
+    "groupId": "en-chobun-r2-5",
+    "stem": "本文の内容と一致しないものを選びなさい。",
+    "choices": [
+      "ゾウは、火や大きな音が実際には自分を傷つけないことを、やがて学んでしまう。",
+      "ハチの巣箱の柵は、一度作ってしまえば費用も手入れもほとんどかからない。",
+      "柵の巣箱は、畑の縁に張った長い針金に約8メートルおきにつるされている。",
+      "花の咲く植物が少ない乾季には、ハチが巣箱を離れてしまうことがある。",
+      "農家は、巣箱から集めたハチミツを売って収入を得ることができる。"
+    ],
+    "answer": 1,
+    "explanation": "第4段落に「The hives also cost money to build, and farmers must check them regularly to keep the bees healthy.」（巣箱は作るのにも費用がかかり、農家はハチを健康に保つために定期的に点検しなければならない）とある。よって「一度作ってしまえば費用も手入れもほとんどかからない」は本文と一致しない。\n\nほかの選択肢はすべて本文と一致する。\n・火や大きな音が傷つけないことを学ぶ：「They soon learn that fire and noise cannot actually hurt them」（火や音が実際には自分を傷つけないことをすぐに学ぶ）\n・約8メートルおきにつるされている：「hives hang from a long wire about eight meters apart, around the edge of a field」（巣箱は、畑の縁に張った長い針金に約8メートルおきにつるされる）\n・乾季にはハチが巣箱を離れることがある：「in the dry season, when few plants are in bloom, the bees may leave the hives」（花の咲く植物が少ない乾季には、ハチが巣箱を離れてしまうことがある）\n・ハチミツを売って収入を得られる：「Farmers can collect honey from the hives and sell it, which gives them a second source of income.」（農家は巣箱からハチミツを集めて売ることができ、それが2つ目の収入源になる）",
+    "tips": "「一致しないもの」を選ぶ問題では、「ほとんどかからない」「必ず」のように、本文の課題や例外を打ち消す表現を含む選択肢を先に疑う。The method is not perfect, however. で始まるような課題の段落は、不一致の根拠になりやすい。"
+  },
+  {
+    "id": "en-chobun-045",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Every year, many young people spend a week or two abroad as volunteers. They help build schools, paint walls, or teach English to children, and they return home with photos and warm memories. This kind of trip, often called \"voluntourism,\" combines volunteering and tourism. It is popular because it seems to offer two things at once: an exciting holiday and a chance to help others.\n\nI do not believe that these travelers mean any harm. Most of them sincerely want to make a difference. However, good intentions do not always lead to good results. Consider building projects. Many volunteers have never built anything before, so local workers sometimes have to fix their work after they leave. What is more, the volunteers may be doing work that local builders could be ( A ) to do. In a town where jobs are hard to find, this takes income away from the very people the visitors hope to help.\n\nTeaching raises a similar problem. When a volunteer teaches English for just one week and then leaves, the next volunteer usually has no idea what the children have already learned. As a result, the lessons do not build on one another, and the children end up starting from the beginning again and again.\n\nSo should we stop volunteering abroad? I do not think so. Instead, I suggest a different first step: ask before you act. Before booking a trip, contact a local organization and find out what the community really needs. The answer may surprise you. Perhaps they need someone with your skills in nursing or accounting for several months, not a builder for a week. Or perhaps they need money to pay local teachers more than they need visitors, in which case a donation may do more good than a trip. 【This approach】 takes more time than simply signing up for a popular tour, but it puts the needs of the community ahead of our own wish to feel useful.\n\nHelping others is a wonderful goal. But real help begins with listening to the people we want to help, not with deciding for them.",
+    "groupId": "en-chobun-r2-6",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "forced",
+      "afraid",
+      "paid",
+      "unable",
+      "punished"
+    ],
+    "answer": 2,
+    "explanation": "空欄を含む文は「What is more, the volunteers may be doing work that local builders could be ( A ) to do.」（さらに、ボランティアたちは、地元の建設作業員が（　）することができたはずの仕事をしているのかもしれない）。直後に「In a town where jobs are hard to find, this takes income away from the very people the visitors hope to help.」（仕事が見つけにくい町では、これは訪問者が助けたいと願っている当の人々から収入を奪うことになる）とあるので、「お金をもらって行えたはずの仕事」となる paid が入る。be paid to do で「～してお金をもらう」。\n\n・forced（強制された）：「強制されてする仕事」では、収入を奪うという直後の内容とつながらない。\n・punished（罰せられた）：収入の話とつながらず、punished to do という言い方もしない。\n・afraid（怖がって）：地元の作業員が仕事を怖がる理由が本文にない。\n・unable（できない）：経験がないのはボランティアの側である。地元の作業員にできない仕事なら、収入を奪うことにもならない。",
+    "tips": "空欄の直後に結果や説明（ここでは「収入を奪う」）が続くときは、それが成り立つ語を選ぶ。income（収入）と結びつくのは paid だけである。"
+  },
+  {
+    "id": "en-chobun-046",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Every year, many young people spend a week or two abroad as volunteers. They help build schools, paint walls, or teach English to children, and they return home with photos and warm memories. This kind of trip, often called \"voluntourism,\" combines volunteering and tourism. It is popular because it seems to offer two things at once: an exciting holiday and a chance to help others.\n\nI do not believe that these travelers mean any harm. Most of them sincerely want to make a difference. However, good intentions do not always lead to good results. Consider building projects. Many volunteers have never built anything before, so local workers sometimes have to fix their work after they leave. What is more, the volunteers may be doing work that local builders could be ( A ) to do. In a town where jobs are hard to find, this takes income away from the very people the visitors hope to help.\n\nTeaching raises a similar problem. When a volunteer teaches English for just one week and then leaves, the next volunteer usually has no idea what the children have already learned. As a result, the lessons do not build on one another, and the children end up starting from the beginning again and again.\n\nSo should we stop volunteering abroad? I do not think so. Instead, I suggest a different first step: ask before you act. Before booking a trip, contact a local organization and find out what the community really needs. The answer may surprise you. Perhaps they need someone with your skills in nursing or accounting for several months, not a builder for a week. Or perhaps they need money to pay local teachers more than they need visitors, in which case a donation may do more good than a trip. 【This approach】 takes more time than simply signing up for a popular tour, but it puts the needs of the community ahead of our own wish to feel useful.\n\nHelping others is a wonderful goal. But real help begins with listening to the people we want to help, not with deciding for them.",
+    "groupId": "en-chobun-r2-6",
+    "stem": "本文の内容から、次の問いの答えとして最も適切なものを選びなさい。\nAccording to the passage, what is one problem with volunteers who teach for only a week?",
+    "choices": [
+      "They are usually too strict with the children.",
+      "Their lessons cost the children's families a lot of money.",
+      "They often make the children dislike English.",
+      "Each new volunteer may start from the basics again, so the children make little progress.",
+      "They spend more time taking photos than teaching."
+    ],
+    "answer": 3,
+    "explanation": "第3段落に「When a volunteer teaches English for just one week and then leaves, the next volunteer usually has no idea what the children have already learned. As a result, the lessons do not build on one another, and the children end up starting from the beginning again and again.」（ボランティアが1週間だけ英語を教えて去ると、次のボランティアはたいてい、子どもたちがすでに何を学んだかを知らない。その結果、授業が積み重ならず、子どもたちは何度も最初からやり直すことになる）とある。これを言い換えた Each new volunteer may start from the basics again, so the children make little progress.（新しいボランティアがそのたびに基礎から教え直すことになり、子どもたちはほとんど進歩しない）が正しい。\n\n・too strict／cost ... a lot of money／make the children dislike English：教え方の厳しさ、費用、英語を嫌いになることは、どれも本文に述べられていない。\n・spend more time taking photos：第1段落に、ボランティアが写真や思い出を持ち帰るとあるだけで、写真ばかり撮って教えないという記述はない。",
+    "tips": "設問の語句（teach for only a week）は、本文では teaches English for just one week のように少し形を変えて出てくる。該当箇所を見つけたら、As a result の後の結果の部分が答えの中心になる。"
+  },
+  {
+    "id": "en-chobun-047",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Every year, many young people spend a week or two abroad as volunteers. They help build schools, paint walls, or teach English to children, and they return home with photos and warm memories. This kind of trip, often called \"voluntourism,\" combines volunteering and tourism. It is popular because it seems to offer two things at once: an exciting holiday and a chance to help others.\n\nI do not believe that these travelers mean any harm. Most of them sincerely want to make a difference. However, good intentions do not always lead to good results. Consider building projects. Many volunteers have never built anything before, so local workers sometimes have to fix their work after they leave. What is more, the volunteers may be doing work that local builders could be ( A ) to do. In a town where jobs are hard to find, this takes income away from the very people the visitors hope to help.\n\nTeaching raises a similar problem. When a volunteer teaches English for just one week and then leaves, the next volunteer usually has no idea what the children have already learned. As a result, the lessons do not build on one another, and the children end up starting from the beginning again and again.\n\nSo should we stop volunteering abroad? I do not think so. Instead, I suggest a different first step: ask before you act. Before booking a trip, contact a local organization and find out what the community really needs. The answer may surprise you. Perhaps they need someone with your skills in nursing or accounting for several months, not a builder for a week. Or perhaps they need money to pay local teachers more than they need visitors, in which case a donation may do more good than a trip. 【This approach】 takes more time than simply signing up for a popular tour, but it puts the needs of the community ahead of our own wish to feel useful.\n\nHelping others is a wonderful goal. But real help begins with listening to the people we want to help, not with deciding for them.",
+    "groupId": "en-chobun-r2-6",
+    "stem": "本文中の下線部【This approach】が指す内容として最も適切なものを選びなさい。",
+    "choices": [
+      "旅行を決める前に現地の団体に連絡し、地域が本当に必要としていることを確かめてから関わり方を選ぶこと",
+      "旅行に行く代わりに、地元の教師の給料のための寄付をすること",
+      "看護や会計などの自分の技能を生かして、数か月間現地で働くこと",
+      "人気のツアーに申し込んで、1週間だけボランティアとして働くこと",
+      "建設の経験がないボランティアの仕事を、後から地元の人が直すこと"
+    ],
+    "answer": 0,
+    "explanation": "下線部を含む文は「【This approach】 takes more time than simply signing up for a popular tour, but it puts the needs of the community ahead of our own wish to feel useful.」（このやり方は、人気のツアーにただ申し込むよりも時間がかかるが、自分が役に立ったと感じたいという私たちの願いよりも、地域の必要を優先するものである）。This approach（このやり方）は、段落の初めで筆者が提案した「ask before you act. Before booking a trip, contact a local organization and find out what the community really needs.」（行動する前に尋ねよ。旅行を予約する前に現地の団体に連絡し、地域が本当に必要としていることを確かめよ）を指す。その後の技能や寄付の話は、尋ねた結果として返ってくるかもしれない答えの例である。よって「旅行を決める前に現地の団体に連絡し、地域が本当に必要としていることを確かめてから関わり方を選ぶこと」が適切。\n\n・寄付をすること：下線部のすぐ前にある内容だが、尋ねた結果として考えられる答えの一つの例にすぎない。\n・自分の技能を生かして数か月働くこと：これも答えの例の一つ（Perhaps ...）で、提案されたやり方そのものではない。\n・人気のツアーに申し込むこと：下線部の文で This approach と比べられている相手で、逆。\n・地元の人がボランティアの仕事を直すこと：第2段落で述べられた問題点で、筆者の提案ではない。",
+    "tips": "指示語は、すぐ前の名詞だけでなく、段落の初めの提案や主張を指すことがある。This approach のような「やり方」を表す語は、具体例（Perhaps ... Or perhaps ...）ではなく、それらをまとめる方法を指すことが多い。"
+  },
+  {
+    "id": "en-chobun-048",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Every year, many young people spend a week or two abroad as volunteers. They help build schools, paint walls, or teach English to children, and they return home with photos and warm memories. This kind of trip, often called \"voluntourism,\" combines volunteering and tourism. It is popular because it seems to offer two things at once: an exciting holiday and a chance to help others.\n\nI do not believe that these travelers mean any harm. Most of them sincerely want to make a difference. However, good intentions do not always lead to good results. Consider building projects. Many volunteers have never built anything before, so local workers sometimes have to fix their work after they leave. What is more, the volunteers may be doing work that local builders could be ( A ) to do. In a town where jobs are hard to find, this takes income away from the very people the visitors hope to help.\n\nTeaching raises a similar problem. When a volunteer teaches English for just one week and then leaves, the next volunteer usually has no idea what the children have already learned. As a result, the lessons do not build on one another, and the children end up starting from the beginning again and again.\n\nSo should we stop volunteering abroad? I do not think so. Instead, I suggest a different first step: ask before you act. Before booking a trip, contact a local organization and find out what the community really needs. The answer may surprise you. Perhaps they need someone with your skills in nursing or accounting for several months, not a builder for a week. Or perhaps they need money to pay local teachers more than they need visitors, in which case a donation may do more good than a trip. 【This approach】 takes more time than simply signing up for a popular tour, but it puts the needs of the community ahead of our own wish to feel useful.\n\nHelping others is a wonderful goal. But real help begins with listening to the people we want to help, not with deciding for them.",
+    "groupId": "en-chobun-r2-6",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "Stop Volunteering Abroad Now",
+      "Teaching English to Children in One Week",
+      "Short Trips: The Best Way to Help Others",
+      "A Holiday and a Good Deed at Once",
+      "Helping Abroad: Asking Before Acting"
+    ],
+    "answer": 4,
+    "explanation": "本文は、短期の海外ボランティア旅行（voluntourism）の問題点を建設と英語教育の例で示したうえで、「So should we stop volunteering abroad? I do not think so.」（では、海外でのボランティアをやめるべきか。私はそうは思わない）と述べ、「ask before you act」（行動する前に尋ねよ）と提案している。最終段落の「real help begins with listening to the people we want to help」（本当の助けは、助けたい人々の声を聞くことから始まる）がそのまとめである。よって Helping Abroad: Asking Before Acting（海外での支援：行動する前に尋ねる）が最も適切。\n\n・Stop Volunteering Abroad Now：筆者は「I do not think so.」とやめることを否定しており、批判の部分だけを取り出した言い過ぎ。\n・Teaching English to Children in One Week：問題点を示す具体例の一つにすぎない。\n・Short Trips: The Best Way to Help Others：短期の旅行には問題があると述べており、逆。\n・A Holiday and a Good Deed at Once：第1段落で紹介された、ボランティア旅行が人気の理由（世間の見方）で、筆者の主張ではない。",
+    "tips": "意見文のタイトルは、問題点を述べる前半ではなく、筆者の提案や結論を述べる後半に合うものを選ぶ。「I do not think so.」「Instead, I suggest ...」のように筆者が立場を示す箇所が決め手になる。"
   }
 ]

@@ -1,4 +1,4 @@
-import { verify, parseNumber } from './verify-lib.ts'
+import { verify, parseNumber, permutations } from './verify-lib.ts'
 const v = verify('higengo', 'waribiki')
 
 // 問題ごとに、問題文の条件の数値から計算し直す。答えの数値を直書きしない。
@@ -143,6 +143,192 @@ function roomFee(day: 'weekday' | 'holiday', startMin: number, endMin: number, m
 { // hg-waribiki-024: 1人2,000円、10〜14人は全員1割引、15人以上は全員2割引、14人が15人分で申し込む
   const fee = (n: number) => 2000 * n * (n >= 15 ? 0.8 : n >= 10 ? 0.9 : 1)
   v.num('hg-waribiki-024', fee(14) - fee(15))
+}
+
+// ---- 第2回の追加（025〜048） ----
+{ // hg-waribiki-025: 1枚1,800円、30枚を超えた分は3割引、42枚
+  const price = 1800, base = 30, ratePct = 30, n = 42
+  v.num('hg-waribiki-025', price * base + (price * (100 - ratePct)) / 100 * (n - base))
+}
+{ // hg-waribiki-026: 1人3,500円、6人以上は全員1人400円引き、7人
+  const price = 3500, off = 400, min = 6, n = 7
+  const each = n >= min ? price - off : price
+  v.num('hg-waribiki-026', each * n)
+}
+{ // hg-waribiki-027: 1,350円、全員1割引、割引後の1人分は10円未満切り捨て、6人
+  const price = 1350, ratePct = 10, n = 6
+  const each = Math.floor((price * (100 - ratePct)) / 100 / 10) * 10
+  v.num('hg-waribiki-027', each * n)
+}
+{ // hg-waribiki-028: 1回150円、定期券2,400円 → 定期券のほうが安くなる最小の回数
+  const fare = 150, pass = 2400
+  let n = 1
+  while (!(pass < fare * n)) n++
+  v.num('hg-waribiki-028', n)
+}
+{ // hg-waribiki-029: 基本800円（10m³まで）、超過1m³ごと160円（切り上げ）、14,500リットル
+  const liters = 14500, m3 = liters / 1000
+  const units = Math.ceil(Math.max(0, m3 - 10))
+  v.num('hg-waribiki-029', 800 + 160 * units)
+}
+{ // hg-waribiki-030: 割引前3,000円ごとに300円引き、10,800円
+  const amount = 10800
+  v.num('hg-waribiki-030', amount - 300 * Math.floor(amount / 3000))
+}
+{ // hg-waribiki-031: 定価18,000円、2割引のセール価格からさらに5%引き
+  const list = 18000
+  const sale = (list * (100 - 20)) / 100
+  v.num('hg-waribiki-031', (sale * (100 - 5)) / 100)
+}
+{ // hg-waribiki-032: 通常1泊20,000円、8月1日の夜以降は1.5倍、7月29日から5泊
+  let month = 7, day = 29, total = 0
+  for (let i = 0; i < 5; i++) {
+    total += month === 8 ? 20000 * 1.5 : 20000
+    day++
+    if (month === 7 && day > 31) { month = 8; day = 1 }
+  }
+  v.num('hg-waribiki-032', total)
+}
+{ // hg-waribiki-033: 1人1,300円、20人を超えた分2割引、18人＋14人を別々 vs まとめて32人
+  const fee = (n: number) => 1300 * Math.min(n, 20) + ((1300 * 80) / 100) * Math.max(0, n - 20)
+  v.num('hg-waribiki-033', fee(18) + fee(14) - fee(18 + 14))
+}
+{ // hg-waribiki-034: 大人1,400・子ども800・幼児無料、幼児を除き12人以上で全員2割引、大人5・子ども6・幼児2
+  const adults = 5, children = 6, infants = 2
+  const counted = adults + children // 幼児は数えない
+  const gross = 1400 * adults + 800 * children + 0 * infants
+  v.num('hg-waribiki-034', counted >= 12 ? (gross * 80) / 100 : gross)
+}
+{ // hg-waribiki-035: 1回700円、有料10回でスタンプがたまり次の1回無料（無料の回はスタンプなし）、32回
+  let stamps = 0, freeNext = false, paid = 0
+  for (let i = 1; i <= 32; i++) {
+    if (freeNext) { freeNext = false; continue }
+    paid++
+    stamps++
+    if (stamps === 10) { stamps = 0; freeNext = true }
+  }
+  v.num('hg-waribiki-035', 700 * paid)
+}
+{ // hg-waribiki-036: 基本500円、〜120kWh 20円、120〜300kWh 26円、300kWh〜 30円、340kWh
+  const tiers: [number, number][] = [[120, 20], [300, 26], [Infinity, 30]]
+  const use = 340
+  let fee = 500, lower = 0
+  for (const [upper, unit] of tiers) {
+    fee += unit * Math.max(0, Math.min(use, upper) - lower)
+    lower = upper
+  }
+  v.num('hg-waribiki-036', fee)
+}
+{ // hg-waribiki-037: 5,000円以上で送料750円無料、商品4,700円、180円の消耗品を最少個数追加
+  const goods = 4700, line = 5000, ship = 750, item = 180
+  const need = Math.ceil((line - goods) / item)
+  const withItems = goods + item * need + (goods + item * need >= line ? 0 : ship)
+  const withShip = goods + ship
+  v.num('hg-waribiki-037', withShip - withItems)
+}
+{ // hg-waribiki-038: 2点で安いほうが半額、4点を2点ずつ2回で最安
+  const items = [3000, 2600, 1800, 1200]
+  let best = Infinity
+  for (const p of permutations(items)) {
+    const pay = (a: number, b: number) => a + b - Math.min(a, b) / 2
+    best = Math.min(best, pay(p[0], p[1]) + pay(p[2], p[3]))
+  }
+  v.num('hg-waribiki-038', best)
+}
+{ // hg-waribiki-039: 年会費2,000円で8%引き → 割引前の代金が何円を超えると会員が得か
+  const fee = 2000, ratePct = 8
+  // 2,000＋x(1−0.08) と x が等しくなる x（これを超えると会員が得）
+  const x = (fee * 100) / ratePct
+  if (!(fee + (x + 100) * (100 - ratePct) / 100 < x + 100) || fee + ((x - 100) * (100 - ratePct)) / 100 < x - 100) throw new Error('hg-waribiki-039: 境目がおかしい')
+  v.num('hg-waribiki-039', x)
+}
+{ // hg-waribiki-040: 1面1時間1,600円、18時以降は1面1時間400円加算、30分単位、2面を16:30〜19:30
+  const courts = 2
+  let perCourt = 0
+  for (let t = 16 * 60 + 30; t < 19 * 60 + 30; t += 30) perCourt += (1600 + (t >= 18 * 60 ? 400 : 0)) / 2
+  v.num('hg-waribiki-040', perCourt * courts)
+}
+{ // hg-waribiki-041: 1人1,500円、20人を超えた分4割引 → 平均1,200円以下になる最小人数
+  const discounted = (1500 * (100 - 40)) / 100
+  const total = (n: number) => 1500 * Math.min(n, 20) + discounted * Math.max(0, n - 20)
+  let n = 1
+  while (!(total(n) <= 1200 * n)) n++
+  for (let m = n; m <= 500; m++) if (!(total(m) <= 1200 * m)) throw new Error('hg-waribiki-041: 単調でない')
+  v.num('hg-waribiki-041', n)
+}
+{ // hg-waribiki-042: 30分ごと200円（切り上げ）、24時間ごとに最大1,800円、25時間20分
+  const minutes = 25 * 60 + 20
+  let fee = 0
+  for (let start = 0; start < minutes; start += 24 * 60) {
+    const len = Math.min(24 * 60, minutes - start)
+    fee += Math.min(1800, 200 * Math.ceil(len / 30))
+  }
+  v.num('hg-waribiki-042', fee)
+}
+{ // hg-waribiki-043: 1回券 大人500・子ども300、1日券 大人4,500・子ども2,600、大人2人×8回、子ども3人×10回
+  const people = [
+    { count: 2, rides: 8, single: 500, day: 4500 },
+    { count: 3, rides: 10, single: 300, day: 2600 },
+  ]
+  v.num('hg-waribiki-043', people.reduce((s, p) => s + p.count * Math.min(p.rides * p.single, p.day), 0))
+}
+{ // hg-waribiki-044: 平日500円・土日800円、8日目以降は1日300円引き、1日が火曜の月の8日〜21日
+  const firstDow = 2 // 0=日曜、2=火曜
+  let total = 0
+  for (let d = 8; d <= 21; d++) {
+    const dow = (firstDow + d - 1) % 7
+    const weekend = dow === 0 || dow === 6
+    const k = d - 8 + 1 // 借り始めから何日目か
+    total += (weekend ? 800 : 500) - (k >= 8 ? 300 : 0)
+  }
+  v.num('hg-waribiki-044', total)
+}
+{ // hg-waribiki-045: 15人を超えた分が一定割合引き、20人28,500円・26人35,700円 → 割引率
+  const [n1, t1, n2, t2, base] = [20, 28500, 26, 35700, 15]
+  const unit = (t2 - t1) / (n2 - n1)
+  const list = (t1 - unit * (n1 - base)) / base
+  if (list * base + unit * (n2 - base) !== t2) throw new Error('hg-waribiki-045: 2つの団体の料金が整合しない')
+  v.num('hg-waribiki-045', ((list - unit) / list) * 100)
+}
+
+// 046〜048: 宅配便の運賃表（持ち込み1個100円引き、同じあて先へ2個以上なら2個目以降1個50円引き、クール便は60・80が220円、100・120が330円加算）
+const TAKUHAI: Record<number, [number, number, number]> = {
+  60: [800, 900, 1100],
+  80: [1000, 1100, 1350],
+  100: [1250, 1350, 1600],
+  120: [1500, 1650, 1900],
+}
+{ // 本文の表と検算用の表が一致しているか
+  const fmt = (n: number) => n.toLocaleString('ja-JP')
+  const passage = v.get('hg-waribiki-046').passage ?? ''
+  for (const [size, row] of Object.entries(TAKUHAI)) {
+    const line = `| ${size} | ${row.map((x) => `${fmt(x)}円`).join(' | ')} |`
+    if (!passage.includes(line)) throw new Error(`hg-waribiki-046〜048: 本文の表に「${line}」が無い`)
+  }
+}
+function takuhai(sizes: number[], area: 0 | 1 | 2, mochikomi: boolean, cool: boolean) {
+  let total = 0
+  sizes.forEach((size, i) => {
+    total += TAKUHAI[size][area]
+    if (mochikomi) total -= 100
+    if (i >= 1) total -= 50
+    if (cool) total += size <= 80 ? 220 : 330
+  })
+  return total
+}
+const [KENNAI, KINRIN, ENPO] = [0, 1, 2] as const
+{ // hg-waribiki-046: 80と100を遠方の同じあて先へ持ち込み
+  v.num('hg-waribiki-046', takuhai([80, 100], ENPO, true, false))
+}
+{ // hg-waribiki-047: 60を3個、近隣の同じあて先へクール便・集荷
+  v.num('hg-waribiki-047', takuhai([60, 60, 60], KINRIN, false, true))
+}
+{ // hg-waribiki-048: 県内・持ち込みで、120を1個 vs 80を2個
+  const one = takuhai([120], KENNAI, true, false)
+  const two = takuhai([80, 80], KENNAI, true, false)
+  const fmt = (n: number) => n.toLocaleString('ja-JP')
+  const ans = one < two ? `1個にまとめるほうが${fmt(two - one)}円安い` : `2個に分けるほうが${fmt(one - two)}円安い`
+  v.text('hg-waribiki-048', ans)
 }
 
 v.done()

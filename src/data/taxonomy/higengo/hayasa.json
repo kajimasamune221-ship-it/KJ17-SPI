@@ -5,11 +5,11 @@
     "heikin": "平均の速さ（往復・区間の合計・目標平均からの逆算）",
     "deai": "出会い算（向かい合って進む・時間差の出発・折り返し）",
     "oikake": "追いかけ算（時間差で追う・追いつく地点・追いついて引き返す）",
-    "shuukai": "周回（池・トラックを反対方向／同じ方向に回る）",
+    "shuukai": "周回（池・トラックを反対方向／同じ方向に回る・出会う回数・3人）",
     "tsuuka": "通過算（列車の鉄橋・トンネル・すれ違い・追い越し）",
-    "jikoku": "時刻表の読み取り（組問：区間の速さ・平均・遅れや出会い）",
-    "hi": "速さの比（同じ道のりの時間の逆比・出会い後の時間・競走）",
-    "ryusui": "流水算（川の上り下り・静水時の速さ・動く歩道）"
+    "jikoku": "時刻表の読み取り（組問：区間の速さ・空欄の時刻・平均・遅れや出会い・追いつき）",
+    "hi": "速さの比（同じ道のりの時間の逆比・遅刻と早着・出会い後の時間・競走）",
+    "ryusui": "流水算（川の上り下り・静水時の速さ・動く歩道・追い風と向かい風・流される物）"
   },
   "assign": {
     "hg-hayasa-001": "kihon",
@@ -35,6 +35,30 @@
     "hg-hayasa-021": "heikin",
     "hg-hayasa-022": "tsuuka",
     "hg-hayasa-023": "hi",
-    "hg-hayasa-024": "deai"
+    "hg-hayasa-024": "deai",
+    "hg-hayasa-025": "kihon",
+    "hg-hayasa-026": "kukan",
+    "hg-hayasa-027": "deai",
+    "hg-hayasa-028": "tsuuka",
+    "hg-hayasa-029": "hi",
+    "hg-hayasa-030": "oikake",
+    "hg-hayasa-031": "ryusui",
+    "hg-hayasa-032": "jikoku",
+    "hg-hayasa-033": "jikoku",
+    "hg-hayasa-034": "jikoku",
+    "hg-hayasa-035": "kukan",
+    "hg-hayasa-036": "heikin",
+    "hg-hayasa-037": "oikake",
+    "hg-hayasa-038": "shuukai",
+    "hg-hayasa-039": "tsuuka",
+    "hg-hayasa-040": "hi",
+    "hg-hayasa-041": "ryusui",
+    "hg-hayasa-042": "ryusui",
+    "hg-hayasa-043": "oikake",
+    "hg-hayasa-044": "kukan",
+    "hg-hayasa-045": "heikin",
+    "hg-hayasa-046": "deai",
+    "hg-hayasa-047": "hi",
+    "hg-hayasa-048": "ryusui"
   }
 }

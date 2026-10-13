@@ -10,7 +10,8 @@
     "ryokin": "料金表・規則の適用（区分・割引・加算）",
     "seigo": "表から確実にいえるもの（5択の記述から選ぶ）",
     "kumiawase": "ア・イ（・ウ）の記述の正誤の組合せ",
-    "gyaku": "逆算・空欄補充・条件の変化（未知の値を求める）"
+    "gyaku": "逆算・空欄補充・条件の変化（未知の値を求める）",
+    "tanni": "単位量あたりの値（燃費・人口密度・100mLあたりの価格など）"
   },
   "assign": {
     "hg-hyo-001": "juni",
@@ -36,6 +37,30 @@
     "hg-hyo-021": "shisu",
     "hg-hyo-022": "shisu",
     "hg-hyo-023": "juni",
-    "hg-hyo-024": "heikin"
+    "hg-hyo-024": "heikin",
+    "hg-hyo-025": "ryokin",
+    "hg-hyo-026": "ryokin",
+    "hg-hyo-027": "gyaku",
+    "hg-hyo-028": "jissu",
+    "hg-hyo-029": "juni",
+    "hg-hyo-030": "heikin",
+    "hg-hyo-031": "kosei",
+    "hg-hyo-032": "kosei",
+    "hg-hyo-033": "bairitsu",
+    "hg-hyo-034": "kumiawase",
+    "hg-hyo-035": "zogen",
+    "hg-hyo-036": "zogen",
+    "hg-hyo-037": "kumiawase",
+    "hg-hyo-038": "gyaku",
+    "hg-hyo-039": "shisu",
+    "hg-hyo-040": "kumiawase",
+    "hg-hyo-041": "shisu",
+    "hg-hyo-042": "kosei",
+    "hg-hyo-043": "gyaku",
+    "hg-hyo-044": "bairitsu",
+    "hg-hyo-045": "seigo",
+    "hg-hyo-046": "zogen",
+    "hg-hyo-047": "ryokin",
+    "hg-hyo-048": "kumiawase"
   }
 }
