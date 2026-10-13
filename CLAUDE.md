@@ -34,6 +34,7 @@ src/
   data/questions/<field>/<category>.json   問題データ
   pages/                     画面（ホーム／分野選択／出題／結果／模試／学習記録）
   components/                共通部品（電卓・本文表示など）
+  data/taxonomy/<field>/<category>.json    出題パターンの定義と各問の割り当て（npm run diversity で使う）
 schema/question.schema.json  問題データの JSON Schema
 scripts/validate.ts          npm run validate
 scripts/verify-lib.ts        検算ヘルパー
@@ -83,6 +84,13 @@ export interface Question {
 5. 非言語の数値問題は `scripts/verify-<category>.ts` で正答を**問題文の条件から計算し直して**検算する。
    選択肢のうち計算結果に一致するものがちょうど 1 つで、それが `answer` であることを確かめる。検算に通らない問題は修正する
 6. 数値の選択肢は「1,200円」「3/8」「45%」のように、数値と単位をはっきり書く（分数は `a/b`）
+7. **出題の種類を偏らせない**。カテゴリごとに出題パターン（例：推論なら順位・位置・内訳・発言の正誤・勝敗・整数…、
+   形式の違い〈5択／ア・イの正誤の組合せ〉もパターンとして扱う）を `src/data/taxonomy/<field>/<category>.json` に定義し、
+   全問をどれかに割り当てる。`npm run diversity` で次を検査し、通らないものは足さない
+   - パターンは4種類以上・どのパターンも使う・1つのパターンが上限（25% と 1.6÷種類数 の大きい方）を超えない
+   - 正答の位置が偏らない（1つの位置が35%以下）・難易度の比率（難1 25〜45%／難2 30〜50%／難3 15〜35%）
+   - 似すぎた問題（文面の類似度 0.75 超、非言語は同じ数値の組み合わせで類似度 0.5 超）が無い
+8. 問題を足すときは既存の問題と題材・数値・場面を変える（数値だけ変えた焼き直しは不可）
 
 ### 4.4 カテゴリ
 カテゴリ一覧は `src/data/categories.ts` が正。追加・変更したらここと `docs/research.md` も更新する。
@@ -98,7 +106,7 @@ export interface Question {
 - 機能単位で細かくコミットする。メッセージは英語の Conventional Commits（type は `feat` `fix` `docs` `chore` `refactor` `test` など標準のものだけ。問題データは `feat(data): ...`）
   - 例：`feat(practice): add instant grading`、`feat(data): add higengo sonneki questions`、`chore: configure pwa`
 - 各 Phase の終わりに次をすべて実行し、通ってからコミット・push する
-  - `npm run validate` / `npm run verify` / `npm run build`
+  - `npm run validate` / `npm run verify` / `npm run diversity` / `npm run build`（まとめて `npm run check`）
   - 画面・配信まわりを変えたら `npm run test:e2e`（ローカルで本番と同じ Caddy 規則・オフラインを確認）
 - 報告には作成した問題数をカテゴリ別に載せる（`npm run validate` の集計表を使う）
 - 日本語の文章では日本語の字形・用字を使う（中国語の簡体字・繁体字を混ぜない）。`index.html` は `lang="ja"`、フォントは日本語フォントを優先する
