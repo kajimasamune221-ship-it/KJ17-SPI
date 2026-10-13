@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  共有カードの画像（public/og-image.png・1200×630）のひな形。scripts/share/generate.ts が Playwright で撮る。
+  文字はすべて IPAPGothic（日本語の字形）。ほかのフォントに落ちていないことも generate.ts が確かめる。
+  色はアプリと同じ（src/pages/HomePage.tsx の分野の色、テーマ色 #4f46e5）。
+-->
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>og-image</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1200px; height: 630px; }
+      body {
+        font-family: "IPAPGothic";
+        background: #4f46e5;
+        color: #fff;
+        padding: 56px 72px 44px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      /* 下のドメインの行より上の余白に、縦の中央でそろえる */
+      .content { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+      .title { display: flex; align-items: center; gap: 32px; }
+      .logo {
+        width: 116px; height: 116px; border-radius: 26px; background: #fff; color: #4f46e5;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 84px; font-weight: 700; line-height: 1;
+      }
+      h1 { font-size: 96px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.1; }
+      .lead { font-size: 40px; color: #e0e7ff; }
+      .fields { display: flex; gap: 16px; }
+      .field {
+        display: flex; align-items: center; gap: 12px; padding: 10px 22px 10px 10px;
+        background: #fff; color: #1e293b; border-radius: 18px; font-size: 32px; font-weight: 700;
+      }
+      .field b {
+        width: 52px; height: 52px; border-radius: 12px; color: #fff;
+        display: flex; align-items: center; justify-content: center; font-size: 30px;
+      }
+      .hg { background: #4f46e5; } .gg { background: #059669; } .en { background: #0284c7; } .kz { background: #f59e0b; }
+      .offline { display: flex; align-items: center; gap: 28px; }
+      .pill {
+        display: flex; align-items: center; gap: 14px; padding: 14px 30px 14px 24px;
+        background: #fbbf24; color: #422006; border-radius: 999px; font-size: 42px; font-weight: 700;
+      }
+      .pill svg { width: 46px; height: 46px; }
+      .note { font-size: 32px; color: #e0e7ff; }
+      .domain {
+        padding-top: 20px; border-top: 2px solid rgba(255, 255, 255, 0.35);
+        font-size: 32px; letter-spacing: 0.03em; color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <div class="title">
+        <div class="logo">S</div>
+        <h1>SPI練習ドリル</h1>
+      </div>
+      <p class="lead">SPIの練習問題2,000問以上を、スマホでいつでも。</p>
+      <div class="fields">
+        <span class="field"><b class="hg">非</b>非言語</span>
+        <span class="field"><b class="gg">言</b>言語</span>
+        <span class="field"><b class="en">英</b>英語</span>
+        <span class="field"><b class="kz">構</b>構造的把握</span>
+      </div>
+      <div class="offline">
+        <span class="pill">
+          <!-- lucide の plane アイコン（ISC ライセンス） -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+          </svg>
+          機内モードでも使える
+        </span>
+        <span class="note">登録不要</span>
+        <span class="note">全問解説つき</span>
+      </div>
+    </div>
+    <p class="domain">kj17-spi.kajims.com</p>
+  </body>
+</html>
