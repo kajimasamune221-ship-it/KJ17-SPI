@@ -8,7 +8,8 @@
     "hanpuku": "反復試行・優勝決定（n回中k回・先にm勝・点の移動）",
     "seisu": "数字カード・整数の条件（倍数・約数・素数・偶奇・並べてできる数）",
     "narabi": "並び方・硬貨・じゃんけん・コマの移動（等しく起こる出方を数え上げる）",
-    "kumi": "組問（1つの設定・本文に複数の設問）"
+    "kumi": "組問（1つの設定・本文に複数の設問）",
+    "joken": "表・割合のデータと条件付き確率（クロス集計表・構成比の表から求める、「〜とわかっているとき」の確率）"
   },
   "assign": {
     "hg-kakuritsu-001": "sai",
@@ -58,6 +59,30 @@
     "hg-kakuritsu-045": "kumi",
     "hg-kakuritsu-046": "kumi",
     "hg-kakuritsu-047": "kumi",
-    "hg-kakuritsu-048": "kumi"
+    "hg-kakuritsu-048": "kumi",
+    "hg-kakuritsu-049": "jun",
+    "hg-kakuritsu-050": "yoji",
+    "hg-kakuritsu-051": "dokuritsu",
+    "hg-kakuritsu-052": "hanpuku",
+    "hg-kakuritsu-053": "seisu",
+    "hg-kakuritsu-054": "joken",
+    "hg-kakuritsu-055": "joken",
+    "hg-kakuritsu-056": "sai",
+    "hg-kakuritsu-057": "toridashi",
+    "hg-kakuritsu-058": "jun",
+    "hg-kakuritsu-059": "dokuritsu",
+    "hg-kakuritsu-060": "narabi",
+    "hg-kakuritsu-061": "joken",
+    "hg-kakuritsu-062": "joken",
+    "hg-kakuritsu-063": "joken",
+    "hg-kakuritsu-064": "joken",
+    "hg-kakuritsu-065": "yoji",
+    "hg-kakuritsu-066": "hanpuku",
+    "hg-kakuritsu-067": "seisu",
+    "hg-kakuritsu-068": "narabi",
+    "hg-kakuritsu-069": "joken",
+    "hg-kakuritsu-070": "kumi",
+    "hg-kakuritsu-071": "kumi",
+    "hg-kakuritsu-072": "kumi"
   }
 }
