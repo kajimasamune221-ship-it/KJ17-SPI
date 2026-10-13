@@ -1,0 +1,85 @@
+import { useEffect, useState } from 'react';
+import { registerSW } from 'virtual:pwa-register';
+
+/**
+ * Service Worker の登録と自動更新。
+ *
+ * vite-plugin-pwa は import が無いと最小限の登録スクリプトだけを注入する。
+ * それだと新しい SW が有効化されてもページが読み込み直されないため、
+ * 配信済みの新版があっても画面は古いまま残り続ける。
+ * この仮想モジュール経由で登録すると autoUpdate 本来の
+ * 「更新が有効化されたら読み込み直す」挙動が入る。
+ *
+ * あわせて更新の確認も自前で回す。SPA は画面遷移でページを読み込み直さないので、
+ * 放っておくとブラウザが sw.js を取りに行く機会がほとんど無い。
+ *
+ * ただし解答中の状態はメモリ上にしか無いので、その最中に読み込み直すと
+ * 消えてしまう。解答中は更新を保留し、終わってから適用する。
+ */
+const CHECK_INTERVAL_MS = 30 * 60 * 1000;
+const MIN_GAP_MS = 60 * 1000; // 立て続けの確認は抑える
+
+/** 読み込み直しを待ってほしい画面の数。0 なら即時に適用してよい */
+let holders = 0;
+let pending = false;
+const listeners = new Set<(pending: boolean) => void>();
+
+function notify() {
+  for (const fn of listeners) fn(pending);
+}
+
+function applyWhenIdle() {
+  if (pending && holders === 0) window.location.reload();
+}
+
+export function setupPWA() {
+  registerSW({
+    immediate: true,
+    // これを渡すと既定の即時 reload の代わりに呼ばれる
+    onNeedReload() {
+      pending = true;
+      notify();
+      applyWhenIdle();
+    },
+    onRegisteredSW(_swUrl, registration) {
+      if (!registration) return;
+      let last = 0;
+      const check = () => {
+        if (!navigator.onLine || document.visibilityState !== 'visible') return;
+        const now = Date.now();
+        if (now - last < MIN_GAP_MS) return;
+        last = now;
+        registration.update().catch(() => { /* オフライン等は無視してよい */ });
+      };
+      setInterval(check, CHECK_INTERVAL_MS);
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('online', check);
+    },
+  });
+}
+
+/**
+ * 解答が消えると困る画面で呼ぶ。active の間は更新の適用を保留する。
+ * 例: `useHoldReload(questions.length > 0 && !finished)`
+ */
+export function useHoldReload(active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    holders += 1;
+    return () => {
+      holders -= 1;
+      applyWhenIdle();
+    };
+  }, [active]);
+}
+
+/** 更新を保留中かどうか。保留中であることを画面に出すために使う */
+export function usePendingUpdate() {
+  const [value, setValue] = useState(pending);
+  useEffect(() => {
+    listeners.add(setValue);
+    setValue(pending);
+    return () => { listeners.delete(setValue); };
+  }, []);
+  return value;
+}
