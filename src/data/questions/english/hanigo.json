@@ -406,5 +406,413 @@
     "answer": 3,
     "explanation": "hinder（動詞）は「妨げる、邪魔をする」という意味で、反対の意味を持つのは facilitate（動詞）「容易にする、促進する」である。\n\n誤答の意味\n・obstruct（動詞）「妨害する、ふさぐ」：hinder と同じ意味。\n・fabricate（動詞）「でっちあげる、組み立てる」：fa- と語尾 -ate が facilitate と似ているだけ。\n・hesitate（動詞）「ためらう」：h で始まり語尾 -ate が共通するだけ。\n・render（動詞）「〜にする、与える」：語尾 -nder が hinder と共通するだけ。",
     "tips": "facilitate は facile（容易な）と同じ語源で「やりやすくする」。会議の進行役 facilitator（ファシリテーター）を思い出すと、「物事が進むのを助ける」という意味が推測できる。"
+  },
+  {
+    "id": "en-hanigo-025",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　brave",
+    "choices": [
+      "courageous",
+      "cowardly",
+      "grave",
+      "friendly",
+      "crowded"
+    ],
+    "answer": 1,
+    "explanation": "brave（形容詞）は「勇敢な、勇気のある」という意味で、反対の意味を持つのは cowardly（形容詞）「臆病な、卑怯な」である。cowardly は -ly で終わるが副詞ではなく、名詞 coward（臆病者）に -ly が付いてできた形容詞である。\n\n誤答の意味\n・courageous（形容詞）「勇敢な」：brave と同じ意味（同意語）。\n・grave（形容詞）「重大な、深刻な」：-rave の綴りが brave と共通するだけ。\n・friendly（形容詞）「友好的な、親しみやすい」：cowardly と同じく -ly で終わる形容詞だが、意味は brave と関係がない。\n・crowded（形容詞）「混雑した」：cowardly と綴りの見た目が似ているだけ。",
+    "tips": "名詞に -ly が付いてできた形容詞（friendly、lovely、cowardly など）は、-ly で終わるからといって副詞と決めつけない。brave の反意語としては timid（気の弱い）もあわせて覚えておく。"
+  },
+  {
+    "id": "en-hanigo-026",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nThis suitcase is ［light］, so I can carry it with one hand.",
+    "choices": [
+      "dark",
+      "bright",
+      "right",
+      "heavy",
+      "loose"
+    ],
+    "answer": 3,
+    "explanation": "light は多義語で、形容詞では「軽い」「明るい」、名詞では「光」などの意味がある。この文は「このスーツケースは［ ］ので、片手で運べる」という意味なので、light は「軽い」の意味であり、反対の意味を持つのは heavy（形容詞）「重い」である。\n\n誤答の意味\n・dark（形容詞）「暗い」：「明るい」の意味の light の反意語。文脈を考えずに選ぶと間違える。\n・bright（形容詞）「明るい、輝いている」：「明るい」の意味の light と同じ側の語。\n・right（形容詞）「正しい、右の」：light と発音・綴りが似ているだけ（l と r の違い）。\n・loose（形容詞）「ゆるい、ほどけた」：重さとは関係がない。反意語は tight（きつい）。",
+    "tips": "文中の語の反意語を問う問題は、まず文の意味からその語の意味を1つに決め、その意味に対する反意語を選ぶ。多義語では、別の意味の反意語（ここでは dark）がわなとして混ぜられることが多い。"
+  },
+  {
+    "id": "en-hanigo-027",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　harmful",
+    "choices": [
+      "harmless",
+      "dangerous",
+      "harmonious",
+      "helpless",
+      "painful"
+    ],
+    "answer": 0,
+    "explanation": "harmful（形容詞）は「有害な、害を及ぼす」という意味で、反対の意味を持つのは harmless（形容詞）「無害な、害のない」である。名詞 harm（害）に -ful（〜に満ちた）が付くと harmful、-less（〜がない）が付くと harmless になる。\n\n誤答の意味\n・dangerous（形容詞）「危険な」：harmful に近い意味。\n・harmonious（形容詞）「調和のとれた」：harmony（調和）から来た語で、harm- の綴りが共通するだけ。\n・helpless（形容詞）「無力な、どうすることもできない」：-less で終わるが、元の語は help（助け）で harm とは関係がない。\n・painful（形容詞）「痛い、つらい」：-ful で終わる点が harmful と同じだけで、反対の意味ではない。",
+    "tips": "-ful（〜に満ちた）と -less（〜がない）は対になる接尾辞。useful ↔ useless、powerful ↔ powerless のように、元の語（語根）が同じかを確かめてから -ful と -less を入れ替えると速く解ける。"
+  },
+  {
+    "id": "en-hanigo-028",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　turn on (the radio)",
+    "choices": [
+      "switch on",
+      "turn up",
+      "turn over",
+      "turn in",
+      "turn off"
+    ],
+    "answer": 4,
+    "explanation": "turn on は「（ラジオ・テレビ・照明などを）つける、（水・ガスを）出す」という意味で、反対の意味を持つのは turn off「（スイッチを）切る、消す、止める」である。on（作動している状態）と off（止まっている状態）が対になっている。\n\n誤答の意味\n・switch on「スイッチを入れる、つける」：turn on と同じ意味。\n・turn up「（音量などを）上げる、（人が）現れる」：反意語は turn down（音量を下げる）で、スイッチの入・切とは別の動作。\n・turn over「ひっくり返す、（ページを）めくる」：turn が共通するだけ。\n・turn in「提出する、床につく」：turn が共通するだけ。",
+    "tips": "句動詞の反意語は、動詞が同じで後ろの語が反対になる組（turn on ↔ turn off、turn up ↔ turn down）が多い。動詞だけでなく、後ろの on / off、up / down の対応まで見て判断する。"
+  },
+  {
+    "id": "en-hanigo-029",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　success",
+    "choices": [
+      "achievement",
+      "succession",
+      "failure",
+      "feature",
+      "fault"
+    ],
+    "answer": 2,
+    "explanation": "success（名詞）は「成功」という意味で、反対の意味を持つのは failure（名詞）「失敗」である。動詞なら succeed（成功する）↔ fail（失敗する）、形容詞なら successful ↔ unsuccessful のように、品詞をそろえて対になる。\n\n誤答の意味\n・achievement（名詞）「達成、業績」：目標をなしとげることで、success に近い意味。\n・succession（名詞）「連続、継承」：succeed のもう1つの意味「後を継ぐ」から来た名詞で、succes- の綴りが共通するだけ。\n・feature（名詞）「特徴」：語尾 -ure が failure と共通するだけ。\n・fault（名詞）「欠点、（過失の）責任」：fa- の綴りが failure と似ているが、「失敗」そのものを表す語ではない。",
+    "tips": "succeed には「成功する」と「後を継ぐ」の2つの意味があり、名詞形は success（成功）と succession（継承）に分かれる。綴りの長い succession を「成功」側と取り違えないこと。"
+  },
+  {
+    "id": "en-hanigo-030",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "begin ― start",
+      "clean ― dirty",
+      "quick ― fast",
+      "glad ― happy",
+      "shut ― close"
+    ],
+    "answer": 1,
+    "explanation": "各組の意味を確かめる。\n・begin「始める」― start「始める」：同じ意味の組（同意語）。\n・clean「きれいな、清潔な」― dirty「汚い、汚れた」：反対の意味の組（反意語）。\n・quick「すばやい」― fast「速い」：同じ意味の組。\n・glad「うれしい」― happy「うれしい、幸せな」：同じ意味の組。\n・shut「閉める」― close「閉める」：同じ意味の組。\n\nよって、2語が反対の意味になっているのは clean ― dirty である。",
+    "tips": "組合せ形式は、1組ずつ「同じ意味」か「反対の意味」かに印を付けて消していく。同意語の組が4つ見つかれば、残る1組が答えになる。"
+  },
+  {
+    "id": "en-hanigo-031",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　forward",
+    "choices": [
+      "ahead",
+      "onward",
+      "toward",
+      "downward",
+      "backward"
+    ],
+    "answer": 4,
+    "explanation": "forward（副詞）は「前へ、前方へ」という意味で、反対の意味を持つのは backward（副詞）「後ろへ、後方へ」である（backwards とも書く）。\n\n誤答の意味\n・ahead（副詞）「前方に、先に」：forward と同じ側の意味。\n・onward（副詞）「前へ、先へ（進んで）」：forward に近い意味。\n・toward（前置詞）「〜の方へ」：-ward の綴りが共通するだけで、品詞も違う。\n・downward（副詞）「下へ」：方向を表すが上下の向きで、反意語は upward（上へ）。",
+    "tips": "-ward は「〜の方へ」を表す語尾。forward ↔ backward、upward ↔ downward、inward ↔ outward のように、-ward の前の部分（fore と back、up と down、in と out）が反対になっているかで判断できる。"
+  },
+  {
+    "id": "en-hanigo-032",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　speed up",
+    "choices": [
+      "slow down",
+      "hurry up",
+      "step up",
+      "calm down",
+      "break down"
+    ],
+    "answer": 0,
+    "explanation": "speed up は「速度を上げる、加速する、（物事を）はかどらせる」という意味で、反対の意味を持つのは slow down「速度を落とす、減速する」である。\n\n誤答の意味\n・hurry up「急ぐ」：速くする側の意味。\n・step up「（量・速度などを）強める、増やす」：speed up に近い意味。\n・calm down「落ち着く、静まる」：down が共通するが、速さではなく気持ちや騒ぎが静まること。\n・break down「故障する、（交渉などが）決裂する」：down が共通するだけ。",
+    "tips": "up（上がる・強まる）と down（下がる・弱まる）が対になる句動詞は多いが、calm down・break down のように down が付くだけの句もある。動詞部分の意味（speed＝速さ、slow＝遅い）も合わせて確かめる。"
+  },
+  {
+    "id": "en-hanigo-033",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　demand",
+    "choices": [
+      "request",
+      "command",
+      "supplement",
+      "supply",
+      "apply"
+    ],
+    "answer": 3,
+    "explanation": "demand（名詞）には「要求」と、経済用語の「需要」の2つの意味がある。「需要」（買いたいと求められる量）の反対は「供給」（売るために出される量）なので、反対の意味を持つのは supply（名詞）「供給」である。supply and demand（需要と供給）という決まった言い方もある。\n\n誤答の意味\n・request（名詞）「要望、依頼」：「要求」の意味の demand に近い語。\n・command（名詞）「命令」：-mand の綴りが共通し、相手に求める点も似ているが、反対の意味ではない。\n・supplement（名詞）「補足、栄養補助食品」：supp- の綴りが supply と共通するだけ。\n・apply（動詞）「申し込む、当てはめる」：-ply の綴りが supply と共通するだけで、品詞も違う。",
+    "tips": "経済の文脈では demand（需要）↔ supply（供給）が対になる。英語では supply and demand の順で言うことが多く、日本語の「需要と供給」とは順序が逆になる点も覚えておくとよい。"
+  },
+  {
+    "id": "en-hanigo-034",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nThe mattress in this hotel is too ［hard］ for me to sleep well.",
+    "choices": [
+      "easy",
+      "soft",
+      "firm",
+      "hardly",
+      "tough"
+    ],
+    "answer": 1,
+    "explanation": "hard は多義語で、形容詞では「かたい」「難しい」「熱心な」などの意味がある。この文は「このホテルのマットレスは私には［ ］すぎて、よく眠れない」という意味なので、hard は「かたい」の意味であり、反対の意味を持つのは soft（形容詞）「やわらかい」である。\n\n誤答の意味\n・easy（形容詞）「易しい、簡単な」：「難しい」の意味の hard の反意語で、マットレスの話には合わない。\n・firm（形容詞）「かたい、しっかりした」：「かたい」の意味の hard と同じ側の語。\n・hardly（副詞）「ほとんど〜ない」：hard に -ly が付いた形だが、意味も品詞も違う。\n・tough（形容詞）「（肉などが）かたい、たくましい」：hard に近い側の意味。",
+    "tips": "hard の反意語は意味ごとに変わり、「かたい」なら soft、「難しい」なら easy になる。文中の語の反意語は、まず日本語に訳して意味を1つに決めてから選ぶ。"
+  },
+  {
+    "id": "en-hanigo-035",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　include",
+    "choices": [
+      "contain",
+      "involve",
+      "conclude",
+      "exceed",
+      "exclude"
+    ],
+    "answer": 4,
+    "explanation": "include（動詞）は「含む、（一員として）入れる」という意味で、反対の意味を持つのは exclude（動詞）「除外する、締め出す」である。-clude は「閉じる」を表し、in-（中へ）を付けると「中に閉じ込める」→「含む」、ex-（外へ）を付けると「外に閉め出す」→「除外する」になる。\n\n誤答の意味\n・contain（動詞）「含む」：include と同じ意味。\n・involve（動詞）「含む、巻き込む、伴う」：include に近い意味。\n・conclude（動詞）「結論を下す、終える」：-clude の綴りが共通するだけ。\n・exceed（動詞）「超える、上回る」：ex- が exclude と共通するだけ。",
+    "tips": "in-（中へ）と ex-（外へ）は対になる接頭辞。inhale（息を吸い込む）↔ exhale（息を吐き出す）、inclusion（包含）↔ exclusion（除外）のように、語根が同じならこの入れ替えで反意語になる。"
+  },
+  {
+    "id": "en-hanigo-036",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　beforehand",
+    "choices": [
+      "afterward",
+      "in advance",
+      "forehead",
+      "meanwhile",
+      "previously"
+    ],
+    "answer": 0,
+    "explanation": "beforehand（副詞）は「前もって、事前に」という意味で、反対の意味を持つのは afterward（副詞）「後で、その後」である（afterwards とも書く）。\n\n誤答の意味\n・in advance（副詞句）「前もって」：beforehand と同じ意味。\n・forehead（名詞）「額」：-fore- と -head の綴りが beforehand と似ているだけで、品詞も違う。\n・meanwhile（副詞）「その間に、一方では」：時を表す副詞だが、「前」「後」の関係を表す語ではない。\n・previously（副詞）「以前に、前もって」：beforehand に近い側の意味。",
+    "tips": "時を表す副詞は「前」の側（beforehand、in advance、previously）と「後」の側（afterward、later）に分けて覚える。before ↔ after の対から考えれば、beforehand ↔ afterward はすぐ見つかる。"
+  },
+  {
+    "id": "en-hanigo-037",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "silent ― quiet",
+      "damp ― moist",
+      "shallow ― deep",
+      "ill ― sick",
+      "fortunate ― lucky"
+    ],
+    "answer": 2,
+    "explanation": "各組の意味を確かめる。\n・silent「静かな、無言の」― quiet「静かな」：同じ意味の組（同意語）。\n・damp「湿った、じめじめした」― moist「しっとりした、湿った」：同じ意味の組。damp は不快な湿り気、moist は好ましい潤いに使うことが多いが、どちらも「湿った」の意味。\n・shallow「浅い」― deep「深い」：反対の意味の組（反意語）。\n・ill「病気の」― sick「病気の」：同じ意味の組。\n・fortunate「幸運な」― lucky「運のよい」：同じ意味の組。\n\nよって、2語が反対の意味になっているのは shallow ― deep である。",
+    "tips": "damp ― moist のように綴りがまったく違う同意語の組は、見た目だけで反意語と思い込みやすい。1組ずつ日本語の意味に直してから判断する。"
+  },
+  {
+    "id": "en-hanigo-038",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　put on (a coat)",
+    "choices": [
+      "put off",
+      "take off",
+      "wear",
+      "take on",
+      "dress up"
+    ],
+    "answer": 1,
+    "explanation": "put on は「（服・靴・帽子などを）身につける、着る」という動作を表し、反対の意味を持つのは take off「（服・靴などを）脱ぐ、はずす」である。\n\n誤答の意味\n・put off「延期する」：on と off が反対になっているが、put off は「延期する」の意味で、「脱ぐ」の意味はない。\n・wear「身につけている」：着ている状態を表す語で、put on（着る動作）と同じ側の意味。\n・take on「（仕事・責任を）引き受ける、雇う」：take と on が含まれるだけ。\n・dress up「着飾る、正装する」：服を着る側の意味。",
+    "tips": "put on（着る動作）と wear（着ている状態）の区別は頻出。句動詞は on ↔ off だけで判断せず、take off（脱ぐ）のように動詞まで入れ替わる組もあると知っておく。"
+  },
+  {
+    "id": "en-hanigo-039",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　permission",
+    "choices": [
+      "consent",
+      "admission",
+      "mission",
+      "perception",
+      "prohibition"
+    ],
+    "answer": 4,
+    "explanation": "permission（名詞）は「許可」という意味で、反対の意味を持つのは prohibition（名詞）「禁止」である。\n\n誤答の意味\n・consent（名詞）「同意、承諾」：相手の求めを認めることで、permission に近い意味。\n・admission（名詞）「入場（許可）、入学（許可）、（事実の）承認」：入ることを認める意味を含み、permission と同じ側の語。\n・mission（名詞）「使命、任務」：-mission の綴りがそのまま含まれるだけ。\n・perception（名詞）「知覚、認識」：per- と -tion の綴りが似ているだけ。",
+    "tips": "動詞にすると permit（許可する）↔ prohibit / forbid（禁止する）。名詞で問われたら名詞の prohibition を選ぶように、品詞をそろえて考える。"
+  },
+  {
+    "id": "en-hanigo-040",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nThis knife is so ［dull］ that it cannot cut the bread.",
+    "choices": [
+      "sharp",
+      "exciting",
+      "bright",
+      "blunt",
+      "rough"
+    ],
+    "answer": 0,
+    "explanation": "dull は多義語で、形容詞では「退屈な」「（色・光が）くすんだ」「（刃物が）切れ味の悪い」「（頭の働きが）鈍い」などの意味がある。この文は「このナイフはとても［ ］ので、パンが切れない」という意味なので、dull は「切れ味の悪い」の意味であり、反対の意味を持つのは sharp（形容詞）「鋭い、よく切れる」である。\n\n誤答の意味\n・exciting（形容詞）「わくわくさせる」：「退屈な」の意味の dull の反意語で、ナイフの話には合わない。\n・bright（形容詞）「明るい、鮮やかな」：「くすんだ」の意味の dull の反意語で、文脈に合わない。\n・blunt（形容詞）「（刃が）鈍い、切れない」：この文の dull と同じ意味（同意語）。\n・rough（形容詞）「粗い、ざらざらした」：表面の手ざわりを表す語で、切れ味とは関係がない。",
+    "tips": "主語の名詞（ここでは knife）から多義語の意味を決めるのがコツ。dull の反意語は、刃物なら sharp、話や映画なら exciting / interesting、色なら bright と変わる。"
+  },
+  {
+    "id": "en-hanigo-041",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　seldom",
+    "choices": [
+      "rarely",
+      "hardly",
+      "seemingly",
+      "often",
+      "soften"
+    ],
+    "answer": 3,
+    "explanation": "seldom（副詞）は「めったに〜ない」という意味で、頻度が低いことを表す。反対の意味を持つのは often（副詞）「しばしば、よく」である。\n\n誤答の意味\n・rarely（副詞）「めったに〜ない」：seldom と同じ意味。\n・hardly（副詞）「ほとんど〜ない」：程度が低いことを表す否定の副詞で、seldom と同じ側の語。\n・seemingly（副詞）「見たところ、一見」：se- と -ly の綴りが似ているだけ。\n・soften（動詞）「やわらかくする」：-often の綴りがそのまま含まれるが、品詞も意味も違う。",
+    "tips": "頻度の副詞は always（いつも）＞ usually ＞ often ＞ sometimes ＞ seldom / rarely ＞ never の順に並べて覚える。seldom・rarely・hardly は語自体に否定の意味を含むので、not と一緒には使わない。"
+  },
+  {
+    "id": "en-hanigo-042",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の組合せのうち、2語が反対の意味になっていないものを選びなさい。",
+    "choices": [
+      "push ― pull",
+      "freeze ― melt",
+      "assist ― aid",
+      "admit ― deny",
+      "attack ― defend"
+    ],
+    "answer": 2,
+    "explanation": "各組の意味を確かめる。\n・push「押す」― pull「引く」：反対の意味の組。\n・freeze「凍る」― melt「溶ける」：反対の意味の組。\n・assist「手伝う、援助する」― aid「援助する、助ける」：同じ意味の組（同意語）。\n・admit「（事実・罪を）認める」― deny「否定する」：反対の意味の組。\n・attack「攻撃する」― defend「守る、防御する」：反対の意味の組。\n\nよって、反対の意味になっていないのは assist ― aid である。",
+    "tips": "「〜になっていないもの」を選ぶ否定形の設問は、反意語の組を探す問題と取り違えやすい。設問文の「ない」に印を付け、反対の意味の組を消していき、最後に残った組を選ぶ。"
+  },
+  {
+    "id": "en-hanigo-043",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　overestimate",
+    "choices": [
+      "exaggerate",
+      "underestimate",
+      "overlook",
+      "undertake",
+      "estimate"
+    ],
+    "answer": 1,
+    "explanation": "overestimate（動詞）は over-（〜を超えて、過度に）＋ estimate（見積もる、評価する）で「過大評価する、多く見積もりすぎる」という意味。反対の意味を持つのは under-（〜より下に、不十分に）を付けた underestimate（動詞）「過小評価する、少なく見積もりすぎる」である。\n\n誤答の意味\n・exaggerate（動詞）「誇張する、大げさに言う」：実際より大きく見せる点で overestimate に近い側の語。\n・overlook（動詞）「見落とす、見逃す」：over- が共通するが、「過度に」の意味ではない。\n・undertake（動詞）「引き受ける、着手する」：under- が付いているが、take と組み合わさって「引き受ける」という別の意味になる語。\n・estimate（動詞）「見積もる、評価する」：over- を取った元の語で、過大でも過小でもない。反対ではなく中立の意味。",
+    "tips": "over-（過度に）↔ under-（不十分に）の入れ替えは、overrate ↔ underrate（過大評価する ↔ 過小評価する）、overpaid ↔ underpaid（給料をもらいすぎの ↔ 少なすぎの）でも成り立つ。ただし overlook・undertake のように接頭辞が別の意味を作る語もあるので、元の語の意味が残っているかを確かめる。"
+  },
+  {
+    "id": "en-hanigo-044",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nSeven is an ［odd］ number.",
+    "choices": [
+      "ordinary",
+      "strange",
+      "single",
+      "old",
+      "even"
+    ],
+    "answer": 4,
+    "explanation": "odd は多義語で、「奇妙な、変わった」「（数が）奇数の」「（対の）片方の」などの意味がある。この文は「7は［ ］数である」という意味なので、odd は「奇数の」の意味であり、反対の意味を持つのは even（形容詞）「偶数の」である。an odd number（奇数）↔ an even number（偶数）と覚える。\n\n誤答の意味\n・ordinary（形容詞）「普通の、ありふれた」：「奇妙な」の意味の odd の反意語で、数の話には合わない。\n・strange（形容詞）「奇妙な、見知らぬ」：「奇妙な」の意味の odd と同じ意味。\n・single（形容詞）「ただ1つの、独身の」：「（対の）片方の」の意味の odd に近い語で、反対の意味ではない。\n・old（形容詞）「古い、年をとった」：odd と1文字違いで綴りが似ているだけ。",
+    "tips": "even は「平らな」「〜でさえ」の意味がよく知られているが、数について使うと「偶数の」になる。odd も even も多義語なので、number（数）という名詞から意味を決める。"
+  },
+  {
+    "id": "en-hanigo-045",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　surplus",
+    "choices": [
+      "deficit",
+      "excess",
+      "surface",
+      "deposit",
+      "profit"
+    ],
+    "answer": 0,
+    "explanation": "surplus（名詞）は「余剰、余り」、財政・貿易では「黒字」という意味で、反対の意味を持つのは deficit（名詞）「不足、（財政・貿易の）赤字」である。a trade surplus（貿易黒字）↔ a trade deficit（貿易赤字）のように対で使われる。\n\n誤答の意味\n・excess（名詞）「超過、過剰」：必要な量より多いことで、surplus に近い意味。\n・surface（名詞）「表面」：sur- の綴りが共通するだけ。\n・deposit（名詞）「預金、手付金、堆積物」：de- で始まり綴りの印象が deficit と似ているだけ。\n・profit（名詞）「利益、もうけ」：黒字につながる側の語で、反意語は loss（損失）。",
+    "tips": "sur-（超えて）＋ plus（より多く）で、surplus は「必要を超えて余った分」。deficit は deficient（不足した）と同じ語源で「足りない分」。財政・貿易の話題では黒字 ↔ 赤字の対として出やすい。"
+  },
+  {
+    "id": "en-hanigo-046",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　look down on",
+    "choices": [
+      "despise",
+      "look into",
+      "look up to",
+      "look after",
+      "look forward to"
+    ],
+    "answer": 2,
+    "explanation": "look down on 〜 は「〜を見下す、軽蔑する」という意味で、反対の意味を持つのは look up to 〜「〜を尊敬する」である。相手を下に見る（down）か、上に見上げる（up）かで対になる。\n\n誤答の意味\n・despise「軽蔑する」：look down on と同じ意味を1語で表す動詞。\n・look into 〜「〜を調べる、のぞき込む」：look が共通するだけで、人への評価の意味はない。\n・look after 〜「〜の世話をする」：look が共通するだけ。\n・look forward to 〜「〜を楽しみに待つ」：look up to と同じく to で終わる3語の句で形が似ているが、尊敬の意味はない。",
+    "tips": "look down on は despise、look up to は respect（尊敬する）とそれぞれ同じ意味。句動詞を1語の動詞に置き換えてみると、反意語の組かどうかを判断しやすい。"
+  },
+  {
+    "id": "en-hanigo-047",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　gradually",
+    "choices": [
+      "steadily",
+      "slowly",
+      "gratefully",
+      "abruptly",
+      "absolutely"
+    ],
+    "answer": 3,
+    "explanation": "gradually（副詞）は「徐々に、だんだんと」という意味で、変化が少しずつ進むことを表す。反対の意味を持つのは abruptly（副詞）「突然に、不意に」である。\n\n誤答の意味\n・steadily（副詞）「着実に、一定の調子で」：少しずつ確実に進む点で gradually に近い側の語。\n・slowly（副詞）「ゆっくりと」：変化がゆるやかな点で gradually に近い。\n・gratefully（副詞）「感謝して」：gra- と -ly の綴りが似ているだけ。\n・absolutely（副詞）「完全に、絶対に」：ab- が abruptly と共通するだけ。",
+    "tips": "gradually は grade（段階）と同じ語源で「段階を追って」。abruptly は ab-（離れて）＋ rupt（破れる）で「途切れるように急に」。形容詞 gradual（緩やかな）↔ abrupt（突然の）も対で覚える。"
+  },
+  {
+    "id": "en-hanigo-048",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "flammable ― inflammable",
+      "priceless ― worthless",
+      "valuable ― invaluable",
+      "habitable ― inhabitable",
+      "loosen ― unloosen"
+    ],
+    "answer": 1,
+    "explanation": "各組の意味を確かめる。\n・flammable「燃えやすい、可燃性の」― inflammable「燃えやすい、可燃性の」：同じ意味の組。inflammable の in- は否定ではなく「中に（火がつく）」を表す。\n・priceless「値段がつけられないほど貴重な」― worthless「価値のない」：反対の意味の組。priceless の -less は「値段をつけられない（ほど高い）」を表す。\n・valuable「価値のある、高価な」― invaluable「計り知れないほど貴重な」：invaluable は「評価できないほど貴重な」の意味で、否定ではなく意味を強めた組（ほぼ同意）。\n・habitable「住むことができる」― inhabitable「住むことができる」：同じ意味の組。inhabitable は inhabit（住む）に -able が付いた語で、「住めない」は uninhabitable。\n・loosen「ゆるめる」― unloosen「ゆるめる」：同じ意味の組。un- は否定ではなく意味を強めている。\n\nよって、2語が反対の意味になっているのは priceless ― worthless である。",
+    "tips": "in- / un- が付いても否定にならない語（inflammable、invaluable、unloosen）や、-less が付いても「ない」にならない語（priceless）は、反意語・同意語問題の定番のわな。接頭辞・接尾辞だけで判断せず、語全体の意味を確かめる。"
   }
 ]
