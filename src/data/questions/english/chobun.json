@@ -1,0 +1,458 @@
+[
+  {
+    "id": "en-chobun-001",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "When Lena Ortiz became the manager of a twelve-person software team, she noticed something strange. Her team members were busy all day, yet important work was often finished late at night. After talking with each of them, she found the reason. Their calendars were so full of meetings that they rarely had more than thirty minutes in a row to concentrate.\n\nLena decided to try an experiment. For three months, Wednesday would be a day without any meetings. Team members could still send messages, but they were not expected to answer them immediately. The goal was to give everyone one full day for what she called \"deep work,\" such as writing code, planning a design, or solving a difficult problem.\n\nAt first, some people were 【skeptical】. A senior engineer worried that problems would go unnoticed if the team did not meet. Others felt anxious about not replying to messages right away. To address these concerns, Lena asked the team to hold a short online check-in on Tuesday afternoons, so that urgent issues could be discussed before the quiet day began.\n\nBy the end of the trial, the results were clear. The team completed more tasks than in the previous three months, and fewer people reported working late. Interestingly, meetings on other days also became shorter, because people prepared for them more carefully. ( A ), not everything was perfect. Two members, both of whom worked from home, said they sometimes felt isolated on Wednesdays.\n\nLena now believes that the experiment was worth it. \"The point was never to stop talking to each other,\" she says. \"It was to make our time together more valuable.\"",
+    "groupId": "en-chobun-p1",
+    "stem": "本文中の下線部【skeptical】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "excited",
+      "patient",
+      "doubtful",
+      "careless",
+      "jealous"
+    ],
+    "answer": 2,
+    "explanation": "skeptical は「疑い深い、懐疑的な」という意味で、doubtful（疑わしく思う）が最も近い。\n\n下線部の直後に「A senior engineer worried that problems would go unnoticed if the team did not meet.」（ある上級エンジニアは、チームが集まらなければ問題が見過ごされるのではないかと心配した）、「Others felt anxious about not replying to messages right away.」（ほかの人たちは、メッセージにすぐ返信しないことに不安を感じた）とあり、新しい試みに対して疑いや不安を抱いていたことがわかる。\n\nexcited（わくわくした）は文脈と逆。patient（我慢強い）、careless（不注意な）、jealous（ねたんでいる）は、心配や不安を述べる後の文とつながらない。",
+    "tips": "下線部の語を知らなくても、直後の具体例（worried, anxious）から「否定的な気持ち」だと見当がつく。下線部の前後1〜2文を読めば解ける問題が多い。"
+  },
+  {
+    "id": "en-chobun-002",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "When Lena Ortiz became the manager of a twelve-person software team, she noticed something strange. Her team members were busy all day, yet important work was often finished late at night. After talking with each of them, she found the reason. Their calendars were so full of meetings that they rarely had more than thirty minutes in a row to concentrate.\n\nLena decided to try an experiment. For three months, Wednesday would be a day without any meetings. Team members could still send messages, but they were not expected to answer them immediately. The goal was to give everyone one full day for what she called \"deep work,\" such as writing code, planning a design, or solving a difficult problem.\n\nAt first, some people were 【skeptical】. A senior engineer worried that problems would go unnoticed if the team did not meet. Others felt anxious about not replying to messages right away. To address these concerns, Lena asked the team to hold a short online check-in on Tuesday afternoons, so that urgent issues could be discussed before the quiet day began.\n\nBy the end of the trial, the results were clear. The team completed more tasks than in the previous three months, and fewer people reported working late. Interestingly, meetings on other days also became shorter, because people prepared for them more carefully. ( A ), not everything was perfect. Two members, both of whom worked from home, said they sometimes felt isolated on Wednesdays.\n\nLena now believes that the experiment was worth it. \"The point was never to stop talking to each other,\" she says. \"It was to make our time together more valuable.\"",
+    "groupId": "en-chobun-p1",
+    "stem": "本文中の空欄 ( A ) に入る語句として最も適切なものを選びなさい。",
+    "choices": [
+      "However",
+      "Therefore",
+      "For example",
+      "In addition",
+      "As a result"
+    ],
+    "answer": 0,
+    "explanation": "空欄の前では「The team completed more tasks than in the previous three months, and fewer people reported working late.」（チームはそれまでの3か月より多くの仕事を終え、遅くまで働いたと報告する人も減った）と、試みの良い結果が述べられている。空欄の後は「not everything was perfect」（すべてが完璧だったわけではない）と続き、さらに「Two members, both of whom worked from home, said they sometimes felt isolated on Wednesdays.」（2人のメンバーは、2人とも在宅勤務だったが、水曜日にときどき孤立感を覚えたと言った）と問題点が述べられている。\n\n良い点 → 問題点という逆接の関係なので、However（しかし）が入る。\n\nTherefore（したがって）と As a result（その結果）は因果関係、For example（たとえば）は具体例、In addition（さらに）は同じ方向の情報の追加を表すので、いずれも合わない。",
+    "tips": "空欄の前後が「プラス → マイナス」か「同じ方向」かを見るだけで、接続語の種類（逆接・順接・例示・追加）を絞り込める。"
+  },
+  {
+    "id": "en-chobun-003",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "When Lena Ortiz became the manager of a twelve-person software team, she noticed something strange. Her team members were busy all day, yet important work was often finished late at night. After talking with each of them, she found the reason. Their calendars were so full of meetings that they rarely had more than thirty minutes in a row to concentrate.\n\nLena decided to try an experiment. For three months, Wednesday would be a day without any meetings. Team members could still send messages, but they were not expected to answer them immediately. The goal was to give everyone one full day for what she called \"deep work,\" such as writing code, planning a design, or solving a difficult problem.\n\nAt first, some people were 【skeptical】. A senior engineer worried that problems would go unnoticed if the team did not meet. Others felt anxious about not replying to messages right away. To address these concerns, Lena asked the team to hold a short online check-in on Tuesday afternoons, so that urgent issues could be discussed before the quiet day began.\n\nBy the end of the trial, the results were clear. The team completed more tasks than in the previous three months, and fewer people reported working late. Interestingly, meetings on other days also became shorter, because people prepared for them more carefully. ( A ), not everything was perfect. Two members, both of whom worked from home, said they sometimes felt isolated on Wednesdays.\n\nLena now believes that the experiment was worth it. \"The point was never to stop talking to each other,\" she says. \"It was to make our time together more valuable.\"",
+    "groupId": "en-chobun-p1",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "水曜日は、チーム内でメッセージを送ることも禁止された。",
+      "試行の前、チームの人たちは集中するためのまとまった時間をほとんど取れていなかった。",
+      "火曜日の午後の短い確認の場は、上級エンジニアの提案で設けられた。",
+      "試行期間中、水曜日以外の会議は以前より長くなった。",
+      "水曜日に孤立感を覚えたと答えたのは、出社して働く人たちだった。"
+    ],
+    "answer": 1,
+    "explanation": "第1段落に「Their calendars were so full of meetings that they rarely had more than thirty minutes in a row to concentrate.」（彼らの予定表は会議でいっぱいで、集中するために30分を超えて続けて時間を取れることはめったになかった）とあり、「集中するためのまとまった時間をほとんど取れていなかった」が一致する。\n\n・「メッセージを送ることも禁止された」：第2段落に「Team members could still send messages」（メンバーはそれまでどおりメッセージを送ることはできた）とあり、誤り。\n・「上級エンジニアの提案で設けられた」：「Lena asked the team to hold a short online check-in on Tuesday afternoons」（レナはチームに、火曜日の午後に短いオンラインの確認の場を持つよう求めた）とあり、設けたのはレナ。上級エンジニアは心配を述べただけ。\n・「水曜日以外の会議は長くなった」：「meetings on other days also became shorter」（ほかの曜日の会議も短くなった）とあり、逆。\n・「出社して働く人たちだった」：孤立感を覚えた2人は「both of whom worked from home」（2人とも在宅勤務だった）なので誤り。",
+    "tips": "日本語の選択肢は、まず「誰が」「増えた・減った」「禁止・許可」などの要素を本文と照合する。人物や増減をすり替えた選択肢はすぐに消せる。"
+  },
+  {
+    "id": "en-chobun-004",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "When Lena Ortiz became the manager of a twelve-person software team, she noticed something strange. Her team members were busy all day, yet important work was often finished late at night. After talking with each of them, she found the reason. Their calendars were so full of meetings that they rarely had more than thirty minutes in a row to concentrate.\n\nLena decided to try an experiment. For three months, Wednesday would be a day without any meetings. Team members could still send messages, but they were not expected to answer them immediately. The goal was to give everyone one full day for what she called \"deep work,\" such as writing code, planning a design, or solving a difficult problem.\n\nAt first, some people were 【skeptical】. A senior engineer worried that problems would go unnoticed if the team did not meet. Others felt anxious about not replying to messages right away. To address these concerns, Lena asked the team to hold a short online check-in on Tuesday afternoons, so that urgent issues could be discussed before the quiet day began.\n\nBy the end of the trial, the results were clear. The team completed more tasks than in the previous three months, and fewer people reported working late. Interestingly, meetings on other days also became shorter, because people prepared for them more carefully. ( A ), not everything was perfect. Two members, both of whom worked from home, said they sometimes felt isolated on Wednesdays.\n\nLena now believes that the experiment was worth it. \"The point was never to stop talking to each other,\" she says. \"It was to make our time together more valuable.\"",
+    "groupId": "en-chobun-p1",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "Why Engineers Prefer Working from Home",
+      "How to Write Better Code Faster",
+      "The Problem with Online Check-ins",
+      "A Quiet Day That Changed a Team",
+      "Why All Meetings Should Be Banned"
+    ],
+    "answer": 3,
+    "explanation": "本文は、会議が多すぎて集中できなかったチームが「Wednesday would be a day without any meetings」（水曜日を会議のまったくない日にする）という試みを行い、「The team completed more tasks」（チームはより多くの仕事を終えた）などの成果を得た経緯を述べている。会議のない静かな1日がチームを変えた話なので、A Quiet Day That Changed a Team（チームを変えた静かな1日）が最も適切。\n\n・Why Engineers Prefer Working from Home：在宅勤務は最後に少し触れられるだけで、主題ではない。\n・How to Write Better Code Faster：コードの書き方の話ではない。\n・The Problem with Online Check-ins：火曜日の確認の場は不安に対処するための工夫で、問題点として述べられてはいない。\n・Why All Meetings Should Be Banned：最終段落で「The point was never to stop talking to each other」（目的は、互いに話すのをやめることでは決してなかった）と述べており、本文と反する。",
+    "tips": "タイトル問題は「本文全体を覆っているか」で判断する。一部の段落だけの話（狭すぎる）や、本文より強い主張（言い過ぎ）の選択肢は外す。"
+  },
+  {
+    "id": "en-chobun-005",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Not long ago, finding your way in an unfamiliar city required a paper map, a few questions to strangers, and a certain amount of patience. Today, most of us simply open an app on our phones and follow the line on the screen. Navigation apps have made travel easier and safer, and they rarely let us get lost. However, some researchers have begun to ask whether this convenience comes with a hidden cost.\n\nWhen people use a paper map, they must constantly compare what they see around them with the map in their hands. They notice landmarks, such as a tall tower or a river, and build a mental picture of how different places are connected. By contrast, people who follow turn-by-turn directions tend to look at the screen rather than at their surroundings. As a result, they may reach their destination without being able to explain how they got there.\n\nSome studies suggest that the ability to find our way works like a muscle: if it is not used, it becomes weaker. This does not mean that we should throw away our phones. For people with a poor sense of direction, navigation apps can 【take the stress out of traveling】, and they are extremely useful in emergencies.\n\nInstead, experts recommend a balanced approach. Before starting a trip, look at the whole route on the map and try to remember a few key points. While walking, check the app only when you are unsure, and pay attention to the streets and buildings you pass. On familiar routes, try turning the app off completely. Small habits like these allow us to enjoy the benefits of technology ( A ) losing a valuable skill.",
+    "groupId": "en-chobun-p2",
+    "stem": "本文中の空欄 ( A ) に入る語句として最も適切なものを選びなさい。",
+    "choices": [
+      "by",
+      "while",
+      "because of",
+      "after",
+      "without"
+    ],
+    "answer": 4,
+    "explanation": "最終段落では、出発前にルート全体を確認する、迷ったときだけアプリを見る、慣れた道ではアプリを切る、といった習慣が勧められている。これは第3段落の「if it is not used, it becomes weaker」（使わなければ弱くなる）を受けたもので、技術の便利さを生かしながら、道を見つける力を失わないための工夫である。よって without（～せずに）を入れて「貴重な技能を失うことなく、技術の恩恵を受ける」とするのが適切。\n\nby（～することによって）や because of（～のせいで）では、技能を失うことが手段や原因になってしまう。while（～しながら）や after（～した後で）では技能を失うことが前提になり、筆者の勧める「a balanced approach」（バランスのとれた方法）と矛盾する。",
+    "tips": "選択肢がどれも文法的に入る場合は、筆者の主張（ここでは「便利さと技能の両立」）に合う意味になるかで選ぶ。"
+  },
+  {
+    "id": "en-chobun-006",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Not long ago, finding your way in an unfamiliar city required a paper map, a few questions to strangers, and a certain amount of patience. Today, most of us simply open an app on our phones and follow the line on the screen. Navigation apps have made travel easier and safer, and they rarely let us get lost. However, some researchers have begun to ask whether this convenience comes with a hidden cost.\n\nWhen people use a paper map, they must constantly compare what they see around them with the map in their hands. They notice landmarks, such as a tall tower or a river, and build a mental picture of how different places are connected. By contrast, people who follow turn-by-turn directions tend to look at the screen rather than at their surroundings. As a result, they may reach their destination without being able to explain how they got there.\n\nSome studies suggest that the ability to find our way works like a muscle: if it is not used, it becomes weaker. This does not mean that we should throw away our phones. For people with a poor sense of direction, navigation apps can 【take the stress out of traveling】, and they are extremely useful in emergencies.\n\nInstead, experts recommend a balanced approach. Before starting a trip, look at the whole route on the map and try to remember a few key points. While walking, check the app only when you are unsure, and pay attention to the streets and buildings you pass. On familiar routes, try turning the app off completely. Small habits like these allow us to enjoy the benefits of technology ( A ) losing a valuable skill.",
+    "groupId": "en-chobun-p2",
+    "stem": "本文中の下線部【take the stress out of traveling】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "make traveling less worrying",
+      "make traveling more exciting",
+      "make traveling more expensive",
+      "make traveling less frequent",
+      "make traveling take more time"
+    ],
+    "answer": 0,
+    "explanation": "take the stress out of ～ は「～からストレスを取り除く」、つまり「～を気楽なものにする」という意味。最も近いのは make traveling less worrying（移動を心配の少ないものにする）。\n\n下線部を含む文は「For people with a poor sense of direction, navigation apps can 【take the stress out of traveling】, and they are extremely useful in emergencies.」（方向感覚に自信のない人にとって、ナビアプリは移動の不安を取り除いてくれるし、緊急時にもきわめて役に立つ）で、アプリの良い面を述べている。\n\nmore exciting（よりわくわくさせる）は、stress（精神的な負担）を取り除くという意味とずれる。more expensive（より高くする）、less frequent（回数を減らす）、take more time（時間がかかる）は本文に根拠がなく、アプリの利点を述べる文脈にも合わない。",
+    "tips": "熟語の意味がわからないときは、その文がプラスの内容かマイナスの内容かを確かめる。ここではアプリの利点を並べる文なので、プラスの意味の選択肢に絞れる。"
+  },
+  {
+    "id": "en-chobun-007",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Not long ago, finding your way in an unfamiliar city required a paper map, a few questions to strangers, and a certain amount of patience. Today, most of us simply open an app on our phones and follow the line on the screen. Navigation apps have made travel easier and safer, and they rarely let us get lost. However, some researchers have begun to ask whether this convenience comes with a hidden cost.\n\nWhen people use a paper map, they must constantly compare what they see around them with the map in their hands. They notice landmarks, such as a tall tower or a river, and build a mental picture of how different places are connected. By contrast, people who follow turn-by-turn directions tend to look at the screen rather than at their surroundings. As a result, they may reach their destination without being able to explain how they got there.\n\nSome studies suggest that the ability to find our way works like a muscle: if it is not used, it becomes weaker. This does not mean that we should throw away our phones. For people with a poor sense of direction, navigation apps can 【take the stress out of traveling】, and they are extremely useful in emergencies.\n\nInstead, experts recommend a balanced approach. Before starting a trip, look at the whole route on the map and try to remember a few key points. While walking, check the app only when you are unsure, and pay attention to the streets and buildings you pass. On familiar routes, try turning the app off completely. Small habits like these allow us to enjoy the benefits of technology ( A ) losing a valuable skill.",
+    "groupId": "en-chobun-p2",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "Navigation apps often cause people to get lost in unfamiliar cities.",
+      "People who follow turn-by-turn directions usually build a clear mental picture of a city.",
+      "People who use paper maps tend to notice landmarks around them.",
+      "Experts advise people to stop using navigation apps completely.",
+      "Navigation apps are of little use in emergencies."
+    ],
+    "answer": 2,
+    "explanation": "第2段落に「They notice landmarks, such as a tall tower or a river, and build a mental picture of how different places are connected.」（彼ら〔紙の地図を使う人〕は、高い塔や川などの目印に気づき、さまざまな場所がどうつながっているかを頭の中に思い描く）とあり、People who use paper maps tend to notice landmarks around them. が一致する。\n\n・Navigation apps often cause people to get lost：第1段落に「they rarely let us get lost」（めったに道に迷わせない）とあり、逆。\n・People who follow turn-by-turn directions usually build a clear mental picture：頭の中に地図を描くのは紙の地図を使う人で、案内に従う人については「they may reach their destination without being able to explain how they got there」（どうやって着いたか説明できないまま目的地に着くかもしれない）と述べられている。\n・Experts advise people to stop using navigation apps completely：「This does not mean that we should throw away our phones.」（スマートフォンを捨てるべきだという意味ではない）とあり、専門家は「a balanced approach」（バランスのとれた方法）を勧めている。アプリを切るのは慣れた道に限った話である。\n・Navigation apps are of little use in emergencies：「they are extremely useful in emergencies」（緊急時にきわめて役に立つ）とあり、逆。",
+    "tips": "英語の一致問題は、選択肢の主語（誰が・何が）と本文の主語の対応を確かめる。紙の地図派とアプリ派のような対比がある文章では、主語をすり替えた誤答が作られやすい。"
+  },
+  {
+    "id": "en-chobun-008",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Not long ago, finding your way in an unfamiliar city required a paper map, a few questions to strangers, and a certain amount of patience. Today, most of us simply open an app on our phones and follow the line on the screen. Navigation apps have made travel easier and safer, and they rarely let us get lost. However, some researchers have begun to ask whether this convenience comes with a hidden cost.\n\nWhen people use a paper map, they must constantly compare what they see around them with the map in their hands. They notice landmarks, such as a tall tower or a river, and build a mental picture of how different places are connected. By contrast, people who follow turn-by-turn directions tend to look at the screen rather than at their surroundings. As a result, they may reach their destination without being able to explain how they got there.\n\nSome studies suggest that the ability to find our way works like a muscle: if it is not used, it becomes weaker. This does not mean that we should throw away our phones. For people with a poor sense of direction, navigation apps can 【take the stress out of traveling】, and they are extremely useful in emergencies.\n\nInstead, experts recommend a balanced approach. Before starting a trip, look at the whole route on the map and try to remember a few key points. While walking, check the app only when you are unsure, and pay attention to the streets and buildings you pass. On familiar routes, try turning the app off completely. Small habits like these allow us to enjoy the benefits of technology ( A ) losing a valuable skill.",
+    "groupId": "en-chobun-p2",
+    "stem": "本文から読み取れる筆者の考えとして最も適切なものを選びなさい。",
+    "choices": [
+      "ナビアプリは危険なので、使う時間を厳しく制限すべきだ。",
+      "方向感覚に自信のない人ほど、紙の地図だけを使うべきだ。",
+      "道を見つける力は生まれつきのもので、使い方によって変わることはない。",
+      "ナビアプリは便利だが、頼り切っていると道を見つける力が衰えるおそれがある。",
+      "紙の地図を使う人のほうが、ナビアプリを使う人より早く目的地に着ける。"
+    ],
+    "answer": 3,
+    "explanation": "第1段落で「some researchers have begun to ask whether this convenience comes with a hidden cost」（この便利さには隠れた代償があるのではないかと問い始めた研究者もいる）と問題を提起し、第3段落で「the ability to find our way works like a muscle: if it is not used, it becomes weaker」（道を見つける力は筋肉のようなもので、使わなければ弱くなる）と述べている。一方で「This does not mean that we should throw away our phones.」（スマートフォンを捨てるべきだという意味ではない）とアプリの価値も認めている。したがって「便利だが、頼り切っていると道を見つける力が衰えるおそれがある」が筆者の考えに合う。\n\n・使う時間を厳しく制限すべき：筆者が勧めているのは「a balanced approach」（バランスのとれた方法）で、厳しい制限は述べていない。\n・方向感覚に自信のない人ほど紙の地図だけを使うべき：本文では、そうした人にとってアプリは不安を取り除いてくれるものとされており、逆。\n・道を見つける力は生まれつきで変わらない：「使わなければ弱くなる」という記述と矛盾する。\n・紙の地図のほうが早く着ける：到着の早さは本文で比べられていない。",
+    "tips": "筆者の考えを問う問題では、「However」「This does not mean ...」など筆者が立場をはっきりさせる箇所に注目する。「～だけ」「厳しく制限」のような極端な選択肢は、バランスを重んじる文章では誤りになりやすい。"
+  },
+  {
+    "id": "en-chobun-009",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "In many countries, taking a nap during the day is seen as a sign of laziness. People who sleep in the afternoon are often imagined to have nothing better to do. Yet a growing number of doctors and sleep researchers argue that a short nap can be one of the simplest ways to stay healthy and productive.\n\nThe key word is \"short.\" According to many experts, the ideal nap lasts about fifteen to twenty minutes. During this time, the body rests but does not enter deep sleep. When people wake up from such a nap, they usually feel refreshed and can concentrate better for the next few hours. If a nap lasts much longer, however, the brain may move into a deeper stage of sleep. Waking up from this stage often leaves people feeling heavy and confused for a while.\n\nTiming matters, too. A nap in the early afternoon, when many people naturally feel sleepy after lunch, is generally recommended. A nap in the evening, on the other hand, can make it harder to fall asleep at night, so it may 【do more harm than good】.\n\nSome companies have started to support this habit. They provide quiet rooms where employees can rest for a while, or they allow workers to take a brief break at their desks. Managers at these companies say that their staff make fewer mistakes in the afternoon.\n\nOf course, a nap is not a ( A ) for a good night's sleep. People who regularly sleep too little at night need to change their daily routines rather than depend on naps. Used wisely, however, a short rest in the middle of the day can be a powerful tool for both body and mind.",
+    "groupId": "en-chobun-p3",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "reward",
+      "substitute",
+      "symptom",
+      "barrier",
+      "measure"
+    ],
+    "answer": 1,
+    "explanation": "a substitute for ～ で「～の代わり（になるもの）」という意味。空欄の直後に「People who regularly sleep too little at night need to change their daily routines rather than depend on naps.」（夜にいつも睡眠が足りない人は、昼寝に頼るのではなく、毎日の生活習慣を変える必要がある）とあるので、「昼寝は夜の十分な睡眠の代わりにはならない」とすると文脈に合う。\n\nreward（ほうび）、symptom（症状）、barrier（障壁）、measure（尺度・対策）は、どれも直後の「昼寝に頼るのではなく生活習慣を変える」という内容とつながらない。",
+    "tips": "空欄の直後に、その内容を説明する文が続くことが多い。「rather than depend on naps（昼寝に頼るのではなく）」から「代わりにならない」という意味を予想してから選択肢を見ると速い。"
+  },
+  {
+    "id": "en-chobun-010",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "In many countries, taking a nap during the day is seen as a sign of laziness. People who sleep in the afternoon are often imagined to have nothing better to do. Yet a growing number of doctors and sleep researchers argue that a short nap can be one of the simplest ways to stay healthy and productive.\n\nThe key word is \"short.\" According to many experts, the ideal nap lasts about fifteen to twenty minutes. During this time, the body rests but does not enter deep sleep. When people wake up from such a nap, they usually feel refreshed and can concentrate better for the next few hours. If a nap lasts much longer, however, the brain may move into a deeper stage of sleep. Waking up from this stage often leaves people feeling heavy and confused for a while.\n\nTiming matters, too. A nap in the early afternoon, when many people naturally feel sleepy after lunch, is generally recommended. A nap in the evening, on the other hand, can make it harder to fall asleep at night, so it may 【do more harm than good】.\n\nSome companies have started to support this habit. They provide quiet rooms where employees can rest for a while, or they allow workers to take a brief break at their desks. Managers at these companies say that their staff make fewer mistakes in the afternoon.\n\nOf course, a nap is not a ( A ) for a good night's sleep. People who regularly sleep too little at night need to change their daily routines rather than depend on naps. Used wisely, however, a short rest in the middle of the day can be a powerful tool for both body and mind.",
+    "groupId": "en-chobun-p3",
+    "stem": "本文中の下線部【do more harm than good】の意味として最も適切なものを選びなさい。",
+    "choices": [
+      "害も益もほとんどない",
+      "良い影響が悪い影響を上回る",
+      "周りの人に迷惑をかける",
+      "体調が急に良くなる",
+      "良い影響よりも悪い影響のほうが大きくなる"
+    ],
+    "answer": 4,
+    "explanation": "do more harm than good は「益よりも害のほうが大きい、かえって逆効果になる」という意味の慣用表現。\n\n下線部を含む文は「A nap in the evening, on the other hand, can make it harder to fall asleep at night, so it may 【do more harm than good】.」（一方、夕方の仮眠は夜に寝つきにくくなることがあるので、かえって害のほうが大きくなるかもしれない）。直前に「夜に寝つきにくくなる」という悪い影響が述べられているので、「良い影響よりも悪い影響のほうが大きくなる」が正しい。\n\n「良い影響が悪い影響を上回る」は harm と good の関係を逆に取った誤り。「害も益もほとんどない」「体調が急に良くなる」は文脈に合わない。「周りの人に迷惑をかける」は、本文が他人への影響に触れていないので誤り。",
+    "tips": "「more A than B」は「BよりもAのほうが多い」。AとBを逆に読む誤りが典型的なひっかけなので、比較の向きを確認する。"
+  },
+  {
+    "id": "en-chobun-011",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "In many countries, taking a nap during the day is seen as a sign of laziness. People who sleep in the afternoon are often imagined to have nothing better to do. Yet a growing number of doctors and sleep researchers argue that a short nap can be one of the simplest ways to stay healthy and productive.\n\nThe key word is \"short.\" According to many experts, the ideal nap lasts about fifteen to twenty minutes. During this time, the body rests but does not enter deep sleep. When people wake up from such a nap, they usually feel refreshed and can concentrate better for the next few hours. If a nap lasts much longer, however, the brain may move into a deeper stage of sleep. Waking up from this stage often leaves people feeling heavy and confused for a while.\n\nTiming matters, too. A nap in the early afternoon, when many people naturally feel sleepy after lunch, is generally recommended. A nap in the evening, on the other hand, can make it harder to fall asleep at night, so it may 【do more harm than good】.\n\nSome companies have started to support this habit. They provide quiet rooms where employees can rest for a while, or they allow workers to take a brief break at their desks. Managers at these companies say that their staff make fewer mistakes in the afternoon.\n\nOf course, a nap is not a ( A ) for a good night's sleep. People who regularly sleep too little at night need to change their daily routines rather than depend on naps. Used wisely, however, a short rest in the middle of the day can be a powerful tool for both body and mind.",
+    "groupId": "en-chobun-p3",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "In many countries, napping during the day is thought of as a sign of laziness.",
+      "According to many experts, the ideal nap lasts about forty minutes.",
+      "Waking up from deep sleep usually makes people feel refreshed.",
+      "Experts generally recommend taking a nap in the evening.",
+      "Managers at some companies say that napping causes more mistakes."
+    ],
+    "answer": 0,
+    "explanation": "第1段落に「In many countries, taking a nap during the day is seen as a sign of laziness.」（多くの国では、日中に昼寝をすることは怠けているしるしと見なされている）とある。is seen as を is thought of as（～と考えられている）に言い換えた選択肢が一致する。\n\n・the ideal nap lasts about forty minutes：本文は「about fifteen to twenty minutes」（15〜20分ほど）。\n・Waking up from deep sleep usually makes people feel refreshed：「Waking up from this stage often leaves people feeling heavy and confused for a while.」（この段階から目覚めると、しばらく体が重く頭がぼんやりすることが多い）とあり、逆。\n・taking a nap in the evening：勧められているのは「A nap in the early afternoon」（午後の早い時間の昼寝）で、夕方の仮眠はかえって害になるとされている。\n・napping causes more mistakes：「their staff make fewer mistakes in the afternoon」（午後の社員のミスが減った）とあり、逆。",
+    "tips": "一致問題の正答は、本文の表現を言い換えたもの（is seen as → is thought of as）であることが多い。数字（forty / fifteen to twenty）や増減（more / fewer）は本文と照合すればすぐに誤りと判定できる。"
+  },
+  {
+    "id": "en-chobun-012",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "In many countries, taking a nap during the day is seen as a sign of laziness. People who sleep in the afternoon are often imagined to have nothing better to do. Yet a growing number of doctors and sleep researchers argue that a short nap can be one of the simplest ways to stay healthy and productive.\n\nThe key word is \"short.\" According to many experts, the ideal nap lasts about fifteen to twenty minutes. During this time, the body rests but does not enter deep sleep. When people wake up from such a nap, they usually feel refreshed and can concentrate better for the next few hours. If a nap lasts much longer, however, the brain may move into a deeper stage of sleep. Waking up from this stage often leaves people feeling heavy and confused for a while.\n\nTiming matters, too. A nap in the early afternoon, when many people naturally feel sleepy after lunch, is generally recommended. A nap in the evening, on the other hand, can make it harder to fall asleep at night, so it may 【do more harm than good】.\n\nSome companies have started to support this habit. They provide quiet rooms where employees can rest for a while, or they allow workers to take a brief break at their desks. Managers at these companies say that their staff make fewer mistakes in the afternoon.\n\nOf course, a nap is not a ( A ) for a good night's sleep. People who regularly sleep too little at night need to change their daily routines rather than depend on naps. Used wisely, however, a short rest in the middle of the day can be a powerful tool for both body and mind.",
+    "groupId": "en-chobun-p3",
+    "stem": "毎晩の睡眠時間が短く、日中いつも疲れを感じている人に対して、筆者が最も勧めると考えられることを選びなさい。",
+    "choices": [
+      "毎日の午後に、1時間ほどの長い昼寝をとる。",
+      "夜の睡眠は短いままにして、夕方に仮眠をとって補う。",
+      "昼寝に頼るのではなく、夜に十分眠れるよう生活習慣を見直す。",
+      "夜は眠らずに、日中に短い昼寝を何回かとるようにする。",
+      "昼寝は怠けている印象を与えるので、一切とらないようにする。"
+    ],
+    "answer": 2,
+    "explanation": "最終段落に「People who regularly sleep too little at night need to change their daily routines rather than depend on naps.」（夜にいつも睡眠が足りない人は、昼寝に頼るのではなく、毎日の生活習慣を変える必要がある）とある。毎晩の睡眠が短く日中に疲れている人はこれにあてはまるので、「昼寝に頼るのではなく、夜に十分眠れるよう生活習慣を見直す」が筆者の勧めに合う。\n\n・1時間ほどの長い昼寝：「If a nap lasts much longer, however, the brain may move into a deeper stage of sleep.」（昼寝がそれよりずっと長いと、脳はより深い睡眠の段階に入るかもしれない）とあり、目覚めた後に体が重くなるので勧められない。\n・夕方に仮眠をとって補う：夕方の仮眠は夜に寝つきにくくなるとされており、そもそも昼寝で夜の睡眠を補うこと自体を筆者は否定している。\n・夜は眠らず昼寝を何回か：昼寝は夜の十分な睡眠の代わりにならないという最終段落の主張に反する。\n・昼寝を一切とらない：筆者は短い昼寝を「a powerful tool」（強力な手段）と評価しており、怠けている印象を理由に避けるべきだとは述べていない。",
+    "tips": "具体的な人への助言を問う応用問題は、まず本文中でその状況にあてはまる記述（ここでは最終段落）を探す。昼寝の長さや時間帯など、本文の条件に1つでも反する選択肢は外せる。"
+  },
+  {
+    "id": "en-chobun-013",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Walk into almost any supermarket, and you will see rows of perfect fruit and vegetables: shiny apples of the same size, straight carrots, and tomatoes without a single mark. What most shoppers never see is the large amount of food that does not reach the shelves simply because it does not look good enough. A carrot with two \"legs\" or a slightly bent cucumber tastes exactly the same as a perfect one, but it is often thrown away or used as animal feed.\n\nA few years ago, a small grocery chain in a northern town decided to change this. It began selling \"imperfect\" vegetables in a special corner of each store at prices about thirty percent lower than usual. The managers expected only a small number of customers to buy them. To their surprise, the corner became one of the most popular parts of the shops. Families on tight budgets appreciated the lower prices, while other shoppers liked the idea of 【cutting down on】 waste.\n\nThe project also helped local farmers. Before, they had to throw away a large part of their harvest each season. Now they could sell almost everything they grew, which ( A ) their income.\n\nHowever, the idea has its critics. Some people argue that cheaper vegetables may lead shoppers to stop buying the regular ones, which could hurt the store's profits in the long run. Others point out that the real problem is our own expectations. If customers did not demand perfect-looking food in the first place, stores would not need a special corner at all.\n\nPerhaps the greatest success of the project is that it made people think. Every bent cucumber in a shopping basket is a small reminder that appearance is not the same as value.",
+    "groupId": "en-chobun-p4",
+    "stem": "本文中の下線部【cutting down on】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "increasing",
+      "studying",
+      "collecting",
+      "reducing",
+      "ignoring"
+    ],
+    "answer": 3,
+    "explanation": "cut down on ～ は「～を減らす」という意味の句動詞で、reducing（減らすこと）が最も近い。\n\n下線部を含む文は「Families on tight budgets appreciated the lower prices, while other shoppers liked the idea of 【cutting down on】 waste.」（家計の苦しい家庭は安い価格をありがたく思い、ほかの買い物客は無駄を減らすという考えを気に入った）。本文は、見た目だけを理由に捨てられていた食べ物を売ることで廃棄を減らす取り組みの話なので、「無駄を減らす」と読むのが自然。\n\nincreasing（増やすこと）は逆の意味。studying（調べること）、collecting（集めること）、ignoring（無視すること）は、waste と組み合わせても本文の取り組みの内容に合わない。",
+    "tips": "句動詞は「cut（切る）＋ down（下へ）」のように、部品のイメージから意味を推測できることが多い。down は「減少」を表すことが多い。"
+  },
+  {
+    "id": "en-chobun-014",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Walk into almost any supermarket, and you will see rows of perfect fruit and vegetables: shiny apples of the same size, straight carrots, and tomatoes without a single mark. What most shoppers never see is the large amount of food that does not reach the shelves simply because it does not look good enough. A carrot with two \"legs\" or a slightly bent cucumber tastes exactly the same as a perfect one, but it is often thrown away or used as animal feed.\n\nA few years ago, a small grocery chain in a northern town decided to change this. It began selling \"imperfect\" vegetables in a special corner of each store at prices about thirty percent lower than usual. The managers expected only a small number of customers to buy them. To their surprise, the corner became one of the most popular parts of the shops. Families on tight budgets appreciated the lower prices, while other shoppers liked the idea of 【cutting down on】 waste.\n\nThe project also helped local farmers. Before, they had to throw away a large part of their harvest each season. Now they could sell almost everything they grew, which ( A ) their income.\n\nHowever, the idea has its critics. Some people argue that cheaper vegetables may lead shoppers to stop buying the regular ones, which could hurt the store's profits in the long run. Others point out that the real problem is our own expectations. If customers did not demand perfect-looking food in the first place, stores would not need a special corner at all.\n\nPerhaps the greatest success of the project is that it made people think. Every bent cucumber in a shopping basket is a small reminder that appearance is not the same as value.",
+    "groupId": "en-chobun-p4",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "reduced",
+      "increased",
+      "wasted",
+      "replaced",
+      "ignored"
+    ],
+    "answer": 1,
+    "explanation": "空欄の前に「Before, they had to throw away a large part of their harvest each season.」（以前、農家は毎シーズン、収穫の多くを捨てなければならなかった）、「Now they could sell almost everything they grew」（今では育てたものをほぼすべて売れるようになった）とある。売れる量が増えれば収入も増えるので、increased（増やした）が入る。段落の最初の文「The project also helped local farmers.」（この取り組みは地元の農家の助けにもなった）とも合う。\n\nreduced（減らした）は逆の内容。wasted（無駄にした）、replaced（取り替えた）、ignored（無視した）は「農家の助けになった」という段落の主旨に合わない。",
+    "tips": "段落の最初の文（主題文）を読むと、その段落がプラスの話かマイナスの話かがわかる。空欄の語はその方向に合わせて選ぶ。"
+  },
+  {
+    "id": "en-chobun-015",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Walk into almost any supermarket, and you will see rows of perfect fruit and vegetables: shiny apples of the same size, straight carrots, and tomatoes without a single mark. What most shoppers never see is the large amount of food that does not reach the shelves simply because it does not look good enough. A carrot with two \"legs\" or a slightly bent cucumber tastes exactly the same as a perfect one, but it is often thrown away or used as animal feed.\n\nA few years ago, a small grocery chain in a northern town decided to change this. It began selling \"imperfect\" vegetables in a special corner of each store at prices about thirty percent lower than usual. The managers expected only a small number of customers to buy them. To their surprise, the corner became one of the most popular parts of the shops. Families on tight budgets appreciated the lower prices, while other shoppers liked the idea of 【cutting down on】 waste.\n\nThe project also helped local farmers. Before, they had to throw away a large part of their harvest each season. Now they could sell almost everything they grew, which ( A ) their income.\n\nHowever, the idea has its critics. Some people argue that cheaper vegetables may lead shoppers to stop buying the regular ones, which could hurt the store's profits in the long run. Others point out that the real problem is our own expectations. If customers did not demand perfect-looking food in the first place, stores would not need a special corner at all.\n\nPerhaps the greatest success of the project is that it made people think. Every bent cucumber in a shopping basket is a small reminder that appearance is not the same as value.",
+    "groupId": "en-chobun-p4",
+    "stem": "本文の内容と一致しないものを選びなさい。",
+    "choices": [
+      "不ぞろいの野菜は、通常より3割ほど安い価格で売られた。",
+      "店の管理者たちは当初、不ぞろいの野菜を買う客は少ないと予想していた。",
+      "地元の農家は、収穫したもののほとんどを売れるようになった。",
+      "安い野菜のせいで通常の野菜が売れなくなることを心配する人もいる。",
+      "見た目の悪い野菜は味が劣るため、家畜のえさにされることが多い。"
+    ],
+    "answer": 4,
+    "explanation": "第1段落に「A carrot with two \"legs\" or a slightly bent cucumber tastes exactly the same as a perfect one, but it is often thrown away or used as animal feed.」（「足」が2本あるニンジンや少し曲がったキュウリも、完璧なものとまったく同じ味がするが、捨てられたり家畜のえさにされたりすることが多い）とある。家畜のえさにされることがある点は本文どおりだが、その理由は味ではなく見た目なので、「味が劣るため」は本文と一致しない。\n\nほかの選択肢はすべて本文と一致する。\n・3割ほど安い：「at prices about thirty percent lower than usual」（通常より約30%安い価格で）\n・買う客は少ないと予想：「The managers expected only a small number of customers to buy them.」（管理者たちは、買う客はわずかだろうと予想していた）\n・ほとんどを売れるようになった：「Now they could sell almost everything they grew」（今では育てたものをほぼすべて売れるようになった）\n・心配する人もいる：「cheaper vegetables may lead shoppers to stop buying the regular ones」（安い野菜のせいで、客が通常の野菜を買わなくなるかもしれない）",
+    "tips": "「一致しないもの」を選ぶ問題では、選択肢の「理由」の部分に注意する。事実の部分は本文どおりでも、理由や因果関係だけをすり替えた選択肢が誤りになることが多い。"
+  },
+  {
+    "id": "en-chobun-016",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Walk into almost any supermarket, and you will see rows of perfect fruit and vegetables: shiny apples of the same size, straight carrots, and tomatoes without a single mark. What most shoppers never see is the large amount of food that does not reach the shelves simply because it does not look good enough. A carrot with two \"legs\" or a slightly bent cucumber tastes exactly the same as a perfect one, but it is often thrown away or used as animal feed.\n\nA few years ago, a small grocery chain in a northern town decided to change this. It began selling \"imperfect\" vegetables in a special corner of each store at prices about thirty percent lower than usual. The managers expected only a small number of customers to buy them. To their surprise, the corner became one of the most popular parts of the shops. Families on tight budgets appreciated the lower prices, while other shoppers liked the idea of 【cutting down on】 waste.\n\nThe project also helped local farmers. Before, they had to throw away a large part of their harvest each season. Now they could sell almost everything they grew, which ( A ) their income.\n\nHowever, the idea has its critics. Some people argue that cheaper vegetables may lead shoppers to stop buying the regular ones, which could hurt the store's profits in the long run. Others point out that the real problem is our own expectations. If customers did not demand perfect-looking food in the first place, stores would not need a special corner at all.\n\nPerhaps the greatest success of the project is that it made people think. Every bent cucumber in a shopping basket is a small reminder that appearance is not the same as value.",
+    "groupId": "en-chobun-p4",
+    "stem": "第4段落で紹介されている2つ目の批判の内容として最も適切なものを選びなさい。",
+    "choices": [
+      "消費者がそもそも見た目の完璧な食品を求めなければ、特別な売り場自体が必要なくなるはずだ。",
+      "安い野菜を売ると、客が通常の野菜を買わなくなり、店の利益が長期的に損なわれるおそれがある。",
+      "特別な売り場を設けると店内が狭くなり、買い物がしにくくなる。",
+      "不ぞろいの野菜ばかり売れると、農家が見た目のよい野菜を作る努力をしなくなる。",
+      "見た目の悪い野菜を安く売ることは、消費者をだますことにつながる。"
+    ],
+    "answer": 0,
+    "explanation": "第4段落の2つ目の批判は、「Others point out that the real problem is our own expectations.」（本当の問題は私たち自身の期待にあると指摘する人もいる）と、それに続く「If customers did not demand perfect-looking food in the first place, stores would not need a special corner at all.」（もし消費者がそもそも見た目の完璧な食品を求めなければ、店は特別な売り場などまったく必要としないだろう）である。\n\nこれは仮定法過去（If＋過去形, would＋動詞の原形）で、「実際には消費者が完璧な見た目を求めているから、特別な売り場が必要になっている」と、消費者の側の期待を問題にしている。よって「消費者がそもそも見た目の完璧な食品を求めなければ、特別な売り場自体が必要なくなるはずだ」が適切。\n\n・店の利益が長期的に損なわれる：「Some people argue that ...」で始まる1つ目の批判の内容で、問われている2つ目ではない。\n・店内が狭くなる／農家が努力しなくなる／消費者をだますことになる：いずれも本文に述べられていない。",
+    "tips": "「Some people ～. Others ～.」は「～という人もいれば、～という人もいる」と2つの意見を並べる型。何番目の意見を問われているかを確認し、Others 以下を読む。"
+  },
+  {
+    "id": "en-chobun-017",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Around the world, thousands of languages are spoken by only a small number of people, and many of them are in danger of disappearing. When the last speakers of a language pass away, much more than a set of words is lost. Songs, stories, jokes, and knowledge about local plants and weather often disappear at the same time, because they were never written down.\n\nOn one small island where fishing has long been the main industry, the local language was slowly dying. Most of its speakers were over seventy, and young people preferred the national language, which they needed for school and work. Parents rarely spoke the island language at home because they believed it would not help their children succeed.\n\nTen years ago, a retired teacher named Marta started a simple project. Every Saturday morning, she invited children to the community hall to cook, sing, and play games, all in the island language. Elderly speakers joined as volunteers. At first only five children came, but the number grew steadily as parents saw how much their children enjoyed the activities.\n\nWhat made the project successful was that it did not treat the language as a school subject. There were no tests and no homework. Instead, the children learned the language in the same way their great-grandparents had: by using it in daily life with people they cared about. The elderly volunteers, who had once felt that their language was 【worthless】, began to feel proud of it again.\n\nToday, the island has a weekly radio program for children, and some young parents have started using the language with their babies. Still, Marta is careful not to celebrate too early. \"A language survives only if people use it every day,\" she says. \"We have opened the door, but the next generation must walk through it.\"",
+    "groupId": "en-chobun-p5",
+    "stem": "本文中の下線部【worthless】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "very old",
+      "widely spoken",
+      "having no value",
+      "difficult to learn",
+      "beautiful to hear"
+    ],
+    "answer": 2,
+    "explanation": "worthless は「worth（価値）＋ -less（～がない）」で「価値のない」という意味。having no value が最も近い。\n\n下線部を含む文は「The elderly volunteers, who had once felt that their language was 【worthless】, began to feel proud of it again.」（かつては自分たちの言葉には価値がないと感じていた高齢のボランティアたちは、再びそれを誇りに思うようになった）。「再び誇りに思うようになった」と対比されているので、以前は言葉を低く見ていたことがわかる。第2段落の、親たちが島の言葉は子どもの成功の役に立たないと考えていたという記述とも合う。\n\nwidely spoken（広く話されている）、beautiful to hear（聞いて美しい）は肯定的な意味で、逆。very old（とても古い）、difficult to learn（習うのが難しい）は「誇り」と対比される「価値がない」という意味を表していない。",
+    "tips": "-less は「～がない」を表す接尾辞（careless, useless, homeless など）。語の成り立ちから意味を推測できる。ただし priceless（値がつけられないほど貴重な）のような例外もあるので、最後は文脈で確かめる。"
+  },
+  {
+    "id": "en-chobun-018",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Around the world, thousands of languages are spoken by only a small number of people, and many of them are in danger of disappearing. When the last speakers of a language pass away, much more than a set of words is lost. Songs, stories, jokes, and knowledge about local plants and weather often disappear at the same time, because they were never written down.\n\nOn one small island where fishing has long been the main industry, the local language was slowly dying. Most of its speakers were over seventy, and young people preferred the national language, which they needed for school and work. Parents rarely spoke the island language at home because they believed it would not help their children succeed.\n\nTen years ago, a retired teacher named Marta started a simple project. Every Saturday morning, she invited children to the community hall to cook, sing, and play games, all in the island language. Elderly speakers joined as volunteers. At first only five children came, but the number grew steadily as parents saw how much their children enjoyed the activities.\n\nWhat made the project successful was that it did not treat the language as a school subject. There were no tests and no homework. Instead, the children learned the language in the same way their great-grandparents had: by using it in daily life with people they cared about. The elderly volunteers, who had once felt that their language was 【worthless】, began to feel proud of it again.\n\nToday, the island has a weekly radio program for children, and some young parents have started using the language with their babies. Still, Marta is careful not to celebrate too early. \"A language survives only if people use it every day,\" she says. \"We have opened the door, but the next generation must walk through it.\"",
+    "groupId": "en-chobun-p5",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "The elderly speakers came up with the idea of the Saturday project.",
+      "Parents on the island encouraged their children to speak the local language at home.",
+      "The number of children in the project increased quickly because the school required them to join.",
+      "Part of the culture of a language can be lost because it has never been written down.",
+      "Marta believes that the island language is no longer in danger."
+    ],
+    "answer": 3,
+    "explanation": "第1段落に「Songs, stories, jokes, and knowledge about local plants and weather often disappear at the same time, because they were never written down.」（歌、物語、冗談、地元の植物や天候についての知識も、書き記されたことがないために、同時に消えてしまうことが多い）とある。言語にともなう文化の一部が、書き記されていないために失われうるという内容なので、Part of the culture of a language can be lost because it has never been written down. が一致する。\n\n・The elderly speakers came up with the idea：取り組みを始めたのは「a retired teacher named Marta」（マルタという退職した教師）で、高齢の話者は「joined as volunteers」（ボランティアとして加わった）だけである。\n・Parents ... encouraged their children to speak the local language：「Parents rarely spoke the island language at home」（親たちは家で島の言葉をめったに話さなかった）とあり、逆。\n・increased quickly because the school required them：本文は「the number grew steadily as parents saw how much their children enjoyed the activities」（子どもたちが活動をどれほど楽しんでいるかを親たちが目にするにつれ、人数は着実に増えた）で、学校が参加を求めたという記述はない。quickly も steadily（着実に）とずれる。\n・Marta believes that the island language is no longer in danger：「Marta is careful not to celebrate too early.」（マルタは早まって喜ばないよう気をつけている）とあり、誤り。",
+    "tips": "本文の具体例（songs, stories, jokes ...）を、選択肢では抽象的な語（culture）にまとめて言い換えることがある。具体と抽象の言い換えに気づけるかがポイント。"
+  },
+  {
+    "id": "en-chobun-019",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Around the world, thousands of languages are spoken by only a small number of people, and many of them are in danger of disappearing. When the last speakers of a language pass away, much more than a set of words is lost. Songs, stories, jokes, and knowledge about local plants and weather often disappear at the same time, because they were never written down.\n\nOn one small island where fishing has long been the main industry, the local language was slowly dying. Most of its speakers were over seventy, and young people preferred the national language, which they needed for school and work. Parents rarely spoke the island language at home because they believed it would not help their children succeed.\n\nTen years ago, a retired teacher named Marta started a simple project. Every Saturday morning, she invited children to the community hall to cook, sing, and play games, all in the island language. Elderly speakers joined as volunteers. At first only five children came, but the number grew steadily as parents saw how much their children enjoyed the activities.\n\nWhat made the project successful was that it did not treat the language as a school subject. There were no tests and no homework. Instead, the children learned the language in the same way their great-grandparents had: by using it in daily life with people they cared about. The elderly volunteers, who had once felt that their language was 【worthless】, began to feel proud of it again.\n\nToday, the island has a weekly radio program for children, and some young parents have started using the language with their babies. Still, Marta is careful not to celebrate too early. \"A language survives only if people use it every day,\" she says. \"We have opened the door, but the next generation must walk through it.\"",
+    "groupId": "en-chobun-p5",
+    "stem": "本文の最後のマルタの発言「We have opened the door, but the next generation must walk through it.」が表している内容として最も適切なものを選びなさい。",
+    "choices": [
+      "活動はうまくいかなかったので、次の世代が新しい方法を考えるべきだ。",
+      "言葉を残すきっかけは作ったが、実際に使い続けられるかどうかは次の世代にかかっている。",
+      "若い世代がいつでも集まれるように、地域の会館を開放し続けるつもりだ。",
+      "次の世代は島の外に出て、島の言葉を広く伝えていくべきだ。",
+      "島の言葉はすでに十分に受け継がれたので、これ以上の活動は必要ない。"
+    ],
+    "answer": 1,
+    "explanation": "発言の前半「A language survives only if people use it every day」（言語は人々が毎日使ってこそ生き残る）が手がかりになる。「We have opened the door」（私たちは扉を開けた）は、言葉を学び使うきっかけを作ったことのたとえ。「the next generation must walk through it」（次の世代がそこを通り抜けなければならない）は、実際に言葉を使い続けるかどうかは次の世代しだいだということを表す。直前の「Marta is careful not to celebrate too early.」（マルタは早まって喜ばないよう気をつけている）とも合う。よって「言葉を残すきっかけは作ったが、実際に使い続けられるかどうかは次の世代にかかっている」が適切。\n\n・活動はうまくいかなかった：子どもの数が増え、ラジオ番組も始まるなど成果が出ており、逆。\n・地域の会館を開放し続ける：door を文字どおりの「扉」と読んだ誤り。\n・島の外に広める：本文に述べられていない。\n・これ以上の活動は必要ない：早まって喜ばないという姿勢と矛盾する。",
+    "tips": "比喩表現の問題では、文字どおりに訳した選択肢がひっかけになる。直前の文や発言の前半（ここでは「毎日使ってこそ生き残る」）から、比喩が何を指すかを考える。"
+  },
+  {
+    "id": "en-chobun-020",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Around the world, thousands of languages are spoken by only a small number of people, and many of them are in danger of disappearing. When the last speakers of a language pass away, much more than a set of words is lost. Songs, stories, jokes, and knowledge about local plants and weather often disappear at the same time, because they were never written down.\n\nOn one small island where fishing has long been the main industry, the local language was slowly dying. Most of its speakers were over seventy, and young people preferred the national language, which they needed for school and work. Parents rarely spoke the island language at home because they believed it would not help their children succeed.\n\nTen years ago, a retired teacher named Marta started a simple project. Every Saturday morning, she invited children to the community hall to cook, sing, and play games, all in the island language. Elderly speakers joined as volunteers. At first only five children came, but the number grew steadily as parents saw how much their children enjoyed the activities.\n\nWhat made the project successful was that it did not treat the language as a school subject. There were no tests and no homework. Instead, the children learned the language in the same way their great-grandparents had: by using it in daily life with people they cared about. The elderly volunteers, who had once felt that their language was 【worthless】, began to feel proud of it again.\n\nToday, the island has a weekly radio program for children, and some young parents have started using the language with their babies. Still, Marta is careful not to celebrate too early. \"A language survives only if people use it every day,\" she says. \"We have opened the door, but the next generation must walk through it.\"",
+    "groupId": "en-chobun-p5",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "Why Fishing Matters to Island Life",
+      "How to Pass Language Tests Quickly",
+      "The Life of a Retired Teacher",
+      "Why Young People Should Leave Small Islands",
+      "Keeping a Language Alive Through Everyday Life"
+    ],
+    "answer": 4,
+    "explanation": "本文は、少数の人しか話さない言語が消えつつあるという問題を示したうえで、ある島でマルタが、料理や歌、遊びを通して子どもたちが島の言葉を使う活動を始め、言葉が再び受け継がれ始めた様子を述べている。成功の理由として「by using it in daily life with people they cared about」（大切な人たちと日常生活の中で使うことによって）が挙げられているので、Keeping a Language Alive Through Everyday Life（日常生活を通して言語を生かし続ける）が最も適切。\n\n・Why Fishing Matters to Island Life：漁業は島の説明に出てくるだけで、主題ではない。\n・How to Pass Language Tests Quickly：本文には「There were no tests and no homework.」（試験も宿題もなかった）とあり、無関係。\n・The Life of a Retired Teacher：マルタの人生全体を描いた文章ではなく、範囲が合わない。\n・Why Young People Should Leave Small Islands：本文に述べられていない。",
+    "tips": "タイトル問題は、第1段落の問題提起と最終段落の結論を結ぶ選択肢を選ぶ。本文に一度出てきただけの語（fishing, tests）を使った選択肢はひっかけであることが多い。"
+  },
+  {
+    "id": "en-chobun-021",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Many students prepare for exams by reading their textbooks and notes again and again. This feels like hard work, and after several readings the material starts to look familiar. Unfortunately, feeling familiar with information is not the same as being able to remember it. Many learning researchers now recommend a different method: testing yourself.\n\nThe idea is simple. Instead of reading a page for the third time, close the book and try to write down or say what you remember. Then open the book and check what you missed. This process is called \"retrieval practice,\" because you are retrieving, or pulling out, information from your memory. Each time you do this, the memory becomes stronger and easier to reach later.\n\nRetrieval practice has a surprising feature: it feels more difficult than rereading. Students often make mistakes and realize how much they have forgotten, which can be discouraging. For this reason, many of them go back to rereading, which feels more comfortable. Yet the struggle is exactly what makes the method work. When the brain has to make an effort to recall something, it treats that information as important and holds on to it.\n\nThere are many easy ways to use this method. You can make flashcards with a question on one side and the answer on the other. You can explain a topic to a friend without looking at your notes. You can even create your own practice test a few days before the real one. What matters is that you try to recall the information ( A ) you look at the answer.\n\nIn short, studying effectively is not about how many hours you spend with your books open. It is about how often you make your brain 【do the work】.",
+    "groupId": "en-chobun-p6",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "before",
+      "after",
+      "while",
+      "because",
+      "unless"
+    ],
+    "answer": 0,
+    "explanation": "第2段落で、自分を試す方法は「close the book and try to write down or say what you remember. Then open the book and check what you missed.」（本を閉じて、覚えていることを書き出すか口に出してみる。それから本を開いて、抜けていた点を確かめる）と説明されている。まず自分で思い出し、その後で答えを確認するという順序が大切なので、before（～する前に）が入る。\n\nafter（～した後で）や while（～している間に）では、答えを見てから、あるいは見ながら思い出すことになり、第3段落の「When the brain has to make an effort to recall something, it treats that information as important and holds on to it.」（脳は何かを思い出すのに努力しなければならないとき、その情報を重要なものとして扱い、保持する）という説明に反する。because（～なので）、unless（～しない限り）では意味が通らない。",
+    "tips": "選択肢が時を表す接続詞（before / after / while）に分かれているときは、本文で手順の順序がどう説明されているかを確かめる。"
+  },
+  {
+    "id": "en-chobun-022",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Many students prepare for exams by reading their textbooks and notes again and again. This feels like hard work, and after several readings the material starts to look familiar. Unfortunately, feeling familiar with information is not the same as being able to remember it. Many learning researchers now recommend a different method: testing yourself.\n\nThe idea is simple. Instead of reading a page for the third time, close the book and try to write down or say what you remember. Then open the book and check what you missed. This process is called \"retrieval practice,\" because you are retrieving, or pulling out, information from your memory. Each time you do this, the memory becomes stronger and easier to reach later.\n\nRetrieval practice has a surprising feature: it feels more difficult than rereading. Students often make mistakes and realize how much they have forgotten, which can be discouraging. For this reason, many of them go back to rereading, which feels more comfortable. Yet the struggle is exactly what makes the method work. When the brain has to make an effort to recall something, it treats that information as important and holds on to it.\n\nThere are many easy ways to use this method. You can make flashcards with a question on one side and the answer on the other. You can explain a topic to a friend without looking at your notes. You can even create your own practice test a few days before the real one. What matters is that you try to recall the information ( A ) you look at the answer.\n\nIn short, studying effectively is not about how many hours you spend with your books open. It is about how often you make your brain 【do the work】.",
+    "groupId": "en-chobun-p6",
+    "stem": "本文中の下線部【do the work】が指す内容として最も適切なものを選びなさい。",
+    "choices": [
+      "脳を休ませて、疲れを取ること",
+      "勉強する時間をできるだけ長くすること",
+      "教科書やノートを何度も読み返すこと",
+      "自分の力で情報を思い出そうと努力すること",
+      "友人に代わりに問題を解いてもらうこと"
+    ],
+    "answer": 3,
+    "explanation": "下線部を含む文は「It is about how often you make your brain 【do the work】.」（大切なのは、どれだけ頻繁に脳にその作業をさせるかである）。the work は、本文全体で勧めている「自分の力で記憶から情報を思い出す」という作業を指す。第3段落の「When the brain has to make an effort to recall something, it treats that information as important and holds on to it.」（脳は何かを思い出すのに努力しなければならないとき、その情報を重要なものとして扱い、保持する）もこれを裏づける。よって「自分の力で情報を思い出そうと努力すること」が最も適切。\n\n・脳を休ませる：逆の意味。\n・勉強時間を長くする：直前の文「studying effectively is not about how many hours you spend with your books open」（効果的に勉強するとは、本を開いている時間の長さの問題ではない）で否定されている。\n・何度も読み返す：第1段落で、なじみがあると感じるだけで記憶にはつながりにくい方法として挙げられている。\n・友人に代わりに解いてもらう：本文で友人が出てくるのは、自分が友人に説明する場面であり、逆。",
+    "tips": "「not about A. It is about B.」（Aの問題ではなく、Bの問題だ）の型では、Bに筆者の主張がある。下線部がBの側にあるときは、本文全体の主張と結びつけて考える。"
+  },
+  {
+    "id": "en-chobun-023",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Many students prepare for exams by reading their textbooks and notes again and again. This feels like hard work, and after several readings the material starts to look familiar. Unfortunately, feeling familiar with information is not the same as being able to remember it. Many learning researchers now recommend a different method: testing yourself.\n\nThe idea is simple. Instead of reading a page for the third time, close the book and try to write down or say what you remember. Then open the book and check what you missed. This process is called \"retrieval practice,\" because you are retrieving, or pulling out, information from your memory. Each time you do this, the memory becomes stronger and easier to reach later.\n\nRetrieval practice has a surprising feature: it feels more difficult than rereading. Students often make mistakes and realize how much they have forgotten, which can be discouraging. For this reason, many of them go back to rereading, which feels more comfortable. Yet the struggle is exactly what makes the method work. When the brain has to make an effort to recall something, it treats that information as important and holds on to it.\n\nThere are many easy ways to use this method. You can make flashcards with a question on one side and the answer on the other. You can explain a topic to a friend without looking at your notes. You can even create your own practice test a few days before the real one. What matters is that you try to recall the information ( A ) you look at the answer.\n\nIn short, studying effectively is not about how many hours you spend with your books open. It is about how often you make your brain 【do the work】.",
+    "groupId": "en-chobun-p6",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "Reading notes again and again is the best way to remember information.",
+      "Retrieval practice usually feels easier than rereading.",
+      "Explaining a topic to a friend without notes is one way to practice retrieval.",
+      "Making mistakes during retrieval practice shows that the method is not working.",
+      "Students should make their own practice tests on the day of the exam."
+    ],
+    "answer": 2,
+    "explanation": "第4段落に「You can explain a topic to a friend without looking at your notes.」（ノートを見ずに、ある話題を友人に説明することもできる）とあり、自分を試す方法の例として挙げられている。よって Explaining a topic to a friend without notes is one way to practice retrieval. が一致する。\n\n・Reading notes again and again is the best way：第1段落に「feeling familiar with information is not the same as being able to remember it」（情報になじみがあると感じることは、それを思い出せることと同じではない）とあり、逆。\n・Retrieval practice usually feels easier：「it feels more difficult than rereading」（読み返すよりも難しく感じる）とあり、逆。\n・Making mistakes ... shows that the method is not working：「Yet the struggle is exactly what makes the method work.」（しかし、その苦労こそがこの方法を効果的にしている）とあり、逆。\n・on the day of the exam：「a few days before the real one」（本番の数日前に）とあり、誤り。",
+    "tips": "「Yet」「Unfortunately」の後には、筆者が本当に言いたいことが来やすい。その直前に書かれた一般的な思い込みを、そのまま正しいとする選択肢はひっかけになる。"
+  },
+  {
+    "id": "en-chobun-024",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Many students prepare for exams by reading their textbooks and notes again and again. This feels like hard work, and after several readings the material starts to look familiar. Unfortunately, feeling familiar with information is not the same as being able to remember it. Many learning researchers now recommend a different method: testing yourself.\n\nThe idea is simple. Instead of reading a page for the third time, close the book and try to write down or say what you remember. Then open the book and check what you missed. This process is called \"retrieval practice,\" because you are retrieving, or pulling out, information from your memory. Each time you do this, the memory becomes stronger and easier to reach later.\n\nRetrieval practice has a surprising feature: it feels more difficult than rereading. Students often make mistakes and realize how much they have forgotten, which can be discouraging. For this reason, many of them go back to rereading, which feels more comfortable. Yet the struggle is exactly what makes the method work. When the brain has to make an effort to recall something, it treats that information as important and holds on to it.\n\nThere are many easy ways to use this method. You can make flashcards with a question on one side and the answer on the other. You can explain a topic to a friend without looking at your notes. You can even create your own practice test a few days before the real one. What matters is that you try to recall the information ( A ) you look at the answer.\n\nIn short, studying effectively is not about how many hours you spend with your books open. It is about how often you make your brain 【do the work】.",
+    "groupId": "en-chobun-p6",
+    "stem": "本文の内容から判断して、筆者が最も効果的だと考える勉強の仕方を選びなさい。",
+    "choices": [
+      "試験の前夜に、教科書を最初から最後まで3回読み返す。",
+      "ノートを見ずに覚えていることを書き出し、その後ノートで抜けている点を確かめる。",
+      "間違えると落ち込むので、確実に答えられる問題だけを繰り返し解く。",
+      "解答を見ながら、問題集の問題と答えをノートに書き写す。",
+      "勉強した時間を記録し、毎日の勉強時間を少しずつ延ばしていく。"
+    ],
+    "answer": 1,
+    "explanation": "筆者が勧めるのは「retrieval practice」（想起練習：記憶から情報を取り出す練習）で、その手順は第2段落の「close the book and try to write down or say what you remember. Then open the book and check what you missed.」（本を閉じて、覚えていることを書き出すか口に出してみる。それから本を開いて、抜けていた点を確かめる）である。「ノートを見ずに覚えていることを書き出し、その後ノートで抜けている点を確かめる」はこの手順そのものなので、これが正しい。\n\n・教科書を3回読み返す：第1段落で、なじみがあると感じるだけで思い出せるようにはならないとされた方法で、「Instead of reading a page for the third time」（あるページを3回目に読む代わりに）と、まさに避けるべき例として挙げられている。\n・確実に答えられる問題だけを解く：「Yet the struggle is exactly what makes the method work.」（その苦労こそがこの方法を効果的にしている）に反する。\n・解答を見ながら書き写す：思い出す努力をしないので、「When the brain has to make an effort to recall something, it treats that information as important and holds on to it.」（脳は思い出すのに努力しなければならないとき、その情報を重要なものとして扱い、保持する）という説明に反する。\n・勉強時間を延ばす：最終段落の「studying effectively is not about how many hours you spend with your books open」（効果的に勉強するとは、本を開いている時間の長さの問題ではない）に反する。",
+    "tips": "応用問題では、本文で勧められている手順（何を・どの順で行うか）を確認し、それと同じ構造の行動を選ぶ。本文で否定された方法（読み返し・時間の長さ）を含む選択肢はすぐに外せる。"
+  }
+]
