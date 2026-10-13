@@ -7,16 +7,20 @@ SPI（適性検査）の問題を、オフラインでもブラウザで練習�
 
 - 対象：就職活動で SPI（テストセンター・WEB テスティング・ペーパーテスト）を受ける人
 - サーバー・ログイン不要。学習記録は端末の localStorage にだけ保存する
-- 初回アクセス後は機内モードでも全機能が動くこと（PWA・全問題データをプリキャッシュ）
+- **初回アクセス後は機内モード（飛行機の中など Wi-Fi・電波なし）でも全機能が動くこと**（PWA・全問題データをプリキャッシュ）。
+  外部リソース（Web フォント・CDN・解析タグ）は使わない。実行時に通信が必要になる機能は足さない。詳細は `docs/deploy.md` の「機内モード」
 - スマホ優先のレスポンシブ UI。UI 文言はすべて日本語
-- 公開先：Vercel（GitHub 連携の自動デプロイ。`main` への push で本番反映）
+- 公開先：最終的には **kajims.com**（自前 VPS。エッジ Caddy の配下に、このアプリの Caddy コンテナを置く）。
+  **いまはローカルで設計・検証する段階で、本番デプロイはしない**。配信設計は `docs/deploy.md`
+- 公開 URL の形（サブドメインかサブパスか）は未定。`BASE_PATH`（既定 `/`）でどちらにも対応できる状態を保つ
 
 ## 2. 技術スタック
 
 - React 18 + TypeScript + Vite
 - Tailwind CSS v4（`@tailwindcss/vite`。設定ファイルは置かず `src/index.css` の `@theme` で調整）
 - vite-plugin-pwa（`registerType: 'autoUpdate'`、問題データも含めてプリキャッシュ）
-- react-router-dom（`HashRouter` ではなく `BrowserRouter`。Vercel 側は `vercel.json` で SPA リライト）
+- react-router-dom（データルーター `createBrowserRouter`。解答中に画面を離れるときの確認に `useBlocker` を使うため。`basename` は `import.meta.env.BASE_URL` から決める。SPA フォールバックは `deploy/Caddyfile`）
+- 画面・コードでルート直下の絶対パス（`/favicon.svg` など）を直書きしない。`import.meta.env.BASE_URL` を前に付ける
 - 検査スクリプトは `tsx` で実行（`scripts/`）
 
 ## 3. ディレクトリ
@@ -36,6 +40,10 @@ scripts/verify-lib.ts        検算ヘルパー
 scripts/verify-<category>.ts 非言語の検算（カテゴリごと）
 scripts/verify-all.ts        npm run verify
 docs/research.md             出題形式の調査記録（URL）
+docs/deploy.md               kajims.com 向けの配信設計とローカル確認手順
+deploy/Caddyfile             コンテナ内 Caddy（キャッシュ規則・CSP・SPA フォールバック）
+Dockerfile / compose*.yml    ビルド → Caddy 配信のコンテナ（compose.prod.yml は本番用・未使用）
+e2e/                         Playwright の E2E テスト（オフライン動作を含む）
 ```
 
 ## 4. 問題データ（最重要）
@@ -91,6 +99,7 @@ export interface Question {
   - 例：`feat(practice): add instant grading`、`feat(data): add higengo sonneki questions`、`chore: configure pwa`
 - 各 Phase の終わりに次をすべて実行し、通ってからコミット・push する
   - `npm run validate` / `npm run verify` / `npm run build`
+  - 画面・配信まわりを変えたら `npm run test:e2e`（ローカルで本番と同じ Caddy 規則・オフラインを確認）
 - 報告には作成した問題数をカテゴリ別に載せる（`npm run validate` の集計表を使う）
 - 日本語の文章では日本語の字形・用字を使う（中国語の簡体字・繁体字を混ぜない）。`index.html` は `lang="ja"`、フォントは日本語フォントを優先する
 
