@@ -18,6 +18,7 @@ import { registerSW } from 'virtual:pwa-register';
  */
 const CHECK_INTERVAL_MS = 30 * 60 * 1000;
 const MIN_GAP_MS = 60 * 1000; // 立て続けの確認は抑える
+const RETRY_INTERVAL_MS = 15 * 1000; // 初回の保存に失敗したときの再試行の間隔
 
 /** 読み込み直しを待ってほしい画面の数。0 なら即時に適用してよい */
 let holders = 0;
@@ -85,11 +86,12 @@ export function useOnline(): boolean {
   );
 }
 
-export function setupPWA() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.addEventListener('controllerchange', markOfflineReady);
-    if (navigator.serviceWorker.controller) requestPersistentStorage();
-  }
+let registering = false;
+let checksAttached = false;
+
+function register() {
+  if (registering) return;
+  registering = true;
   registerSW({
     immediate: true,
     // 初回のプリキャッシュが済んだ（これ以降は機内モードでも使える）
@@ -102,9 +104,15 @@ export function setupPWA() {
       notify();
       applyWhenIdle();
     },
+    onRegisterError() {
+      registering = false;
+    },
     onRegisteredSW(_swUrl, registration) {
+      registering = false;
       if (!registration) return;
       if (registration.active) markOfflineReady();
+      if (checksAttached) return;
+      checksAttached = true;
       let last = 0;
       const check = () => {
         if (!navigator.onLine || document.visibilityState !== 'visible') return;
@@ -118,6 +126,30 @@ export function setupPWA() {
       window.addEventListener('online', check);
     },
   });
+}
+
+/**
+ * 初回の保存（プリキャッシュ）が途中で失敗すると、ブラウザは Service Worker の登録ごと消す。
+ * そのままだとページを開いたまま待っても保存し直されないので、通信が戻ったら登録し直す。
+ */
+function retryIfNotInstalled() {
+  if (isOfflineReady() || registering || !navigator.onLine) return;
+  navigator.serviceWorker
+    .getRegistration(import.meta.env.BASE_URL)
+    .then((reg) => {
+      if (!reg || (!reg.installing && !reg.waiting && !reg.active)) register();
+    })
+    .catch(() => { /* 次の機会に再試行する */ });
+}
+
+export function setupPWA() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.addEventListener('controllerchange', markOfflineReady);
+  if (navigator.serviceWorker.controller) requestPersistentStorage();
+  register();
+  window.addEventListener('online', retryIfNotInstalled);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') retryIfNotInstalled(); });
+  setInterval(retryIfNotInstalled, RETRY_INTERVAL_MS);
 }
 
 /**
