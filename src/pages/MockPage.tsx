@@ -46,7 +46,8 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
     try {
       questions = await buildMock(preset, count)
     } catch {
-      window.alert('問題を読み込めませんでした。通信状態を確認して、もう一度お試しください。')
+      // 失敗した import() は同じページでは読み直せないので、再読み込みで回復する
+      if (window.confirm('問題を読み込めませんでした。通信状態を確認して、ページを再読み込みしますか？')) window.location.reload()
       return
     } finally {
       setLoading(false)
@@ -73,6 +74,7 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
           {MOCK_PRESETS.map((p) => (
             <li key={p.id}>
               <button
+                aria-pressed={p.id === preset.id}
                 onClick={() => setPresetId(p.id)}
                 className={`w-full rounded-xl border-2 p-3 text-left transition ${p.id === preset.id ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white'}`}
               >
