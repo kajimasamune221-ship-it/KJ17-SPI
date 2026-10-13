@@ -78,3 +78,16 @@ test('機内モード：準備が済むと「機内モードOK」と出て、ア
   await context.setOffline(false)
   await expect(p.getByRole('status').filter({ hasText: '機内モードOK' })).toBeVisible()
 })
+
+test('ヘッダーのロゴでホームに戻ったあと、機内モードで読み込み直しても開ける（サブパス配信でも Service Worker の範囲内）', async ({ page, context, baseURL }) => {
+  await page.goto('./')
+  await waitForServiceWorker(page)
+  await page.locator('main a[href$="/field/higengo"]').click()
+  await expect(page).toHaveURL(/\/field\/higengo$/)
+  await page.locator('header a').first().click()
+  // ホームの URL は baseURL そのもの（/spi/ の末尾の / が落ちない）
+  await expect(page).toHaveURL(baseURL!)
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 1, name: '分野を選んで練習' })).toBeVisible()
+})
