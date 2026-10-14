@@ -173,18 +173,20 @@ release ブランチがまだ無いと (4) は「release ブランチを読め�
 | 段階 | 内容 |
 | --- | --- |
 | 1. 事前確認 | docker・docker compose・curl・`edge` ネットワークがあるか |
-| 2. デプロイキー | `~/.ssh/kj17-spi-deploy`（`DEPLOY_KEY_PATH` で変更可）があるか、権限 600 か。コンテナのイメージを作り、その中から固定したホスト鍵で `git ls-remote` して release ブランチが読めるか |
+| 2. デプロイキー | `~/.ssh/kj17-spi-deploy`（`DEPLOY_KEY_PATH` で変更可）があるか、権限 600 か。コンテナのイメージを作り、その中から固定したホスト鍵で release ブランチを一時ディレクトリへ clone して、取り込むときと同じ検査（`kj17-check-release`）まで試す。ここで止まったときは、動いている配信（手動配信のコンテナなど）には触れていない |
 | 3. 設定 | `deploy/vps/.env`（鍵のパス・取得元・確認間隔など。git には入れない）を書く。同じなら書かない |
-| 4. 同名のコンテナ | `edge` 上の `kj17-spi-web` を調べる。手動配信（5.8）のコンテナなら置き換えると知らせて確認、別のプロジェクトのものなら止める |
+| 4. 同名のコンテナ | `edge` 上の `kj17-spi-web` を調べる。手動配信（5.8）のコンテナなら置き換えると知らせて確認（置き換えてから新しいコンテナが配信を始めるまで、ふつう 1 分以内は止まる）、別のプロジェクトのものなら止める |
 | 5. 起動 | `docker compose -f deploy/vps/compose.yml up -d --build`（プロジェクト名 `kj17-spi`・コンテナ名 `kj17-spi-web`） |
-| 6. healthy | 最初のリリースを取り込み、配信と自動更新ループが動くまで待つ |
+| 6. healthy | 最初のリリースを取り込み、配信と自動更新ループが動くまで待つ。healthy にならず、4 で手動配信のコンテナを置き換えていたときは、手動配信に戻すコマンドを表示する |
 | 7. エッジから届くか | エッジ Caddy（ホストの 443 番を持つコンテナ）の中から `http://kj17-spi-web/` |
 | 8. DNS | `kj17-spi.kajims.com` が `kj06-ksd.kajims.com` と同じアドレスか。違えば DNS の指示を出して止まる |
-| 9. エッジの設定 | エッジの Caddyfile（`/etc/caddy/Caddyfile` か `/etc/caddy` のマウント元）に `kj17-spi.kajims.com` が無ければ、`deploy/edge-site.caddy` を見せて確認し、バックアップ（`deploy/vps/backups/`）を取ってから末尾に `>>` で足す（ファイルを置き換えないので 1 ファイルだけのマウントでもそのまま見える）→ エッジ内で `caddy validate` → `caddy reload`。どちらかで失敗したら中身を元に戻して止まる |
+| 9. エッジの設定 | エッジが起動時に読んだ Caddyfile（起動コマンドの `--config`。無ければ `caddy run` の既定）と、そのホスト側のマウント元を調べ、エッジの中から見た中身とホストのファイルが同じか確かめる（違えば何も触らずに止まる）。`kj17-spi.kajims.com` が無ければ、`deploy/edge-site.caddy` を見せて確認し、バックアップ（`deploy/vps/backups/`）を取ってから末尾に `>>` で足す（ファイルを置き換えないので 1 ファイルだけのマウントでもそのまま見える）→ 足した中身がエッジの中から見えるか → エッジ内で同じファイルを `caddy validate` → `caddy reload`。どこかで失敗したら中身を元に戻して止まる |
 | 確認 | 証明書が取れるのを待ち、`curl --resolve kj17-spi.kajims.com:443:127.0.0.1` で、トップが 200（`<div id="root">`）・`sw.js` が `Cache-Control: no-cache`・CSP あり・`/assets/__missing__.js` が 404・証明書が有効、を確かめる |
 
 最後に公開 URL と運用のコマンドを表示する。2 回目以降は「今回の変更: なし」になる。
-確認なしで進めるときは `ASSUME_YES=1 ./deploy/vps/setup.sh`。エッジを自動で見つけられないときは `EDGE_CONTAINER=名前`・`EDGE_CADDYFILE=ホスト側のパス` で指定する。
+確認なしで進めるときは `ASSUME_YES=1 ./deploy/vps/setup.sh`。エッジを自動で見つけられないときは `EDGE_CONTAINER=名前`・`EDGE_CADDYFILE=ホスト側のパス` で指定する
+（エッジが読んでいるファイルのコンテナ内のパスを起動コマンドから読み取れないときは、`EDGE_CADDYFILE_IN=コンテナ内のパス` も。
+`docker inspect -f '{{.Path}} {{.Args}}' <エッジのコンテナ>` の `--config` の値）。
 
 **注意**：エッジの Caddyfile を別の場所（KJ06 の rsync 元など）から丸ごと上書きする運用なら、その元ファイルにも同じブロック
 （`deploy/edge-site.caddy`）を足しておく。足さないと、KJ06 のデプロイで kj17-spi.kajims.com の設定が消える（消えたら `setup.sh` を再実行すれば戻る）。
@@ -192,9 +194,12 @@ release ブランチがまだ無いと (4) は「release ブランチを読め�
 ### 5.4 更新のしかた（公開後）
 
 1. main で変更をコミットし、`npm run check`（画面・配信まわりなら E2E も）に通して push する
-2. `npm run release`：前提（main・作業ツリーがきれい・origin/main と一致・`BASE_PATH` なし）→ `npm run check` → E2E
-   （`caddy` があれば `test:e2e:caddy`）→ `dist` を作り直す → `site/`・`Caddyfile`・`RELEASE.json`・`README.md` だけの
-   1 コミットにして release ブランチへ `--force-with-lease` で push（毎回置き換えるのでリポジトリは大きくならない）
+2. `npm run release`：前提（main・作業ツリーがきれい・origin/main と一致・`BASE_PATH` なし）→ `deploy/Caddyfile` を VPS と同じ検査に
+   かける → `npm run check` → E2E（`caddy` があれば `test:e2e:caddy`）→ `dist` を作り直す → `site/`・`Caddyfile`・`RELEASE.json`・`README.md`
+   だけの公開ツリーを組み立て、もう一度 VPS と同じ検査にかける → 1 コミットにして release ブランチへ `--force-with-lease` で push
+   （毎回置き換えるのでリポジトリは大きくならない）
+   - VPS と同じ検査：`deploy/vps/bin/kj17-check-release` を、VPS と同じ版の Caddy（`deploy/vps/Dockerfile` の `BASE_IMAGE` を docker で）で動かす。
+     docker が使えなければ `CADDY`（または `caddy` コマンド）で動かし、どちらも無ければ公開しない
    - `--dry-run`：push だけしない（組み立てたツリーの場所を表示）。`--skip-e2e`：非常時だけ（大きな警告が出る）
 3. VPS の自動更新コンテナが 5 分以内に気づいて取り込み、検査に通れば切り替える。端末の PWA は次に開いたときに更新される
 
@@ -216,12 +221,15 @@ release ブランチは自動生成。手で編集・push しない。
 `kj17-rollback` で戻したリリースは、release ブランチがそれのままでも自動更新で再適用しない。新しいリリースを出せば普通に適用する。
 
 自動更新の中身（`deploy/vps/bin/kj17-update`）：`git ls-remote` で release ブランチを確かめ、変わっていれば浅く clone →
-`.git` を消す → 検査（`site/index.html`・`site/sw.js`・`site/manifest.webmanifest`・`Caddyfile` がある、通常のファイルだけ、
-Caddyfile の決まり、`caddy validate`）→ 1 つ前のリリース自身の `site/assets/*` のうち新しい方に無いものを引き継ぐ
+`.git` を消す → 検査（`deploy/vps/bin/kj17-check-release`。`site/index.html`・`site/sw.js`・`site/manifest.webmanifest`・`Caddyfile` がある、
+通常のファイルだけ、Caddyfile の決まり、`caddy validate`）→ 1 つ前のリリース自身の `site/assets/*` のうち新しい方に無いものを引き継ぐ
 （開いたままの古いタブが古いハッシュのファイルを読みに来ても 404 にしない。引き継ぐのは 1 世代だけなので溜まらない）→
 `/live/releases/<sha>` へ移す → `current` のシンボリックリンクを不可分に置き換える → Caddyfile が変わったときだけ `caddy reload`
 （失敗したら元に戻し、そのリリースは適用しない）→ 公開中・1 つ前を含めて 3 件まで残して片付ける。
 状態は `/live/state/`、ログは 1 行ずつ日本時間つきで `docker logs` に出る。
+Caddy はコンテナの起動処理（`kj17-entrypoint`）が見張っていて、公開中のリリースの Caddyfile で起動できない（`caddy validate` は通るが
+待ち受けられないなど）ときは、そのリリースを適用しない印を付けて 1 つ前に戻す。戻せるものが無い（初回など）ときは配信を止めたまま、
+自動更新ループが次のリリースを取り込むのを待つ（直したリリースを出せば、次の確認で取り込んで配信を始める）。
 
 ### 5.6 安全のための設計
 
@@ -231,7 +239,8 @@ Caddyfile の決まり、`caddy validate`）→ 1 つ前のリリース自身の
   VPS に入るための鍵・パスワードは置かない。VPS 側の鍵は**このリポジトリだけを読める読み取り専用デプロイキー**で、
   GitHub のホスト鍵は 1 本に固定している（`deploy/vps/github_known_hosts`・`StrictHostKeyChecking=yes`）
 - **リリースの検査**：シンボリックリンクなど通常のファイル以外を含むもの、Caddyfile で `import`・`reverse_proxy` などの中継
-  （edge ネットワークの別アプリに届いてしまう）・`{file.*}`・`SITE_ROOT` の外を指す `root`・外に開いた管理 API を使うものは受け付けない。
+  （edge ネットワークの別アプリに届いてしまう）・`{file.*}`・`{$SITE_ROOT}` そのもの以外の `root`（`..` やプレースホルダーで外へ出るもの）・
+  root を書き換える `vars`・外に開いた管理 API を使うものは受け付けない。同じ検査（`kj17-check-release`）を `npm run release` も push の前に行う。
   release ブランチで自動反映される設定は `Caddyfile`（静的配信の規則）だけ
 - **コンテナの制限**：ホストにポートを公開しない（edge ネットワークの中だけ）、ルートファイルシステムは読み取り専用、権限は
   80 番での待ち受けとデプロイキーの読み取りの分だけ（`cap_drop: ALL` ＋ `NET_BIND_SERVICE`・`DAC_OVERRIDE`）、
@@ -245,12 +254,15 @@ Caddyfile の決まり、`caddy validate`）→ 1 つ前のリリース自身の
 | 症状 | 見るところ・直し方 |
 | --- | --- |
 | setup.sh が [2/9] で「release ブランチを読めません」 | 公開鍵を GitHub に登録したか（5.2 の (2)・Allow write access はオフ）、release ブランチがあるか（Claude に `npm run release` を頼む）、VPS から github.com の 22 番に出られるか |
-| [6/9] で healthy にならない | `docker logs kj17-spi-web`・`docker exec kj17-spi-web kj17-status`。最初のリリースを取り込めるまで 30 秒おきにやり直している |
+| setup.sh が [2/9] で「受け付けません」（検査に通りません） | release ブランチの中身を VPS の検査が受け付けない。表示された理由を Claude に伝えて直してもらい（`npm run release` し直す）、setup.sh を再実行する。動いている配信には触れていない |
+| [6/9] で healthy にならない | `docker logs kj17-spi-web`・`docker exec kj17-spi-web kj17-status`。最初のリリースを取り込めるまで 30 秒おきにやり直している。Caddy が起動できないリリースだったときは、それを適用しない印を付けて次のリリースを待っている（直したリリースを出せば取り込む）。手動配信から置き換えていたなら、setup.sh が表示する手動配信に戻すコマンドで先に戻しておける |
 | [8/9] で DNS の指示が出て止まる | 5.1 の A レコードを足し、反映されたら再実行（`getent ahostsv4 kj17-spi.kajims.com` で確認できる） |
-| [9/9] でエッジの Caddyfile が見つからない・書けない | `EDGE_CONTAINER=名前 EDGE_CADDYFILE=ホスト側のパス ./deploy/vps/setup.sh`。書き込めなければ `sudo` で再実行するか、表示されたブロックを手で足して `caddy reload` |
+| [9/9] でエッジの Caddyfile が見つからない・中身が一致しない・書けない | `EDGE_CONTAINER=名前 EDGE_CADDYFILE=ホスト側のパス ./deploy/vps/setup.sh`（エッジが起動時に読んだファイル。コンテナ内のパスを読み取れないときは `EDGE_CADDYFILE_IN=コンテナ内のパス` も）。書き込めなければ `sudo` で再実行するか、表示されたブロックを手で足して `docker exec <エッジのコンテナ> caddy reload --config <エッジのコンテナ内の Caddyfile のパス> --adapter caddyfile` |
 | 証明書が取れない（確認で HTTPS につながらない） | DNS の反映を待つ。`docker logs <エッジ> 2>&1 \| grep kj17-spi` で Let's Encrypt のエラーを見る。時間をおいて setup.sh を再実行 |
-| release したのに切り替わらない | `kj17-status` の「受け付けなかったリリース」「直近のエラー」「適用しない（ロールバック中）」。すぐ確かめるなら `kj17-update` |
-| 公開後に不具合が見つかった | まず `kj17-rollback`（すぐ 1 つ前に戻る）。直したら `npm run release`（新しいリリースは普通に適用される） |
+| release したのに切り替わらない | `docker exec kj17-spi-web kj17-status` の「受け付けなかったリリース」「直近のエラー」「適用しない（ロールバック中）」。すぐ確かめるなら `docker exec kj17-spi-web kj17-update` |
+| 公開後に不具合が見つかった | まず `docker exec kj17-spi-web kj17-rollback`（すぐ 1 つ前に戻る）。直したら `npm run release`（新しいリリースは普通に適用される） |
+| `kj17-rollback` が「状態を書き込めない」で止まる | VPS のディスクがいっぱい（`df -h`）。何も変えずに止まっているので、空きを作ってからもう一度 `docker exec kj17-spi-web kj17-rollback` |
+| `npm run release` が「deploy/Caddyfile を VPS が受け付けません」で止まる | push する前に止まっている（本番は変わらない）。表示された理由（`deploy/vps/bin/kj17-check-release` の決まり）に合わせて `deploy/Caddyfile` を直す |
 | GitHub のホスト鍵が変わった | GitHub の公式ページで新しい指紋を確かめ、`deploy/vps/github_known_hosts` と VPS の `~/.ssh/kj17-spi-known_hosts` を更新 → `git pull` → `setup.sh` |
 | KJ06 のデプロイ後に kj17-spi.kajims.com がつながらない | エッジの Caddyfile が上書きされて kj17 のブロックが消えた。setup.sh を再実行し、上書きの元ファイルにもブロックを足す |
 
