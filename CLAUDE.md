@@ -118,7 +118,7 @@ export interface Question {
   - `npm run validate` / `npm run verify` / `npm run diversity` / `npm run build`（まとめて `npm run check`）
   - 画面・配信まわりを変えたら `npm run test:e2e`（ローカルで本番と同じ Caddy 規則・オフラインを確認）
 - 変更が check（＋E2E）に通って main に push したら、`npm run release` で本番に出す（約 5 分で VPS に反映。`release` ブランチは手で触らない）
-- `deploy/vps/`（VPS のコンテナ・更新スクリプト・setup.sh）や `scripts/release.sh` を変えたら `npm run rehearse:vps` で確かめる。
+- `deploy/vps/`（VPS のコンテナ・更新スクリプト・setup.sh）・`deploy/Caddyfile`・`scripts/release.sh` を変えたら `npm run rehearse:vps` で確かめる。
   `deploy/vps/` の変更は自動では反映されないので、オーナーに VPS で `git pull` → `./deploy/vps/setup.sh` の再実行を頼む
 - 共有カード（`vite.config.ts` の `shareMetaTags`・`scripts/share/og-image.html`）・QR コード・チラシ（`docs/share/flyer.html`）を変えたら
   `npx tsx scripts/share/generate.ts` で作り直し（IPAPGothic だけで描けていること・QR の読み取り一致・PDF のフォントを検査する）、生成物もコミットする
