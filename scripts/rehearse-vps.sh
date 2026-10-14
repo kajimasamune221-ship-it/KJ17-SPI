@@ -9,6 +9,8 @@
 #   kj17reh-git   … GitHub の代わり（sshd + git-shell。登録したデプロイキーだけを受け付ける。ホスト鍵は固定）
 #   kj17reh-edge  … エッジ Caddy の代わり（local_certs で TLS。E2E 用に http の口も持つ。Caddyfile は 1 ファイルの bind）
 #   kj17reh-web   … deploy/vps/setup.sh が立てる自動更新コンテナ（compose プロジェクト kj17reh-vps）
+#   kj17reh-edge2 … Caddyfile を既定でない場所（--config /srv/edge/Caddyfile）から読むエッジ（setup.sh のエッジ検出用）
+#   kj17reh-web2  … Caddy が起動できない Caddyfile を確かめる、2 台目の自動更新コンテナ
 #   開発側の checkout（npm run release を走らせる）と VPS 側の checkout（setup.sh を走らせる）は別々の一時ディレクトリ
 # ホストに ssh-keygen が無い環境でも動くように、ssh-keygen は alpine/git イメージのものを使う。
 #
@@ -286,8 +288,29 @@ release_json_ok() {
 assert "release ブランチは 1 コミットだけ（site/・Caddyfile・RELEASE.json・README.md）" release_shape_ok
 assert "リリースコミットの件名・元コミット・フッター" release_message_ok
 assert "RELEASE.json に元コミット・問題数（2,000問以上）・ビルド日時・Node の版がある" release_json_ok
+assert "release.sh は VPS と同じ検査を docker の $CADDY_IMG（VPS と同じ版の Caddy）で行う" \
+  grep -q "リリースの検査: docker の $CADDY_IMG" "$WORK/logs/release-v1.log"
 mkdir -p "$WORK/trees/v1"
 git -C "$BARE" archive release | tar -x -C "$WORK/trees/v1"
+
+say "3b. release.sh は VPS が受け付けない deploy/Caddyfile（snippet の import）を、push する前（npm run check より前）に止める"
+cp "$DEV/deploy/Caddyfile" "$WORK/Caddyfile.orig"
+{
+  printf '(reh_headers) {\n\theader X-Reh "1"\n}\n\n'
+  sed 's/^\tencode zstd gzip$/&\n\timport reh_headers/' "$WORK/Caddyfile.orig"
+} >"$DEV/deploy/Caddyfile"
+git -C "$DEV" -c commit.gpgsign=false -c user.name=rehearsal -c user.email=rehearsal@example.invalid \
+  commit -qam "rehearsal: import a snippet in deploy/Caddyfile"
+git -C "$DEV" -c push.negotiate=false push -q origin main
+if (cd "$DEV" && bash scripts/release.sh --skip-e2e >"$WORK/logs/release-import.log" 2>&1); then
+  fail "release.sh は import を使う deploy/Caddyfile を止める" "push してしまった"
+else
+  assert "release.sh は import を使う deploy/Caddyfile を止める（VPS と同じ理由を表示）" grep -q 'import は使えません' "$WORK/logs/release-import.log"
+fi
+assert "そのとき release ブランチは v1 のまま（push していない）" test "$(git -C "$BARE" rev-parse refs/heads/release)" = "$V1"
+assert "npm run check より前に止まる" bash -c "! grep -q '==> npm run check' '$WORK/logs/release-import.log'"
+git -C "$DEV" reset -q --hard "$DEV_HEAD"
+git -C "$DEV" -c push.negotiate=false push -q -f origin main
 
 # ---- 4. エッジ Caddy と、手動配信のコンテナ（置き換えられる側）--------------------------------------
 say "4. エッジ Caddy（local_certs）と、すでに動いている手動配信のコンテナ"
@@ -417,6 +440,50 @@ other_key_denied() {
 }
 assert "登録していない鍵では release ブランチを読めない" other_key_denied
 
+# ---- 6c. 既定でない場所の Caddyfile を読むエッジ -------------------------------------------------------
+say "6c. エッジが --config /srv/edge/Caddyfile で動いているとき: 違うファイルは触らず、読んでいるファイルにだけ足して再読み込みする"
+E2="$P-edge2"
+mkdir -p "$WORK/edge2/conf" "$WORK/edge2/copy"
+printf '%s\n' '# リハーサル用の 2 台目のエッジ（エッジが Caddyfile を既定でない場所に置いている場合の代わり）' '{' \
+  '	local_certs' '}' '' 'http://:8090 {' '	respond "edge2 other app"' '}' >"$WORK/edge2/conf/Caddyfile"
+cp "$WORK/edge2/conf/Caddyfile" "$WORK/edge2/copy/Caddyfile"
+docker run -d --name "$E2" --network "$NET" -v "$WORK/edge2/conf:/srv/edge" "$CADDY_IMG" \
+  caddy run --config /srv/edge/Caddyfile --adapter caddyfile >/dev/null
+e2_other_ok() { [[ "$(docker exec "$E2" wget -q -T 3 -O - http://127.0.0.1:8090/ 2>/dev/null)" == "edge2 other app" ]]; }
+e2_config() { docker exec "$E2" wget -q -T 3 -O - http://localhost:2019/config/ 2>/dev/null || true; }
+e2_has_kj17() { has "$DOMAIN" "$(e2_config)"; }
+e2_no_welcome() { ! has '/usr/share/caddy' "$(e2_config)"; }
+wait_for 20 e2_other_ok || abort "2 台目のエッジ（$E2）が動く"
+e2_env=("${setup_env[@]}" EDGE_CONTAINER="$E2")
+if (cd "$VPSCO" && env "${e2_env[@]}" EDGE_CADDYFILE="$WORK/edge2/copy/Caddyfile" ./deploy/vps/setup.sh </dev/null >"$WORK/logs/setup-e2-copy.log" 2>&1); then
+  fail "EDGE_CADDYFILE がエッジの読んでいないファイル（中身は同じ写し）なら止まる" "最後まで進んだ"
+else
+  assert "EDGE_CADDYFILE がエッジの読んでいないファイル（中身は同じ写し）なら、足した内容が見えないので元に戻して止まる" \
+    grep -q '見えません' "$WORK/logs/setup-e2-copy.log"
+fi
+assert "そのとき写しのファイルは元の中身に戻っている" cmp -s "$WORK/edge2/conf/Caddyfile" "$WORK/edge2/copy/Caddyfile"
+e2_untouched() { e2_other_ok && ! e2_has_kj17 && e2_no_welcome; }
+assert "エッジ（$E2）は既存のサイトを配信し続け、既定の Caddyfile（ようこそページ）に置き換わっていない" e2_untouched
+if (cd "$VPSCO" && env "${e2_env[@]}" EDGE_CADDYFILE="$WORK/edge2/conf/Caddyfile" ./deploy/vps/setup.sh </dev/null >"$WORK/logs/setup-e2.log" 2>&1); then
+  pass "EDGE_CADDYFILE にエッジが読んでいるファイルを指定すれば最後まで通る"
+else
+  sed 's/^/    | /' "$WORK/logs/setup-e2.log" | tail -n 30
+  fail "EDGE_CADDYFILE にエッジが読んでいるファイルを指定すれば最後まで通る"
+fi
+assert "setup.sh はエッジの起動コマンドから、コンテナ内のパス（/srv/edge/Caddyfile）を読み取った" \
+  grep -q "エッジの Caddyfile: $WORK/edge2/conf/Caddyfile（コンテナ $E2 の /srv/edge/Caddyfile）" "$WORK/logs/setup-e2.log"
+e2_added() { e2_other_ok && e2_has_kj17 && e2_no_welcome; }
+wait_for 10 e2_added || true
+assert "エッジ（$E2）の動いている設定に $DOMAIN が加わり、既存のサイトもそのまま" e2_added
+if (cd "$VPSCO" && env "${e2_env[@]}" ./deploy/vps/setup.sh </dev/null >"$WORK/logs/setup-e2-auto.log" 2>&1); then
+  assert "EDGE_CADDYFILE なしでも（--config とマウントから）見つけ、2 回目は「設定済み」" bash -c \
+    "grep -q 'エッジの Caddyfile: $WORK/edge2/conf/Caddyfile' '$WORK/logs/setup-e2-auto.log' && grep -q '設定済み（変更なし）' '$WORK/logs/setup-e2-auto.log'"
+else
+  sed 's/^/    | /' "$WORK/logs/setup-e2-auto.log" | tail -n 30
+  fail "EDGE_CADDYFILE なしでも（--config とマウントから）見つけ、2 回目は「設定済み」"
+fi
+docker rm -f "$E2" >/dev/null 2>&1 || true
+
 # ---- 7. Playwright（エッジの http の口に対して全テスト）----------------------------------------------
 say "7. Playwright の全テストをエッジ経由（http://localhost:$HTTP_PORT/）で流す"
 if [[ "${REH_SKIP_E2E:-0}" == "1" ]]; then
@@ -491,6 +558,26 @@ assert "受け付けなかった理由（caddy validate）が kj17-status に出
 derive_tree v4 no-index
 rm "$WORK/trees/no-index/site/index.html"
 reject_case no-index "site/index.html が無いリリース"
+web_before="$(docker inspect -f '{{.Id}} {{.State.StartedAt}}' "$WEB_CT")"
+if (cd "$VPSCO" && env "${second_env[@]}" ./deploy/vps/setup.sh </dev/null >"$WORK/logs/setup-rejected.log" 2>&1); then
+  fail "setup.sh は release ブランチの中身が検査に通らないと [2/9] で止まる" "最後まで進んだ"
+else
+  assert "setup.sh は release ブランチの中身が検査に通らないと [2/9] で止まる（clone と検査を試して理由を表示）" bash -c \
+    "grep -q '受け付けません' '$WORK/logs/setup-rejected.log' && grep -q 'site/index.html がありません' '$WORK/logs/setup-rejected.log'"
+fi
+assert "そのとき動いている自動更新コンテナには触れない" test "$(docker inspect -f '{{.Id}} {{.State.StartedAt}}' "$WEB_CT")" = "$web_before"
+derive_tree v4 traversal
+sed -i 's|^\troot \* {\$SITE_ROOT:/srv}$|\troot * {$SITE_ROOT:/srv}/../../../../../../run/secrets|' "$WORK/trees/traversal/Caddyfile"
+grep -q 'run/secrets' "$WORK/trees/traversal/Caddyfile" || abort "traversal の Caddyfile を作れる"
+reject_case traversal "root が {\$SITE_ROOT}/../..（デプロイキーのある /run/secrets を指す）の Caddyfile"
+assert "受け付けなかった理由（root）が kj17-status に出る" status_has 'root は {$SITE_ROOT} そのもの'
+derive_tree v4 placeholder-root
+sed -i 's|^\troot \* {\$SITE_ROOT:/srv}$|\troot * {$SITE_ROOT:/srv}/{query.d}|' "$WORK/trees/placeholder-root/Caddyfile"
+reject_case placeholder-root "root にプレースホルダー（{\$SITE_ROOT}/{query.d}）を含む Caddyfile"
+derive_tree v4 vars-key
+sed -i 's|^\troot \* {\$SITE_ROOT:/srv}$|&\n\troute {\n\t\tvars {query.k} /run/secrets\n\t}|' "$WORK/trees/vars-key/Caddyfile"
+reject_case vars-key "鍵がプレースホルダーの vars（リクエストから root を書き換えられる）を含む Caddyfile"
+assert "受け付けなかった理由（vars）が kj17-status に出る" status_has 'vars は使えません'
 derive_tree v4 proxy
 sed -i 's/^\troot \* {\$SITE_ROOT:\/srv}$/&\n\thandle \/leak\/* {\n\t\treverse_proxy other.kajims.test:443\n\t}/' "$WORK/trees/proxy/Caddyfile"
 reject_case proxy "reverse_proxy（edge ネットワークの別アプリへの中継）を含む Caddyfile"
@@ -522,12 +609,15 @@ echo "/* rehearsal v7 */" >"$WORK/trees/v7/site/assets/reh-v7-marker.js"
 V7="$(publish_tree "$WORK/trees/v7" v7)"
 wait_for 30 is_live "$V7" || true
 assert "v7 が公開される" is_live "$V7"
+assert "新しいリリースを公開したら、前に受け付けなかったリリースは kj17-status に残らない" status_has '受け付けなかったリリース: なし'
 vps_exec kj17-rollback >"$WORK/logs/rollback-1.log" 2>&1 || cat "$WORK/logs/rollback-1.log"
 assert "kj17-rollback で v4 に戻る" is_live "$V4"
 assert "戻した後も v7 の assets は配信される（開いたままのタブ用に引き継ぐ）" is_code /assets/reh-v7-marker.js 200
 sleep "$((INTERVAL * 3 + 2))"
 assert "release ブランチが v7 のままでも、自動更新は v7 を再適用しない" is_live "$V4"
 assert "kj17-status にロールバック中と出る" status_has 'ロールバック中'
+assert "解除のコマンドは VPS のシェルにそのまま貼れる形（docker exec $WEB_CT kj17-rollback --clear）で案内する" \
+  status_has "解除: docker exec $WEB_CT kj17-rollback --clear"
 derive_tree v4 v8
 echo "/* rehearsal v8 */" >"$WORK/trees/v8/site/assets/reh-v8-marker.js"
 V8="$(publish_tree "$WORK/trees/v8" v8)"
@@ -565,6 +655,91 @@ docker start "$GIT_CT" >/dev/null
 up_to_date() { has '最新です' "$(vps_exec kj17-update 2>&1)"; }
 wait_for 20 up_to_date || true
 assert "GitHub に届くようになれば、また普通に確認できる" up_to_date
+
+# ---- 14. ディスクがいっぱいのときのロールバック --------------------------------------------------------
+say "14. ディスクがいっぱいのとき: kj17-rollback は状態を壊さずに止まり、空きができれば普通に戻せる"
+cat >"$WORK/diskfull.sh" <<'DISKFULL'
+set -u
+A1=1111111111111111111111111111111111111111
+A2=2222222222222222222222222222222222222222
+A3=3333333333333333333333333333333333333333
+mkdir -p /live/state /live/releases/$A1/site /live/releases/$A2/site
+for a in $A1 $A2; do echo "# $a" >/live/releases/$a/Caddyfile; done
+printf '%s\n%s\n' $A1 $A2 >/live/state/applied
+ln -s releases/$A2 /live/current
+dd if=/dev/zero of=/live/fill bs=4096 >/dev/null 2>&1
+if kj17-rollback >/tmp/rb1.log 2>&1; then echo FULL_RC0; fi
+grep -q '書き込めない' /tmp/rb1.log && echo FULL_MESSAGE
+if [ "$(readlink /live/current)" = "releases/$A2" ] && [ "$(cat /live/state/applied)" = "$(printf '%s\n%s' $A1 $A2)" ] &&
+	! grep -q . /live/state/skip 2>/dev/null; then echo FULL_UNCHANGED; fi
+rm -f /live/fill
+kj17-rollback >/tmp/rb2.log 2>&1 && echo FREED_RC0
+if [ "$(readlink /live/current)" = "releases/$A1" ] && [ "$(cat /live/state/applied)" = "$A1" ] &&
+	[ "$(cat /live/state/skip)" = "$A2" ]; then echo FREED_STATE; fi
+# state/applied の最後が公開中でない（壊れた）ときは、古いリリースを 1 つも消さない
+mkdir -p /live/releases/$A3/site
+. /usr/local/bin/kj17-lib.sh
+echo $A3 >/live/state/applied
+prune_releases >/dev/null
+: >/live/state/applied
+prune_releases >/dev/null
+[ "$(ls /live/releases | wc -l)" = 3 ] && echo PRUNE_GUARD
+DISKFULL
+df_out="$(docker run --rm --tmpfs /live:size=64k -v "$WORK/diskfull.sh:/t.sh:ro" --entrypoint sh "$VPS_IMG" /t.sh 2>&1 || true)"
+full_failed() { has FULL_MESSAGE "$df_out" && ! has FULL_RC0 "$df_out"; }
+freed_ok() { has FREED_RC0 "$df_out" && has FREED_STATE "$df_out"; }
+assert "いっぱいのとき kj17-rollback は失敗で終わり、理由（書き込めない）を出す" full_failed
+assert "いっぱいのとき、公開中・state/applied・state/skip は変わらない" has FULL_UNCHANGED "$df_out"
+assert "空きができれば kj17-rollback は普通に戻せる（applied・skip も正しい）" freed_ok
+assert "state/applied が公開中と合わないときは、古いリリースを消さない" has PRUNE_GUARD "$df_out"
+
+# ---- 15. Caddy が起動できない Caddyfile（初回・再起動時）-------------------------------------------------
+say "15. Caddy が起動できない Caddyfile: 初回でもコンテナは止まらず次のリリースを待ち、再起動時は 1 つ前に戻す"
+W2="$P-web2"
+W2VOL="$P-web2-live"
+derive_tree v8 start-fail
+printf '\n:8081 {\n\tbind 192.0.2.1\n\trespond "unreachable"\n}\n' >>"$WORK/trees/start-fail/Caddyfile"
+SF="$(publish_tree "$WORK/trees/start-fail" start-fail)"
+docker run -d --name "$W2" --init --restart unless-stopped --network "$NET" -e REPO_URL="$REPO_URL" -e INTERVAL="$INTERVAL" \
+  -e KJ17_CONTAINER="$W2" -v "$KEY:/run/secrets/deploy_key:ro" -v "$W2VOL:/live" "$VPS_IMG" >/dev/null
+w2_state() { docker exec "$W2" sh -c "cat /live/state/$1 2>/dev/null" || true; }
+w2_logs_have() { has "$1" "$(docker logs "$W2" 2>&1)"; }
+w2_up() { [[ "$(docker inspect -f '{{.State.Running}} {{.RestartCount}}' "$W2" 2>/dev/null)" == "true 0" ]]; }
+w2_serves() { docker exec "$W2" wget -q -T 3 -O /dev/null "http://127.0.0.1/assets/$1" 2>/dev/null; }
+w2_live() { [[ "$(docker exec "$W2" sh -c 'readlink /live/current' 2>/dev/null | sed 's|.*/||')" == "$1" ]]; }
+wait_for 60 w2_logs_have '起動できませんでした' || true
+sleep 3
+assert "最初のリリースで Caddy が起動できなくても、コンテナは動き続ける（再起動を繰り返さない）" w2_up
+w2_parked() { has "$SF" "$(w2_state skip)" && ! docker exec "$W2" test -e /live/current; }
+assert "そのリリースは適用しない印が付き、公開中のリリースは外れる" w2_parked
+assert "kj17-status の直近のエラーに、起動できなかったことが出る" has '起動できませんでした' "$(docker exec "$W2" kj17-status 2>&1)"
+derive_tree v8 v9
+echo "/* rehearsal v9 */" >"$WORK/trees/v9/site/assets/reh-v9-marker.js"
+V9="$(publish_tree "$WORK/trees/v9" v9)"
+wait_for 40 w2_serves reh-v9-marker.js || true
+assert "直したリリース（v9）を出せば、そのまま取り込んで配信を始める" w2_serves reh-v9-marker.js
+assert "その間もコンテナは一度も再起動していない" w2_up
+t0="$(now)"
+docker stop -t 10 "$W2" >/dev/null
+secs="$(elapsed "$t0")"
+assert "docker stop にすぐ応じる（Caddy を止めて終わる。${secs} 秒）" awk -v s="$secs" 'BEGIN { exit !(s < 8) }'
+FAKE=fafafafafafafafafafafafafafafafafafafafa
+docker run --rm -v "$W2VOL:/live" -e FAKE="$FAKE" --entrypoint sh "$VPS_IMG" -c '
+  set -e
+  . /usr/local/bin/kj17-lib.sh
+  v="$(current_sha)"
+  cp -a "$RELEASES/$v" "$RELEASES/$FAKE"
+  printf "\n:8081 {\n\tbind 192.0.2.1\n\trespond \"unreachable\"\n}\n" >>"$RELEASES/$FAKE/Caddyfile"
+  list_append applied "$FAKE"
+  switch_current "$FAKE"
+' || abort "再起動の前に、公開中を起動できないリリースに差し替えられる"
+docker start "$W2" >/dev/null
+w2_back() { w2_live "$V9" && w2_serves reh-v9-marker.js && has "$FAKE" "$(w2_state skip)" && [[ "$(w2_state applied | tail -n 1)" == "$V9" ]]; }
+wait_for 30 w2_back || true
+assert "再起動時に公開中のリリースで Caddy が起動できなければ、1 つ前（v9）に戻して配信し、そのリリースは適用しない" w2_back
+assert "戻したことがログに出る" w2_logs_have '起動できなかったので'
+docker rm -f -v "$W2" >/dev/null 2>&1 || true
+docker volume rm "$W2VOL" >/dev/null 2>&1 || true
 
 echo
 docker exec "$WEB_CT" kj17-status || true
