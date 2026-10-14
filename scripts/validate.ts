@@ -10,7 +10,7 @@ import Ajv from 'ajv'
 import { readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { CATEGORIES, FIELD_PREFIX } from '../src/data/categories.ts'
-import type { Figure, Question, VennRegion } from '../src/lib/types.ts'
+import type { FlowFigure, Figure, LineFigure, Question, TreeFigure, TreeNode, VennRegion } from '../src/lib/types.ts'
 import { ROOT, loadAll } from './lib.ts'
 
 const MIN_PER_CATEGORY = 20
@@ -34,6 +34,9 @@ function firstNumber(text: string | undefined): number | null {
  * （図の数は解説に出てこない途中の値も多いので、文章との一致ではなく図の中のつじつまを確かめる）
  */
 function checkFigure(f: Figure, bad: (msg: string) => void) {
+  if (f.type === 'tree') return checkTree(f, bad)
+  if (f.type === 'line') return checkLine(f, bad)
+  if (f.type === 'flow') return checkFlow(f, bad)
   if (f.type !== 'venn') return
   const keys = (['a', 'b', 'c'] as const).slice(0, f.sets.length)
   const allowed = new Set<VennRegion>(f.sets.length === 2 ? ['a', 'b', 'ab', 'none'] : ['a', 'b', 'c', 'ab', 'ac', 'bc', 'abc', 'none'])
@@ -48,6 +51,70 @@ function checkFigure(f: Figure, bad: (msg: string) => void) {
   const total = firstNumber(f.universe)
   const all = sumOf([...allowed])
   if (total !== null && all !== null && Math.abs(all - total) > 1e-9) bad(`全体「${f.universe}」に対して部分の合計が ${all}`)
+}
+/** 樹形図：ラベルが空でない・深さ4段まで・葉30個まで・note は葉だけ・段の見出しの数が列の数を超えない */
+function checkTree(f: TreeFigure, bad: (msg: string) => void) {
+  let leaves = 0
+  let depth = 0
+  let notes = false
+  const walk = (nodes: TreeNode[], d: number, path: string) => {
+    depth = Math.max(depth, d)
+    for (const n of nodes) {
+      if (!n.label.trim()) bad(`${path ? `「${path.slice(0, -1)}」の次の段` : '1段目'}に空のラベルがある`)
+      if (n.children?.length) {
+        if (n.note) bad(`「${n.label}」は枝の途中なので note は書けない（note は葉だけ）`)
+        walk(n.children, d + 1, `${path}${n.label}→`)
+      } else {
+        leaves++
+        if (n.note) notes = true
+      }
+    }
+  }
+  walk(f.nodes, 1, '')
+  if (depth > 4) bad(`深さが ${depth} 段（4段まで）`)
+  if (leaves > 30) bad(`葉が ${leaves} 個（30個まで。多いときは more で「以下同様」と書く）`)
+  // 葉に note があれば、note の列の見出しも1つ足せる
+  if (f.levels && f.levels.length > depth + (notes ? 1 : 0)) bad(`段の見出しが ${f.levels.length} 個あるが、枝は ${depth} 段${notes ? '（note の列を入れて ' + (depth + 1) + ' 列）' : ''}`)
+}
+
+/** 数直線：min＜max、範囲の端・点・目盛りがすべて [min, max] の中、from ≦ to */
+function checkLine(f: LineFigure, bad: (msg: string) => void) {
+  if (!(f.min < f.max)) return bad(`min（${f.min}）が max（${f.max}）より小さくない`)
+  const inside = (v: number, what: string) => {
+    if (v < f.min || v > f.max) bad(`${what} ${v} が目盛りの範囲 ${f.min}〜${f.max} の外にある`)
+  }
+  for (const t of f.ticks ?? []) inside(t, '目盛り')
+  for (const r of f.ranges ?? []) {
+    if (r.from !== null) inside(r.from, `「${r.label}」の左端`)
+    if (r.to !== null) inside(r.to, `「${r.label}」の右端`)
+    if (r.from === null && r.fromOpen) bad(`「${r.label}」は左へ続く範囲なので fromOpen は書けない`)
+    if (r.to === null && r.toOpen) bad(`「${r.label}」は右へ続く範囲なので toOpen は書けない`)
+    if (r.from !== null && r.to !== null) {
+      if (r.from > r.to) bad(`「${r.label}」の左端 ${r.from} が右端 ${r.to} より大きい`)
+      if (r.from === r.to && (r.fromOpen || r.toOpen)) bad(`「${r.label}」は1点なので端を含まない指定（fromOpen・toOpen）は書けない`)
+    }
+  }
+  for (const p of f.points ?? []) inside(p.at, `点「${p.label}」の位置`)
+  if (!f.ranges?.length && !f.points?.length) bad('範囲（ranges）も点（points）もない')
+}
+
+/** お金の流れ：払う人・受け取る人・メモの人が people にいる、自分から自分へ払わない、同じ2人の同じ向きの矢印を重ねない */
+function checkFlow(f: FlowFigure, bad: (msg: string) => void) {
+  const people = new Set(f.people)
+  const seen = new Set<string>()
+  for (const t of f.transfers) {
+    for (const who of [t.from, t.to]) if (!people.has(who)) bad(`「${who}」が people にいない（${t.from}→${t.to}）`)
+    if (t.from === t.to) bad(`「${t.from}」が自分に払っている`)
+    const key = `${t.from}→${t.to}`
+    if (seen.has(key)) bad(`${key} の矢印が2本ある（1本にまとめる）`)
+    seen.add(key)
+  }
+  const noted = new Set<string>()
+  for (const n of f.notes ?? []) {
+    if (!people.has(n.person)) bad(`メモの「${n.person}」が people にいない`)
+    if (noted.has(n.person)) bad(`「${n.person}」のメモが2つある（1つにまとめる）`)
+    noted.add(n.person)
+  }
 }
 const seenIds = new Map<string, string>()
 // 組問は分野内のカテゴリをまたいで出題されうるので、groupId はファイルをまたいで一意にする

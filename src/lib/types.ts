@@ -20,8 +20,14 @@ export interface Question {
  * 解説の図。画像ファイルは使わず、数値とラベルだけを持ち、画面で SVG・HTML として描く（機内モードでもそのまま出る）。
  *  - venn：ベン図（集合2つ・3つ）。regions のキーは入っている集合の記号（a・b・c の組合せ）、none はどれにも入らない部分
  *  - bar ：線分図。行ごとに全体を部分に分けて並べる（同じ図の行は同じ縮尺）
+ *  - tree：樹形図。場合の数・確率で、場合分けを左から右へ枝分かれさせて書き出す
+ *  - line：数直線。推論の発言の範囲・順位・位置を、共通の目盛りの上に行ごとに重ねる
+ *  - flow：お金の流れ。代金精算で、誰が誰にいくら払うかを矢印で示す
  */
-export type Figure = VennFigure | BarFigure
+export type Figure = VennFigure | BarFigure | TreeFigure | LineFigure | FlowFigure
+
+/** 図の中で目立たせる（accent：答えに関わる部分）・薄くする（muted：除外した場合など） */
+export type FigureTone = 'accent' | 'muted'
 
 export type VennRegion = 'a' | 'b' | 'c' | 'ab' | 'ac' | 'bc' | 'abc' | 'none'
 
@@ -54,6 +60,65 @@ export interface BarFigure {
       arrow?: 'right' | 'left'
     }[]
   }[]
+  caption?: string
+}
+
+export interface TreeNode {
+  /** 枝の先に書く文字（例：「b」「表」「A勝 2/3」）。短く */
+  label: string
+  /** 次の段の枝。ないときはここで終わり（葉） */
+  children?: TreeNode[]
+  tone?: FigureTone
+  /** 葉の右に書く結果（例：「4/27」「○」）。どの深さの葉でも右端の列にそろえて書く */
+  note?: string
+}
+
+export interface TreeFigure {
+  type: 'tree'
+  /** 段ごとの見出し（左の段から。例：「1枚目」「2枚目」）。葉に note があれば、最後に note の列の見出し（例：「確率」）も1つ足せる */
+  levels?: string[]
+  /** 1段目の枝（深さは4段まで・葉は30個まで） */
+  nodes: TreeNode[]
+  /** 最後の枝のあとに書く補足（例：「Aがc・dのときも同様に3通りずつ」） */
+  more?: string
+  caption?: string
+}
+
+export interface LineFigure {
+  type: 'line'
+  /** 目盛りの左端・右端の値 */
+  min: number
+  max: number
+  /** 目盛りの数の単位（例：「人」）。目盛りの右端に1回だけ書く */
+  unit?: string
+  /** 数を書く目盛り。省略すると、範囲の端と点の位置に目盛りを打つ */
+  ticks?: number[]
+  /** 発言などの範囲。1つが1行で、すべての行が下の目盛りを共有する */
+  ranges?: {
+    /** 行の左に書く名前（例：「X 51人以上」）。8文字くらいまで */
+    label: string
+    /** 範囲の左端。null は左へ限りなく続く（「〜以下」） */
+    from: number | null
+    /** 範囲の右端。null は右へ限りなく続く（「〜以上」）。from と同じ値なら1点 */
+    to: number | null
+    /** true：端を含まない（白丸。「より大きい」「未満」） */
+    fromOpen?: boolean
+    toOpen?: boolean
+    tone?: FigureTone
+  }[]
+  /** 目盛りの上に打つ点（例：反例の「52人」） */
+  points?: { at: number; label: string; tone?: FigureTone }[]
+  caption?: string
+}
+
+export interface FlowFigure {
+  type: 'flow'
+  /** 人の名前（2〜6人）。左からこの順に並べる。矢印は人の上に回して描き、ほかの矢印と交差するものは下に回す */
+  people: string[]
+  /** お金の受け渡し（from が to に amount を払う） */
+  transfers: { from: string; to: string; amount: string; tone?: FigureTone }[]
+  /** 人の下に書くメモ（例：「払った\n13,800円\n＋7,800円」）。\n で改行。1行が列の幅（画面幅 ÷ 人数）に収まらないときは、図の下に「名前 メモ」の形でまとめて並べる */
+  notes?: { person: string; text: string }[]
   caption?: string
 }
 
