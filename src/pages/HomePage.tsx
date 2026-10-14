@@ -6,6 +6,7 @@ import { statsByCategory, wrongQuestionIds } from '../lib/history'
 import { useKnownQuestionIds } from '../lib/useKnownIds'
 import { inAppBrowserName, isIOS, isStandalone } from '../lib/platform'
 import { useOfflineStatus, type OfflineStatus } from '../pwa'
+import { useMediaQuery } from '../lib/useMediaQuery'
 import { useAttempts } from './HistoryPage'
 
 const FIELD_COLOR: Record<string, string> = {
@@ -39,7 +40,9 @@ export default function HomePage() {
     return n ? Math.round((rows.reduce((a, s) => a + s.correct, 0) / n) * 100) : null
   }
 
-  // 並びはスマホの順（案内 → 分野 → 模試など）。広い画面では案内を模試などの下へ回し、分野のカードを先に見せる
+  // 並びはスマホの順（案内 → 分野 → 模試など）。広い画面では案内を模試などの下へ回し、分野のカードを先に見せる。
+  // CSS の order だとフォーカス順が見た目とずれるので、幅に合わせて置く場所そのものを変える
+  const wide = useMediaQuery('(min-width: 640px)')
   return (
     <div className="flex flex-col gap-6 sm:gap-8 lg:gap-10">
       <section className="sm:hidden">
@@ -65,9 +68,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <div className="sm:order-1">
-        <OfflineGuide status={offline} />
-      </div>
+      {!wide && <OfflineGuide status={offline} />}
 
       <section className="space-y-3 sm:space-y-4">
         <div className="hidden items-end justify-between gap-4 sm:flex">
@@ -141,8 +142,10 @@ export default function HomePage() {
         </Link>
       </section>
 
+      {wide && <OfflineGuide status={offline} />}
+
       {/* URL を配って使ってもらうので、非公式であることと学習記録の扱いをホームの下に書いておく */}
-      <footer className="space-y-1.5 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-500 sm:order-2 sm:pt-6">
+      <footer className="space-y-1.5 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-500 sm:pt-6">
         <p>SPI は株式会社リクルートマネジメントソリューションズの登録商標です。このアプリは同社とは関係のない非公式の練習用アプリで、問題・解説はすべてオリジナルです。</p>
         <p>学習記録はこの端末のブラウザにだけ保存され、どこにも送信されません。</p>
       </footer>

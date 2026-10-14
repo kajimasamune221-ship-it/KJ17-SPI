@@ -27,6 +27,9 @@ export function useAttempts(): AttemptRecord[] {
   )
 }
 
+/** スマホでの並び（FIELDS の順）。Tailwind が拾えるようにクラス名をそのまま書く */
+const FIELD_ORDER: Record<string, string> = { higengo: 'order-1', gengo: 'order-2', english: 'order-3', kozo: 'order-4' }
+
 function rateColor(rate: number): string {
   if (rate >= 0.8) return 'bg-emerald-500'
   if (rate >= 0.5) return 'bg-amber-400'
@@ -160,12 +163,17 @@ export default function HistoryPage() {
       <section className={`space-y-4 ${stats.length > 0 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
         <h2 className="text-sm font-bold text-slate-600">カテゴリ別の正答率</h2>
         {stats.length > 0 && (
-        <div className="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
-        {FIELDS.map((f) => {
+        // 広い画面は2列。分野のカードは行数（カテゴリ数）がばらばらなので、行をそろえる grid だと短いカードの下が空く。
+        // 左に非言語（12）＋構造的把握（2）、右に言語（7）＋英語（7）を縦に積んで、列の下端をそろえる。
+        // スマホは contents で列の箱を消し、order で FIELDS の順（非言語・言語・英語・構造的把握）に並べる
+        <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
+        {[['higengo', 'kozo'], ['gengo', 'english']].map((col) => (
+          <div key={col.join('-')} className="contents lg:flex lg:flex-col lg:gap-6">
+        {FIELDS.filter((f) => col.includes(f.id)).map((f) => {
           const rows = categoriesOf(f.id).map((c) => ({ c, s: stats.find((s) => s.field === f.id && s.category === c.id) }))
           if (!rows.some((r) => r.s)) return null
           return (
-            <div key={f.id} className="rounded-2xl border border-slate-200 bg-white p-4 lg:p-6">
+            <div key={f.id} className={`rounded-2xl border border-slate-200 bg-white p-4 lg:order-none lg:p-6 ${FIELD_ORDER[f.id]}`}>
               <h3 className="mb-3 font-bold lg:mb-4 lg:text-lg">{f.name}</h3>
               <ul className="space-y-2.5 lg:space-y-3">
                 {rows.map(({ c, s }) => {
@@ -188,6 +196,8 @@ export default function HistoryPage() {
             </div>
           )
         })}
+          </div>
+        ))}
         </div>
         )}
         {stats.length === 0 && <p className="rounded-2xl border border-dashed border-slate-300 py-8 text-center text-sm text-slate-400">まだ記録がありません。練習や模試を解くと、ここに集計されます。</p>}
@@ -201,8 +211,8 @@ export default function HistoryPage() {
               <li key={`${a.id}-${a.at}-${i}`} className="flex items-center gap-2 px-3 py-2 text-sm lg:gap-3 lg:px-5 lg:py-2.5">
                 <span className={`font-bold ${a.correct ? 'text-emerald-600' : 'text-rose-500'}`}>{a.correct ? '○' : '×'}</span>
                 <span className="min-w-0 flex-1 truncate">{stems.get(a.id)?.replace(/\n/g, ' ') ?? a.id}</span>
-                <span className="hidden w-40 shrink-0 truncate text-xs text-indigo-700 lg:block xl:w-52">{categoryLabel(a.id)}</span>
-                <span className="shrink-0 text-xs tabular-nums text-slate-400">{formatDuration(a.timeMs)}・{formatDate(a.at)}</span>
+                <span className="hidden w-52 shrink-0 truncate text-xs text-indigo-700 lg:block xl:w-60" title={categoryLabel(a.id)}>{categoryLabel(a.id)}</span>
+                <span className="shrink-0 text-xs tabular-nums text-slate-400 lg:w-40 lg:text-right">{formatDuration(a.timeMs)}・{formatDate(a.at)}</span>
               </li>
             ))}
           </ul>
