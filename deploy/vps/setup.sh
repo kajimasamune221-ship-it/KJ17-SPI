@@ -9,6 +9,7 @@
 #   REPO_URL / INTERVAL / KEEP / EDGE_NETWORK
 #   ASSUME_YES=1      確認を聞かずに進める
 #   EDGE_CONTAINER / EDGE_CADDYFILE   エッジ Caddy のコンテナ名／ホスト側の Caddyfile（自動で見つからないとき）
+#   EDGE_CADDYFILE_IN エッジのコンテナの中で読んでいる Caddyfile のパス（既定: エッジの起動コマンドの --config から読む）
 #   SMOKE_HTTPS_PORT  エッジ Caddy が HTTPS を受けるホスト側のポート（既定: 443。エッジの自動検出と確認に使う）
 # リハーサル（scripts/rehearse-vps.sh）用: SKIP_DNS_CHECK=1・SMOKE_RESOLVE_IP・SMOKE_CACERT・
 #   BASE_IMAGE・KJ17_IMAGE・KJ17_CONTAINER・HEALTH_INTERVAL・COMPOSE_PROJECT_NAME
@@ -95,8 +96,16 @@ if (((8#$perm & 8#077) != 0)); then
 fi
 info "コンテナのイメージを用意します（docker compose build）"
 dc build web
-check_out="$(dc run --rm --no-deps -T --entrypoint kj17-update web --check 2>&1 || true)"
+# 見えるかだけでなく、本番と同じ clone と検査を一時ディレクトリで試す（動いている配信には触れない）。
+# ここで止まれば、手動配信のコンテナなど、いま動いているものは置き換えない
+check_out="$(dc run --rm --no-deps -T --entrypoint kj17-update web --check --deep 2>&1 || true)"
 check_line="$(printf '%s\n' "$check_out" | grep -E '^(OK|NG) ' | tail -n 1 || true)"
+if [[ "$check_line" == "NG 検査に通りません"* ]]; then
+  printf '    %s\n' "${check_line#NG }"
+  die "release ブランチのリリースを、この VPS の自動更新コンテナが受け付けません（理由は上）。いま動いている配信には何も触れていません。
+  Claude に「VPS の setup.sh が release を受け付けない: <上の理由>」と伝えて直してもらい（npm run release し直す）、
+  そのあと ./deploy/vps/setup.sh をもう一度実行してください"
+fi
 if [[ "$check_line" != OK* ]]; then
   printf '%s\n' "${check_line:-$check_out}" | tail -n 5 | sed 's/^/    /'
   die "デプロイキーで $REPO_URL の release ブランチを読めません。次を確認してください:
@@ -104,7 +113,7 @@ if [[ "$check_line" != OK* ]]; then
   2. release ブランチがあるか（まだなら Claude に「npm run release して」と頼む）
   3. この VPS から github.com の 22 番ポートへ出られるか"
 fi
-ok "release ブランチ: ${check_line#OK }"
+ok "release ブランチ: ${check_line#OK }（取り込みと検査を試して通りました）"
 
 # ---- 3. deploy/vps/.env -----------------------------------------------------------------------
 step 3/9 "設定ファイル（deploy/vps/.env）"
@@ -127,6 +136,7 @@ fi
 
 # ---- 4. 同じ名前（kj17-spi-web）で動いているコンテナ -------------------------------------------
 step 4/9 "edge ネットワーク上の $ALIAS"
+MANUAL_CT=""
 mapfile -t cids < <(docker network inspect -f '{{range $id, $c := .Containers}}{{$id}}{{"\n"}}{{end}}' "$EDGE_NETWORK" | grep -v '^$' || true)
 for cid in "${cids[@]}"; do
   aliases="$(docker inspect -f "{{with index .NetworkSettings.Networks \"$EDGE_NETWORK\"}}{{range .Aliases}}{{.}} {{end}}{{end}}" "$cid" 2>/dev/null || true)"
@@ -140,8 +150,9 @@ for cid in "${cids[@]}"; do
     if [[ "$mode" == "auto-update" ]]; then
       ok "自動更新コンテナ $name が動いています"
     else
-      warn "手動配信（compose.yml + compose.prod.yml）のコンテナ $name が動いています。自動更新コンテナに置き換えます（配信が数秒止まります）"
+      warn "手動配信（compose.yml + compose.prod.yml）のコンテナ $name が動いています。自動更新コンテナに置き換えます（置き換えてから、新しいコンテナが最初のリリースを取り込んで配信を始めるまで、配信が止まります。ふつうは 1 分以内）"
       confirm "置き換えますか" || die "やめました（何も変えていません）"
+      MANUAL_CT="$name"
     fi
   else
     die "edge ネットワークに $ALIAS という名前のコンテナ $name（プロジェクト ${proj:-なし}）が別にあります。2 つあると交互に応答してしまうので、止めてから再実行してください:
@@ -173,6 +184,12 @@ for _ in $(seq 1 120); do
 done
 if [[ "$status" != "healthy" ]]; then
   docker logs --tail 20 "$CONTAINER" 2>&1 | grep -v '^{' | sed 's/^/    /' || true
+  if [[ -n "$MANUAL_CT" ]]; then
+    warn "手動配信のコンテナ（$MANUAL_CT）を置き換えたので、いまは配信が止まっています。原因を調べる間、手動配信に戻すには:"
+    info "  cd $ROOT"
+    info "  docker compose -p $PROJECT -f deploy/vps/compose.yml down"
+    info "  docker compose -p $PROJECT -f compose.yml -f compose.prod.yml up -d --build"
+  fi
   die "$CONTAINER が healthy になりません（いま: ${status:-不明}）。上のログと docker exec $CONTAINER kj17-status を確認してください"
 fi
 ok "healthy"
@@ -257,27 +274,86 @@ fi
 # ---- 9. エッジ Caddy の設定 -------------------------------------------------------------------
 step 9/9 "エッジ Caddy に $DOMAIN を追加"
 edge_manual_help() {
-  info "エッジ Caddy の Caddyfile に、次のブロックを足して再読み込みしてください（deploy/edge-site.caddy と同じ）:"
+  info "エッジ Caddy が読んでいる Caddyfile に、次のブロックを足して再読み込みしてください（deploy/edge-site.caddy と同じ）:"
   sed 's/^/    /' "$EDGE_SITE"
-  info "例: docker exec <エッジのコンテナ> caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile"
+  info "例: docker exec ${EDGE:-<エッジのコンテナ>} caddy reload --config ${EDGE_CF_IN:-<エッジのコンテナ内の Caddyfile のパス>} --adapter caddyfile"
+  info "（--config には、エッジが起動時に読んだファイルのコンテナ内のパスを書く。docker inspect -f '{{.Path}} {{.Args}}' <エッジのコンテナ> で分かる）"
   info "足したら、もう一度 ./deploy/vps/setup.sh を実行すると、公開の確認まで進みます。"
 }
-EDGE_CF="${EDGE_CADDYFILE:-}"
-EDGE_CF_IN="/etc/caddy/Caddyfile"
-if [[ -z "$EDGE_CF" && -n "$EDGE" ]]; then
-  while IFS='|' read -r _type src dst; do
-    case "$dst" in
-      /etc/caddy/Caddyfile) EDGE_CF="$src" ;;
-      /etc/caddy) if [[ -z "$EDGE_CF" ]]; then EDGE_CF="$src/Caddyfile"; fi ;;
+# エッジが実際に読んでいる Caddyfile のコンテナ内のパス。起動コマンド（.Path と .Args を 1 語ずつ。sh -c "caddy run ..."
+# の形にも対応）で caddy より後ろの --config / -c を探す。無ければ caddy run の既定（作業ディレクトリの Caddyfile）
+edge_running_config() {
+  local wd tok prev="" in_caddy=0 cfg="" found=0
+  wd="$(docker inspect -f '{{.Config.WorkingDir}}' "$EDGE" 2>/dev/null || true)"
+  [[ -n "$wd" ]] || wd=/
+  while IFS= read -r tok; do
+    tok="${tok#[\"\']}"
+    tok="${tok%[\"\']}"
+    [[ -n "$tok" ]] || continue
+    if ((in_caddy == 0)); then
+      if [[ "$tok" == caddy || "$tok" == */caddy ]]; then in_caddy=1; fi
+      continue
+    fi
+    if [[ "$prev" == --config || "$prev" == -c ]]; then
+      cfg="$tok"
+      found=1
+      break
+    fi
+    case "$tok" in
+      --config=*) cfg="${tok#--config=}" found=1 ;;
+      -c=*) cfg="${tok#-c=}" found=1 ;;
     esac
+    ((found == 0)) || break
+    prev="$tok"
+  done < <({
+    docker inspect -f '{{.Path}}' "$EDGE"
+    docker inspect -f '{{range .Args}}{{.}}{{"\n"}}{{end}}' "$EDGE"
+  } 2>/dev/null | tr -s ' \t' '\n\n')
+  if ((in_caddy == 0)); then return 0; fi
+  [[ -n "$cfg" ]] || cfg="Caddyfile"
+  if [[ "$cfg" != /* ]]; then cfg="${wd%/}/$cfg"; fi
+  printf '%s' "$cfg"
+}
+# コンテナ内のパス → ホスト側のパス（いちばん深いマウントで読み替える）
+edge_host_path() {
+  local best="" bestlen=-1 cand _type src dst
+  while IFS='|' read -r _type src dst; do
+    [[ -n "$dst" && -n "$src" ]] || continue
+    if [[ "$1" == "$dst" ]]; then
+      cand="$src"
+    elif [[ "$1" == "${dst%/}"/* ]]; then
+      cand="${src%/}${1#"${dst%/}"}"
+    else
+      continue
+    fi
+    if ((${#dst} > bestlen)); then
+      best="$cand"
+      bestlen=${#dst}
+    fi
   done < <(docker inspect -f '{{range .Mounts}}{{.Type}}|{{.Source}}|{{.Destination}}{{"\n"}}{{end}}' "$EDGE")
+  printf '%s' "$best"
+}
+EDGE_CF="${EDGE_CADDYFILE:-}"
+EDGE_CF_IN="${EDGE_CADDYFILE_IN:-}"
+if [[ -n "$EDGE" ]]; then
+  if [[ -z "$EDGE_CF_IN" ]]; then EDGE_CF_IN="$(edge_running_config)"; fi
+  if [[ -z "$EDGE_CF" && -n "$EDGE_CF_IN" ]]; then EDGE_CF="$(edge_host_path "$EDGE_CF_IN")"; fi
 fi
-if [[ -z "$EDGE" || -z "$EDGE_CF" || ! -f "$EDGE_CF" ]]; then
-  warn "エッジ Caddy の Caddyfile を見つけられません（コンテナ: ${EDGE:-不明}・ファイル: ${EDGE_CF:-不明}）。EDGE_CADDYFILE=ホスト側のパス で指定できます"
+if [[ -z "$EDGE" || -z "$EDGE_CF_IN" || -z "$EDGE_CF" || ! -f "$EDGE_CF" ]]; then
+  warn "エッジ Caddy の Caddyfile を見つけられません（コンテナ: ${EDGE:-不明}・コンテナ内: ${EDGE_CF_IN:-不明}・ホスト側: ${EDGE_CF:-不明}）。EDGE_CADDYFILE=ホスト側のパス（と、必要なら EDGE_CADDYFILE_IN=コンテナ内のパス）で指定できます"
   edge_manual_help
   exit 1
 fi
 info "エッジの Caddyfile: $EDGE_CF（コンテナ $EDGE の $EDGE_CF_IN）"
+# ホストのファイルが、エッジが読んでいるファイルそのものか（コンテナの中から見た中身と同じか）。違うものを書き換えて
+# 再読み込みすると、エッジの設定が丸ごと別物（イメージの既定の Caddyfile など）に置き換わってしまうので、確かめてから触る
+edge_same() { docker exec "$EDGE" cat "$EDGE_CF_IN" 2>/dev/null | cmp -s - "$EDGE_CF"; }
+if ! edge_same; then
+  warn "ホストの $EDGE_CF と、エッジ（$EDGE）の中の $EDGE_CF_IN の中身が一致しません。エッジが読んでいるファイルを確かめられないので、エッジには触れません"
+  info "EDGE_CADDYFILE（ホスト側）と EDGE_CADDYFILE_IN（コンテナ内）に、エッジが起動時に読んだ同じファイルを指定して再実行するか、手で足してください"
+  edge_manual_help
+  exit 1
+fi
 domain_re="${DOMAIN//./\\.}"
 if grep -Eq "^[[:space:]]*(https?://)?${domain_re}([[:space:]:,{]|$)" "$EDGE_CF"; then
   ok "設定済み（変更なし）"
@@ -299,6 +375,12 @@ else
     cat "$EDGE_SITE"
   } >>"$EDGE_CF"
   restore_edge() { cat "$backup" >"$EDGE_CF"; } # 同じファイルのまま中身だけ戻す
+  if ! edge_same; then
+    restore_edge
+    warn "足した内容が、エッジ（$EDGE）の中の $EDGE_CF_IN に見えません（ホストの $EDGE_CF は別のファイル）"
+    edge_manual_help
+    die "エッジには触れずに、$EDGE_CF を元に戻しました（バックアップ: $backup）"
+  fi
   if ! out="$(docker exec "$EDGE" caddy validate --config "$EDGE_CF_IN" --adapter caddyfile 2>&1)"; then
     restore_edge
     printf '%s\n' "$out" | grep -i error | tail -n 3 | sed 's/^/    /' || true
@@ -371,7 +453,8 @@ cat <<EOF
 これからは、main で npm run release するたびに、${within}以内に自動で切り替わります。運用のコマンド:
   状態を見る       docker exec $CONTAINER kj17-status
   すぐ更新する     docker exec $CONTAINER kj17-update
-  1 つ前に戻す     docker exec $CONTAINER kj17-rollback   （解除: kj17-rollback --clear）
+  1 つ前に戻す     docker exec $CONTAINER kj17-rollback
+  戻したのを解除   docker exec $CONTAINER kj17-rollback --clear
   ログ             docker logs -f $CONTAINER
   止める           docker compose -f deploy/vps/compose.yml down   （公開データは残る）
 deploy/vps/ を変えたとき（git pull したあと）は、もう一度 ./deploy/vps/setup.sh を実行してください。
