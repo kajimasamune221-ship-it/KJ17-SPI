@@ -60,31 +60,34 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
     onStart({ questions, title: `模試：${preset.name}`, scale })
   }
 
-  // 広い画面では FieldPage と同じく「検査の種類（左）」と「設定・開始（右・画面に固定）」の2列にする
+  // FieldPage と同じく、どの幅でも縦1列：検査の種類（横長のバー） → 模試の設定 → 開始ボタン。
+  // 広い画面では模試の設定を1枚のカードにまとめ、問題数・制限時間・開始ボタンを横に並べる
   return (
-    <div className="space-y-5 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-x-8 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-x-10">
+    <div className="space-y-5 lg:space-y-8">
       <div className="space-y-5 lg:space-y-6">
         <div>
-          <h1 className="flex items-center gap-2 text-xl font-bold lg:text-2xl"><Timer className="h-6 w-6 text-indigo-600 lg:h-7 lg:w-7" />模試モード</h1>
-          <p className="mt-1 text-sm text-slate-500 lg:mt-2 lg:max-w-3xl lg:text-base lg:leading-relaxed">
+          <h1 className="flex items-center gap-2 text-xl font-bold lg:text-3xl"><Timer className="h-6 w-6 text-indigo-600 lg:h-8 lg:w-8" />模試モード</h1>
+          <p className="mt-1 text-sm text-slate-500 lg:mt-2 lg:text-base lg:leading-relaxed">
             テストセンター形式です。1問ごとに制限時間があり、時間切れになると自動で次の問題に進みます（選んでいた選択肢があればそれを解答とします）。前の問題には戻れず、電卓は使えません。
           </p>
         </div>
 
         <section className="space-y-2 lg:space-y-3">
-          <h2 className="text-sm font-bold text-slate-600">検査の種類</h2>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:gap-3 2xl:grid-cols-3">
+          <h2 className="text-sm font-bold text-slate-600 lg:text-base">検査の種類</h2>
+          <ul className="grid gap-2 lg:gap-3">
             {MOCK_PRESETS.map((p) => (
               <li key={p.id} className="flex">
                 <button
                   aria-pressed={p.id === preset.id}
                   onClick={() => setPresetId(p.id)}
-                  className={`w-full rounded-xl border-2 p-3 text-left transition lg:rounded-2xl lg:p-5 ${p.id === preset.id ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white lg:hover:border-indigo-300'}`}
+                  className={`w-full rounded-xl border-2 p-3 text-left transition lg:flex lg:items-center lg:gap-6 lg:rounded-2xl lg:px-6 lg:py-4 ${p.id === preset.id ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white lg:hover:border-indigo-300 lg:hover:shadow-md lg:hover:shadow-indigo-50'}`}
                 >
-                  <span className="block font-bold lg:text-[17px]">{p.name}</span>
-                  <span className="block text-xs text-slate-500 lg:mt-1 lg:text-sm">{p.description}</span>
-                  {/* 広い画面では、どの分野をどれくらい出すかも見せる */}
-                  <span className="mt-3 hidden flex-wrap gap-1.5 lg:flex">
+                  <span className="min-w-0 lg:flex-1">
+                    <span className="block font-bold lg:text-lg">{p.name}</span>
+                    <span className="block text-xs text-slate-500 lg:mt-0.5 lg:truncate lg:text-sm">{p.description}</span>
+                  </span>
+                  {/* 広い画面では、どの分野をどれくらい出すかも右端に見せる */}
+                  <span className="hidden shrink-0 flex-wrap justify-end gap-1.5 lg:flex">
                     {p.parts.map((part) => (
                       <span key={part.field} className="rounded-md bg-white/80 px-2 py-0.5 text-xs text-slate-600 ring-1 ring-slate-200">
                         {fieldInfo(part.field).name}{p.parts.length > 1 ? ` ${Math.round(part.share * 100)}%` : ''}
@@ -98,16 +101,16 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
         </section>
       </div>
 
-      <aside aria-label="模試の設定" className="contents space-y-5 lg:sticky lg:top-24 lg:block lg:space-y-6 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-6 lg:shadow-sm">
-        <h2 className="hidden text-base font-bold lg:block">模試の設定</h2>
-        <section className="space-y-2">
+      <section aria-label="模試の設定" className="contents space-y-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_auto] lg:items-end lg:gap-8 lg:space-y-0 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-6 lg:shadow-sm">
+        <h2 className="hidden text-base font-bold lg:col-span-3 lg:block">模試の設定</h2>
+        <section className="space-y-2 lg:self-start">
           <h2 className="text-sm font-bold text-slate-600">問題数</h2>
           <div className="flex flex-wrap gap-2">
             {MOCK_COUNTS.map((n) => <Chip key={n} active={count === n} onClick={() => setCount(n)}>{n}問</Chip>)}
           </div>
         </section>
 
-        <section className="space-y-2">
+        <section className="space-y-2 lg:self-start">
           <h2 className="text-sm font-bold text-slate-600">制限時間</h2>
           <div className="flex flex-wrap gap-2">
             {TIME_SCALES.map((t) => <Chip key={t.id} active={scale === t.id} onClick={() => setScale(t.id)}>{t.name}</Chip>)}
@@ -115,17 +118,17 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
           <p className="text-xs text-slate-500 lg:leading-relaxed">1問あたりの目安（標準）：非言語 60〜120秒、言語・英語 25〜55秒、構造的把握 90〜150秒。難易度と本文の長さで変わります。</p>
         </section>
 
-        <div className="lg:border-t lg:border-slate-100 lg:pt-5">
+        <div>
           <p className="mb-3 hidden text-sm text-slate-500 lg:block">{preset.name}・{count}問</p>
           <button
             disabled={loading}
             onClick={start}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow-lg hover:bg-indigo-700 disabled:bg-slate-300 lg:shadow-indigo-200"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow-lg hover:bg-indigo-700 disabled:bg-slate-300 lg:px-10 lg:shadow-indigo-200"
           >
             <Play className="h-5 w-5" />{loading ? '準備中…' : '模試を始める'}
           </button>
         </div>
-      </aside>
+      </section>
     </div>
   )
 }

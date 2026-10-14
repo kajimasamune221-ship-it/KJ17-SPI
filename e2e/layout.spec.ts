@@ -82,18 +82,21 @@ test('ホーム：広い画面ではメインを 1000px より広く使い、4�
   await expectNoHorizontalScroll(page, 'ホーム')
 })
 
-test('分野選択：広い画面では出題の設定がカテゴリの横に並び、スマホではカテゴリの下に続く', async ({ page }) => {
+test('分野選択：どの幅でも出題の設定はカテゴリの下に続き、広い画面のカテゴリは同じ高さの横長のバー', async ({ page }) => {
   await openField(page, 'higengo')
-  const cat = categoriesWithData('higengo')[0]
-  const firstCategory = categoryButton(page, cat.name)
+  const categories = page.locator('main ul > li > button')
   const difficulty = page.getByRole('heading', { name: '難易度' })
+  await expectStacked(categories.last(), difficulty)
   if (isWide(page)) {
-    await expectSideBySide(firstCategory, page.getByRole('complementary', { name: '出題の設定' }))
-    await expectRightOf(firstCategory, difficulty)
+    const n = await categories.count()
+    const boxes = await Promise.all(Array.from({ length: n }, (_, i) => box(categories.nth(i))))
+    const main = await box(page.locator('main ul').first())
+    for (const b of boxes) {
+      expect(Math.abs(b.height - boxes[0].height), 'カテゴリのバーはどれも同じ高さ').toBeLessThanOrEqual(1)
+      expect(b.width, 'カテゴリのバーは一覧の幅いっぱい').toBeGreaterThanOrEqual(main.width - 1)
+    }
+    // 出題の設定はカテゴリの下でも、開始ボタンは画面の下に固定されていつでも押せる
     await expect(page.getByRole('button', { name: /問を解く|カテゴリを選んでください/ })).toBeInViewport()
-  } else {
-    const categories = page.locator('main ul > li > button')
-    await expectStacked(categories.last(), difficulty)
   }
   await expectNoHorizontalScroll(page, '分野選択')
 })
@@ -209,11 +212,8 @@ test('学習記録・模試：広い画面では横に並べ、スマホでは�
   await expect(page.getByRole('heading', { level: 1, name: '模試モード' })).toBeVisible()
   const preset = page.getByRole('button', { name: /^能力検査/ })
   const start = page.getByRole('button', { name: '模試を始める' })
-  if (isWide(page)) {
-    await expectSideBySide(preset, page.getByRole('complementary', { name: '模試の設定' }))
-    await expectRightOf(preset, start)
-  } else {
-    await expectStacked(preset, start)
-  }
+  // どの幅でも、模試の設定と開始ボタンは検査の種類の下に続く（横には並べない）
+  await expectStacked(page.getByRole('button', { name: /^構造的把握/ }), page.getByRole('heading', { name: '問題数' }))
+  await expectStacked(preset, start)
   await expectNoHorizontalScroll(page, '模試')
 })

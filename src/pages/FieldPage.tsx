@@ -93,20 +93,21 @@ function FieldSetup({ field }: { field: Field }) {
     navigate(`/quiz?${setupToQuery(setup)}`)
   }
 
-  // 広い画面では「カテゴリ（左・広く）」と「出題の設定（右・画面に固定）」の2列にする。
-  // スマホ・タブレットでは今までどおり縦に並べ、開始ボタンを画面の下に固定する（設定の列は display: contents で溶かす）
+  // どの幅でも縦1列：カテゴリ（横長のバー） → 出題の設定 → 開始ボタン。
+  // 広い画面では出題の設定を1枚のカードに横3つ並べ、開始ボタンの帯を画面の下に固定する（カテゴリを選びながら押せるように）。
+  // スマホ・タブレットは今までどおり縦に並べ、開始ボタンを画面の下に固定する（設定のカードは display: contents で溶かす）
   return (
-    <div className="space-y-5 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-x-8 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-x-10">
+    <div className="space-y-5 lg:space-y-8">
       <div className="space-y-5 lg:space-y-6">
         <Link to="/" className="inline-flex items-center gap-1 text-sm text-slate-500 transition-colors hover:text-slate-800"><ArrowLeft className="h-4 w-4" />ホーム</Link>
         <div>
-          <h1 className="text-xl font-bold lg:text-2xl">{info.name}の練習</h1>
-          <p className="mt-1 text-sm text-slate-500 lg:text-base">{info.description}</p>
+          <h1 className="text-xl font-bold lg:text-3xl">{info.name}の練習</h1>
+          <p className="mt-1 text-sm text-slate-500 lg:mt-2 lg:text-base">{info.description}</p>
         </div>
 
         <section className="space-y-2 lg:space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-slate-600">カテゴリ</h2>
+            <h2 className="text-sm font-bold text-slate-600 lg:text-base">カテゴリ</h2>
             <button onClick={() => setSelectedCats(allSelected ? [] : available.map((c) => c.id))} className="text-xs font-medium text-indigo-600 lg:text-sm">
               {allSelected ? 'すべて外す' : 'すべて選ぶ'}
             </button>
@@ -120,7 +121,8 @@ function FieldSetup({ field }: { field: Field }) {
           ) : pool === null ? (
             <p className="py-6 text-center text-sm text-slate-400">読み込み中…</p>
           ) : (
-            <ul className="grid gap-2 sm:grid-cols-2 lg:gap-3 2xl:grid-cols-3">
+            // EGL の章の一覧と同じ横長のバー。広い画面では説明を1行に収めて、どのバーも同じ高さにする
+            <ul className="grid gap-2 lg:gap-3">
               {cats.map((c) => {
                 const has = available.some((a) => a.id === c.id)
                 const on = activeCats.includes(c.id)
@@ -130,19 +132,19 @@ function FieldSetup({ field }: { field: Field }) {
                       disabled={!has}
                       aria-pressed={on}
                       onClick={() => toggleCat(c.id)}
-                      className={`flex w-full items-start gap-3 rounded-xl border-2 p-3 text-left transition disabled:opacity-40 lg:rounded-2xl lg:p-4 ${
-                        on ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white lg:hover:border-indigo-300'
+                      className={`flex w-full items-start gap-3 rounded-xl border-2 p-3 text-left transition disabled:opacity-40 lg:items-center lg:gap-5 lg:rounded-2xl lg:px-6 lg:py-4 ${
+                        on ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white lg:hover:border-indigo-300 lg:hover:shadow-md lg:hover:shadow-indigo-50'
                       }`}
                     >
-                      <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${on ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white'}`}>
-                        {on && <Check className="h-3.5 w-3.5" />}
+                      <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border lg:mt-0 lg:h-6 lg:w-6 lg:rounded-md ${on ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 bg-white'}`}>
+                        {on && <Check className="h-3.5 w-3.5 lg:h-4 lg:w-4" />}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline justify-between gap-2">
-                          <span className="font-bold lg:text-[17px]">{c.name}</span>
+                          <span className="font-bold lg:text-lg">{c.name}</span>
                           <span className="shrink-0 text-xs text-slate-400 lg:text-sm">{has ? `${countOf.get(c.id) ?? 0}問` : '準備中'}</span>
                         </span>
-                        <span className="block text-xs text-slate-500 lg:mt-1 lg:text-sm lg:leading-relaxed">{c.description}</span>
+                        <span className="block text-xs text-slate-500 lg:mt-0.5 lg:truncate lg:text-sm">{c.description}</span>
                       </span>
                     </button>
                   </li>
@@ -153,8 +155,8 @@ function FieldSetup({ field }: { field: Field }) {
         </section>
       </div>
 
-      <aside aria-label="出題の設定" className="contents space-y-5 lg:sticky lg:top-24 lg:block lg:space-y-6 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-6 lg:shadow-sm">
-        <h2 className="hidden text-base font-bold lg:block">出題の設定</h2>
+      <section aria-label="出題の設定" className="contents space-y-5 lg:grid lg:grid-cols-3 lg:gap-8 lg:space-y-0 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-6 lg:shadow-sm">
+        <h2 className="hidden text-base font-bold lg:col-span-3 lg:block">出題の設定</h2>
         <section className="space-y-2">
           <h2 className="text-sm font-bold text-slate-600">難易度</h2>
           <div className="flex flex-wrap gap-2">
@@ -175,7 +177,7 @@ function FieldSetup({ field }: { field: Field }) {
           </div>
         </section>
 
-        <section className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:bg-slate-50">
+        <section className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:self-start lg:bg-slate-50">
           <div className="flex items-center gap-2">
             <Calculator className="h-5 w-5 shrink-0 text-slate-500" />
             <div>
@@ -185,21 +187,21 @@ function FieldSetup({ field }: { field: Field }) {
           </div>
           <Switch checked={calculator} onChange={setCalculator} label="電卓を使う" />
         </section>
+      </section>
 
-        <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1rem+env(safe-area-inset-bottom))] lg:static lg:border-t lg:border-slate-100 lg:pt-5">
-          <p className="mb-3 hidden text-sm text-slate-500 lg:block">
-            {matching === 0 ? 'カテゴリを1つ以上選んでください。' : <>該当 <span className="font-bold text-slate-700">{matching}</span>問から{count === 0 ? 'すべて' : ` ${Math.min(count, matching)}問`}を出題します。</>}
-          </p>
-          <button
-            disabled={matching === 0}
-            onClick={start}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow-lg transition hover:bg-indigo-700 disabled:bg-slate-300 disabled:shadow-none lg:shadow-indigo-200"
-          >
-            <Play className="h-5 w-5" />
-            {matching === 0 ? 'カテゴリを選んでください' : `${count === 0 ? matching : Math.min(count, matching)}問を解く（該当 ${matching}問）`}
-          </button>
-        </div>
-      </aside>
+      <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 sm:bottom-[calc(1rem+env(safe-area-inset-bottom))] lg:bottom-6 lg:flex lg:items-center lg:justify-between lg:gap-6 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white/95 lg:p-4 lg:pl-6 lg:shadow-lg lg:backdrop-blur">
+        <p className="mb-3 hidden text-sm text-slate-500 lg:mb-0 lg:block">
+          {matching === 0 ? 'カテゴリを1つ以上選んでください。' : <>該当 <span className="font-bold text-slate-700">{matching}</span>問から{count === 0 ? 'すべて' : ` ${Math.min(count, matching)}問`}を出題します。</>}
+        </p>
+        <button
+          disabled={matching === 0}
+          onClick={start}
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow-lg transition hover:bg-indigo-700 disabled:bg-slate-300 disabled:shadow-none lg:w-auto lg:shrink-0 lg:px-10 lg:shadow-indigo-200"
+        >
+          <Play className="h-5 w-5" />
+          {matching === 0 ? 'カテゴリを選んでください' : `${count === 0 ? matching : Math.min(count, matching)}問を解く（該当 ${matching}問）`}
+        </button>
+      </div>
     </div>
   )
 }
