@@ -3,6 +3,7 @@ import { Check, ChevronDown, ChevronUp, Lightbulb, X } from 'lucide-react'
 import { findCategory } from '../data/categories'
 import type { Question } from '../lib/types'
 import RichText from './RichText'
+import { useMediaQuery } from '../lib/useMediaQuery'
 
 const LABELS = 'ABCDEFGHIJ'
 
@@ -28,8 +29,13 @@ interface Props {
   /** true のとき正誤と正答を表示する */
   revealed: boolean
   onSelect?: (index: number) => void
-  /** 選択肢のあとに続けて出すもの（解説・次へのボタンなど）。広い画面では、本文の無い問題なら右の列に出す */
+  /**
+   * 採点後に出す解説。広い画面の本文の無い問題は右の列に出す。
+   * それ以外（本文のある問題・スマホ）は選択肢と同じ場所に「解説／選択肢」のタブで切り替えて出す（スクロールを減らすため）
+   */
   after?: ReactNode
+  /** after のあとに常に出すもの（「次の問題へ」のボタンなど）。タブの切り替えに関係なく見せる */
+  footer?: ReactNode
   /** 広い画面で、本文の無い問題の右の列に after が無いときに出す案内（解答前の「ここに解説が出ます」など） */
   sideHint?: ReactNode
   /**
@@ -55,11 +61,22 @@ interface Props {
  *  - 本文の無い問題：左に設問・選択肢、右に after（解説など）と tools（電卓）。解答してもスクロールせずに解説が読める
  * 縦の間隔は flex の gap でとる（広い画面だけで出す要素が、スマホの間隔を変えないように）
  */
-export default function QuestionView({ question: q, selected, revealed, onSelect, after, sideHint, tools, stickyTop }: Props) {
+export default function QuestionView({ question: q, selected, revealed, onSelect, after, footer, sideHint, tools, stickyTop }: Props) {
   const cat = findCategory(q.field, q.category)
   const [passageOpen, setPassageOpen] = useState(true)
   const longPassage = (q.passage?.length ?? 0) > 400
   const sticky = !!stickyTop
+
+  // 採点後は、解説を選択肢の下に積まず「解説／選択肢」のタブで切り替える（最初は解説）。
+  // 広い画面の本文の無い問題だけは、解説を右の列に並べるのでタブにしない
+  const wide = useMediaQuery('(min-width: 1024px)')
+  const tabbed = revealed && !!after && (!!q.passage || !wide)
+  const [tab, setTab] = useState<'explanation' | 'choices'>('explanation')
+  const tabsRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    // 解答した直後（練習）は、下のほうの選択肢を押していても解説の頭が見えるところまで戻す
+    if (tabbed && onSelect) tabsRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [tabbed, onSelect])
 
   // 広い画面で本文の枠より本文が長いとき、下に続きがあることを示す（枠の下端で文が切れて見えるだけにならないように）
   const scroller = useRef<HTMLElement>(null)
@@ -119,6 +136,29 @@ export default function QuestionView({ question: q, selected, revealed, onSelect
   )
   const toolsWide = tools && <div className="hidden shrink-0 lg:block">{tools}</div>
 
+  const tabbedArea = tabbed && (
+    <>
+      <div ref={tabsRef} role="tablist" aria-label="解答後の表示" className="flex scroll-mt-20 gap-1 rounded-xl bg-slate-100 p-1 lg:scroll-mt-24 lg:rounded-2xl lg:p-1.5">
+        {(['explanation', 'choices'] as const).map((t) => (
+          <button
+            key={t}
+            role="tab"
+            id={`qv-tab-${t}`}
+            aria-selected={tab === t}
+            aria-controls={`qv-panel-${t}`}
+            onClick={() => setTab(t)}
+            className={`flex-1 rounded-lg py-2 text-sm font-bold transition lg:rounded-xl lg:py-2.5 lg:text-base ${tab === t ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+          >
+            {t === 'explanation' ? '解説' : '選択肢'}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" id={`qv-panel-${tab}`} aria-labelledby={`qv-tab-${tab}`}>
+        {tab === 'explanation' ? after : choices}
+      </div>
+    </>
+  )
+
   return (
     <div
       className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-10 lg:gap-y-4 xl:gap-x-12"
@@ -163,8 +203,8 @@ export default function QuestionView({ question: q, selected, revealed, onSelect
           </div>
           <div className="flex flex-col gap-4 lg:col-start-2 lg:row-start-2 lg:gap-5">
             <RichText text={q.stem} className="text-[15px] font-medium lg:text-base" />
-            {choices}
-            {after}
+            {tabbed ? tabbedArea : <>{choices}{after}</>}
+            {footer}
             {toolsWide}
           </div>
         </>
@@ -172,11 +212,12 @@ export default function QuestionView({ question: q, selected, revealed, onSelect
         <>
           <div className="flex flex-col gap-4 lg:col-start-1 lg:row-start-2 lg:gap-5">
             <RichText text={q.stem} className="text-[15px] font-medium lg:text-lg" />
-            {choices}
+            {tabbed ? <>{tabbedArea}{footer}</> : choices}
           </div>
-          {after ? (
+          {tabbed ? null : after ? (
             <div className="flex flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
               {after}
+              {footer}
               {toolsWide}
             </div>
           ) : (

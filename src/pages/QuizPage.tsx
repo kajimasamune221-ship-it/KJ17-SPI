@@ -146,18 +146,16 @@ export default function QuizPage() {
             <p>選択肢を選ぶと、ここに正誤と解説が出ます</p>
           </div>
         }
-        after={
+        after={revealed && <Explanation question={q} selected={selected} />}
+        footer={
           revealed && (
-            <>
-              <Explanation question={q} selected={selected} />
-              <button
-                onClick={next}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700"
-              >
-                {isLast ? '結果を見る' : '次の問題へ'}
-                <ArrowRight className="h-5 w-5" />
-              </button>
-            </>
+            <button
+              onClick={next}
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700"
+            >
+              {isLast ? '結果を見る' : '次の問題へ'}
+              <ArrowRight className="h-5 w-5" />
+            </button>
           )
         }
       />

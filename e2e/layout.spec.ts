@@ -116,12 +116,21 @@ for (const [field, category] of [['gengo', 'chobun'], ['higengo', 'hyo']] as con
       await expectStacked(passage, choices.first())
     }
 
-    // 解答後の解説も、広い画面では本文の横（選択肢の下）に出る
+    // 解答後は選択肢の場所が「解説／選択肢」のタブになり、解説が開く（選択肢の下に積まないのでスクロールが少ない）。
+    // 広い画面では本文の横、スマホでは本文の下
     await answer(page, 0)
     const verdict = page.getByText(/^(正解！|不正解)/)
+    const explanationTab = page.getByRole('tab', { name: '解説' })
+    await expect(explanationTab).toHaveAttribute('aria-selected', 'true')
+    await expect(choices).toHaveCount(0)
     if (isWide(page)) await expectRightOf(passage, verdict)
     else await expectStacked(passage, verdict)
-    await expectStacked(choices.last(), verdict)
+    await expectStacked(explanationTab, verdict)
+    // 選択肢のタブに切り替えると、正誤の印つきの選択肢が同じ場所に出る
+    await page.getByRole('tab', { name: '選択肢' }).click()
+    await expect(choices.first()).toBeDisabled()
+    await expect(verdict).toHaveCount(0)
+    await expect(page.getByRole('button', { name: '次の問題へ' })).toBeVisible()
     await expectNoHorizontalScroll(page, `${field}/${category}`)
   })
 }
@@ -163,7 +172,10 @@ test('本文の無い問題：広い画面では解答後の解説が選択肢�
     await expect(explanation).toBeInViewport()
     await expect(page.getByRole('button', { name: '次の問題へ' })).toBeInViewport()
   } else {
-    await expectStacked(choices.last(), verdict)
+    // スマホでは解説を選択肢の下に積まず、タブで切り替える
+    await expect(page.getByRole('tab', { name: '解説' })).toHaveAttribute('aria-selected', 'true')
+    await expect(choices).toHaveCount(0)
+    await expect(verdict).toBeInViewport()
   }
 })
 

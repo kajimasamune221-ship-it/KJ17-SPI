@@ -32,7 +32,12 @@ test('練習：非言語のカテゴリを選んで解くと、1問ごとに正�
     // 採点前は解説が出ていない
     await expect(page.getByRole('heading', { name: '解説' })).toHaveCount(0)
     await answer(page, 0)
-    // 採点後は選択肢を選び直せない
+    // 採点後は解説のタブが開く。選択肢のタブに切り替えると、選択肢は選び直せない
+    const choicesTab = page.getByRole('tab', { name: '選択肢' })
+    if (await choicesTab.count()) {
+      await expect(page.getByRole('tab', { name: '解説' })).toHaveAttribute('aria-selected', 'true')
+      await choicesTab.click()
+    }
     await expect(choiceButtons(page).first()).toBeDisabled()
     await page.getByRole('button', { name: i < 5 ? '次の問題へ' : '結果を見る' }).click()
   }
