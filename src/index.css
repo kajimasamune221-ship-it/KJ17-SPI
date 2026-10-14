@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  /* 日本語フォントを優先（中国語字形のフォントに落ちないよう、lang="ja" と合わせて指定） */
-  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  /* 日本語フォントを優先（中国語字形のフォントに落ちないよう、lang="ja" と合わせて指定）。
+     Linux の Chrome は system-ui・sans-serif を中国語のフォント（文泉驛など）に解決することがあるので、
+     Linux でよく入っている日本語フォント（Noto Sans CJK JP・IPA フォント）を system-ui より前に置く */
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Source Han Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, "IPAexGothic", "IPAPGothic", "IPAGothic", system-ui, sans-serif;
 }
 
 html {
