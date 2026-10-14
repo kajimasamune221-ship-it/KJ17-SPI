@@ -142,6 +142,10 @@ DNS の管理画面で `kj17-spi.kajims.com` の A レコードを、`kj06-ksd.k
 
 KJ06 と同じユーザー（docker を使えるユーザー）で実行する。
 
+- **手元の Mac ではなく VPS で実行する**。先に `ssh` で VPS に入り、プロンプトが `〜@MacBook-Air` などではなく VPS の名前になっていることを確かめる
+  （Mac で鍵を作って登録しても、VPS からは使えない）
+- **(1)〜(4) は順番に 1 つずつ**。(1) と (3) をまとめて貼ると、(2) の GitHub への登録の前に clone が走って `Permission denied (publickey)` になる
+
 ```bash
 # (1) 読み取り専用のデプロイキーを作る（この VPS が GitHub からこのリポジトリを読むためだけの鍵。パスフレーズなし）
 mkdir -p ~/.ssh && chmod 700 ~/.ssh
