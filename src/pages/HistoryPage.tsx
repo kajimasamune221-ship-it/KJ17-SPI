@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BarChart3, Download, RotateCcw, Trash2, Upload } from 'lucide-react'
-import { FIELDS, categoriesOf } from '../data/categories'
+import { FIELDS, categoriesOf, findCategory } from '../data/categories'
 import {
   clearHistory, exportHistory, getAttempts, importHistory, parseQuestionId, statsByCategory, subscribeHistory, wrongQuestionIds,
   type AttemptRecord,
@@ -31,6 +31,14 @@ function rateColor(rate: number): string {
   if (rate >= 0.8) return 'bg-emerald-500'
   if (rate >= 0.5) return 'bg-amber-400'
   return 'bg-rose-400'
+}
+
+/** 問題 ID から「分野・カテゴリ」の表示名（広い画面の最近の解答に添える） */
+function categoryLabel(id: string): string {
+  const p = parseQuestionId(id)
+  if (!p) return ''
+  const field = FIELDS.find((f) => f.id === p.field)?.name ?? p.field
+  return `${field}・${findCategory(p.field, p.category)?.name ?? p.category}`
 }
 
 function formatDate(iso: string): string {
@@ -63,6 +71,7 @@ export default function HistoryPage() {
   const today = new Date().toDateString()
   const todayCount = attempts.filter((a) => new Date(a.at).toDateString() === today).length
   const recent = attempts.slice(-20).reverse()
+  const solvedCount = useMemo(() => new Set(attempts.map((a) => a.id)).size, [attempts])
 
   const doExport = () => {
     const blob = new Blob([JSON.stringify(exportHistory(), null, 2)], { type: 'application/json' })
@@ -94,26 +103,32 @@ export default function HistoryPage() {
     }
   }
 
+  // 広い画面は3列の grid：上段に「数字（2列分）」と「復習（1列）」、中段にカテゴリ別の正答率（分野ごとのカードを2列）、
+  // 下段に「最近の解答（2列分）」と「記録の移行（1列）」。DOM の順はスマホの縦の並びのまま
+  const tile = 'rounded-2xl border border-slate-200 bg-white p-3 lg:flex lg:flex-col lg:justify-center lg:p-6'
   return (
-    <div className="space-y-5">
-      <h1 className="flex items-center gap-2 text-xl font-bold"><BarChart3 className="h-6 w-6 text-indigo-600" />学習記録</h1>
+    <div className="space-y-5 lg:grid lg:grid-cols-3 lg:gap-6 lg:space-y-0">
+      <h1 className="flex items-center gap-2 text-xl font-bold lg:col-span-3 lg:text-2xl"><BarChart3 className="h-6 w-6 text-indigo-600 lg:h-7 lg:w-7" />学習記録</h1>
 
-      <section className="grid grid-cols-3 gap-2 text-center">
-        <div className="rounded-2xl border border-slate-200 bg-white p-3">
-          <p className="text-xs text-slate-500">解答数</p>
-          <p className="text-2xl font-bold tabular-nums">{total}</p>
+      <section className="grid grid-cols-3 gap-2 text-center lg:col-span-2 lg:gap-5">
+        <div className={tile}>
+          <p className="text-xs text-slate-500 lg:text-sm">解答数</p>
+          <p className="text-2xl font-bold tabular-nums lg:mt-1 lg:text-4xl">{total}</p>
+          <p className="mt-1 hidden text-xs text-slate-400 lg:block">解いた問題 {solvedCount}問</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-3">
-          <p className="text-xs text-slate-500">正答率</p>
-          <p className="text-2xl font-bold tabular-nums">{total ? Math.round((correct / total) * 100) : 0}<span className="text-sm">%</span></p>
+        <div className={tile}>
+          <p className="text-xs text-slate-500 lg:text-sm">正答率</p>
+          <p className="text-2xl font-bold tabular-nums lg:mt-1 lg:text-4xl">{total ? Math.round((correct / total) * 100) : 0}<span className="text-sm lg:text-xl">%</span></p>
+          <p className="mt-1 hidden text-xs text-slate-400 lg:block">正解 {correct}問／{total}問</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-3">
-          <p className="text-xs text-slate-500">今日</p>
-          <p className="text-2xl font-bold tabular-nums">{todayCount}</p>
+        <div className={tile}>
+          <p className="text-xs text-slate-500 lg:text-sm">今日</p>
+          <p className="text-2xl font-bold tabular-nums lg:mt-1 lg:text-4xl">{todayCount}</p>
+          <p className="mt-1 hidden text-xs text-slate-400 lg:block">今日解いた数</p>
         </div>
       </section>
 
-      <section className="space-y-2 rounded-2xl border border-rose-200 bg-rose-50 p-4">
+      <section className="space-y-2 rounded-2xl border border-rose-200 bg-rose-50 p-4 lg:p-5">
         <h2 className="text-sm font-bold text-rose-700">間違えた問題の復習</h2>
         <p className="text-xs text-rose-700/80">最後に解いたときに間違えた問題です。正解すると一覧から外れます。</p>
         <div className="flex flex-wrap gap-1.5">
@@ -141,15 +156,18 @@ export default function HistoryPage() {
         </button>
       </section>
 
-      <section className="space-y-4">
+      {/* 記録が無いときは、空の案内（2列分）の横に記録の移行を置く */}
+      <section className={`space-y-4 ${stats.length > 0 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
         <h2 className="text-sm font-bold text-slate-600">カテゴリ別の正答率</h2>
+        {stats.length > 0 && (
+        <div className="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
         {FIELDS.map((f) => {
           const rows = categoriesOf(f.id).map((c) => ({ c, s: stats.find((s) => s.field === f.id && s.category === c.id) }))
           if (!rows.some((r) => r.s)) return null
           return (
-            <div key={f.id} className="rounded-2xl border border-slate-200 bg-white p-4">
-              <h3 className="mb-3 font-bold">{f.name}</h3>
-              <ul className="space-y-2.5">
+            <div key={f.id} className="rounded-2xl border border-slate-200 bg-white p-4 lg:p-6">
+              <h3 className="mb-3 font-bold lg:mb-4 lg:text-lg">{f.name}</h3>
+              <ul className="space-y-2.5 lg:space-y-3">
                 {rows.map(({ c, s }) => {
                   const rate = s ? s.correct / s.attempts : 0
                   return (
@@ -170,17 +188,20 @@ export default function HistoryPage() {
             </div>
           )
         })}
+        </div>
+        )}
         {stats.length === 0 && <p className="rounded-2xl border border-dashed border-slate-300 py-8 text-center text-sm text-slate-400">まだ記録がありません。練習や模試を解くと、ここに集計されます。</p>}
       </section>
 
       {recent.length > 0 && (
-        <section>
-          <h2 className="mb-2 text-sm font-bold text-slate-600">最近の解答（20件）</h2>
+        <section className="lg:col-span-2">
+          <h2 className="mb-2 text-sm font-bold text-slate-600 lg:mb-3">最近の解答（20件）</h2>
           <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
             {recent.map((a, i) => (
-              <li key={`${a.id}-${a.at}-${i}`} className="flex items-center gap-2 px-3 py-2 text-sm">
+              <li key={`${a.id}-${a.at}-${i}`} className="flex items-center gap-2 px-3 py-2 text-sm lg:gap-3 lg:px-5 lg:py-2.5">
                 <span className={`font-bold ${a.correct ? 'text-emerald-600' : 'text-rose-500'}`}>{a.correct ? '○' : '×'}</span>
                 <span className="min-w-0 flex-1 truncate">{stems.get(a.id)?.replace(/\n/g, ' ') ?? a.id}</span>
+                <span className="hidden w-40 shrink-0 truncate text-xs text-indigo-700 lg:block xl:w-52">{categoryLabel(a.id)}</span>
                 <span className="shrink-0 text-xs tabular-nums text-slate-400">{formatDuration(a.timeMs)}・{formatDate(a.at)}</span>
               </li>
             ))}
@@ -188,7 +209,7 @@ export default function HistoryPage() {
         </section>
       )}
 
-      <section className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4">
+      <section className={`space-y-2 rounded-2xl border border-slate-200 bg-white p-4 lg:mt-8 lg:self-start lg:p-5 ${recent.length > 0 ? 'lg:sticky lg:top-24' : ''}`}>
         <h2 className="text-sm font-bold text-slate-600">記録の移行（エクスポート／インポート）</h2>
         <p className="text-xs text-slate-500">記録はいま開いているブラウザ（またはホーム画面のアプリ）にだけ保存されています。機種変更や、別のブラウザ・ホーム画面のアプリに移るときは、JSON ファイルに書き出して移った先で読み込んでください。</p>
         <div className="grid grid-cols-2 gap-2">
