@@ -11,7 +11,9 @@ SPI（適性検査）の問題を、オフラインでもブラウザで練習�
   外部リソース（Web フォント・CDN・解析タグ）は使わない。実行時に通信が必要になる機能は足さない。詳細は `docs/deploy.md` の「機内モード」
 - スマホ優先のレスポンシブ UI。UI 文言はすべて日本語
 - 公開先：**https://kj17-spi.kajims.com/**（サブドメイン直下。自前 VPS のエッジ Caddy の配下に、このアプリの Caddy コンテナを置く）。
-  **いまはローカルで設計・検証する段階で、本番デプロイはしない**。配信設計は `docs/deploy.md`
+  **本番デプロイは許可済み**。本番の更新は `npm run release`（検査・本番ビルドの結果を `release` ブランチへ 1 コミットで push）→
+  VPS の自動更新コンテナ（`deploy/vps/`）が約 5 分以内に取り込む。`release` ブランチは自動生成なので、手で編集・push しない。
+  VPS の初回セットアップ（`./deploy/vps/setup.sh`）はオーナーが VPS で行う（このセッションからは VPS に届かない）。配信設計と手順は `docs/deploy.md`
 - 本番のビルドは `BASE_PATH` 既定の `/` で行う（サブドメイン直下なのでサブパス指定は不要）。`BASE_PATH` によるサブパス対応は将来の移設用に残し、E2E でも両方を確かめ続ける
 
 ## 2. 技術スタック
@@ -41,10 +43,14 @@ scripts/verify-lib.ts        検算ヘルパー
 scripts/verify-<category>.ts 非言語の検算（カテゴリごと）
 scripts/verify-all.ts        npm run verify
 docs/research.md             出題形式の調査記録（URL）
-docs/deploy.md               kajims.com 向けの配信設計とローカル確認手順
-deploy/Caddyfile             コンテナ内 Caddy（キャッシュ規則・CSP・SPA フォールバック）
-deploy/edge-site.caddy       エッジ Caddy に足す kj17-spi.kajims.com のサイト設定
-Dockerfile / compose*.yml    ビルド → Caddy 配信のコンテナ（compose.prod.yml は本番用・未使用）
+docs/deploy.md               kajims.com 向けの配信設計・ローカル確認・本番に出す手順（VPS）・運用
+docs/share/                  URL 配布キット（紹介文・QR コード・チラシ）
+deploy/Caddyfile             コンテナ内 Caddy（キャッシュ規則・CSP・SPA フォールバック）。release ブランチに同梱される
+deploy/edge-site.caddy       エッジ Caddy に足す kj17-spi.kajims.com のサイト設定（setup.sh が足す）
+deploy/vps/                  本番の自動更新コンテナ（Dockerfile・compose.yml・bin/kj17-*・setup.sh）。VPS で setup.sh を実行して使う
+scripts/release.sh           npm run release（前提の確認 → check・E2E → 本番ビルド → release ブランチへ push）
+scripts/rehearse-vps.sh      npm run rehearse:vps（VPS の構成を docker で再現して、公開と自動更新を確かめる）
+Dockerfile / compose*.yml    ビルド → Caddy 配信のコンテナ（ローカル確認用。compose.prod.yml は手動配信の予備）
 e2e/                         Playwright の E2E テスト（オフライン動作を含む）
 ```
 
@@ -109,6 +115,9 @@ export interface Question {
 - 各 Phase の終わりに次をすべて実行し、通ってからコミット・push する
   - `npm run validate` / `npm run verify` / `npm run diversity` / `npm run build`（まとめて `npm run check`）
   - 画面・配信まわりを変えたら `npm run test:e2e`（ローカルで本番と同じ Caddy 規則・オフラインを確認）
+- 変更が check（＋E2E）に通って main に push したら、`npm run release` で本番に出す（約 5 分で VPS に反映。`release` ブランチは手で触らない）
+- `deploy/vps/`（VPS のコンテナ・更新スクリプト・setup.sh）や `scripts/release.sh` を変えたら `npm run rehearse:vps` で確かめる。
+  `deploy/vps/` の変更は自動では反映されないので、オーナーに VPS で `git pull` → `./deploy/vps/setup.sh` の再実行を頼む
 - 報告には作成した問題数をカテゴリ別に載せる（`npm run validate` の集計表を使う）
 - 日本語の文章では日本語の字形・用字を使う（中国語の簡体字・繁体字を混ぜない）。`index.html` は `lang="ja"`、フォントは日本語フォントを優先する
 

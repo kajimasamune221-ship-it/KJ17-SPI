@@ -84,6 +84,7 @@ ok "docker・compose・curl・ネットワーク $EDGE_NETWORK"
 step 2/9 "デプロイキーで release ブランチが見えるか"
 [[ -f "$DEPLOY_KEY_PATH" ]] ||
   die "デプロイキーがありません: $DEPLOY_KEY_PATH（docs/deploy.md 5.2 の手順で作る。別の場所なら DEPLOY_KEY_PATH=パス）"
+[[ -r "$DEPLOY_KEY_PATH" ]] || die "デプロイキーを読めません: $DEPLOY_KEY_PATH（鍵を作ったユーザーで実行する）"
 grep -q 'PRIVATE KEY' "$DEPLOY_KEY_PATH" ||
   die "秘密鍵ではないようです（.pub の方を指定していないか確認）: $DEPLOY_KEY_PATH"
 perm="$(stat -c %a "$DEPLOY_KEY_PATH")"

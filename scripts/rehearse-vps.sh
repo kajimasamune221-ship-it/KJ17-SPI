@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 本番（kajims.com の VPS）の配信と自動更新を docker でローカルに再現して、最初から最後まで確かめる。
-#   npm run rehearse:vps                 （ほかの重い処理と同時に走らせない: flock /tmp/kj17-heavy.lock npm run rehearse:vps）
+#   npm run rehearse:vps                 （ポート 18190・18543 と kj17reh- の名前を使うので、同時に 2 つ走らせない）
 #   REH_SKIP_E2E=1 npm run rehearse:vps  Playwright を飛ばす（試行錯誤用。最終確認では使わない）
 #   KEEP_REHEARSAL=1 npm run rehearse:vps  終わってもコンテナなどを消さない（調べる用）
 #
@@ -505,6 +505,15 @@ no_reclone() {
   [[ "$n1" == "$n2" ]]
 }
 assert "受け付けなかったリリースは何度も取り込み直さない（確認のたびの clone をしない）" no_reclone
+# caddy validate には通るが、Caddy が実際に読み込むと失敗する Caddyfile（この環境に無いアドレスで待ち受ける）
+derive_tree v4 reload-fail
+printf '\n:8081 {\n\tbind 192.0.2.1\n\trespond "unreachable"\n}\n' >>"$WORK/trees/reload-fail/Caddyfile"
+RF="$(publish_tree "$WORK/trees/reload-fail" reload-fail)"
+is_skipped() { has "$1" "$(state skip)"; }
+wait_for 30 is_skipped "$RF" || true
+assert "Caddy が読み込めない Caddyfile（validate は通る）: v4 に戻して配信を続け、そのリリースは適用しない" is_skipped "$RF"
+assert "Caddy が読み込めなかったあとも v4 のまま（ヘッダーも v4）" still_v4
+assert "読み込めなかったことが kj17-status に出る" status_has '読み込めなかったので'
 
 # ---- 11. ロールバック -----------------------------------------------------------------------------
 say "11. ロールバック（戻したリリースは再適用しない・新しいリリースは適用する・--clear で解除）"

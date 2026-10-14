@@ -1,5 +1,5 @@
-# 本番用（https://kj17-spi.kajims.com/。まだ使っていない。docs/deploy.md 参照）
-#   docker compose -f compose.yml -f compose.prod.yml up -d --build
+# 手動配信（予備）。本番はふつう deploy/vps/ の自動更新コンテナを使う（docs/deploy.md の「5.8 手動配信」）
+#   docker compose -p kj17-spi -f compose.yml -f compose.prod.yml up -d --build
 # ポートはホストに公開せず、エッジ Caddy と同じ edge ネットワークにだけつなぐ。
 # エッジ側は kj17-spi.kajims.com { reverse_proxy kj17-spi-web:80 }。BASE_PATH は指定しない（/ 直下）。
 services:

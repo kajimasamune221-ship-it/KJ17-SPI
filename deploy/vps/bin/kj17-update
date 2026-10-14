@@ -170,7 +170,7 @@ if [ "$remote" = "$cur" ]; then
 fi
 if list_has skip "$remote"; then
 	record_ok "$cur"
-	say_once "skip $remote" "ロールバック中なので $(short "$remote") は適用しません（公開中: $(short "$cur")。解除: kj17-rollback --clear）"
+	say_once "skip $remote" "$(short "$remote") は適用しないリリース（kj17-rollback で戻した、または Caddy が読み込めなかった）なので見送ります（公開中: $(short "$cur")。解除: kj17-rollback --clear）"
 	exit 0
 fi
 if [ "$RETRY" = 0 ] && [ "$(state_read rejected)" = "$remote" ]; then
