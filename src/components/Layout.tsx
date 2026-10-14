@@ -10,6 +10,12 @@ const navItems = [
   { path: '/history', label: '学習記録', icon: BarChart3 },
 ]
 
+/**
+ * ヘッダーとメインで共通の幅。スマホでは画面いっぱい（左右 16px）、広い画面ではゆったり使う
+ * （EGL と同じく max-w を大きめにとり、最大化したウィンドウでも左右が空きすぎないようにする）
+ */
+const CONTAINER = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 2xl:max-w-7xl'
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation()
   const updatePending = usePendingUpdate()
@@ -20,10 +26,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
-          <Link to="/" className="flex items-center gap-2">
-            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-8 w-8" />
-            <span className="text-base font-bold tracking-tight">SPI練習ドリル</span>
+        <div className={`${CONTAINER} flex h-14 items-center justify-between sm:h-16`}>
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5">
+            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-8 w-8 sm:h-9 sm:w-9" />
+            <span className="text-base font-bold tracking-tight sm:text-lg">SPI練習ドリル</span>
           </Link>
           <div className="flex items-center gap-2">
             <OfflineBadge />
@@ -32,7 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link
                   key={path}
                   to={path}
-                  className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium ${
+                  className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors lg:px-4 ${
                     isActive(path) ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
                   }`}
                 >
@@ -45,7 +51,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className={`mx-auto max-w-3xl px-4 pt-5 sm:pb-10 ${inSession ? 'pb-[calc(2.5rem+env(safe-area-inset-bottom))]' : 'pb-[calc(7rem+env(safe-area-inset-bottom))]'}`}>
+      <main className={`${CONTAINER} pt-5 sm:pt-8 sm:pb-12 lg:pb-16 ${inSession ? 'pb-[calc(2.5rem+env(safe-area-inset-bottom))]' : 'pb-[calc(7rem+env(safe-area-inset-bottom))]'}`}>
         {updatePending && (
           <div className="mb-4 flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs text-sky-800">
             <RefreshCw className="h-3.5 w-3.5 shrink-0" />
