@@ -68,6 +68,18 @@ export default defineConfig({
         launchOptions: executablePath ? { executablePath } : {},
       },
     },
+    {
+      // 最大化したパソコンのブラウザ。広い画面のレイアウト（e2e/layout.spec.ts）だけを確かめる
+      name: 'desktop',
+      testMatch: /layout\.spec\.ts$/,
+      use: {
+        ...devices['Desktop Chrome'],
+        browserName: 'chromium',
+        viewport: { width: 1440, height: 900 },
+        deviceScaleFactor: 1,
+        launchOptions: executablePath ? { executablePath } : {},
+      },
+    },
   ],
   webServer: external
     ? undefined
