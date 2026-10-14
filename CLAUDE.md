@@ -37,6 +37,7 @@ src/
   pages/                     画面（ホーム／分野選択／出題／結果／模試／学習記録）
   components/                共通部品（電卓・本文表示など）
   data/taxonomy/<field>/<category>.json    出題パターンの定義と各問の割り当て（npm run diversity で使う）
+public/og-image.png          共有カード（OGP）の画像（1200×630）。ひな形は scripts/share/og-image.html
 schema/question.schema.json  問題データの JSON Schema
 scripts/validate.ts          npm run validate
 scripts/verify-lib.ts        検算ヘルパー
@@ -44,12 +45,13 @@ scripts/verify-<category>.ts 非言語の検算（カテゴリごと）
 scripts/verify-all.ts        npm run verify
 docs/research.md             出題形式の調査記録（URL）
 docs/deploy.md               kajims.com 向けの配信設計・ローカル確認・本番に出す手順（VPS）・運用
-docs/share/                  URL 配布キット（紹介文・QR コード・チラシ）
+docs/share/                  URL 配布キット（正式 URL・LINE 用 URL・紹介文・QR コード・A4 チラシ）
 deploy/Caddyfile             コンテナ内 Caddy（キャッシュ規則・CSP・SPA フォールバック）。release ブランチに同梱される
 deploy/edge-site.caddy       エッジ Caddy に足す kj17-spi.kajims.com のサイト設定（setup.sh が足す）
 deploy/vps/                  本番の自動更新コンテナ（Dockerfile・compose.yml・bin/kj17-*・setup.sh）。VPS で setup.sh を実行して使う
 scripts/release.sh           npm run release（前提の確認 → check・E2E → 本番ビルド → release ブランチへ push）
 scripts/rehearse-vps.sh      npm run rehearse:vps（VPS の構成を docker で再現して、公開と自動更新を確かめる）
+scripts/share/generate.ts    配布素材（og-image・QR コード・チラシ）を作り直して検査する（npx tsx scripts/share/generate.ts [og|qr|flyer]）
 Dockerfile / compose*.yml    ビルド → Caddy 配信のコンテナ（ローカル確認用。compose.prod.yml は手動配信の予備）
 e2e/                         Playwright の E2E テスト（オフライン動作を含む）
 ```
@@ -118,6 +120,10 @@ export interface Question {
 - 変更が check（＋E2E）に通って main に push したら、`npm run release` で本番に出す（約 5 分で VPS に反映。`release` ブランチは手で触らない）
 - `deploy/vps/`（VPS のコンテナ・更新スクリプト・setup.sh）や `scripts/release.sh` を変えたら `npm run rehearse:vps` で確かめる。
   `deploy/vps/` の変更は自動では反映されないので、オーナーに VPS で `git pull` → `./deploy/vps/setup.sh` の再実行を頼む
+- 共有カード（`vite.config.ts` の `shareMetaTags`・`scripts/share/og-image.html`）・QR コード・チラシ（`docs/share/flyer.html`）を変えたら
+  `npx tsx scripts/share/generate.ts` で作り直し（IPAPGothic だけで描けていること・QR の読み取り一致・PDF のフォントを検査する）、生成物もコミットする
+- 共有カード・チラシ・紹介文に問題数を書くときは「2,000問以上」まで（ちょうどの数は書かない）
+- サブパスで公開するときは `BASE_PATH` と一緒に `SITE_URL`（公開 URL）も渡す。渡さないと og:url・og:image・canonical は出ない
 - 報告には作成した問題数をカテゴリ別に載せる（`npm run validate` の集計表を使う）
 - 日本語の文章では日本語の字形・用字を使う（中国語の簡体字・繁体字を混ぜない）。`index.html` は `lang="ja"`、フォントは日本語フォントを優先する
 
