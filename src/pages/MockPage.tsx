@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AlertTriangle, ArrowRight, Play, Timer, X } from 'lucide-react'
-import QuestionView from '../components/QuestionView'
+import QuestionView, { choiceLabel } from '../components/QuestionView'
+import { fieldInfo } from '../data/categories'
 import { addAttempt } from '../lib/history'
 import { useSessionGuard } from '../lib/sessionGuard'
 import { MOCK_COUNTS, MOCK_PRESETS, TIME_SCALES, buildMock, timeLimitOf, type TimeScale } from '../lib/mock'
@@ -59,55 +60,72 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
     onStart({ questions, title: `模試：${preset.name}`, scale })
   }
 
+  // 広い画面では FieldPage と同じく「検査の種類（左）」と「設定・開始（右・画面に固定）」の2列にする
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="flex items-center gap-2 text-xl font-bold"><Timer className="h-6 w-6 text-indigo-600" />模試モード</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          テストセンター形式です。1問ごとに制限時間があり、時間切れになると自動で次の問題に進みます（選んでいた選択肢があればそれを解答とします）。前の問題には戻れず、電卓は使えません。
-        </p>
+    <div className="space-y-5 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-x-8 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-x-10">
+      <div className="space-y-5 lg:space-y-6">
+        <div>
+          <h1 className="flex items-center gap-2 text-xl font-bold lg:text-2xl"><Timer className="h-6 w-6 text-indigo-600 lg:h-7 lg:w-7" />模試モード</h1>
+          <p className="mt-1 text-sm text-slate-500 lg:mt-2 lg:max-w-3xl lg:text-base lg:leading-relaxed">
+            テストセンター形式です。1問ごとに制限時間があり、時間切れになると自動で次の問題に進みます（選んでいた選択肢があればそれを解答とします）。前の問題には戻れず、電卓は使えません。
+          </p>
+        </div>
+
+        <section className="space-y-2 lg:space-y-3">
+          <h2 className="text-sm font-bold text-slate-600">検査の種類</h2>
+          <ul className="grid gap-2 sm:grid-cols-2 lg:gap-3 2xl:grid-cols-3">
+            {MOCK_PRESETS.map((p) => (
+              <li key={p.id} className="flex">
+                <button
+                  aria-pressed={p.id === preset.id}
+                  onClick={() => setPresetId(p.id)}
+                  className={`w-full rounded-xl border-2 p-3 text-left transition lg:rounded-2xl lg:p-5 ${p.id === preset.id ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white lg:hover:border-indigo-300'}`}
+                >
+                  <span className="block font-bold lg:text-[17px]">{p.name}</span>
+                  <span className="block text-xs text-slate-500 lg:mt-1 lg:text-sm">{p.description}</span>
+                  {/* 広い画面では、どの分野をどれくらい出すかも見せる */}
+                  <span className="mt-3 hidden flex-wrap gap-1.5 lg:flex">
+                    {p.parts.map((part) => (
+                      <span key={part.field} className="rounded-md bg-white/80 px-2 py-0.5 text-xs text-slate-600 ring-1 ring-slate-200">
+                        {fieldInfo(part.field).name}{p.parts.length > 1 ? ` ${Math.round(part.share * 100)}%` : ''}
+                      </span>
+                    ))}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
-      <section className="space-y-2">
-        <h2 className="text-sm font-bold text-slate-600">検査の種類</h2>
-        <ul className="grid gap-2 sm:grid-cols-2">
-          {MOCK_PRESETS.map((p) => (
-            <li key={p.id}>
-              <button
-                aria-pressed={p.id === preset.id}
-                onClick={() => setPresetId(p.id)}
-                className={`w-full rounded-xl border-2 p-3 text-left transition ${p.id === preset.id ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white'}`}
-              >
-                <span className="block font-bold">{p.name}</span>
-                <span className="block text-xs text-slate-500">{p.description}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <aside aria-label="模試の設定" className="contents space-y-5 lg:sticky lg:top-24 lg:block lg:space-y-6 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-6 lg:shadow-sm">
+        <h2 className="hidden text-base font-bold lg:block">模試の設定</h2>
+        <section className="space-y-2">
+          <h2 className="text-sm font-bold text-slate-600">問題数</h2>
+          <div className="flex flex-wrap gap-2">
+            {MOCK_COUNTS.map((n) => <Chip key={n} active={count === n} onClick={() => setCount(n)}>{n}問</Chip>)}
+          </div>
+        </section>
 
-      <section className="space-y-2">
-        <h2 className="text-sm font-bold text-slate-600">問題数</h2>
-        <div className="flex flex-wrap gap-2">
-          {MOCK_COUNTS.map((n) => <Chip key={n} active={count === n} onClick={() => setCount(n)}>{n}問</Chip>)}
+        <section className="space-y-2">
+          <h2 className="text-sm font-bold text-slate-600">制限時間</h2>
+          <div className="flex flex-wrap gap-2">
+            {TIME_SCALES.map((t) => <Chip key={t.id} active={scale === t.id} onClick={() => setScale(t.id)}>{t.name}</Chip>)}
+          </div>
+          <p className="text-xs text-slate-500 lg:leading-relaxed">1問あたりの目安（標準）：非言語 60〜120秒、言語・英語 25〜55秒、構造的把握 90〜150秒。難易度と本文の長さで変わります。</p>
+        </section>
+
+        <div className="lg:border-t lg:border-slate-100 lg:pt-5">
+          <p className="mb-3 hidden text-sm text-slate-500 lg:block">{preset.name}・{count}問</p>
+          <button
+            disabled={loading}
+            onClick={start}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow-lg hover:bg-indigo-700 disabled:bg-slate-300 lg:shadow-indigo-200"
+          >
+            <Play className="h-5 w-5" />{loading ? '準備中…' : '模試を始める'}
+          </button>
         </div>
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="text-sm font-bold text-slate-600">制限時間</h2>
-        <div className="flex flex-wrap gap-2">
-          {TIME_SCALES.map((t) => <Chip key={t.id} active={scale === t.id} onClick={() => setScale(t.id)}>{t.name}</Chip>)}
-        </div>
-        <p className="text-xs text-slate-500">1問あたりの目安（標準）：非言語 60〜120秒、言語・英語 25〜55秒、構造的把握 90〜150秒。難易度と本文の長さで変わります。</p>
-      </section>
-
-      <button
-        disabled={loading}
-        onClick={start}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow-lg hover:bg-indigo-700 disabled:bg-slate-300"
-      >
-        <Play className="h-5 w-5" />{loading ? '準備中…' : '模試を始める'}
-      </button>
+      </aside>
     </div>
   )
 }
@@ -180,35 +198,53 @@ function MockRunner({ questions, title, scale }: Running) {
   const barColor = ratio > 0.5 ? 'bg-emerald-500' : ratio > 0.2 ? 'bg-amber-400' : 'bg-rose-500'
 
   return (
-    <div className="space-y-4">
-      <div className="sticky top-14 z-30 -mx-4 space-y-1.5 border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur">
-        <div className="flex items-center gap-2 text-sm">
+    <div className="space-y-4 lg:space-y-6">
+      {/* 制限時間の表示。スマホは画面幅いっぱいの帯、広い画面は1行のカード（どちらもヘッダーの下に固定） */}
+      <div className="sticky top-14 z-30 -mx-4 space-y-1.5 border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur sm:top-16 sm:-mx-6 sm:px-6 lg:top-20 lg:mx-0 lg:flex lg:items-center lg:gap-4 lg:space-y-0 lg:rounded-2xl lg:border lg:bg-white/95 lg:px-5 lg:py-3 lg:shadow-sm">
+        <div className="flex items-center gap-2 text-sm lg:contents lg:text-base">
           <button onClick={quit} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100" aria-label="中断"><X className="h-5 w-5" /></button>
-          <span className="truncate font-medium">{title}</span>
-          <span className="ml-auto shrink-0 tabular-nums text-slate-500">{index + 1}/{questions.length}</span>
+          <span className="truncate font-medium lg:max-w-xs lg:shrink-0">{title}</span>
+          <span className="ml-auto shrink-0 tabular-nums text-slate-500 lg:order-last lg:ml-0">{index + 1}/{questions.length}</span>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200">
+        <div className="flex items-center gap-2 lg:flex-1 lg:gap-3">
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200 lg:h-3">
             <div className={`h-full transition-[width] duration-200 ease-linear ${barColor}`} style={{ width: `${ratio * 100}%` }} />
           </div>
-          <span className={`w-12 text-right text-sm font-bold tabular-nums ${ratio <= 0.2 ? 'text-rose-600' : 'text-slate-600'}`}>
+          {ratio <= 0.2 && <AlertTriangle aria-hidden className="hidden h-5 w-5 shrink-0 text-rose-600 lg:block" />}
+          <span className={`w-12 text-right text-sm font-bold tabular-nums lg:w-16 lg:text-lg ${ratio <= 0.2 ? 'text-rose-600' : 'text-slate-600'}`}>
             {Math.ceil(remainMs / 1000)}秒
           </span>
         </div>
         {ratio <= 0.2 && (
-          <p className="flex items-center gap-1 text-xs text-rose-600"><AlertTriangle className="h-3.5 w-3.5" />まもなく時間切れです</p>
+          <p className="flex items-center gap-1 text-xs text-rose-600 lg:sr-only"><AlertTriangle className="h-3.5 w-3.5" />まもなく時間切れです</p>
         )}
       </div>
 
-      <QuestionView key={q.id} question={q} selected={selected} revealed={false} onSelect={setSelected} />
-
-      <button
-        disabled={selected === null}
-        onClick={() => advance(selected)}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700 disabled:bg-slate-300"
-      >
-        {index + 1 >= questions.length ? '解答して終了' : '解答して次へ'}<ArrowRight className="h-5 w-5" />
-      </button>
+      {/* stickyTop：ヘッダー 4rem ＋ 上の余白 2rem ＋ 制限時間のカード 3.375rem ＋ 間隔 1.5rem（本文の列の最初の位置） */}
+      <QuestionView
+        key={q.id}
+        question={q}
+        selected={selected}
+        revealed={false}
+        onSelect={setSelected}
+        stickyTop="10.875rem"
+        after={
+          <div className="lg:space-y-3 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-5">
+            <p className="hidden text-sm text-slate-500 lg:block">
+              選んでいる解答：
+              <span className="font-bold text-slate-800">{selected === null ? 'まだ選んでいません' : `${choiceLabel(selected)}　${q.choices[selected]}`}</span>
+            </p>
+            <button
+              disabled={selected === null}
+              onClick={() => advance(selected)}
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700 disabled:bg-slate-300"
+            >
+              {index + 1 >= questions.length ? '解答して終了' : '解答して次へ'}<ArrowRight className="h-5 w-5" />
+            </button>
+            <p className="hidden text-xs leading-relaxed text-slate-400 lg:block">時間切れになると、選んでいる選択肢を解答として次へ進みます。前の問題には戻れません。</p>
+          </div>
+        }
+      />
     </div>
   )
 }
