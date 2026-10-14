@@ -192,8 +192,10 @@ release ブランチがまだ無いと (4) は「release ブランチを読め�
 （エッジが読んでいるファイルのコンテナ内のパスを起動コマンドから読み取れないときは、`EDGE_CADDYFILE_IN=コンテナ内のパス` も。
 `docker inspect -f '{{.Path}} {{.Args}}' <エッジのコンテナ>` の `--config` の値）。
 
-**注意**：エッジの Caddyfile を別の場所（KJ06 の rsync 元など）から丸ごと上書きする運用なら、その元ファイルにも同じブロック
-（`deploy/edge-site.caddy`）を足しておく。足さないと、KJ06 のデプロイで kj17-spi.kajims.com の設定が消える（消えたら `setup.sh` を再実行すれば戻る）。
+**注意**：エッジの Caddyfile は VPS の `/home/ubuntu/KJ01-stockgame/Caddyfile`（KJ01 のリポジトリの `Caddyfile`。コンテナ
+`kj01-stockgame-caddy-1` が `/etc/caddy/Caddyfile` として読む）。KJ01 を rsync などで配るときにこのファイルを丸ごと上書きすると、
+kj17-spi.kajims.com の設定が消える（消えたら `setup.sh` を再実行すれば戻る）。KJ01 のリポジトリの `Caddyfile` にも同じブロック
+（`deploy/edge-site.caddy`）を入れておき、rsync では `--exclude Caddyfile` にする（KJ01 の Caddyfile の冒頭の注意書きと同じ）。
 
 ### 5.4 更新のしかた（公開後）
 
@@ -268,7 +270,7 @@ Caddy はコンテナの起動処理（`kj17-entrypoint`）が見張っていて
 | `kj17-rollback` が「状態を書き込めない」で止まる | VPS のディスクがいっぱい（`df -h`）。何も変えずに止まっているので、空きを作ってからもう一度 `docker exec kj17-spi-web kj17-rollback` |
 | `npm run release` が「deploy/Caddyfile を VPS が受け付けません」で止まる | push する前に止まっている（本番は変わらない）。表示された理由（`deploy/vps/bin/kj17-check-release` の決まり）に合わせて `deploy/Caddyfile` を直す |
 | GitHub のホスト鍵が変わった | GitHub の公式ページで新しい指紋を確かめ、`deploy/vps/github_known_hosts` と VPS の `~/.ssh/kj17-spi-known_hosts` を更新 → `git pull` → `setup.sh` |
-| KJ06 のデプロイ後に kj17-spi.kajims.com がつながらない | エッジの Caddyfile が上書きされて kj17 のブロックが消えた。setup.sh を再実行し、上書きの元ファイルにもブロックを足す |
+| KJ01 などのデプロイ後に kj17-spi.kajims.com がつながらない | エッジの Caddyfile（`/home/ubuntu/KJ01-stockgame/Caddyfile`）が上書きされて kj17 のブロックが消えた。setup.sh を再実行し、KJ01 のリポジトリの Caddyfile にもブロックを足す |
 
 ### 5.8 手動配信（予備）
 
