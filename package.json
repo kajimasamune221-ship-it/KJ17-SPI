@@ -14,6 +14,7 @@
     "test:e2e": "playwright test",
     "test:e2e:caddy": "bash scripts/e2e-caddy.sh",
     "release": "bash scripts/release.sh",
+    "rehearse:vps": "bash scripts/rehearse-vps.sh",
     "diversity": "tsx scripts/diversity.ts --strict"
   },
   "dependencies": {

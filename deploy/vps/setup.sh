@@ -9,7 +9,8 @@
 #   REPO_URL / INTERVAL / KEEP / EDGE_NETWORK
 #   ASSUME_YES=1      確認を聞かずに進める
 #   EDGE_CONTAINER / EDGE_CADDYFILE   エッジ Caddy のコンテナ名／ホスト側の Caddyfile（自動で見つからないとき）
-# リハーサル（scripts/rehearse-vps.sh）用: SKIP_DNS_CHECK=1・SMOKE_RESOLVE_IP・SMOKE_HTTPS_PORT・SMOKE_CACERT・
+#   SMOKE_HTTPS_PORT  エッジ Caddy が HTTPS を受けるホスト側のポート（既定: 443。エッジの自動検出と確認に使う）
+# リハーサル（scripts/rehearse-vps.sh）用: SKIP_DNS_CHECK=1・SMOKE_RESOLVE_IP・SMOKE_CACERT・
 #   BASE_IMAGE・KJ17_IMAGE・KJ17_CONTAINER・HEALTH_INTERVAL・COMPOSE_PROJECT_NAME
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -180,12 +181,14 @@ docker exec "$CONTAINER" kj17-status | sed -n '2,3p' | sed 's/^/  /'
 step 7/9 "エッジ Caddy から http://$ALIAS/ に届くか"
 EDGE="${EDGE_CONTAINER:-}"
 if [[ -z "$EDGE" ]]; then
-  mapfile -t cands < <(docker ps --filter publish=443 --format '{{.Names}}')
+  # ホストの 443 番（リハーサルでは SMOKE_HTTPS_PORT）を持っているコンテナがエッジ Caddy
+  edge_port="${SMOKE_HTTPS_PORT:-443}"
+  mapfile -t cands < <(docker ps --filter "publish=$edge_port" --format '{{.Names}}')
   if ((${#cands[@]} == 1)); then
     EDGE="${cands[0]}"
-    ok "エッジ Caddy: $EDGE（443 番を公開しているコンテナ）"
+    ok "エッジ Caddy: $EDGE（ホストの $edge_port 番を持っているコンテナ）"
   else
-    warn "エッジ Caddy のコンテナを特定できません（443 番を公開しているコンテナ: ${cands[*]:-なし}）。EDGE_CONTAINER=名前 で指定できます"
+    warn "エッジ Caddy のコンテナを特定できません（ホストの $edge_port 番を持っているコンテナ: ${cands[*]:-なし}）。EDGE_CONTAINER=名前 で指定できます"
   fi
 else
   ok "エッジ Caddy: $EDGE（EDGE_CONTAINER）"
@@ -317,7 +320,8 @@ port="${SMOKE_HTTPS_PORT:-443}"
 ip="${SMOKE_RESOLVE_IP:-127.0.0.1}"
 url="https://$DOMAIN"
 if [[ "$port" != "443" ]]; then url="https://$DOMAIN:$port"; fi
-cu=(curl -sS --max-time 15 --resolve "$DOMAIN:$port:$ip")
+# プロキシ（HTTPS_PROXY など）を通さず、この VPS のエッジへ直接つなぐ
+cu=(curl -sS --noproxy "*" --max-time 15 --resolve "$DOMAIN:$port:$ip")
 if [[ -n "${SMOKE_CACERT:-}" ]]; then cu+=(--cacert "$SMOKE_CACERT"); fi
 info "証明書の取得を待ちます（初回は 1 分ほど）"
 code=""
@@ -360,9 +364,10 @@ else
   echo "今回の変更:"
   printf '  - %s\n' "${CHANGES[@]}"
 fi
+if ((INTERVAL >= 60)); then within="約 $((INTERVAL / 60)) 分"; else within="約 ${INTERVAL} 秒"; fi
 cat <<EOF
 
-これからは、main で npm run release するたびに約 ${INTERVAL} 秒以内に自動で切り替わります。運用のコマンド:
+これからは、main で npm run release するたびに、${within}以内に自動で切り替わります。運用のコマンド:
   状態を見る       docker exec $CONTAINER kj17-status
   すぐ更新する     docker exec $CONTAINER kj17-update
   1 つ前に戻す     docker exec $CONTAINER kj17-rollback   （解除: kj17-rollback --clear）

@@ -54,7 +54,11 @@ trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-errtail() { tail -n 3 "$ERRF" | tr '\n' ' ' | sed 's/  */ /g' | cut -c1-300; }
+# git の決まり文句（Could not read from remote repository など）を除いた、原因の行だけを 1 行にする
+errtail() {
+	grep -v -e '^fatal: Could not read from remote repository' -e '^Please make sure you have the correct access rights' \
+		-e '^and the repository exists' -e '^[[:space:]]*$' "$ERRF" | tail -n 3 | tr '\n' ' ' | sed 's/  */ /g' | cut -c1-300
+}
 
 remote_sha() {
 	_out="$(timeout 60 git ls-remote --exit-code "$REPO_URL" "refs/heads/$BRANCH" 2>"$ERRF")" || return 1
