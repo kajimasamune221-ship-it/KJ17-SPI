@@ -121,7 +121,7 @@ export default function ResultPage() {
                     {it.question.stem.replace(/\n/g, ' ')}
                   </span>
                   <span className="hidden w-40 shrink-0 truncate text-xs text-indigo-700 lg:block">{cat?.name ?? it.question.category}</span>
-                  <span className="shrink-0 text-xs tabular-nums text-slate-400">{it.timedOut ? '時間切れ' : formatDuration(it.timeMs)}</span>
+                  <span className="shrink-0 text-xs tabular-nums text-slate-400 lg:w-16 lg:text-right">{it.timedOut ? '時間切れ' : formatDuration(it.timeMs)}</span>
                   {open ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
                 </button>
                 {open && (
@@ -130,6 +130,7 @@ export default function ResultPage() {
                       question={it.question}
                       selected={it.selected}
                       revealed
+                      stickyTop="calc(5rem + 1px)"
                       after={<Explanation question={it.question} selected={it.selected} timedOut={it.timedOut} />}
                     />
                   </div>

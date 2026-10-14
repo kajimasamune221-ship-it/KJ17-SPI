@@ -131,14 +131,14 @@ export default function QuizPage() {
         <span className="text-sm tabular-nums text-emerald-600 lg:text-base">○{correctCount}</span>
       </div>
 
-      {/* stickyTop：ヘッダー 4rem ＋ 上の余白 2rem ＋ 進み具合の行 1.75rem ＋ 間隔 1.5rem（本文の列の最初の位置） */}
+      {/* stickyTop：ヘッダー 4rem（＋下線 1px）＋ 上の余白 2rem ＋ 進み具合の行 1.75rem ＋ 間隔 1.5rem（本文の列の最初の位置） */}
       <QuestionView
         key={q.id}
         question={q}
         selected={selected}
         revealed={revealed}
         onSelect={choose}
-        stickyTop="9.25rem"
+        stickyTop="calc(9.25rem + 1px)"
         tools={calculator && <Calculator calc={calc} variant="docked" />}
         sideHint={
           <div className="flex min-h-36 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">

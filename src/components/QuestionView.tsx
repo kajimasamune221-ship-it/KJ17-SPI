@@ -1,10 +1,13 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Check, ChevronDown, ChevronUp, Lightbulb, X } from 'lucide-react'
 import { findCategory } from '../data/categories'
 import type { Question } from '../lib/types'
 import RichText from './RichText'
 
 const LABELS = 'ABCDEFGHIJ'
+
+/** 組問（同じ groupId）で次の問題へ進んだとき、広い画面の本文の読みかけの位置を保つ */
+const passageScroll = new Map<string, number>()
 
 /** 選択肢の記号（A〜J） */
 export function choiceLabel(index: number): string {
@@ -58,6 +61,29 @@ export default function QuestionView({ question: q, selected, revealed, onSelect
   const longPassage = (q.passage?.length ?? 0) > 400
   const sticky = !!stickyTop
 
+  // 広い画面で本文の枠より本文が長いとき、下に続きがあることを示す（枠の下端で文が切れて見えるだけにならないように）
+  const scroller = useRef<HTMLElement>(null)
+  const [moreBelow, setMoreBelow] = useState(false)
+  const measure = useCallback(() => {
+    const el = scroller.current
+    if (!el) return
+    setMoreBelow(el.scrollHeight - el.scrollTop - el.clientHeight > 8)
+    if (q.groupId) passageScroll.set(q.groupId, el.scrollTop)
+  }, [q.groupId])
+  useLayoutEffect(() => {
+    const el = scroller.current
+    const saved = q.groupId ? passageScroll.get(q.groupId) : undefined
+    if (el && saved) el.scrollTop = saved
+  }, [q.groupId])
+  useEffect(() => {
+    const el = scroller.current
+    if (!el) return
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [measure])
+
   const choices = (
     <ul className="space-y-2 lg:space-y-2.5">
       {q.choices.map((c, i) => {
@@ -107,11 +133,17 @@ export default function QuestionView({ question: q, selected, revealed, onSelect
       {q.passage ? (
         <>
           <div
-            className={`lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col ${
+            className={`lg:relative lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col ${
               sticky ? 'lg:sticky lg:top-[var(--qv-top)] lg:max-h-[calc(100dvh-var(--qv-top)-4rem)]' : ''
             }`}
           >
-            <section aria-label="本文" className="rounded-xl border border-slate-200 bg-white p-4 text-[15px] lg:min-h-0 lg:overflow-y-auto lg:rounded-2xl lg:p-6 lg:text-base">
+            <section
+              ref={scroller}
+              onScroll={measure}
+              aria-label="本文"
+              tabIndex={sticky ? 0 : undefined}
+              className="rounded-xl border border-slate-200 bg-white p-4 text-[15px] lg:min-h-0 lg:overflow-y-auto lg:rounded-2xl lg:p-6 lg:text-base"
+            >
               {longPassage && (
                 <button onClick={() => setPassageOpen(!passageOpen)} className="mb-2 flex items-center gap-1 text-xs font-medium text-slate-500 lg:hidden">
                   {passageOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -123,6 +155,11 @@ export default function QuestionView({ question: q, selected, revealed, onSelect
                 <RichText text={q.passage} />
               </div>
             </section>
+            {moreBelow && (
+              <div aria-hidden className="pointer-events-none absolute inset-x-px bottom-px hidden h-14 items-end justify-center rounded-b-2xl bg-linear-to-t from-white via-white/90 to-transparent pb-2 text-xs font-medium text-slate-500 lg:flex">
+                続きは本文の枠の中でスクロール ↓
+              </div>
+            )}
           </div>
           <div className="flex flex-col gap-4 lg:col-start-2 lg:row-start-2 lg:gap-5">
             <RichText text={q.stem} className="text-[15px] font-medium lg:text-base" />

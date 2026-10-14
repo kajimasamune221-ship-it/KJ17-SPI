@@ -36,6 +36,7 @@ function cells(line: string): string[] {
   return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim())
 }
 
+/** 広い画面では本文の列が画面の半分になるので、見出しと文字のセルは折り返して列に収める（数値のセルは折り返さない） */
 function Table({ source }: { source: string }) {
   const lines = source.trim().split('\n')
   const isSeparator = (l: string) => cells(l).every((c) => /^:?-{2,}:?$/.test(c))
@@ -48,7 +49,7 @@ function Table({ source }: { source: string }) {
         <thead>
           <tr>
             {header.map((h, i) => (
-              <th key={i} className="whitespace-nowrap border border-slate-300 bg-slate-100 px-2 py-1.5 text-center font-bold">
+              <th key={i} className="whitespace-nowrap border border-slate-300 lg:whitespace-normal bg-slate-100 px-2 py-1.5 text-center font-bold">
                 <Inline text={h} />
               </th>
             ))}
@@ -60,7 +61,7 @@ function Table({ source }: { source: string }) {
               {row.map((c, i) => (
                 <td
                   key={i}
-                  className={`whitespace-nowrap border border-slate-300 px-2 py-1.5 ${i === 0 ? 'bg-slate-50 font-medium' : ''} ${numeric(c) ? 'text-right tabular-nums' : ''}`}
+                  className={`whitespace-nowrap border border-slate-300 px-2 py-1.5 ${i === 0 ? 'bg-slate-50 font-medium' : ''} ${numeric(c) ? 'text-right tabular-nums' : 'lg:whitespace-normal'}`}
                 >
                   <Inline text={c} />
                 </td>

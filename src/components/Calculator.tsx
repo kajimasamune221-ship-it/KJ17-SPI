@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Calculator as CalcIcon, X } from 'lucide-react'
 
 type Op = '+' | '−' | '×' | '÷'
@@ -99,10 +99,27 @@ function Keypad({ calc, keyHeight }: { calc: CalculatorState; keyHeight: string 
  * 両方を同じ state で描き、幅に合わせてどちらか一方だけを見せる（floating は lg 未満、docked は lg 以上）。
  */
 export default function Calculator({ calc, variant }: { calc: CalculatorState; variant: 'floating' | 'docked' }) {
+  // 開閉でボタンと電卓が入れ替わるので、キーボードの位置を見失わないようにフォーカスを移す。
+  // 広い画面（docked）では、開いた電卓が画面の下にはみ出さないようにスクロールして見せる。
+  // floating と docked は同じ state で両方描かれ、見えていない方（display:none）への focus・scroll は何も起きない
+  const groupRef = useRef<HTMLDivElement>(null)
+  const openRef = useRef<HTMLButtonElement>(null)
+  const wasOpen = useRef(calc.open)
+  useEffect(() => {
+    if (calc.open && !wasOpen.current) {
+      groupRef.current?.focus({ preventScroll: true })
+      if (variant === 'docked') groupRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    } else if (!calc.open && wasOpen.current) {
+      openRef.current?.focus({ preventScroll: true })
+    }
+    wasOpen.current = calc.open
+  }, [calc.open, variant])
+
   if (variant === 'docked') {
     if (!calc.open) {
       return (
         <button
+          ref={openRef}
           onClick={() => calc.setOpen(true)}
           className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-white py-3 text-sm font-bold text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-800"
           aria-label="電卓を開く"
@@ -112,7 +129,7 @@ export default function Calculator({ calc, variant }: { calc: CalculatorState; v
       )
     }
     return (
-      <div role="group" aria-label="電卓" className="w-full max-w-xs rounded-2xl bg-slate-800 p-3 shadow-md">
+      <div ref={groupRef} tabIndex={-1} role="group" aria-label="電卓" className="w-full rounded-2xl bg-slate-800 p-3 shadow-md outline-none">
         <Keypad calc={calc} keyHeight="h-10" />
       </div>
     )
@@ -124,6 +141,7 @@ export default function Calculator({ calc, variant }: { calc: CalculatorState; v
         {/* 閉じたボタンが最後の選択肢・「次の問題へ」に重ならないよう、その分の余白を足す */}
         <div aria-hidden className="h-16 lg:hidden" />
         <button
+          ref={openRef}
           onClick={() => calc.setOpen(true)}
           className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 text-white shadow-lg sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] lg:hidden"
           aria-label="電卓を開く"
@@ -137,7 +155,7 @@ export default function Calculator({ calc, variant }: { calc: CalculatorState; v
   return (
     <>
       <div aria-hidden className="h-96 lg:hidden" />
-      <div role="group" aria-label="電卓" className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 w-64 rounded-2xl bg-slate-800 p-3 shadow-2xl sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] lg:hidden">
+      <div ref={groupRef} tabIndex={-1} role="group" aria-label="電卓" className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-30 w-64 rounded-2xl bg-slate-800 p-3 shadow-2xl outline-none sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] lg:hidden">
         <Keypad calc={calc} keyHeight="h-11" />
       </div>
     </>

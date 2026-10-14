@@ -200,7 +200,7 @@ function MockRunner({ questions, title, scale }: Running) {
   return (
     <div className="space-y-4 lg:space-y-6">
       {/* 制限時間の表示。スマホは画面幅いっぱいの帯、広い画面は1行のカード（どちらもヘッダーの下に固定） */}
-      <div className="sticky top-14 z-30 -mx-4 space-y-1.5 border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur sm:top-16 sm:-mx-6 sm:px-6 lg:top-20 lg:mx-0 lg:flex lg:items-center lg:gap-4 lg:space-y-0 lg:rounded-2xl lg:border lg:bg-white/95 lg:px-5 lg:py-3 lg:shadow-sm">
+      <div className="sticky top-14 z-30 -mx-4 space-y-1.5 border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur sm:top-16 sm:-mx-6 sm:px-6 lg:top-20 lg:mx-0 lg:before:pointer-events-none lg:before:absolute lg:before:-inset-x-2 lg:before:-top-[calc(1rem-1px)] lg:before:h-[calc(1rem-1px)] lg:before:bg-slate-50 lg:before:content-[''] lg:flex lg:items-center lg:gap-4 lg:space-y-0 lg:rounded-2xl lg:border lg:bg-white/95 lg:px-5 lg:py-3 lg:shadow-sm">
         <div className="flex items-center gap-2 text-sm lg:contents lg:text-base">
           <button onClick={quit} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100" aria-label="中断"><X className="h-5 w-5" /></button>
           <span className="truncate font-medium lg:max-w-xs lg:shrink-0">{title}</span>
@@ -220,14 +220,14 @@ function MockRunner({ questions, title, scale }: Running) {
         )}
       </div>
 
-      {/* stickyTop：ヘッダー 4rem ＋ 上の余白 2rem ＋ 制限時間のカード 3.375rem ＋ 間隔 1.5rem（本文の列の最初の位置） */}
+      {/* stickyTop：ヘッダー 4rem（＋下線 1px）＋ 上の余白 2rem ＋ 制限時間のカード 3.375rem ＋ 間隔 1.5rem（本文の列の最初の位置） */}
       <QuestionView
         key={q.id}
         question={q}
         selected={selected}
         revealed={false}
         onSelect={setSelected}
-        stickyTop="10.875rem"
+        stickyTop="calc(10.875rem + 1px)"
         after={
           <div className="lg:space-y-3 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-5">
             <p className="hidden text-sm text-slate-500 lg:block">
