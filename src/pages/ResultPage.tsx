@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Check, ChevronDown, ChevronUp, Clock, Home, RotateCcw, X } from 'lucide-react'
 import QuestionView, { Explanation } from '../components/QuestionView'
-import { CATEGORIES, fieldInfo } from '../data/categories'
+import { CATEGORIES, fieldInfo, findCategory } from '../data/categories'
 import type { SessionResult } from '../lib/session'
 
 export function formatDuration(ms: number): string {
@@ -52,24 +52,28 @@ export default function ResultPage() {
   }
   const wrongIds = items.filter((it) => !it.correct).map((it) => it.question.id)
 
+  // 広い画面：上段に「成績（左）」と「次にすること（右）」、中段にカテゴリ別の成績（横に並べる）、下段に振り返り。
+  // DOM の順はスマホの縦の並び（成績 → カテゴリ別 → ボタン → 振り返り）のまま、grid の配置だけ変える
   return (
-    <div className="space-y-5">
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
-        <p className="text-sm text-slate-500">{result.title}</p>
-        <p className="mt-2 text-5xl font-bold tabular-nums">{Math.round(rate * 100)}<span className="text-2xl">%</span></p>
-        <p className="mt-1 text-slate-600">{items.length}問中 {correct}問正解</p>
-        <div className="mt-3 flex justify-center gap-4 text-xs text-slate-500">
-          <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" />所要時間 {formatDuration(result.totalMs)}</span>
+    <div className="space-y-5 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm lg:col-start-1 lg:row-start-1 lg:flex lg:items-center lg:gap-10 lg:p-8 lg:text-left">
+        <div className="lg:shrink-0">
+          <p className="text-sm text-slate-500">{result.title}</p>
+          <p className="mt-2 text-5xl font-bold tabular-nums lg:text-6xl">{Math.round(rate * 100)}<span className="text-2xl lg:text-3xl">%</span></p>
+          <p className="mt-1 text-slate-600 lg:mt-2 lg:text-lg">{items.length}問中 {correct}問正解</p>
+        </div>
+        <div className="mt-3 flex justify-center gap-4 text-xs text-slate-500 lg:mt-0 lg:flex-1 lg:justify-start lg:gap-8 lg:border-l lg:border-slate-100 lg:pl-10 lg:text-base">
+          <span className="flex items-center gap-1 lg:gap-2"><Clock className="h-3.5 w-3.5 lg:h-5 lg:w-5 lg:text-slate-400" />所要時間 {formatDuration(result.totalMs)}</span>
           <span>1問平均 {formatDuration(items.length ? answeredMs / items.length : 0)}</span>
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4">
-        <h2 className="mb-3 text-sm font-bold text-slate-600">カテゴリ別の成績</h2>
-        <ul className="space-y-2.5">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 lg:col-span-2 lg:p-6">
+        <h2 className="mb-3 text-sm font-bold text-slate-600 lg:mb-4">カテゴリ別の成績</h2>
+        <ul className="space-y-2.5 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:gap-y-4 lg:space-y-0 2xl:grid-cols-3">
           {[...byCat.values()].map((row) => (
             <li key={row.key}>
-              <div className="flex items-baseline justify-between text-sm">
+              <div className="flex items-baseline justify-between gap-2 text-sm">
                 <span className="font-medium">{row.name}</span>
                 <span className="tabular-nums text-slate-500">{row.correct}/{row.total}（{Math.round((row.correct / row.total) * 100)}%）・平均 {formatDuration(row.ms / row.total)}</span>
               </div>
@@ -81,47 +85,53 @@ export default function ResultPage() {
         </ul>
       </section>
 
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-3 lg:col-start-2 lg:row-start-1 lg:grid-cols-1 lg:content-center lg:gap-3">
         {wrongIds.length > 0 && (
           <button
             onClick={() => navigate(`/quiz?ids=${wrongIds.join(',')}${result.calculator ? '&calc=1' : ''}`)}
-            className="flex items-center justify-center gap-2 rounded-xl bg-rose-500 py-3 font-bold text-white"
+            className="flex items-center justify-center gap-2 rounded-xl bg-rose-500 py-3 font-bold text-white hover:bg-rose-600"
           >
             <RotateCcw className="h-4 w-4" />間違えた{wrongIds.length}問を解き直す
           </button>
         )}
         {result.retryUrl && (
-          <button onClick={() => navigate(result.retryUrl!)} className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 font-bold text-white">
+          <button onClick={() => navigate(result.retryUrl!)} className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 font-bold text-white hover:bg-indigo-700">
             <RotateCcw className="h-4 w-4" />同じ条件でもう一度
           </button>
         )}
-        <Link to="/" className="flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-3 font-bold text-slate-600">
+        <Link to="/" className="flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-3 font-bold text-slate-600 hover:border-slate-400">
           <Home className="h-4 w-4" />ホームへ
         </Link>
       </div>
 
-      <section>
-        <h2 className="mb-2 text-sm font-bold text-slate-600">解答の振り返り</h2>
+      <section className="lg:col-span-2">
+        <h2 className="mb-2 text-sm font-bold text-slate-600 lg:mb-3">解答の振り返り</h2>
         <ul className="space-y-2">
           {items.map((it, i) => {
             const open = openId === it.question.id
+            const cat = findCategory(it.question.field, it.question.category)
             return (
-              <li key={it.question.id} className="rounded-xl border border-slate-200 bg-white">
-                <button onClick={() => setOpenId(open ? null : it.question.id)} className="flex w-full items-center gap-3 p-3 text-left">
+              <li key={it.question.id} className="rounded-xl border border-slate-200 bg-white lg:rounded-2xl">
+                <button onClick={() => setOpenId(open ? null : it.question.id)} aria-expanded={open} className="flex w-full items-center gap-3 p-3 text-left lg:gap-4 lg:px-5 lg:py-3.5">
                   <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${it.correct ? 'bg-emerald-500' : 'bg-rose-400'}`}>
                     {it.correct ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-sm">
-                    <span className="mr-1 text-slate-400">Q{i + 1}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm lg:text-[15px]">
+                    <span className="mr-1 text-slate-400 lg:mr-2">Q{i + 1}</span>
                     {it.question.stem.replace(/\n/g, ' ')}
                   </span>
+                  <span className="hidden w-40 shrink-0 truncate text-xs text-indigo-700 lg:block">{cat?.name ?? it.question.category}</span>
                   <span className="shrink-0 text-xs tabular-nums text-slate-400">{it.timedOut ? '時間切れ' : formatDuration(it.timeMs)}</span>
                   {open ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
                 </button>
                 {open && (
-                  <div className="space-y-4 border-t border-slate-100 p-3">
-                    <QuestionView question={it.question} selected={it.selected} revealed />
-                    <Explanation question={it.question} selected={it.selected} timedOut={it.timedOut} />
+                  <div className="space-y-4 border-t border-slate-100 p-3 lg:p-6">
+                    <QuestionView
+                      question={it.question}
+                      selected={it.selected}
+                      revealed
+                      after={<Explanation question={it.question} selected={it.selected} timedOut={it.timedOut} />}
+                    />
                   </div>
                 )}
               </li>
