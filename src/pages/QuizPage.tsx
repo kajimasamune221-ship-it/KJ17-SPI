@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowRight, X } from 'lucide-react'
-import Calculator from '../components/Calculator'
+import { ArrowRight, MousePointerClick, X } from 'lucide-react'
+import Calculator, { useCalculator } from '../components/Calculator'
 import QuestionView, { Explanation } from '../components/QuestionView'
 import { fieldInfo } from '../data/categories'
 import { addAttempt } from '../lib/history'
@@ -28,6 +28,8 @@ export default function QuizPage() {
   const [selected, setSelected] = useState<number | null>(null)
   const [items, setItems] = useState<AnswerItem[]>([])
   const [loadError, setLoadError] = useState(false)
+  // 電卓の計算途中の値は、問題を進めても・画面の幅が変わっても残す
+  const calc = useCalculator()
   // 経過時間は端末の時計の変更に影響されない performance.now() で測る
   const shownAt = useRef(performance.now())
   const startedAt = useRef(performance.now())
@@ -119,32 +121,48 @@ export default function QuizPage() {
   const correctCount = items.filter((it) => it.correct).length
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-3">
+    <div className="space-y-4 lg:space-y-6">
+      <div className="flex items-center gap-3 lg:gap-4">
         <button onClick={quit} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100" aria-label="終了"><X className="h-5 w-5" /></button>
-        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
+        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 lg:h-2.5">
           <div className="h-full bg-indigo-500 transition-all" style={{ width: `${((index + (revealed ? 1 : 0)) / questions.length) * 100}%` }} />
         </div>
-        <span className="text-sm tabular-nums text-slate-500">{index + 1}/{questions.length}</span>
-        <span className="text-sm tabular-nums text-emerald-600">○{correctCount}</span>
+        <span className="text-sm tabular-nums text-slate-500 lg:text-base">{index + 1}/{questions.length}</span>
+        <span className="text-sm tabular-nums text-emerald-600 lg:text-base">○{correctCount}</span>
       </div>
 
-      <QuestionView key={q.id} question={q} selected={selected} revealed={revealed} onSelect={choose} />
+      {/* stickyTop：ヘッダー 4rem ＋ 上の余白 2rem ＋ 進み具合の行 1.75rem ＋ 間隔 1.5rem（本文の列の最初の位置） */}
+      <QuestionView
+        key={q.id}
+        question={q}
+        selected={selected}
+        revealed={revealed}
+        onSelect={choose}
+        stickyTop="9.25rem"
+        tools={calculator && <Calculator calc={calc} variant="docked" />}
+        sideHint={
+          <div className="flex min-h-36 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">
+            <MousePointerClick className="h-6 w-6" />
+            <p>選択肢を選ぶと、ここに正誤と解説が出ます</p>
+          </div>
+        }
+        after={
+          revealed && (
+            <>
+              <Explanation question={q} selected={selected} />
+              <button
+                onClick={next}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700"
+              >
+                {isLast ? '結果を見る' : '次の問題へ'}
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            </>
+          )
+        }
+      />
 
-      {revealed && (
-        <>
-          <Explanation question={q} selected={selected} />
-          <button
-            onClick={next}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700"
-          >
-            {isLast ? '結果を見る' : '次の問題へ'}
-            <ArrowRight className="h-5 w-5" />
-          </button>
-        </>
-      )}
-
-      {calculator && <Calculator />}
+      {calculator && <Calculator calc={calc} variant="floating" />}
     </div>
   )
 }

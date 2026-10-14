@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Check, ChevronDown, ChevronUp, Lightbulb, X } from 'lucide-react'
 import { findCategory } from '../data/categories'
 import type { Question } from '../lib/types'
@@ -6,9 +6,14 @@ import RichText from './RichText'
 
 const LABELS = 'ABCDEFGHIJ'
 
+/** 選択肢の記号（A〜J） */
+export function choiceLabel(index: number): string {
+  return LABELS[index]
+}
+
 export function DifficultyBadge({ level }: { level: 1 | 2 | 3 }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+    <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 lg:px-2.5 lg:text-xs">
       難易度 {'★'.repeat(level)}{'☆'.repeat(3 - level)}
     </span>
   )
@@ -20,66 +25,134 @@ interface Props {
   /** true のとき正誤と正答を表示する */
   revealed: boolean
   onSelect?: (index: number) => void
+  /** 選択肢のあとに続けて出すもの（解説・次へのボタンなど）。広い画面では、本文の無い問題なら右の列に出す */
+  after?: ReactNode
+  /** 広い画面で、本文の無い問題の右の列に after が無いときに出す案内（解答前の「ここに解説が出ます」など） */
+  sideHint?: ReactNode
+  /**
+   * 電卓など。広い画面でだけ、右の列に置く（スマホ・タブレットでは各画面が別に固定表示する）。
+   * 本文のある問題は選択肢・after の下、本文の無い問題は解答前は列の先頭・解答後は解説の下（解説を先に読めるように）
+   */
+  tools?: ReactNode
+  /**
+   * 広い画面で本文の列を画面に固定するときの上端（CSS の長さ）。渡さなければ固定しない。
+   * 本文の列の最初の位置（ヘッダー・進み具合の表示の下）と同じ値にすると、スクロールしても本文が動かず、
+   * 本文の枠の下端も最初から画面に収まる。枠の下の余白（4rem）は Layout のメインの下の余白（lg:pb-16）と同じにして、
+   * いちばん下までスクロールしたときに本文が押し上げられないようにする
+   */
+  stickyTop?: string
 }
 
-/** 本文・設問・選択肢の表示。採点後は正答と選んだ選択肢を色分けする */
-export default function QuestionView({ question: q, selected, revealed, onSelect }: Props) {
+/**
+ * 本文・設問・選択肢の表示。採点後は正答と選んだ選択肢を色分けする。
+ *
+ * スマホ・タブレットでは縦1列（本文 → 設問 → 選択肢 → after）。
+ * 広い画面（lg 以上）では2列にする：
+ *  - 本文（長文・表・組問）のある問題：左に本文（画面に固定し、長ければ本文だけスクロール）、右に設問・選択肢・after
+ *  - 本文の無い問題：左に設問・選択肢、右に after（解説など）と tools（電卓）。解答してもスクロールせずに解説が読める
+ * 縦の間隔は flex の gap でとる（広い画面だけで出す要素が、スマホの間隔を変えないように）
+ */
+export default function QuestionView({ question: q, selected, revealed, onSelect, after, sideHint, tools, stickyTop }: Props) {
   const cat = findCategory(q.field, q.category)
   const [passageOpen, setPassageOpen] = useState(true)
   const longPassage = (q.passage?.length ?? 0) > 400
+  const sticky = !!stickyTop
+
+  const choices = (
+    <ul className="space-y-2 lg:space-y-2.5">
+      {q.choices.map((c, i) => {
+        const isAnswer = i === q.answer
+        const isSelected = i === selected
+        let tone = 'border-slate-200 bg-white hover:border-indigo-300'
+        if (revealed && isAnswer) tone = 'border-emerald-500 bg-emerald-50'
+        else if (revealed && isSelected) tone = 'border-rose-400 bg-rose-50'
+        else if (revealed) tone = 'border-slate-200 bg-white opacity-70'
+        else if (isSelected) tone = 'border-indigo-500 bg-indigo-50'
+        return (
+          <li key={i}>
+            <button
+              disabled={revealed || !onSelect}
+              aria-pressed={isSelected}
+              aria-label={`${LABELS[i]}：${c}${revealed && isAnswer ? '（正答）' : ''}`}
+              onClick={() => onSelect?.(i)}
+              className={`flex w-full items-start gap-3 rounded-xl border-2 p-3 text-left text-[15px] transition lg:px-4 lg:py-3.5 lg:text-base ${tone}`}
+            >
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold lg:h-7 lg:w-7 lg:text-sm ${
+                  revealed && isAnswer ? 'bg-emerald-500 text-white' : revealed && isSelected ? 'bg-rose-400 text-white' : 'bg-slate-100 text-slate-600'
+                }`}
+              >
+                {revealed && isAnswer ? <Check className="h-4 w-4" /> : revealed && isSelected ? <X className="h-4 w-4" /> : LABELS[i]}
+              </span>
+              <span className="min-w-0 flex-1 whitespace-pre-wrap break-words lg:pt-0.5">{c}</span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
+  const toolsWide = tools && <div className="hidden shrink-0 lg:block">{tools}</div>
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+    <div
+      className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-10 lg:gap-y-4 xl:gap-x-12"
+      style={sticky ? ({ '--qv-top': stickyTop } as CSSProperties) : undefined}
+    >
+      {/* カテゴリ・難易度は設問の列の上（本文のある問題は右、無い問題は左）。本文の列を上から始められるように */}
+      <div className={`flex flex-wrap items-center gap-2 text-xs text-slate-500 lg:row-start-1 lg:text-sm ${q.passage ? 'lg:col-start-2' : 'lg:col-start-1'}`}>
         <span className="font-medium text-indigo-700">{cat?.name ?? q.category}</span>
         <DifficultyBadge level={q.difficulty} />
       </div>
 
-      {q.passage && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 text-[15px]">
-          {longPassage && (
-            <button onClick={() => setPassageOpen(!passageOpen)} className="mb-2 flex items-center gap-1 text-xs font-medium text-slate-500">
-              {passageOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-              本文を{passageOpen ? 'たたむ' : 'ひらく'}
-            </button>
+      {q.passage ? (
+        <>
+          <div
+            className={`lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col ${
+              sticky ? 'lg:sticky lg:top-[var(--qv-top)] lg:max-h-[calc(100dvh-var(--qv-top)-4rem)]' : ''
+            }`}
+          >
+            <section aria-label="本文" className="rounded-xl border border-slate-200 bg-white p-4 text-[15px] lg:min-h-0 lg:overflow-y-auto lg:rounded-2xl lg:p-6 lg:text-base">
+              {longPassage && (
+                <button onClick={() => setPassageOpen(!passageOpen)} className="mb-2 flex items-center gap-1 text-xs font-medium text-slate-500 lg:hidden">
+                  {passageOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  本文を{passageOpen ? 'たたむ' : 'ひらく'}
+                </button>
+              )}
+              {/* 広い画面では本文を横に並べて常に見せるので、たたむのはスマホ・タブレットだけ */}
+              <div className={passageOpen ? '' : 'hidden lg:block'}>
+                <RichText text={q.passage} />
+              </div>
+            </section>
+          </div>
+          <div className="flex flex-col gap-4 lg:col-start-2 lg:row-start-2 lg:gap-5">
+            <RichText text={q.stem} className="text-[15px] font-medium lg:text-base" />
+            {choices}
+            {after}
+            {toolsWide}
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="flex flex-col gap-4 lg:col-start-1 lg:row-start-2 lg:gap-5">
+            <RichText text={q.stem} className="text-[15px] font-medium lg:text-lg" />
+            {choices}
+          </div>
+          {after ? (
+            <div className="flex flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              {after}
+              {toolsWide}
+            </div>
+          ) : (
+            // 解答前の右の列は広い画面だけ（スマホでは何も置かない。空の要素で間隔が変わらないよう列ごと隠す）
+            (tools || sideHint) && (
+              <div className="hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-4">
+                {tools}
+                {sideHint}
+              </div>
+            )
           )}
-          {passageOpen && <RichText text={q.passage} />}
-        </div>
+        </>
       )}
-
-      <RichText text={q.stem} className="text-[15px] font-medium" />
-
-      <ul className="space-y-2">
-        {q.choices.map((c, i) => {
-          const isAnswer = i === q.answer
-          const isSelected = i === selected
-          let tone = 'border-slate-200 bg-white hover:border-indigo-300'
-          if (revealed && isAnswer) tone = 'border-emerald-500 bg-emerald-50'
-          else if (revealed && isSelected) tone = 'border-rose-400 bg-rose-50'
-          else if (revealed) tone = 'border-slate-200 bg-white opacity-70'
-          else if (isSelected) tone = 'border-indigo-500 bg-indigo-50'
-          return (
-            <li key={i}>
-              <button
-                disabled={revealed || !onSelect}
-                aria-pressed={isSelected}
-                aria-label={`${LABELS[i]}：${c}${revealed && isAnswer ? '（正答）' : ''}`}
-                onClick={() => onSelect?.(i)}
-                className={`flex w-full items-start gap-3 rounded-xl border-2 p-3 text-left text-[15px] transition ${tone}`}
-              >
-                <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                    revealed && isAnswer ? 'bg-emerald-500 text-white' : revealed && isSelected ? 'bg-rose-400 text-white' : 'bg-slate-100 text-slate-600'
-                  }`}
-                >
-                  {revealed && isAnswer ? <Check className="h-4 w-4" /> : revealed && isSelected ? <X className="h-4 w-4" /> : LABELS[i]}
-                </span>
-                <span className="min-w-0 flex-1 whitespace-pre-wrap break-words">{c}</span>
-              </button>
-            </li>
-          )
-        })}
-      </ul>
     </div>
   )
 }
@@ -89,17 +162,17 @@ export function Explanation({ question: q, selected, timedOut = false }: { quest
   const correct = selected === q.answer
   return (
     <div className="animate-fade-in space-y-3">
-      <div className={`flex flex-wrap items-center gap-2 rounded-xl px-4 py-3 font-bold ${correct ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
+      <div className={`flex flex-wrap items-center gap-2 rounded-xl px-4 py-3 font-bold lg:rounded-2xl lg:px-5 lg:py-3.5 lg:text-lg ${correct ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
         {correct ? <Check className="h-5 w-5" /> : <X className="h-5 w-5" />}
         {correct ? '正解！' : timedOut ? '時間切れ' : '不正解'}
-        <span className="ml-auto text-sm font-medium">正答：{LABELS[q.answer]}　{q.choices[q.answer]}</span>
+        <span className="ml-auto text-sm font-medium lg:text-base">正答：{LABELS[q.answer]}　{q.choices[q.answer]}</span>
       </div>
-      <section className="rounded-xl border border-slate-200 bg-white p-4 text-[15px]">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 text-[15px] lg:rounded-2xl lg:p-5 lg:text-base">
         <h3 className="mb-2 text-sm font-bold text-slate-500">解説</h3>
         <RichText text={q.explanation} />
       </section>
       {q.tips && (
-        <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-[15px]">
+        <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-[15px] lg:rounded-2xl lg:p-5 lg:text-base">
           <h3 className="mb-2 flex items-center gap-1 text-sm font-bold text-amber-700"><Lightbulb className="h-4 w-4" />時短テク</h3>
           <RichText text={q.tips} />
         </section>
