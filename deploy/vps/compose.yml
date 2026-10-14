@@ -26,6 +26,8 @@ services:
       BRANCH: ${BRANCH:-release}
       INTERVAL: ${INTERVAL:-300}
       KEEP: ${KEEP:-3}
+      # 案内に出すコマンド（docker exec <この名前> ...）用。container_name と同じ値
+      KJ17_CONTAINER: ${KJ17_CONTAINER:-kj17-spi-web}
     volumes:
       # 公開中・保存中のリリースと状態（コンテナを作り直しても残る。再起動してすぐ配信を再開できる）
       - live:/live

@@ -105,17 +105,21 @@ fi
 cur="$(current_sha)"
 
 if [ "$remote" = "$cur" ]; then
+	# 公開中なのに state/applied の最後に無い（前回、ディスクがいっぱいで書けなかったなど）ときは書き直す
+	if [ "$(tail -n 1 "$STATE/applied" 2>/dev/null)" != "$cur" ] && list_append applied "$cur"; then
+		log "state/applied に公開中のリリース $(short "$cur") を書き直しました"
+	fi
 	record_ok "$cur"
 	say "最新です（公開中: $(short "$cur")）"
 	exit 0
 fi
 if list_has skip "$remote"; then
 	record_ok "$cur"
-	say_once "skip $remote" "$(short "$remote") は適用しないリリース（kj17-rollback で戻した、または Caddy が読み込めなかった）なので見送ります（公開中: $(short "$cur")。解除: kj17-rollback --clear）"
+	say_once "skip $remote" "$(short "$remote") は適用しないリリース（kj17-rollback で戻した、または Caddy が読み込めなかった）なので見送ります（公開中: $(short "${cur:-なし}")。解除: $(host_cmd kj17-rollback --clear)）"
 	exit 0
 fi
 if [ "$RETRY" = 0 ] && [ "$(state_read rejected)" = "$remote" ]; then
-	say_once "rejected $remote" "$(short "$remote") は検査に通らなかったので適用しません（次のリリースを待ちます。再挑戦: kj17-update --retry）"
+	say_once "rejected $remote" "$(short "$remote") は検査に通らなかったので適用しません（次のリリースを待ちます。再挑戦: $(host_cmd kj17-update --retry)）"
 	exit 1
 fi
 
@@ -176,12 +180,19 @@ if [ -n "$cur" ] && ! cmp -s "$RELEASES/$cur/Caddyfile" "$RELEASES/$sha/Caddyfil
 		why="$(grep -i error "$ERRF" | tail -n 1 | cut -c1-300)"
 		switch_current "$cur"
 		caddy_reload --force >/dev/null 2>&1 || true
-		list_append skip "$sha"
+		if ! list_append skip "$sha"; then
+			why="$why（ただし state/skip を書き込めないので、次の確認でまた取り込もうとします。ディスクの空きを確認）"
+		fi
 		record_error "新しい Caddyfile を Caddy が読み込めなかったので $(short "$cur") に戻しました。$(short "$sha") は適用しません: $why"
 		exit 1
 	fi
 fi
-list_append applied "$sha"
+if ! list_append applied "$sha"; then
+	# 公開は切り替わった。applied が古いまま片付けると戻り先を消しかねないので、片付けは見送る
+	record_error "公開を $(short "$sha") に切り替えましたが、state/applied を書き込めません（ディスクの空きを確認）。古いリリースの片付けは見送ります"
+	exit 1
+fi
+rm -f "$STATE/rejected" # 前に受け付けなかったリリースの印（kj17-status に古いまま出さない）
 record_ok "$sha"
 history_add "公開 $sha（前: ${cur:-なし}・引き継いだ assets $carried 件）$(release_summary "$RELEASES/$sha")"
 log "公開を $(short "$sha") に切り替えました（前: $(short "${cur:-なし}")・引き継いだ assets $carried 件・$(release_summary "$RELEASES/$sha")）"

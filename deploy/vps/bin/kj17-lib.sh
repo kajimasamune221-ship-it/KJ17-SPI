@@ -20,6 +20,7 @@ INTERVAL="${INTERVAL:-300}"
 KEEP="${KEEP:-3}"
 CADDY_ADMIN="${CADDY_ADMIN:-localhost:2019}"
 SITE_ROOT="${SITE_ROOT:-$LIVE/current/site}"
+KJ17_CONTAINER="${KJ17_CONTAINER:-kj17-spi-web}" # VPS（ホスト）から見たこのコンテナの名前（案内の表示だけに使う）
 DEPLOY_KEY="/run/secrets/deploy_key"
 KNOWN_HOSTS="/etc/kj17/known_hosts"
 
@@ -39,6 +40,8 @@ now_epoch() { date +%s; }
 now_human() { TZ=JST-9 date '+%Y-%m-%d %H:%M:%S JST'; }
 log() { printf '%s [kj17] %s\n' "$(now_human)" "$*"; }
 short() { printf '%.12s' "$1"; }
+# 案内に出すコマンドは、VPS のシェルにそのまま貼れる形（docker exec つき）にする
+host_cmd() { printf 'docker exec %s %s' "$KJ17_CONTAINER" "$*"; }
 
 is_sha() {
 	case "$1" in '' | *[!0-9a-f]*) return 1 ;; esac
@@ -50,9 +53,11 @@ state_write() {
 	printf '%s\n' "$2" >"$STATE/.$1.tmp" && mv -f "$STATE/.$1.tmp" "$STATE/$1"
 }
 history_add() {
-	printf '%s %s\n' "$(now_human)" "$*" >>"$STATE/history"
+	printf '%s %s\n' "$(now_human)" "$*" >>"$STATE/history" || return 1
 	if [ "$(wc -l <"$STATE/history")" -gt 300 ]; then
-		tail -n 200 "$STATE/history" >"$STATE/.history.tmp" && mv -f "$STATE/.history.tmp" "$STATE/history"
+		# busybox の tail・grep は書き込みに失敗しても 0 で終わるので、シェルの printf（失敗すると 1）で書く
+		_h="$(tail -n 200 "$STATE/history")" && printf '%s\n' "$_h" >"$STATE/.history.tmp" &&
+			mv -f "$STATE/.history.tmp" "$STATE/history" || rm -f "$STATE/.history.tmp"
 	fi
 }
 # 同じエラーが続くとき（GitHub に届かない間など）は、履歴とログに何度も書かない（--quiet のとき）
@@ -71,19 +76,35 @@ record_ok() {
 	rm -f "$STATE/last_error_msg"
 }
 
-# 1 行 1 個の sha のリスト（state/skip・state/applied）
+# 1 行 1 個の sha のリスト（state/skip・state/applied）。書けなかったら（ディスクがいっぱいなど）1 を返し、
+# 元のファイルはそのまま残す。busybox の grep・tail は書き込みに失敗しても 0 で終わるので、出力はいったん
+# 変数に受け取り、シェルの printf（失敗すると 1 を返す）で一時ファイルに書いてから rename する
 list_has() { [ -f "$STATE/$1" ] && grep -qx "$2" "$STATE/$1"; }
-list_remove() {
-	if [ -f "$STATE/$1" ]; then
-		grep -vx "$2" "$STATE/$1" >"$STATE/.$1.tmp" || true
-		mv -f "$STATE/.$1.tmp" "$STATE/$1"
+list_write() { # list_write 名前 中身
+	if [ -n "$2" ]; then
+		printf '%s\n' "$2" >"$STATE/.$1.tmp" || {
+			rm -f "$STATE/.$1.tmp"
+			return 1
+		}
+	else
+		: >"$STATE/.$1.tmp" || return 1
 	fi
+	mv -f "$STATE/.$1.tmp" "$STATE/$1"
+}
+list_remove() {
+	[ -f "$STATE/$1" ] || return 0
+	list_has "$1" "$2" || return 0
+	_c="$(grep -vx "$2" "$STATE/$1")"
+	[ "$?" -le 1 ] || return 1 # 1 は「残る行が無い」、2 は読めない
+	list_write "$1" "$_c"
 }
 list_append() {
-	list_remove "$1" "$2"
-	printf '%s\n' "$2" >>"$STATE/$1"
+	list_remove "$1" "$2" || return 1
+	printf '%s\n' "$2" >>"$STATE/$1" || return 1
+	list_has "$1" "$2" || return 1
 	if [ "$(wc -l <"$STATE/$1")" -gt 50 ]; then
-		tail -n 50 "$STATE/$1" >"$STATE/.$1.tmp" && mv -f "$STATE/.$1.tmp" "$STATE/$1"
+		# 詰められなくても、足した行は入っているので失敗にはしない
+		_c="$(tail -n 50 "$STATE/$1")" && list_write "$1" "$_c" || true
 	fi
 }
 
@@ -189,9 +210,15 @@ lock_release() {
 	fi
 }
 
-# 公開中・1 つ前・新しい順に KEEP 件を残して、古いリリースを消す
+# 公開中・1 つ前・新しい順に KEEP 件を残して、古いリリースを消す。state/applied の最後が公開中のリリースで
+# ない（書けなかった・壊れた）ときは、戻り先を消さないように何も消さない
 prune_releases() {
 	_cur="$(current_sha)"
+	[ -n "$_cur" ] || return 0
+	if [ "$(tail -n 1 "$STATE/applied" 2>/dev/null)" != "$_cur" ]; then
+		log "state/applied が公開中のリリースと合わないので、古いリリースの片付けは見送ります"
+		return 0
+	fi
 	_prev="$(previous_sha)"
 	_keep="$(tail -n "$KEEP" "$STATE/applied" 2>/dev/null || true)"
 	for _d in "$RELEASES"/*; do

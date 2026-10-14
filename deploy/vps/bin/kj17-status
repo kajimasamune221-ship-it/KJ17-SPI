@@ -39,7 +39,7 @@ else
 fi
 if [ -s "$STATE/skip" ]; then
 	echo "適用しない:   $(tr '\n' ' ' <"$STATE/skip")"
-	echo "              （ロールバック中＝kj17-rollback で戻した、または Caddy が読み込めなかったリリース。解除: kj17-rollback --clear）"
+	echo "              （ロールバック中＝kj17-rollback で戻した、または Caddy が読み込めなかったリリース。解除: $(host_cmd kj17-rollback --clear)）"
 else
 	echo "適用しない:   なし"
 fi
