@@ -12,7 +12,10 @@
 # 環境変数:
 #   RELEASE_REMOTE         push 先（既定: このリポジトリの origin の URL）
 #   RELEASE_COMMIT_FOOTER  リリースコミットの末尾に足す行（例: Co-Authored-By: ...）
-#   CADDY                  E2E（npm run test:e2e:caddy）に使う caddy コマンド
+#   CADDY                  E2E（npm run test:e2e:caddy）と、docker が使えないときのリリース検査に使う caddy コマンド
+#
+# push する前に、VPS が取り込むときと同じ検査（deploy/vps/bin/kj17-check-release）を、VPS と同じ版の Caddy
+# （deploy/vps/Dockerfile の BASE_IMAGE を docker で。docker が無ければ $CADDY）で行う。どちらも無ければ公開しない。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -67,6 +70,50 @@ echo "公開するコミット: ${short_sha} ${subject}"
 
 remote="${RELEASE_REMOTE:-$(git remote get-url origin)}"
 
+# VPS（kj17-update）と同じ検査。VPS が受け付けないリリースを push して「公開した」と思い込まないように
+vps_image="$(sed -n 's/^ARG BASE_IMAGE=//p' deploy/vps/Dockerfile | head -n 1)"
+[[ -n "$vps_image" ]] || die "deploy/vps/Dockerfile から BASE_IMAGE を読めません"
+caddy_bin="${CADDY:-$(command -v caddy || true)}"
+checker=""
+if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1 &&
+  { docker image inspect "$vps_image" >/dev/null 2>&1 || docker pull -q "$vps_image" >/dev/null 2>&1; }; then
+  checker="docker"
+elif [[ -n "$caddy_bin" ]]; then
+  checker="local"
+else
+  die "VPS と同じリリースの検査ができません（docker で $vps_image を使えず、caddy コマンドもありません）。docker を使えるようにするか、CADDY=caddy のパス を指定してください"
+fi
+check_release_tree() { # check_release_tree ディレクトリ → 通らなければ理由を表示して 1
+  local out
+  if [[ "$checker" == docker ]]; then
+    out="$(docker run --rm --network none -e CADDY_ADMIN=localhost:2019 \
+      -v "$1:/kj17/tree:ro" -v "$PWD/deploy/vps/bin:/kj17/bin:ro" \
+      --entrypoint sh "$vps_image" /kj17/bin/kj17-check-release /kj17/tree 2>&1)"
+  else
+    out="$(CADDY="$caddy_bin" CADDY_ADMIN=localhost:2019 sh deploy/vps/bin/kj17-check-release "$1" 2>&1)"
+  fi || {
+    printf '  %s\n' "${out:-（理由を読めません）}" >&2
+    return 1
+  }
+}
+if [[ "$checker" == docker ]]; then
+  echo "リリースの検査: docker の $vps_image（VPS と同じ版の Caddy）で deploy/vps/bin/kj17-check-release"
+else
+  echo "リリースの検査: $caddy_bin（$("$caddy_bin" version 2>/dev/null | cut -d' ' -f1)。VPS は $vps_image）で deploy/vps/bin/kj17-check-release"
+fi
+# deploy/Caddyfile だけ先に確かめる（時間のかかる検査・ビルドの前に止める）。site/ は必須ファイルだけの仮のもの
+stub="$(mktemp -d "${TMPDIR:-/tmp}/kj17-release-stub.XXXXXX")"
+mkdir -p "$stub/site"
+: >"$stub/site/index.html"
+: >"$stub/site/sw.js"
+: >"$stub/site/manifest.webmanifest"
+cp deploy/Caddyfile "$stub/Caddyfile"
+if ! check_release_tree "$stub"; then
+  rm -rf "$stub"
+  die "deploy/Caddyfile を VPS が受け付けません（理由は上。deploy/vps/bin/kj17-check-release の決まり）"
+fi
+rm -rf "$stub"
+
 # ---- 2. 検査（npm run check → E2E）----------------------------------------------------------
 say "npm run check（問題データの検査・検算・多様性・ビルド）"
 npm run check
@@ -106,14 +153,8 @@ say "公開ツリーを組み立てます: $tree"
 cp -R dist "$tree/site"
 cp deploy/Caddyfile "$tree/Caddyfile"
 
-# VPS 側（kj17-update）と同じ最低限の検査を、push する前にも行う
-grep -qF '{$SITE_ROOT' "$tree/Caddyfile" || die "Caddyfile に {\$SITE_ROOT が無いと VPS が受け付けません"
-grep -qF '{$CADDY_ADMIN' "$tree/Caddyfile" || die "Caddyfile に {\$CADDY_ADMIN が無いと VPS が受け付けません"
-caddy_bin="${CADDY:-$(command -v caddy || true)}"
-if [[ -n "$caddy_bin" ]]; then
-  SITE_ROOT="$tree/site" CADDY_ADMIN=localhost:2019 "$caddy_bin" validate --config "$tree/Caddyfile" --adapter caddyfile >/dev/null 2>&1 ||
-    die "Caddyfile が caddy validate に通りません"
-fi
+# 組み立てたツリーそのものを、VPS が取り込むときと同じ検査にかける
+check_release_tree "$tree" || die "公開ツリーを VPS が受け付けません（理由は上）。push しません"
 
 SOURCE_COMMIT="$head_sha" SOURCE_SUBJECT="$subject" BUILT_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
   node --input-type=module -e '
@@ -184,8 +225,9 @@ git -C "$tree" -c push.negotiate=false push --quiet --force-with-lease="refs/hea
 now_remote="$(git ls-remote --heads "$remote" refs/heads/release | cut -f1)"
 [[ "$now_remote" == "$release_sha" ]] || die "push 後の release（${now_remote:-なし}）が想定（${release_sha}）と違います"
 
-say "公開しました"
+say "release ブランチへ push しました"
 echo "リリースコミット: ${release_sha}（元: main ${short_sha} ${subject}）"
-echo "VPS の自動更新コンテナが約5分以内に取り込みます。VPS では次で確認できます:"
-echo "  docker logs -f kj17-spi-web"
+echo "VPS の自動更新コンテナが約5分以内に取り込み、VPS 側の検査に通れば切り替えます（ここでは切り替わったかは分かりません）。"
+echo "VPS では次で確認できます（「公開中」がこのリリースコミットになっていれば反映済み）:"
 echo "  docker exec kj17-spi-web kj17-status"
+echo "  docker logs -f kj17-spi-web"

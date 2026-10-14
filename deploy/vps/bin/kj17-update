@@ -6,7 +6,7 @@
 #   kj17-update --check    release ブランチが見えるかだけ確かめる（何も変えない。setup.sh が使う）
 #
 # 取り込みの流れ: git ls-remote → 浅い clone（/live/releases/.incoming-*）→ .git を消す → 検査
-# （必須ファイル・通常ファイルだけ・Caddyfile の決まり・caddy validate）→ 1 つ前の assets を引き継ぐ →
+# （kj17-check-release: 必須ファイル・通常ファイルだけ・Caddyfile の決まり・caddy validate）→ 1 つ前の assets を引き継ぐ →
 # releases/<sha> へ rename → current のシンボリックリンクを不可分に置き換え → Caddyfile が変わったときだけ
 # caddy reload（失敗したら元に戻す）→ 古いリリースを片付ける。リポジトリのコードは何も実行しない。
 set -u
@@ -65,65 +65,6 @@ remote_sha() {
 	_s="$(printf '%s\n' "$_out" | awk 'NR == 1 { print $1 }')"
 	is_sha "$_s" || return 1
 	printf '%s' "$_s"
-}
-
-# 取り込んだツリーを検査する。だめなら理由を 1 行出して 1 を返す
-check_release() {
-	_d="$1"
-	for _f in site/index.html site/sw.js site/manifest.webmanifest Caddyfile; do
-		if [ ! -f "$_d/$_f" ]; then
-			echo "$_f がありません"
-			return 1
-		fi
-	done
-	_odd="$(find "$_d" ! -type f ! -type d | head -n 1)"
-	if [ -n "$_odd" ]; then
-		echo "通常のファイル以外（シンボリックリンクなど）が含まれています: ${_odd#"$_d"/}"
-		return 1
-	fi
-	_cf="$_d/Caddyfile"
-	if ! grep -qF '{$SITE_ROOT' "$_cf" || ! grep -qF '{$CADDY_ADMIN' "$_cf"; then
-		echo 'Caddyfile に {$SITE_ROOT} と {$CADDY_ADMIN} の両方が必要です'
-		return 1
-	fi
-	# Caddyfile は「静的ファイルの配信設定」だけを受け付ける。ほかのファイルを読む・ほかのコンテナへ中継する
-	# （edge ネットワークの別アプリに届いてしまう）・管理 API を外へ開く設定は、ここで止める
-	if grep -Eq '^[[:space:]]*import([[:space:]]|$)' "$_cf"; then
-		echo "Caddyfile で import は使えません"
-		return 1
-	fi
-	if ! _json="$(SITE_ROOT="$_d/site" caddy adapt --config "$_cf" --adapter caddyfile 2>"$ERRF")"; then
-		echo "Caddyfile を読めません: $(grep -i error "$ERRF" | tail -n 1 | cut -c1-300)"
-		return 1
-	fi
-	for _h in reverse_proxy forward_auth acme_server templates; do
-		case "$_json" in *"\"handler\":\"$_h\""*)
-			echo "Caddyfile で $_h は使えません"
-			return 1
-			;;
-		esac
-	done
-	case "$_json" in *'{file.'*)
-		echo 'Caddyfile で {file.*} は使えません'
-		return 1
-		;;
-	esac
-	case "$_json" in *"\"admin\":{\"listen\":\"$CADDY_ADMIN\""*) ;; *)
-		echo 'Caddyfile の admin は {$CADDY_ADMIN} にしてください'
-		return 1
-		;;
-	esac
-	_bad="$(printf '%s' "$_json" | grep -o '"root":"[^"]*"' | sed 's/^"root":"//; s/"$//' |
-		awk -v p="$_d/site" '$0 != p && index($0, p "/") != 1 { print; exit }')"
-	if [ -n "$_bad" ]; then
-		echo "Caddyfile の root は {\$SITE_ROOT} の中だけにしてください: $_bad"
-		return 1
-	fi
-	if ! SITE_ROOT="$_d/site" caddy validate --config "$_cf" --adapter caddyfile >"$ERRF" 2>&1; then
-		echo "caddy validate に通りません: $(grep -i error "$ERRF" | tail -n 1 | cut -c1-300)"
-		return 1
-	fi
-	return 0
 }
 
 reject() {
@@ -202,7 +143,7 @@ if [ "$sha" != "$remote" ]; then
 fi
 rm -rf "$INCOMING/.git" "$INCOMING/.kj17"
 
-if ! reason="$(check_release "$INCOMING")"; then
+if ! reason="$(kj17-check-release "$INCOMING")"; then
 	reject "$sha" "$reason"
 	exit 1
 fi
