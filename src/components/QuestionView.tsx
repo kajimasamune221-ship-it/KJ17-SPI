@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { Check, ChevronDown, ChevronUp, Lightbulb, X } from 'lucide-react'
 import { findCategory } from '../data/categories'
 import type { Question } from '../lib/types'
+import FigureView from './Figure'
 import RichText from './RichText'
 import { useMediaQuery } from '../lib/useMediaQuery'
 
@@ -247,6 +248,12 @@ export function Explanation({ question: q, selected, timedOut = false }: { quest
       </div>
       <section className="rounded-xl border border-slate-200 bg-white p-4 text-[15px] lg:rounded-2xl lg:p-5 lg:text-base">
         <h3 className="mb-2 text-sm font-bold text-slate-500">解説</h3>
+        {/* 図（ベン図・線分図など）があれば、文章の解説の前に置く */}
+        {q.figures && (
+          <div className="mb-4 space-y-4 rounded-xl bg-slate-50 p-3 lg:p-4">
+            {q.figures.map((f, i) => <FigureView key={i} figure={f} />)}
+          </div>
+        )}
         <RichText text={q.explanation} />
       </section>
       {q.tips && (

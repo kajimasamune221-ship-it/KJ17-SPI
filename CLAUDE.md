@@ -35,7 +35,7 @@ src/
   data/categories.ts         分野・カテゴリの定義（id は JSON のファイル名と一致）
   data/questions/<field>/<category>.json   問題データ
   pages/                     画面（ホーム／分野選択／出題／結果／模試／学習記録）
-  components/                共通部品（電卓・本文表示など）
+  components/                共通部品（電卓・本文表示・解説の図〈Figure.tsx〉など）
   data/taxonomy/<field>/<category>.json    出題パターンの定義と各問の割り当て（npm run diversity で使う）
 public/og-image.png          共有カード（OGP）の画像（1200×630）。ひな形は scripts/share/og-image.html
 schema/question.schema.json  問題データの JSON Schema
@@ -79,11 +79,15 @@ export interface Question {
   answer: number          // 0 始まり index
   explanation: string
   tips?: string
+  figures?: Figure[]      // 解説の図（下の「図解」）
 }
 ```
 - 推論の「ア・イ・ウのどれが正しいか」形式など特殊な選択肢も `choices` で表現する（例：「アだけ」「アとイの両方」）
 - 表は `passage` に Markdown の表（`| 見出し | ... |`）で書く。画面側で表として描画する
 - 本文・解説の改行は `\n`。空行（`\n\n`）で段落を分ける
+- **図解**：図が理解を助ける問題には `figures` を付ける（型は `src/lib/types.ts` の `Figure`、描画は `src/components/Figure.tsx`）。
+  画像ファイルは使わず、数値とラベルだけを持たせて画面で描く（機内モードでも出る）。ベン図（`venn`：集合）・線分図（`bar`：割合・損益・速さ・仕事算など）。
+  文章だけで十分な問題（語句・英文・長文など）には付けない。図の数は解説の計算と一致させる（`npm run validate` がベン図の合計を検査する）
 
 ### 4.3 品質基準
 1. 全問に **正答・解説・（速解法があれば）時短テク** を付ける

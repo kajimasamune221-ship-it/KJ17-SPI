@@ -10,7 +10,7 @@ import Ajv from 'ajv'
 import { readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { CATEGORIES, FIELD_PREFIX } from '../src/data/categories.ts'
-import type { Question } from '../src/lib/types.ts'
+import type { Figure, Question, VennRegion } from '../src/lib/types.ts'
 import { ROOT, loadAll } from './lib.ts'
 
 const MIN_PER_CATEGORY = 20
@@ -22,6 +22,33 @@ const validateSchema = ajv.compile<Question[]>(schema)
 
 const errors: string[] = []
 const warnings: string[] = []
+
+/** 文字列の最初の数（「野球 48」→48、「1,200円」→1200、「x人」→null） */
+function firstNumber(text: string | undefined): number | null {
+  const m = text?.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(?:\.\d+)?/)
+  return m ? Number(m[0]) : null
+}
+
+/**
+ * 解説の図の検査。ベン図は、集合の名前・全体の名前に数があり、その集合の部分がすべて数なら、部分の合計がその数に一致すること
+ * （図の数は解説に出てこない途中の値も多いので、文章との一致ではなく図の中のつじつまを確かめる）
+ */
+function checkFigure(f: Figure, bad: (msg: string) => void) {
+  if (f.type !== 'venn') return
+  const keys = (['a', 'b', 'c'] as const).slice(0, f.sets.length)
+  const allowed = new Set<VennRegion>(f.sets.length === 2 ? ['a', 'b', 'ab', 'none'] : ['a', 'b', 'c', 'ab', 'ac', 'bc', 'abc', 'none'])
+  for (const r of [...Object.keys(f.regions), ...(f.highlight ?? [])] as VennRegion[]) if (!allowed.has(r)) bad(`集合${f.sets.length}つの図に部分 "${r}" はない`)
+  const val = (r: VennRegion) => firstNumber(f.regions[r])
+  const sumOf = (regions: VennRegion[]) => (regions.every((r) => f.regions[r] !== undefined && val(r) !== null) ? regions.reduce((s, r) => s + val(r)!, 0) : null)
+  keys.forEach((k, i) => {
+    const expected = firstNumber(f.sets[i])
+    const sum = sumOf([...allowed].filter((r) => r !== 'none' && r.includes(k)))
+    if (expected !== null && sum !== null && Math.abs(sum - expected) > 1e-9) bad(`「${f.sets[i]}」の部分の合計が ${sum}（${expected} と一致しない）`)
+  })
+  const total = firstNumber(f.universe)
+  const all = sumOf([...allowed])
+  if (total !== null && all !== null && Math.abs(all - total) > 1e-9) bad(`全体「${f.universe}」に対して部分の合計が ${all}`)
+}
 const seenIds = new Map<string, string>()
 // 組問は分野内のカテゴリをまたいで出題されうるので、groupId はファイルをまたいで一意にする
 const seenGroups = new Map<string, string>()
@@ -55,6 +82,7 @@ for (const file of files) {
       if (!q.passage) at('groupId があるのに passage がない')
       groups.set(q.groupId, [...(groups.get(q.groupId) ?? []), q])
     }
+    for (const [i, f] of (q.figures ?? []).entries()) checkFigure(f, (msg) => at(`図${i + 1}（${f.type}）：${msg}`))
   }
   for (const [gid, qs] of groups) {
     if (new Set(qs.map((q) => q.passage)).size > 1) err(`組問 ${gid} の passage が問題ごとに異なる`)
