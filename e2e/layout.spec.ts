@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { Locator, Page } from '@playwright/test'
 import type { Question } from '../src/lib/types'
-import { answer, categoriesWithData, categoryButton, choiceButtons, expect, openField, test } from './fixtures'
+import { answer, choiceButtons, expect, openField, test } from './fixtures'
 
 /**
- * 画面の幅に合わせたレイアウト。スマホ（phone プロジェクト・390px）では縦1列、
- * 広い画面（desktop プロジェクト・1440×900）では幅を広く使い、本文と設問・解説を横に並べる。
- * 同じテストを両方のプロジェクトで流し、幅に応じた並び方を確かめる。
+ * 画面の幅に合わせたレイアウト。スマホ（phone プロジェクト・390px）でも広い画面（desktop プロジェクト・1440×900）でも、
+ * 画面を左右の列に分けず、上から下への縦1列に並べる（問題集と同じく、本文 → 設問 → 選択肢のバー → 解説のタブ）。
+ * 広い画面では幅を広く使うが、並び方は同じ。同じテストを両方のプロジェクトで流して確かめる。
  */
 
 const QUESTIONS_DIR = fileURLToPath(new URL('../src/data/questions/', import.meta.url))
@@ -35,21 +35,6 @@ async function box(locator: Locator) {
   return b!
 }
 
-/** 横に並んでいる：a が b の左にあり、縦の範囲が重なる */
-async function expectSideBySide(left: Locator, right: Locator) {
-  const a = await box(left)
-  const b = await box(right)
-  expect(a.x + a.width, '左の要素の右端 ≦ 右の要素の左端').toBeLessThanOrEqual(b.x)
-  expect(a.y < b.y + b.height && b.y < a.y + a.height, '縦の範囲が重なる').toBe(true)
-}
-
-/** 右にある：b の左端が a の右端より右（縦の位置は問わない） */
-async function expectRightOf(left: Locator, right: Locator) {
-  const a = await box(left)
-  const b = await box(right)
-  expect(a.x + a.width, '左の要素の右端 ≦ 右の要素の左端').toBeLessThanOrEqual(b.x)
-}
-
 /** 縦に並んでいる：a が b の上にある */
 async function expectStacked(upper: Locator, lower: Locator) {
   const a = await box(upper)
@@ -57,36 +42,53 @@ async function expectStacked(upper: Locator, lower: Locator) {
   expect(a.y + a.height, '上の要素の下端 ≦ 下の要素の上端').toBeLessThanOrEqual(b.y)
 }
 
+/** 同じ列にある：左端がそろい（横に並べていない）、互いに横にずれていない */
+async function expectSameColumn(a: Locator, b: Locator) {
+  const x = await box(a)
+  const y = await box(b)
+  expect(Math.abs(x.x - y.x), '左端がそろう（左右の列に分けない）').toBeLessThanOrEqual(2)
+}
+
 async function expectNoHorizontalScroll(page: Page, label: string) {
   const { scrollWidth, innerWidth } = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }))
   expect(scrollWidth, `${label}：横スクロールが出ない`).toBeLessThanOrEqual(innerWidth)
 }
 
-test('ホーム：広い画面ではメインを 1000px より広く使い、4つの分野が横1列に並ぶ。スマホでは縦に並ぶ', async ({ page }) => {
+test('ホーム：広い画面ではメインを 1000px より広く使い、4つの分野は横長のバーを縦に積む（スマホも同じ並び）', async ({ page }) => {
   await page.goto('./')
   const cards = page.locator('main a[href*="/field/"]')
   await expect(cards).toHaveCount(4)
   const main = await box(page.locator('main'))
   const boxes = await Promise.all([0, 1, 2, 3].map((i) => box(cards.nth(i))))
+  for (let i = 1; i < 4; i++) {
+    expect(boxes[i].y, '分野のバーが縦に並ぶ').toBeGreaterThanOrEqual(boxes[i - 1].y + boxes[i - 1].height)
+    expect(Math.abs(boxes[i].x - boxes[0].x), '分野のバーの左端がそろう').toBeLessThanOrEqual(1)
+  }
+  // 模試・復習・学習記録も横に並べない
+  const modes = [page.locator('main a[href$="/mock"]').first(), page.locator('main a[href$="/history"]').last()]
+  await expectStacked(modes[0], modes[1])
 
   if (isWide(page)) {
     expect(main.width, 'メインの幅').toBeGreaterThan(1000)
     await expect(page.getByRole('heading', { level: 1, name: 'SPI練習ドリル' })).toBeVisible()
-    for (const b of boxes.slice(1)) expect(Math.abs(b.y - boxes[0].y), '分野のカードが同じ行').toBeLessThan(2)
-    expect(boxes[3].x + boxes[3].width - boxes[0].x, '分野のカードの並びの幅').toBeGreaterThan(1000)
+    expect(boxes[0].width, '分野のバーは一覧の幅いっぱい').toBeGreaterThan(1000)
   } else {
     expect(main.width).toBeLessThanOrEqual(page.viewportSize()!.width)
     await expect(page.getByRole('heading', { level: 1, name: '分野を選んで練習' })).toBeVisible()
-    for (let i = 1; i < 4; i++) expect(boxes[i].y, '分野のカードが縦に並ぶ').toBeGreaterThanOrEqual(boxes[i - 1].y + boxes[i - 1].height)
   }
   await expectNoHorizontalScroll(page, 'ホーム')
 })
 
-test('分野選択：どの幅でも出題の設定はカテゴリの下に続き、広い画面のカテゴリは同じ高さの横長のバー', async ({ page }) => {
+test('分野選択：どの幅でも出題の設定はカテゴリの下に続き、設定の中も上から下に並ぶ。広い画面のカテゴリは同じ高さの横長のバー', async ({ page }) => {
   await openField(page, 'higengo')
   const categories = page.locator('main ul > li > button')
   const difficulty = page.getByRole('heading', { name: '難易度' })
+  const count = page.getByRole('heading', { name: '出題数' })
+  const calculator = page.getByText('電卓を使う', { exact: true })
   await expectStacked(categories.last(), difficulty)
+  await expectStacked(difficulty, count)
+  await expectStacked(count, calculator)
+  await expectSameColumn(difficulty, count)
   if (isWide(page)) {
     const n = await categories.count()
     const boxes = await Promise.all(Array.from({ length: n }, (_, i) => box(categories.nth(i))))
@@ -102,30 +104,36 @@ test('分野選択：どの幅でも出題の設定はカテゴリの下に続�
 })
 
 for (const [field, category] of [['gengo', 'chobun'], ['higengo', 'hyo']] as const) {
-  test(`本文のある問題（${field}/${category}）：広い画面では本文と選択肢が横に並び、スマホでは縦に並ぶ`, async ({ page }) => {
-    await page.goto(`quiz?ids=${passageIds(field, category).join(',')}`)
+  test(`本文のある問題（${field}/${category}）：どの幅でも本文 → 設問 → 選択肢と縦に並び、解説はタブで切り替える`, async ({ page }) => {
+    const ids = passageIds(field, category)
+    await page.goto(`quiz?ids=${ids.join(',')}`)
     const passage = page.getByRole('region', { name: '本文' })
     const choices = choiceButtons(page)
     await expect(choices.first()).toBeVisible()
     await expect(passage).toBeVisible()
 
+    // 本文の下に設問、その下に選択肢（左右には並べない）
+    const stemText = questionsOf(field, category).find((q) => q.id === ids[0])!.stem.split('\n')[0].slice(0, 12)
+    const stem = page.locator('main').getByText(stemText).first()
+    await expectStacked(passage, stem)
+    await expectStacked(stem, choices.first())
+    await expectSameColumn(passage, choices.first())
     if (isWide(page)) {
-      await expectSideBySide(passage, choices.first())
-      await expectSideBySide(passage, choices.last())
-    } else {
-      await expectStacked(passage, choices.first())
+      const p = await box(passage)
+      const c = await box(choices.first())
+      expect(Math.abs(p.width - c.width), '本文と選択肢は同じ幅').toBeLessThanOrEqual(2)
+      expect(c.width, '広い画面では選択肢のバーを広くとる').toBeGreaterThan(800)
     }
 
-    // 解答後は選択肢の場所が「解説／選択肢」のタブになり、解説が開く（選択肢の下に積まないのでスクロールが少ない）。
-    // 広い画面では本文の横、スマホでは本文の下
+    // 解答後は選択肢の場所が「解説／選択肢」のタブになり、解説が開く（選択肢の下に積まないのでスクロールが少ない）
     await answer(page, 0)
     const verdict = page.getByText(/^(正解！|不正解)/)
     const explanationTab = page.getByRole('tab', { name: '解説' })
     await expect(explanationTab).toHaveAttribute('aria-selected', 'true')
     await expect(choices).toHaveCount(0)
-    if (isWide(page)) await expectRightOf(passage, verdict)
-    else await expectStacked(passage, verdict)
+    await expectStacked(passage, explanationTab)
     await expectStacked(explanationTab, verdict)
+    await expectSameColumn(passage, verdict)
     // 選択肢のタブに切り替えると、正誤の印つきの選択肢が同じ場所に出る
     await page.getByRole('tab', { name: '選択肢' }).click()
     await expect(choices.first()).toBeDisabled()
@@ -135,51 +143,51 @@ for (const [field, category] of [['gengo', 'chobun'], ['higengo', 'hyo']] as con
   })
 }
 
-test('長い本文：広い画面では本文の枠が画面に収まり、本文だけをスクロールできる', async ({ page }) => {
+test('長い本文：どの幅でも本文は枠の中でスクロールさせずに全文を見せ、たたむと設問・選択肢が上がる', async ({ page }) => {
   await page.goto(`quiz?ids=${passageIds('english', 'chobun').join(',')}`)
   const passage = page.getByRole('region', { name: '本文' })
   await expect(passage).toBeVisible()
   const sizes = await passage.evaluate((el) => ({ scroll: el.scrollHeight, client: el.clientHeight, overflow: getComputedStyle(el).overflowY }))
-  const b = await box(passage)
-  if (isWide(page)) {
-    expect(b.y + b.height, '本文の枠の下端が画面内').toBeLessThanOrEqual(page.viewportSize()!.height)
-    expect(sizes.overflow).toBe('auto')
-    expect(sizes.scroll, '本文は枠の中でスクロールする').toBeGreaterThan(sizes.client)
-    // 選択肢までページをスクロールしなくても届く
-    await expect(choiceButtons(page).last()).toBeInViewport()
-    // 解答して解説でページが長くなっても、スクロールしたとき本文は同じ位置に残る
-    await answer(page, 0)
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-    await expect(page.getByRole('button', { name: '次の問題へ' })).toBeInViewport()
-    const after = await box(passage)
-    expect(Math.abs(after.y - b.y), '本文の枠が動かない').toBeLessThan(4)
-    expect(after.y + after.height).toBeLessThanOrEqual(page.viewportSize()!.height)
-  } else {
-    expect(sizes.overflow).toBe('visible')
-  }
+  expect(sizes.overflow).toBe('visible')
+  expect(sizes.scroll, '本文の枠は全文の高さ').toBeLessThanOrEqual(sizes.client + 1)
+  await expectStacked(passage, choiceButtons(page).first())
+
+  const before = await box(choiceButtons(page).first())
+  await page.getByRole('button', { name: '本文をたたむ' }).click()
+  const after = await box(choiceButtons(page).first())
+  expect(after.y, 'たたむと選択肢が上がる').toBeLessThan(before.y - 100)
+  await page.getByRole('button', { name: '本文をひらく' }).click()
+  await expect(page.getByRole('button', { name: '本文をたたむ' })).toBeVisible()
 })
 
-test('本文の無い問題：広い画面では解答後の解説が選択肢の横に出て、スクロールしなくても読める', async ({ page }) => {
-  await page.goto(`quiz?ids=${plainIds('higengo', 'wariai').join(',')}`)
+test('本文の無い問題：どの幅でも設問の下に選択肢、解答後は同じ場所に解説のタブが開き、解説の頭が画面に入る', async ({ page }) => {
+  const ids = plainIds('higengo', 'wariai')
+  await page.goto(`quiz?ids=${ids.join(',')}`)
   const choices = choiceButtons(page)
   await expect(choices.first()).toBeVisible()
+  const stemText = questionsOf('higengo', 'wariai').find((q) => q.id === ids[0])!.stem.split('\n')[0].slice(0, 12)
+  const stem = page.locator('main').getByText(stemText).first()
+  await expectStacked(stem, choices.first())
+  await expectSameColumn(stem, choices.first())
+  if (isWide(page)) {
+    // 広い画面では読みやすい幅の1列を中央に置く（左右に空きはあっても、列は分けない）
+    const c = await box(choices.first())
+    expect(c.width).toBeGreaterThan(800)
+    const center = c.x + c.width / 2
+    expect(Math.abs(center - page.viewportSize()!.width / 2), '列が中央にある').toBeLessThan(40)
+  }
+
   await answer(page, 0)
   const verdict = page.getByText(/^(正解！|不正解)/)
-  const explanation = page.getByRole('heading', { name: '解説' })
-  if (isWide(page)) {
-    await expectRightOf(choices.first(), verdict)
-    await expect(verdict).toBeInViewport()
-    await expect(explanation).toBeInViewport()
-    await expect(page.getByRole('button', { name: '次の問題へ' })).toBeInViewport()
-  } else {
-    // スマホでは解説を選択肢の下に積まず、タブで切り替える
-    await expect(page.getByRole('tab', { name: '解説' })).toHaveAttribute('aria-selected', 'true')
-    await expect(choices).toHaveCount(0)
-    await expect(verdict).toBeInViewport()
-  }
+  await expect(page.getByRole('tab', { name: '解説' })).toHaveAttribute('aria-selected', 'true')
+  await expect(choices).toHaveCount(0)
+  await expect(verdict).toBeInViewport()
+  await expectStacked(stem, verdict)
+  await expectSameColumn(stem, verdict)
+  await expect(page.getByRole('button', { name: '次の問題へ' })).toBeVisible()
 })
 
-test('電卓：広い画面では列の中に置いて問題文・選択肢に重ならず、スマホでは右下に浮かせる', async ({ page }) => {
+test('電卓：広い画面では選択肢の下に置いて問題文・選択肢に重ならず、スマホでは右下に浮かせる', async ({ page }) => {
   await page.goto(`quiz?ids=${plainIds('higengo', 'sonneki').join(',')}&calc=1`)
   await expect(choiceButtons(page).first()).toBeVisible()
   await page.getByRole('button', { name: '電卓を開く' }).click()
@@ -191,6 +199,8 @@ test('電卓：広い画面では列の中に置いて問題文・選択肢に�
 
   if (isWide(page)) {
     expect(position, '列の中に置く').not.toBe('fixed')
+    // 選択肢の右ではなく、選択肢の下
+    await expectStacked(choiceButtons(page).last(), calc)
     const c = await box(calc)
     const targets = [page.locator('main').getByText(/。/).first(), ...(await choiceButtons(page).all())]
     for (const t of targets) {
@@ -211,21 +221,27 @@ test('電卓：広い画面では列の中に置いて問題文・選択肢に�
   await expect(page.getByRole('group', { name: '電卓' }).getByText('36', { exact: true })).toBeVisible()
 })
 
-test('学習記録・模試：広い画面では横に並べ、スマホでは縦に並べる。どの幅でも横スクロールが出ない', async ({ page }) => {
+test('学習記録・模試：どの幅でも上から下に並べ（左右の列に分けない）、横スクロールが出ない', async ({ page }) => {
   await page.goto('history')
   await expect(page.getByRole('heading', { level: 1, name: '学習記録' })).toBeVisible()
   const stats = page.getByText('解答数', { exact: true })
   const review = page.getByRole('heading', { name: '間違えた問題の復習' })
-  if (isWide(page)) await expectRightOf(stats, review)
-  else await expectStacked(stats, review)
+  const byCategory = page.getByRole('heading', { name: 'カテゴリ別の正答率' })
+  const transfer = page.getByRole('heading', { name: /記録の移行/ })
+  await expectStacked(stats, review)
+  await expectStacked(review, byCategory)
+  await expectStacked(byCategory, transfer)
+  await expectSameColumn(review, transfer)
   await expectNoHorizontalScroll(page, '学習記録')
 
   await page.goto('mock')
   await expect(page.getByRole('heading', { level: 1, name: '模試モード' })).toBeVisible()
   const preset = page.getByRole('button', { name: /^能力検査/ })
   const start = page.getByRole('button', { name: '模試を始める' })
-  // どの幅でも、模試の設定と開始ボタンは検査の種類の下に続く（横には並べない）
+  // どの幅でも、模試の設定と開始ボタンは検査の種類の下に続き、設定の中も上から下に並ぶ
   await expectStacked(page.getByRole('button', { name: /^構造的把握/ }), page.getByRole('heading', { name: '問題数' }))
+  await expectStacked(page.getByRole('heading', { name: '問題数' }), page.getByRole('heading', { name: '制限時間' }))
+  await expectStacked(page.getByRole('heading', { name: '制限時間' }), start)
   await expectStacked(preset, start)
   await expectNoHorizontalScroll(page, '模試')
 })
