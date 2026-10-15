@@ -4,14 +4,15 @@
  *  - ファイル配置と field / category / id の整合
  *  - 正答 index の範囲、選択肢の重複、組問の本文の一致
  *  - カテゴリ別の問題数と難易度の内訳（20問未満・難易度の偏りは警告）
+ *  - 入門編（src/data/tutorials）：schema/tutorial.schema.json・ファイル配置・例題の id と数・正答 index・図・問題データとの重複（入門編の無いカテゴリは警告）
  * --strict を付けると警告もエラーとして扱う。
  */
 import Ajv from 'ajv'
 import { readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { CATEGORIES, FIELD_PREFIX } from '../src/data/categories.ts'
-import type { FlowFigure, Figure, LineFigure, Question, TreeFigure, TreeNode, VennRegion } from '../src/lib/types.ts'
-import { ROOT, loadAll } from './lib.ts'
+import type { FlowFigure, Figure, LineFigure, Question, TreeFigure, TreeNode, Tutorial, VennRegion } from '../src/lib/types.ts'
+import { ROOT, loadAll, loadTutorials, tutorialExamples } from './lib.ts'
 
 const MIN_PER_CATEGORY = 20
 const strict = process.argv.includes('--strict')
@@ -19,6 +20,8 @@ const strict = process.argv.includes('--strict')
 const schema = JSON.parse(readFileSync(join(ROOT, 'schema/question.schema.json'), 'utf8'))
 const ajv = new Ajv({ allErrors: true })
 const validateSchema = ajv.compile<Question[]>(schema)
+// 入門編の schema は図の定義を question.schema.json から参照する（同じ ajv に登録済み）
+const validateTutorial = ajv.compile<Tutorial>(JSON.parse(readFileSync(join(ROOT, 'schema/tutorial.schema.json'), 'utf8')))
 
 const errors: string[] = []
 const warnings: string[] = []
@@ -159,6 +162,50 @@ for (const file of files) {
   }
 }
 
+// 入門編（カテゴリごとの考え方と例題）
+const tutorials = loadTutorials()
+const normText = (t: string) => t.replace(/\s+/g, '')
+const questionStems = new Map<string, string>()
+for (const f of files) for (const q of f.questions) questionStems.set(normText(q.stem), q.id)
+let exampleCount = 0
+for (const file of tutorials) {
+  const rel = relative(ROOT, file.path)
+  const err = (msg: string) => errors.push(`${rel}: ${msg}`)
+  if (!CATEGORIES.some((c) => c.field === file.field && c.id === file.category)) {
+    err(`カテゴリ ${file.field}/${file.category} が src/data/categories.ts に登録されていない`)
+  }
+  if (!validateTutorial(file.tutorial)) {
+    for (const e of validateTutorial.errors ?? []) err(`schema ${e.instancePath} ${e.message}`)
+    continue
+  }
+  const t = file.tutorial
+  if (t.field !== file.field) err(`field "${t.field}" がフォルダ "${file.field}" と一致しない`)
+  if (t.category !== file.category) err(`category "${t.category}" がファイル名 "${file.category}" と一致しない`)
+  const examples = tutorialExamples(t)
+  exampleCount += examples.length
+  if (examples.length < 2 || examples.length > 4) err(`例題は章全体で 2〜4 問にする（いま ${examples.length}問）`)
+  for (const [li, lesson] of t.lessons.entries()) {
+    for (const [i, f] of (lesson.figures ?? []).entries()) checkFigure(f, (msg) => err(`説明${li + 1}の図${i + 1}（${f.type}）：${msg}`))
+  }
+  for (const [i, ex] of examples.entries()) {
+    const at = (msg: string) => err(`${ex.id}: ${msg}`)
+    const want = `tut-${FIELD_PREFIX[file.field]}-${file.category}-${i + 1}`
+    if (ex.id !== want) at(`id は説明の順に "${want}" にする`)
+    if (seenIds.has(ex.id)) at(`id が重複（${seenIds.get(ex.id)} にもある）`)
+    seenIds.set(ex.id, rel)
+    if (ex.answer >= ex.choices.length) at(`answer=${ex.answer} が選択肢数 ${ex.choices.length} を超える`)
+    const norm = ex.choices.map((c) => c.trim())
+    if (new Set(norm).size !== norm.length) at('選択肢が重複している')
+    const same = questionStems.get(normText(ex.stem))
+    // 組問・長文は設問の文が定型（「本文の内容と合うものはどれか」など）なので、本文のある例題は設問の一致を見ない
+    if (same && !ex.passage) at(`設問が問題データ ${same} と同じ（例題はオリジナルの類題にする）`)
+    for (const [j, f] of (ex.figures ?? []).entries()) checkFigure(f, (msg) => at(`図${j + 1}（${f.type}）：${msg}`))
+  }
+}
+for (const c of CATEGORIES) {
+  if (!tutorials.some((t) => t.field === c.field && t.category === c.id)) warnings.push(`${c.field}/${c.id}: 入門編がまだない`)
+}
+
 // カテゴリ別の集計
 const rows: string[] = []
 let total = 0
@@ -177,6 +224,7 @@ for (const c of CATEGORIES) {
 
 console.log(rows.join('\n'))
 console.log(`合計 ${total}問 / ${files.length}ファイル`)
+console.log(`入門編 ${tutorials.length}カテゴリ・例題 ${exampleCount}問`)
 for (const w of warnings) console.warn(`警告: ${w}`)
 for (const e of errors) console.error(`エラー: ${e}`)
 

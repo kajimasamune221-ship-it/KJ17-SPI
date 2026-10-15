@@ -122,6 +122,52 @@ export interface FlowFigure {
   caption?: string
 }
 
+/**
+ * 入門編（カテゴリごとの考え方を、例題〈類題〉を使って超初心者向けに説明するチュートリアル）。
+ * src/data/tutorials/<field>/<category>.json に 1 カテゴリ 1 ファイルで置く。本文はすべて RichText（改行 \n・空行で段落・Markdown の表）
+ */
+export interface Tutorial {
+  field: Field
+  category: string // ファイル名と一致
+  /** ひとことで言うと（1〜2文）。章の見出しの下に大きく出す */
+  lead: string
+  /** 本番ではどんな形で出るか（出題のされ方・1問にかけられる時間のめやす・よく出る形）。2〜4文 */
+  about: string
+  /** 考え方を、やさしい順に 3〜5 個。それぞれに例題を付けられる（章全体で例題は 2〜4 問） */
+  lessons: TutorialLesson[]
+  /** よくあるまちがい（3〜5個）。1つ1〜2文 */
+  pitfalls: string[]
+  /** まとめ（覚えておくこと。3〜6個）。1つ1文 */
+  summary: string[]
+}
+
+export interface TutorialLesson {
+  /** 見出し（例：「割合は『くらべる量 ÷ もとにする量』」）。番号は画面が付ける */
+  title: string
+  /** 説明。身近なたとえから入り、むずかしい言葉は使ったらすぐ言いかえる */
+  body: string
+  /** 説明に添える図（Question.figures と同じ型・同じ検査） */
+  figures?: Figure[]
+  /** この考え方を使う例題 */
+  example?: TutorialExample
+}
+
+export interface TutorialExample {
+  /** "tut-<接頭辞>-<category>-N"（N は章の中で 1 から順に） */
+  id: string
+  /** 長文・表など、設問の前に読む本文 */
+  passage?: string
+  stem: string
+  choices: string[]
+  answer: number // 0 始まり index
+  /** 解き方の手順（3〜6個）。1つの手順に1つのことだけ。式と計算は省略せずに書く。「手順1」などの見出しは画面が付ける */
+  steps: string[]
+  /** 解き方に添える図 */
+  figures?: Figure[]
+  /** 解いたあとのひとこと（この例題で覚えてほしいこと）。1〜2文 */
+  point?: string
+}
+
 export interface CategoryInfo {
   id: string
   field: Field

@@ -1,10 +1,11 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Field, Question } from '../src/lib/types.ts'
+import type { Field, Question, Tutorial, TutorialExample } from '../src/lib/types.ts'
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const QUESTIONS_DIR = join(ROOT, 'src/data/questions')
+export const TUTORIALS_DIR = join(ROOT, 'src/data/tutorials')
 
 export interface QuestionFile {
   field: Field
@@ -41,4 +42,31 @@ export function loadAll(): QuestionFile[] {
     }
   }
   return out
+}
+
+export interface TutorialFile {
+  field: Field
+  category: string
+  path: string
+  tutorial: Tutorial
+}
+
+/** src/data/tutorials 以下の入門編（1 カテゴリ 1 ファイル）をすべて読む */
+export function loadTutorials(): TutorialFile[] {
+  const out: TutorialFile[] = []
+  if (!existsSync(TUTORIALS_DIR)) return out
+  for (const field of readdirSync(TUTORIALS_DIR).sort()) {
+    const dir = join(TUTORIALS_DIR, field)
+    if (!statSync(dir).isDirectory()) continue
+    for (const name of readdirSync(dir).sort()) {
+      if (!name.endsWith('.json') || !statSync(join(dir, name)).isFile()) continue
+      out.push({ field: field as Field, category: name.replace(/\.json$/, ''), path: join(dir, name), tutorial: JSON.parse(readFileSync(join(dir, name), 'utf8')) })
+    }
+  }
+  return out
+}
+
+/** 入門編の例題をすべて（説明の順に） */
+export function tutorialExamples(t: Tutorial): TutorialExample[] {
+  return t.lessons.flatMap((l) => (l.example ? [l.example] : []))
 }

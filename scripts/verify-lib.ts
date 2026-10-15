@@ -11,9 +11,15 @@
  *   v.text('hg-suiron-001', 'アだけ')            // 文字列そのものと比較
  *   v.match('hg-xxx-001', (c) => ...)            // 任意の判定
  *   v.done()                                      // ファイル内の全問を検算したか確認
+ *
+ * 入門編の例題は verifyTutorial('higengo', 'sonneki') で同じように検算する（scripts/tutorials/verify-<category>.ts）。
+ * 例題の id は "tut-hg-sonneki-1" の形。報告のカテゴリは "入門/sonneki" になる
  */
 import type { Field, Question } from '../src/lib/types.ts'
-import { loadFile } from './lib.ts'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import type { Tutorial } from '../src/lib/types.ts'
+import { TUTORIALS_DIR, loadFile, tutorialExamples } from './lib.ts'
 
 export interface VerifyReport {
   field: Field
@@ -84,9 +90,22 @@ export function product<T>(lists: T[][]): T[][] {
   return lists.reduce<T[][]>((acc, list) => acc.flatMap((a) => list.map((x) => [...a, x])), [[]])
 }
 
+/** 検算の対象（問題・入門編の例題に共通の部分） */
+type Checkable = Pick<Question, 'id' | 'choices' | 'answer'>
+
 export function verify(field: Field, category: string) {
-  const file = loadFile(field, category)
-  const byId = new Map<string, Question>(file.questions.map((q) => [q.id, q]))
+  return makeVerifier(field, category, loadFile(field, category).questions)
+}
+
+/** 入門編（src/data/tutorials/<field>/<category>.json）の例題を検算する */
+export function verifyTutorial(field: Field, category: string) {
+  const tutorial = JSON.parse(readFileSync(join(TUTORIALS_DIR, field, `${category}.json`), 'utf8')) as Tutorial
+  return makeVerifier(field, `入門/${category}`, tutorialExamples(tutorial))
+}
+
+function makeVerifier<Q extends Checkable>(field: Field, category: string, questions: Q[]) {
+  const file = { questions }
+  const byId = new Map<string, Q>(file.questions.map((q) => [q.id, q]))
   const checked = new Set<string>()
   const failures: string[] = []
 
@@ -103,7 +122,7 @@ export function verify(field: Field, category: string) {
 
   return {
     questions: file.questions,
-    get(id: string): Question {
+    get(id: string): Q {
       const q = byId.get(id)
       if (!q) throw new Error(`${id} が見つからない`)
       return q
