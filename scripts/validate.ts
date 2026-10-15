@@ -4,6 +4,7 @@
  *  - ファイル配置と field / category / id の整合
  *  - 正答 index の範囲、選択肢の重複、組問の本文の一致
  *  - カテゴリ別の問題数と難易度の内訳（20問未満・難易度の偏りは警告）
+ *  - 中国語の字形（日本語では使わない簡体字）が混じっていないこと（問題データ・入門編のすべての文字列）
  *  - 入門編（src/data/tutorials）：schema/tutorial.schema.json・ファイル配置・例題の id と数・正答 index・図・問題データとの重複（入門編の無いカテゴリは警告）
  * --strict を付けると警告もエラーとして扱う。
  */
@@ -25,6 +26,23 @@ const validateTutorial = ajv.compile<Tutorial>(JSON.parse(readFileSync(join(ROOT
 
 const errors: string[] = []
 const warnings: string[] = []
+
+/**
+ * 日本語では使わない簡体字（日本の字形と別の字になるもの）。中国語の字形が混じったら止める。
+ * 日本語と同じ字形の字（会・学・数など）は入れない
+ */
+const SIMPLIFIED = new Set([...'们这说对时间问题应该还过发现实际觉认为经济习书读听语话请让给东车门马鸟鱼长开关头买卖钱银铁错误选择确计处复杂单总结图样观边连运进远办动务师统层岁节约级线练组织细终绍续编缘罗聪职联肃脑药虽见规视览订讨训议讯记讲许论设访证评识诉试诗详诸谁调谈谢谱贝负贡财责贤败货质贩贪贫购贯贵贷费贺资赏赔赖赛赞赠趋跃轨轮软转轻较辅辆辈辉输达迁迈违迟适递逻遗邮郑释针钟钢铃铜链锁锅锻镇镜闪闭闲闷闹闻阀阅队阳阴阵阶陆陈险隐难雾韦页项顺须顾顿预领频额风飞饭饮饰饱饿馆驱驾验骑骗鲜鸡鸣鸭齐齿龙'])
+
+function simplifiedIn(text: string): string[] {
+  return [...new Set([...text].filter((ch) => SIMPLIFIED.has(ch)))]
+}
+
+/** JSON の中のすべての文字列を（キーの道すじつきで）たどる */
+function eachString(v: unknown, path: string, fn: (s: string, path: string) => void) {
+  if (typeof v === 'string') fn(v, path)
+  else if (Array.isArray(v)) v.forEach((x, i) => eachString(x, `${path}[${i}]`, fn))
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) eachString(x, path ? `${path}.${k}` : k, fn)
+}
 
 /** 文字列の最初の数（「野球 48」→48、「1,200円」→1200、「x人」→null） */
 function firstNumber(text: string | undefined): number | null {
@@ -136,6 +154,10 @@ for (const file of files) {
     continue
   }
 
+  eachString(file.questions, '', (text, path) => {
+    const bad = simplifiedIn(text)
+    if (bad.length) err(`${path}：中国語の字形（簡体字）「${bad.join('')}」が混じっている`)
+  })
   const groups = new Map<string, Question[]>()
   for (const q of file.questions) {
     const at = (msg: string) => err(`${q.id}: ${msg}`)
@@ -179,6 +201,10 @@ for (const file of tutorials) {
     continue
   }
   const t = file.tutorial
+  eachString(t, '', (text, path) => {
+    const bad = simplifiedIn(text)
+    if (bad.length) err(`${path}：中国語の字形（簡体字）「${bad.join('')}」が混じっている`)
+  })
   if (t.field !== file.field) err(`field "${t.field}" がフォルダ "${file.field}" と一致しない`)
   if (t.category !== file.category) err(`category "${t.category}" がファイル名 "${file.category}" と一致しない`)
   const examples = tutorialExamples(t)
