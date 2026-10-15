@@ -52,25 +52,25 @@ export default function ResultPage() {
   }
   const wrongIds = items.filter((it) => !it.correct).map((it) => it.question.id)
 
-  // 広い画面：上段に「成績（左）」と「次にすること（右）」、中段にカテゴリ別の成績（横に並べる）、下段に振り返り。
-  // DOM の順はスマホの縦の並び（成績 → カテゴリ別 → ボタン → 振り返り）のまま、grid の配置だけ変える
+  // どの幅でも縦1列：成績 → カテゴリ別の成績 → 次にすること（ボタン） → 解答の振り返り。
+  // 左右の列には分けない。広い画面では練習・模試の画面と同じ読みやすい幅（max-w-4xl）にして中央に置く
   return (
-    <div className="space-y-5 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_20rem]">
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm lg:col-start-1 lg:row-start-1 lg:flex lg:items-center lg:gap-10 lg:p-8 lg:text-left">
-        <div className="lg:shrink-0">
-          <p className="text-sm text-slate-500">{result.title}</p>
+    <div className="mx-auto w-full max-w-4xl space-y-5 lg:space-y-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm lg:p-8">
+        <div>
+          <p className="text-sm text-slate-500 lg:text-base">{result.title}</p>
           <p className="mt-2 text-5xl font-bold tabular-nums lg:text-6xl">{Math.round(rate * 100)}<span className="text-2xl lg:text-3xl">%</span></p>
           <p className="mt-1 text-slate-600 lg:mt-2 lg:text-lg">{items.length}問中 {correct}問正解</p>
         </div>
-        <div className="mt-3 flex justify-center gap-4 text-xs text-slate-500 lg:mt-0 lg:flex-1 lg:justify-start lg:gap-8 lg:border-l lg:border-slate-100 lg:pl-10 lg:text-base">
+        <div className="mt-3 flex justify-center gap-4 text-xs text-slate-500 lg:mt-5 lg:gap-8 lg:border-t lg:border-slate-100 lg:pt-5 lg:text-base">
           <span className="flex items-center gap-1 lg:gap-2"><Clock className="h-3.5 w-3.5 lg:h-5 lg:w-5 lg:text-slate-400" />所要時間 {formatDuration(result.totalMs)}</span>
           <span>1問平均 {formatDuration(items.length ? answeredMs / items.length : 0)}</span>
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 lg:col-span-2 lg:p-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 lg:p-6">
         <h2 className="mb-3 text-sm font-bold text-slate-600 lg:mb-4">カテゴリ別の成績</h2>
-        <ul className="space-y-2.5 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:gap-y-4 lg:space-y-0 2xl:grid-cols-3">
+        <ul className="space-y-2.5 lg:space-y-4">
           {[...byCat.values()].map((row) => (
             <li key={row.key}>
               <div className="flex items-baseline justify-between gap-2 text-sm">
@@ -85,7 +85,7 @@ export default function ResultPage() {
         </ul>
       </section>
 
-      <div className="grid gap-2 sm:grid-cols-3 lg:col-start-2 lg:row-start-1 lg:grid-cols-1 lg:content-center lg:gap-3">
+      <div className="grid gap-2 sm:grid-cols-3 lg:gap-3">
         {wrongIds.length > 0 && (
           <button
             onClick={() => navigate(`/quiz?ids=${wrongIds.join(',')}${result.calculator ? '&calc=1' : ''}`)}
@@ -104,7 +104,7 @@ export default function ResultPage() {
         </Link>
       </div>
 
-      <section className="lg:col-span-2">
+      <section>
         <h2 className="mb-2 text-sm font-bold text-slate-600 lg:mb-3">解答の振り返り</h2>
         <ul className="space-y-2">
           {items.map((it, i) => {
@@ -130,7 +130,6 @@ export default function ResultPage() {
                       question={it.question}
                       selected={it.selected}
                       revealed
-                      stickyTop="calc(5rem + 1px)"
                       after={<Explanation question={it.question} selected={it.selected} timedOut={it.timedOut} />}
                     />
                   </div>

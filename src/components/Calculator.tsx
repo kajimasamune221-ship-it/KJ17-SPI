@@ -95,7 +95,7 @@ function Keypad({ calc, keyHeight }: { calc: CalculatorState; keyHeight: string 
  *
  * variant="floating"（スマホ・タブレット）：画面右下に開閉できる形で浮かせる。
  *   開いている間はページの末尾に同じ高さの余白を足し、問題文・選択肢をスクロールで電卓の上へ逃がせるようにする。画面の末尾に置いて使う。
- * variant="docked"（広い画面）：問題の列の中にそのまま置く。問題文・選択肢に重ならない。
+ * variant="docked"（広い画面）：選択肢の下（問題の縦1列の中）にそのまま置く。問題文・選択肢に重ならない。
  * 両方を同じ state で描き、幅に合わせてどちらか一方だけを見せる（floating は lg 未満、docked は lg 以上）。
  */
 export default function Calculator({ calc, variant }: { calc: CalculatorState; variant: 'floating' | 'docked' }) {

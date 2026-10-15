@@ -24,9 +24,12 @@ const FIELD_HOVER: Record<string, string> = {
   kozo: 'sm:hover:border-amber-300 sm:hover:shadow-amber-100',
 }
 
-/** 広い画面のカード：アイコンを上に置き、ゆったり並べる（スマホでは横1行の一覧のまま） */
-const CARD = 'sm:flex-col sm:items-start sm:gap-0 sm:p-6 sm:transition-all sm:duration-300 sm:hover:shadow-lg'
-const ICON = 'sm:mb-4 sm:h-12 sm:w-12'
+/**
+ * 広い画面の横長のバー（スマホの一覧と同じく1行に1つ。カードを左右に並べることはしない）。
+ * スマホより余白・アイコン・文字をひと回り大きくし、触れると色つきの影を出す
+ */
+const CARD = 'sm:gap-5 sm:px-6 sm:py-5 sm:transition-all sm:duration-300 sm:hover:shadow-lg'
+const ICON = 'sm:h-12 sm:w-12'
 
 export default function HomePage() {
   const attempts = useAttempts()
@@ -71,11 +74,11 @@ export default function HomePage() {
       {!wide && <OfflineGuide status={offline} />}
 
       <section className="space-y-3 sm:space-y-4">
-        <div className="hidden items-end justify-between gap-4 sm:flex">
+        <div className="hidden sm:block">
           <h2 className="text-xl font-bold lg:text-2xl">分野を選んで練習</h2>
-          <p className="hidden text-sm text-slate-500 md:block">分野を選ぶと、カテゴリ・難易度・出題数を決めて練習できます</p>
+          <p className="mt-1 text-sm text-slate-500">分野を選ぶと、カテゴリ・難易度・出題数を決めて練習できます</p>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        <ul className="grid gap-3 sm:gap-4">
           {FIELDS.map((f) => {
             const rate = fieldRate(f.id)
             const cats = categoriesOf(f.id)
@@ -88,26 +91,26 @@ export default function HomePage() {
                   <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white ${FIELD_COLOR[f.id]} ${ICON} sm:text-xl`}>
                     {f.short}
                   </span>
-                  <span className="min-w-0 flex-1 sm:flex sm:w-full sm:flex-col">
+                  <span className="min-w-0 flex-1">
                     <span className="block font-bold sm:text-lg">{f.name}</span>
-                    <span className="block text-xs text-slate-500 sm:mt-1.5 sm:text-sm sm:leading-relaxed">{f.description}</span>
+                    <span className="block text-xs text-slate-500 sm:mt-1 sm:text-sm">{f.description}</span>
                     {/* 広い画面では、どんなカテゴリがあるかも少し見せる */}
-                    <span className="mt-3 hidden flex-wrap gap-1.5 lg:flex">
-                      {cats.slice(0, 4).map((c) => (
+                    <span className="mt-2.5 hidden flex-wrap gap-1.5 lg:flex">
+                      {cats.slice(0, 6).map((c) => (
                         <span key={c.id} className="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{c.name}</span>
                       ))}
-                      {cats.length > 4 && <span className="px-1 py-0.5 text-xs text-slate-400">ほか{cats.length - 4}</span>}
+                      {cats.length > 6 && <span className="px-1 py-0.5 text-xs text-slate-400">ほか{cats.length - 6}</span>}
                     </span>
-                    <span className="mt-0.5 block text-xs text-slate-400 sm:mt-auto sm:flex sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1 sm:pt-4">
-                      <span className="sm:inline-flex sm:items-center sm:gap-1"><Layers className="hidden h-3.5 w-3.5 sm:block" />{cats.length}カテゴリ</span>
-                      {rate !== null && (
-                        <span className="sm:inline-flex sm:items-center sm:gap-1">
-                          <span className="sm:hidden">・</span><Target className="hidden h-3.5 w-3.5 sm:block" />正答率 {rate}%
-                        </span>
-                      )}
+                    <span className="mt-0.5 block text-xs text-slate-400 sm:hidden">
+                      {cats.length}カテゴリ{rate !== null && `・正答率 ${rate}%`}
                     </span>
                   </span>
-                  <ChevronRight className="h-5 w-5 text-slate-300 sm:hidden" />
+                  {/* 広い画面では、カテゴリ数・正答率をバーの右端に縦に並べる */}
+                  <span className="hidden shrink-0 flex-col items-end gap-1 text-sm text-slate-500 sm:flex">
+                    <span className="inline-flex items-center gap-1"><Layers className="h-4 w-4 text-slate-400" />{cats.length}カテゴリ</span>
+                    {rate !== null && <span className="inline-flex items-center gap-1"><Target className="h-4 w-4 text-slate-400" />正答率 {rate}%</span>}
+                  </span>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-slate-300 transition-transform sm:h-6 sm:w-6 sm:group-hover:translate-x-0.5" />
                 </Link>
               </li>
             )
@@ -115,30 +118,34 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="grid gap-3 sm:grid-cols-3 sm:gap-5">
+      {/* 模試・復習・学習記録も、横に並べず横長のバーを縦に積む */}
+      <section className="grid gap-3 sm:gap-4">
         <Link to="/mock" className={`flex items-center gap-3 rounded-2xl bg-indigo-600 p-4 text-white shadow-sm hover:bg-indigo-700 ${CARD} sm:hover:shadow-indigo-200`}>
           <span className={`flex shrink-0 items-center justify-center sm:rounded-xl sm:bg-white/15 ${ICON}`}><Timer className="h-6 w-6" /></span>
-          <span>
+          <span className="min-w-0 flex-1">
             <span className="block font-bold sm:text-lg">模試モード</span>
-            <span className="block text-xs text-indigo-100 sm:mt-1.5 sm:text-sm sm:leading-relaxed">テストセンター形式・1問ごとに制限時間</span>
+            <span className="block text-xs text-indigo-100 sm:mt-1 sm:text-sm">テストセンター形式・1問ごとに制限時間</span>
           </span>
+          <ChevronRight className="hidden h-6 w-6 shrink-0 text-indigo-200 sm:block" />
         </Link>
         <Link
           to={wrong.length ? `/quiz?ids=${wrong.slice(0, 50).join(',')}` : '/history'}
           className={`flex items-center gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-rose-700 hover:border-rose-300 ${CARD} sm:hover:shadow-rose-100`}
         >
           <span className={`flex shrink-0 items-center justify-center sm:rounded-xl sm:bg-rose-100 ${ICON}`}><RotateCcw className="h-6 w-6" /></span>
-          <span>
+          <span className="min-w-0 flex-1">
             <span className="block font-bold sm:text-lg">間違えた問題の復習</span>
-            <span className="block text-xs sm:mt-1.5 sm:text-sm">{wrong.length ? `${wrong.length}問あります` : 'いまはありません'}</span>
+            <span className="block text-xs sm:mt-1 sm:text-sm">{wrong.length ? `${wrong.length}問あります` : 'いまはありません'}</span>
           </span>
+          <ChevronRight className="hidden h-6 w-6 shrink-0 text-rose-300 sm:block" />
         </Link>
         <Link to="/history" className={`flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 hover:border-indigo-300 ${CARD} sm:hover:shadow-slate-200`}>
           <span className={`flex shrink-0 items-center justify-center sm:rounded-xl sm:bg-slate-100 ${ICON}`}><BarChart3 className="h-6 w-6 text-slate-500" /></span>
-          <span>
+          <span className="min-w-0 flex-1">
             <span className="block font-bold sm:text-lg">学習記録</span>
-            <span className="block text-xs text-slate-500 sm:mt-1.5 sm:text-sm">これまで {attempts.length}問 解答</span>
+            <span className="block text-xs text-slate-500 sm:mt-1 sm:text-sm">これまで {attempts.length}問 解答</span>
           </span>
+          <ChevronRight className="hidden h-6 w-6 shrink-0 text-slate-300 sm:block" />
         </Link>
       </section>
 

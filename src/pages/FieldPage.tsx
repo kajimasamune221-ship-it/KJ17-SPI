@@ -94,7 +94,7 @@ function FieldSetup({ field }: { field: Field }) {
   }
 
   // どの幅でも縦1列：カテゴリ（横長のバー） → 出題の設定 → 開始ボタン。
-  // 広い画面では出題の設定を1枚のカードに横3つ並べ、開始ボタンの帯を画面の下に固定する（カテゴリを選びながら押せるように）。
+  // 広い画面では出題の設定を1枚のカードにまとめ（中も難易度 → 出題数 → 電卓と上から下に並べる）、開始ボタンの帯を画面の下に固定する（カテゴリを選びながら押せるように）。
   // スマホ・タブレットは今までどおり縦に並べ、開始ボタンを画面の下に固定する（設定のカードは display: contents で溶かす）
   return (
     <div className="space-y-5 lg:space-y-8">
@@ -155,8 +155,8 @@ function FieldSetup({ field }: { field: Field }) {
         </section>
       </div>
 
-      <section aria-label="出題の設定" className="contents space-y-5 lg:grid lg:grid-cols-3 lg:gap-8 lg:space-y-0 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-6 lg:shadow-sm">
-        <h2 className="hidden text-base font-bold lg:col-span-3 lg:block">出題の設定</h2>
+      <section aria-label="出題の設定" className="contents space-y-5 lg:block lg:space-y-6 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-6 lg:shadow-sm">
+        <h2 className="hidden text-base font-bold lg:block">出題の設定</h2>
         <section className="space-y-2">
           <h2 className="text-sm font-bold text-slate-600">難易度</h2>
           <div className="flex flex-wrap gap-2">
@@ -177,7 +177,7 @@ function FieldSetup({ field }: { field: Field }) {
           </div>
         </section>
 
-        <section className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:self-start lg:bg-slate-50">
+        <section className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:bg-slate-50 lg:px-4">
           <div className="flex items-center gap-2">
             <Calculator className="h-5 w-5 shrink-0 text-slate-500" />
             <div>

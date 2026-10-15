@@ -61,7 +61,7 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
   }
 
   // FieldPage と同じく、どの幅でも縦1列：検査の種類（横長のバー） → 模試の設定 → 開始ボタン。
-  // 広い画面では模試の設定を1枚のカードにまとめ、問題数・制限時間・開始ボタンを横に並べる
+  // 広い画面では模試の設定を1枚のカードにまとめる（中の問題数・制限時間・開始ボタンも上から下に並べ、横には並べない）
   return (
     <div className="space-y-5 lg:space-y-8">
       <div className="space-y-5 lg:space-y-6">
@@ -101,16 +101,16 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
         </section>
       </div>
 
-      <section aria-label="模試の設定" className="contents space-y-5 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_auto] lg:items-end lg:gap-8 lg:space-y-0 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-6 lg:shadow-sm">
-        <h2 className="hidden text-base font-bold lg:col-span-3 lg:block">模試の設定</h2>
-        <section className="space-y-2 lg:self-start">
+      <section aria-label="模試の設定" className="contents space-y-5 lg:block lg:space-y-6 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-6 lg:shadow-sm">
+        <h2 className="hidden text-base font-bold lg:block">模試の設定</h2>
+        <section className="space-y-2">
           <h2 className="text-sm font-bold text-slate-600">問題数</h2>
           <div className="flex flex-wrap gap-2">
             {MOCK_COUNTS.map((n) => <Chip key={n} active={count === n} onClick={() => setCount(n)}>{n}問</Chip>)}
           </div>
         </section>
 
-        <section className="space-y-2 lg:self-start">
+        <section className="space-y-2">
           <h2 className="text-sm font-bold text-slate-600">制限時間</h2>
           <div className="flex flex-wrap gap-2">
             {TIME_SCALES.map((t) => <Chip key={t.id} active={scale === t.id} onClick={() => setScale(t.id)}>{t.name}</Chip>)}
@@ -118,7 +118,7 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
           <p className="text-xs text-slate-500 lg:leading-relaxed">1問あたりの目安（標準）：非言語 60〜120秒、言語・英語 25〜55秒、構造的把握 90〜150秒。難易度と本文の長さで変わります。</p>
         </section>
 
-        <div>
+        <div className="lg:border-t lg:border-slate-100 lg:pt-5">
           <p className="mb-3 hidden text-sm text-slate-500 lg:block">{preset.name}・{count}問</p>
           <button
             disabled={loading}
@@ -200,8 +200,9 @@ function MockRunner({ questions, title, scale }: Running) {
 
   const barColor = ratio > 0.5 ? 'bg-emerald-500' : ratio > 0.2 ? 'bg-amber-400' : 'bg-rose-500'
 
+  // 練習と同じく、どの幅でも縦1列。広い画面では読みやすい幅（max-w-4xl）にして中央に置く
   return (
-    <div className="space-y-4 lg:space-y-6">
+    <div className="mx-auto w-full max-w-4xl space-y-4 lg:space-y-6">
       {/* 制限時間の表示。スマホは画面幅いっぱいの帯、広い画面は1行のカード（どちらもヘッダーの下に固定） */}
       <div className="sticky top-14 z-30 -mx-4 space-y-1.5 border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur sm:top-16 sm:-mx-6 sm:px-6 lg:top-20 lg:mx-0 lg:before:pointer-events-none lg:before:absolute lg:before:-inset-x-2 lg:before:-top-[calc(1rem-1px)] lg:before:h-[calc(1rem-1px)] lg:before:bg-slate-50 lg:before:content-[''] lg:flex lg:items-center lg:gap-4 lg:space-y-0 lg:rounded-2xl lg:border lg:bg-white/95 lg:px-5 lg:py-3 lg:shadow-sm">
         <div className="flex items-center gap-2 text-sm lg:contents lg:text-base">
@@ -223,14 +224,12 @@ function MockRunner({ questions, title, scale }: Running) {
         )}
       </div>
 
-      {/* stickyTop：ヘッダー 4rem（＋下線 1px）＋ 上の余白 2rem ＋ 制限時間のカード 3.375rem ＋ 間隔 1.5rem（本文の列の最初の位置） */}
       <QuestionView
         key={q.id}
         question={q}
         selected={selected}
         revealed={false}
         onSelect={setSelected}
-        stickyTop="calc(10.875rem + 1px)"
         after={
           <div className="lg:space-y-3 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-5">
             <p className="hidden text-sm text-slate-500 lg:block">

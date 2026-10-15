@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowRight, MousePointerClick, X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import Calculator, { useCalculator } from '../components/Calculator'
 import QuestionView, { Explanation } from '../components/QuestionView'
 import { fieldInfo } from '../data/categories'
@@ -121,7 +121,8 @@ export default function QuizPage() {
   const correctCount = items.filter((it) => it.correct).length
 
   return (
-    <div className="space-y-4 lg:space-y-6">
+    // どの幅でも縦1列（問題集と同じ並び）。広い画面では読みやすい幅（max-w-4xl）にして中央に置く
+    <div className="mx-auto w-full max-w-4xl space-y-4 lg:space-y-6">
       <div className="flex items-center gap-3 lg:gap-4">
         <button onClick={quit} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100" aria-label="終了"><X className="h-5 w-5" /></button>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 lg:h-2.5">
@@ -131,21 +132,13 @@ export default function QuizPage() {
         <span className="text-sm tabular-nums text-emerald-600 lg:text-base">○{correctCount}</span>
       </div>
 
-      {/* stickyTop：ヘッダー 4rem（＋下線 1px）＋ 上の余白 2rem ＋ 進み具合の行 1.75rem ＋ 間隔 1.5rem（本文の列の最初の位置） */}
       <QuestionView
         key={q.id}
         question={q}
         selected={selected}
         revealed={revealed}
         onSelect={choose}
-        stickyTop="calc(9.25rem + 1px)"
         tools={calculator && <Calculator calc={calc} variant="docked" />}
-        sideHint={
-          <div className="flex min-h-36 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">
-            <MousePointerClick className="h-6 w-6" />
-            <p>選択肢を選ぶと、ここに正誤と解説が出ます</p>
-          </div>
-        }
         after={revealed && <Explanation question={q} selected={selected} />}
         footer={
           revealed && (
