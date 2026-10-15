@@ -424,10 +424,10 @@ function decisive<T>(id: string, sols: T[], info: Record<string, (s: T) => boole
   })
 }
 
-{ // hg-suiron-026: バラ・ユリ・カスミソウ 合わせて12本
-  const n = range(0, 12)
+{ // hg-suiron-026: バラ・ユリ・カスミソウ 合わせて11本
+  const n = range(0, 11)
   const sols = product([n, n, n]).filter(([rose, lily, k]) =>
-    rose + lily + k === 12 && rose >= 1 && lily >= 1 && k >= 1 && rose === 2 * lily && k < rose)
+    rose + lily + k === 11 && rose >= 1 && lily >= 1 && k >= 1 && rose === 2 * lily && k < rose)
   unique('hg-suiron-026', sols, ([, lily]) => `${lily}本`)
 }
 
