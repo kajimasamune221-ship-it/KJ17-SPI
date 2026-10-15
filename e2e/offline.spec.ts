@@ -66,7 +66,7 @@ test('機内モード：準備が済むと「機内モードOK」と出て、ア
   const leaks = await goOfflineStrict(page, context)
   await page.close()
   const p = await context.newPage()
-  for (const path of ['./', 'field/higengo', 'field/english', 'mock', 'history', 'quiz?field=gengo&cats=nigo&diff=123&n=5&calc=0']) {
+  for (const path of ['./', 'field/higengo', 'field/english', 'mock', 'history', 'learn', 'learn/higengo/wariai', 'learn/gengo/nigo', 'quiz?field=gengo&cats=nigo&diff=123&n=5&calc=0']) {
     await p.goto(path)
     await expect(p.getByRole('status').filter({ hasText: 'オフライン中' }), path).toBeVisible()
     await expect(p.getByText('読み込み中…'), path).toHaveCount(0)
