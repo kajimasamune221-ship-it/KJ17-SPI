@@ -11,12 +11,15 @@ const shirts = ['白', '黒', '赤']
 const hats = ['白', '黒']
 v.num('tut-hg-baai-1', product([shirts, hats]).filter(([shirt, hat]) => shirt !== hat).length)
 
-// tut-hg-baai-2: メイン（肉料理4種類または魚料理3種類）から1つ、さらに汁物2種類から1つ
-const mains = [...['肉1', '肉2', '肉3', '肉4'], ...['魚1', '魚2', '魚3']]
-const soups = ['みそ汁', 'すまし汁']
-const menus = product([mains, soups]).length
-if (menus !== (4 + 3) * 2) throw new Error('tut-hg-baai-2: 書き出しと式 (4＋3)×2 が一致しない')
-v.num('tut-hg-baai-2', menus)
+// tut-hg-baai-2: 機種（A社の5機種またはB社の3機種）から1つ、さらに色（黒・白）から1つ。どの機種も2色ある
+const models = [
+  ...Array.from({ length: 5 }, (_, i) => `A社${i + 1}`),
+  ...Array.from({ length: 3 }, (_, i) => `B社${i + 1}`),
+]
+const colors = ['黒', '白']
+const plans = product([models, colors]).length
+if (plans !== (5 + 3) * 2) throw new Error('tut-hg-baai-2: 書き出しと式 (5＋3)×2 が一致しない')
+v.num('tut-hg-baai-2', plans)
 
 // tut-hg-baai-3: 6人から、仕事が同じ3人を選ぶ（組合せ）。3人組を全部書き出して数える
 const people = ['A', 'B', 'C', 'D', 'E', 'F']
