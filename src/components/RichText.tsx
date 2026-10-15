@@ -8,8 +8,28 @@ import { Fragment } from 'react'
  *
  * wrapTables：表の文字のセルを、どの幅でも折り返す（入門編の説明の表のように、文が入る表で使う。
  * 問題の資料の表は、スマホでは折り返さずに横へスクロールさせる）
+ * boxes：空行で区切ったまとまりのうち「問題：」で始まるものを「問題」の枠、「答え：」で始まるものを「答え」の枠で囲む
+ * （入門編の説明の中で例を使うとき、先に問題を見せてから考え方・答えを書くため）
  */
-export default function RichText({ text, className = '', wrapTables = false }: { text: string; className?: string; wrapTables?: boolean }) {
+export default function RichText({ text, className = '', wrapTables = false, boxes = false }: { text: string; className?: string; wrapTables?: boolean; boxes?: boolean }) {
+  if (boxes) {
+    // 空行で区切ったまとまりが「問題：」「答え：」で始まるときは、枠で囲んで見出しを付ける（入門編の説明の中の例）
+    return (
+      <div className={`space-y-3 ${className}`}>
+        {text.split(/\n{2,}/).map((section, i) => {
+          const m = section.match(/^(問題|答え)：\s*/)
+          if (!m) return <RichText key={i} text={section} wrapTables={wrapTables} />
+          const answer = m[1] === '答え'
+          return (
+            <div key={i} className={`rounded-xl border-2 p-3 lg:rounded-2xl lg:px-5 lg:py-4 ${answer ? 'border-emerald-200 bg-emerald-50' : 'border-indigo-200 bg-white'}`}>
+              <p className={`mb-1 text-xs font-bold lg:text-sm ${answer ? 'text-emerald-700' : 'text-indigo-600'}`}>{m[1]}</p>
+              <RichText text={section.slice(m[0].length)} wrapTables={wrapTables} />
+            </div>
+          )
+        })}
+      </div>
+    )
+  }
   return (
     <div className={`space-y-3 ${className}`}>
       {splitBlocks(text).map((b, i) => (b.table ? <Table key={i} source={b.text} wrap={wrapTables} /> : <Paragraph key={i} text={b.text} />))}

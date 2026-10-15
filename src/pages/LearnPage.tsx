@@ -145,7 +145,7 @@ export function TutorialPage() {
               <p className="text-xs font-bold text-indigo-600 lg:text-sm">考え方 {i + 1}</p>
               <h2 id={`lesson-${i}`} className="mt-1 text-lg font-bold lg:text-2xl">{lesson.title}</h2>
             </div>
-            <RichText text={lesson.body} wrapTables className="text-[15px] leading-relaxed lg:text-[17px]" />
+            <RichText text={lesson.body} wrapTables boxes className="text-[15px] leading-relaxed lg:text-[17px]" />
             {lesson.figures && <Figures figures={lesson.figures} />}
             {example && <ExampleBlock key={example.id} example={example} no={exampleNo} field={cat.field} category={cat.id} />}
           </section>
