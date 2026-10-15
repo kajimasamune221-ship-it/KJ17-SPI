@@ -3,6 +3,10 @@
  * 例題の条件の数値から計算し直し、選択肢の中で一致するものがちょうど1つで answer と同じかを確かめる。
  * あわせて、誤答（典型的なミスの計算結果）が選択肢にあることと、説明の3つの集合の例の数が合うことも確かめる。
  */
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import type { Tutorial, VennFigure, VennRegion } from '../../src/lib/types.ts'
+import { TUTORIALS_DIR } from '../lib.ts'
 import { parseNumber, verifyTutorial } from '../verify-lib.ts'
 
 const v = verifyTutorial('higengo', 'shugo')
@@ -78,14 +82,10 @@ function hasWrongChoice(id: string, value: number, why: string) {
   const none = all - (a + b + c + ab + bc + ac + abc)
   const want = { a, b, c, ab, bc, ac, abc, none }
   if (Object.values(want).some((n) => n < 0)) throw new Error(`shugo 説明4: 負の部分がある ${JSON.stringify(want)}`)
-  const lesson = v.questions.length && (JSON.parse(JSON.stringify(want)) as Record<string, number>)
-  void lesson
-  const tutorial = (await import('../../src/data/tutorials/higengo/shugo.json', { with: { type: 'json' } })).default as {
-    lessons: { figures?: { type: string; regions?: Record<string, string> }[] }[]
-  }
-  const venn = tutorial.lessons[3].figures?.find((f) => f.type === 'venn')
+  const tutorial = JSON.parse(readFileSync(join(TUTORIALS_DIR, 'higengo', 'shugo.json'), 'utf8')) as Tutorial
+  const venn = tutorial.lessons[3].figures?.find((f): f is VennFigure => f.type === 'venn')
   if (!venn?.regions) throw new Error('shugo 説明4: ベン図が無い')
-  for (const [k, n] of Object.entries(want)) {
+  for (const [k, n] of Object.entries(want) as [VennRegion, number][]) {
     if (parseNumber(venn.regions[k] ?? '') !== n) throw new Error(`shugo 説明4: 図の ${k} が ${venn.regions[k]}（計算では ${n}）`)
   }
 }
