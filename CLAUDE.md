@@ -35,17 +35,21 @@ SPI（適性検査）の問題を、オフラインでもブラウザで練習�
 src/
   lib/types.ts               問題・分野・カテゴリの型
   lib/questions.ts           問題データの読み込み・出題の抽選
+  lib/tutorials.ts           入門編の読み込み
   lib/history.ts             学習記録（localStorage）・エクスポート／インポート
   data/categories.ts         分野・カテゴリの定義（id は JSON のファイル名と一致）
   data/questions/<field>/<category>.json   問題データ
-  pages/                     画面（ホーム／分野選択／出題／結果／模試／学習記録）
+  data/tutorials/<field>/<category>.json   入門編（章ごとの考え方・例題・手順つきの解き方）
+  pages/                     画面（ホーム／分野選択／出題／結果／模試／学習記録／入門編〈LearnPage.tsx〉）
   components/                共通部品（電卓・本文表示・解説の図〈Figure.tsx〉など）
   data/taxonomy/<field>/<category>.json    出題パターンの定義と各問の割り当て（npm run diversity で使う）
 public/og-image.png          共有カード（OGP）の画像（1200×630）。ひな形は scripts/share/og-image.html
 schema/question.schema.json  問題データの JSON Schema
+schema/tutorial.schema.json  入門編の JSON Schema（図は question.schema.json の定義を使う）
 scripts/validate.ts          npm run validate
 scripts/verify-lib.ts        検算ヘルパー
 scripts/verify-<category>.ts 非言語の検算（カテゴリごと）
+scripts/tutorials/verify-<category>.ts 非言語の入門編の例題の検算（verify-lib.ts の verifyTutorial）
 scripts/verify-all.ts        npm run verify
 docs/research.md             出題形式の調査記録（URL）
 docs/deploy.md               kajims.com 向けの配信設計・ローカル確認・本番に出す手順（VPS）・運用
@@ -114,11 +118,20 @@ export interface Question {
 ### 4.4 カテゴリ
 カテゴリ一覧は `src/data/categories.ts` が正。追加・変更したらここと `docs/research.md` も更新する。
 
+### 4.5 入門編（チュートリアル）
+- 章（カテゴリ）ごとに 1 ファイル（`src/data/tutorials/<field>/<category>.json`、型は `src/lib/types.ts` の `Tutorial`）。**全カテゴリに用意する**（無いと `npm run validate` が警告）
+- 読者は「超初心者」（SPI も中学数学もほぼ忘れている人）。文は短く、むずかしい言葉は出てきたその場で言いかえ、身近な例から入って式・決まりにまとめる
+- 構成：ひとことで言うと（lead）→ 本番ではこう出る（about）→ 考え方 3〜5 個（lessons。やさしい順）→ よくあるまちがい → まとめ。例題は章全体で 2〜4 問
+- 例題はオリジナルの類題（問題データ・対策サイト・書籍の題材や数値を使わない）。SPI と同じ形式で、手順（steps）は 1 手順 1 つのこと・計算を省略しない。point で誤答の 1 つがどのミスから出るかを説明する
+- 非言語の例題は `scripts/tutorials/verify-<category>.ts` で条件から計算し直して検算する（`npm run verify` が実行する）。図は問題データと同じ型・同じ検査
+- 例題は学習記録に残さない。章の最後から、その章の難易度 1 の問題 5 問の練習へつなぐ
+
 ## 5. 機能
 
 - 練習モード：分野・カテゴリ・難易度・出題数を選んで出題。1 問ごとに即時採点して解説を表示。電卓のオン／オフ切替（テストセンターは電卓不可、WEB テスティングは可）
 - 模試モード：テストセンター形式。1 問ごとに制限時間があり、時間切れで自動的に次の問題へ。終了後に正答率・カテゴリ別成績・所要時間を表示
 - 学習記録：解答履歴（問題 ID・正誤・解答時間・日時）を localStorage に保存。カテゴリ別正答率、間違えた問題だけの復習、JSON でエクスポート／インポート
+- 入門編：章ごとの考え方を、例題（類題）を解きながら読む超初心者向けのページ（`/learn`）。ホーム・分野選択・結果（正答率 6 割未満のカテゴリ）から入れる
 
 ## 6. 作業ルール
 
