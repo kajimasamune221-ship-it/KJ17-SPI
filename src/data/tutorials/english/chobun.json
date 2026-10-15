@@ -2,11 +2,11 @@
   "field": "english",
   "category": "chobun",
   "lead": "長文読解は、「設問を先に読み、答えの書いてある場所を本文から探す」問題です。\n正解の選択肢は、本文の言葉を別の言葉に言いかえて（パラフレーズして）書かれていることが多いので、意味が同じかどうかで比べます。",
-  "about": "英語の文章を読み、1つの文章について3〜4問の設問に答えます。よく出る設問は、下線部の意味、空欄に入る語、本文の内容と一致する（しない）もの、理由などを英語でたずねる質問、タイトルです。\n本番の文章は長めで、全部をていねいに訳している時間はありません。設問に関係する場所を探して、そこを中心に読むのがコツです。",
+  "about": "英語の文章を読み、1つの文章について3〜4問の設問に答えます。よく出る設問は、下線部の意味、空欄に入る語、本文の内容と一致する（しない）もの、理由などを英語でたずねる質問、タイトルです。\n本番の文章は長めで、全部をていねいに訳している時間はありません。本文を読む時間も入れて1問1分くらいをめやすに、設問に関係する場所を中心に読みましょう。",
   "lessons": [
     {
       "title": "設問を先に読み、何を探すか決める",
-      "body": "長い英文を最初から最後までていねいに訳してから設問を見ると、時間が足りなくなります。先に設問を読んで、「本文で何を探せばよいか」を決めてから読み始めましょう。\n\n| 設問の形 | 本文で探すもの |\n|---|---|\n| Why 〜?（なぜ〜か） | because（〜なので）・so（だから）など、理由を表す語の近く |\n| What 〜?・When 〜?（何が・いつ） | 設問と同じ人の名前・数・場所 |\n| 下線部の意味 | 下線部の前後1〜2文 |\n| 空欄に入る語 | 空欄の前後の文のつながり |\n| 本文の内容と一致するもの | 選択肢ごとの人・数・場所。1つずつ本文と照らし合わせる |\n\nたとえば設問が Why did Ken leave early?（ケンはなぜ早く帰ったのか）なら、本文で Ken と leave early を探し、その近くにある理由を読めばよいとわかります。"
+      "body": "長い英文を最初から最後までていねいに訳してから設問を見ると、時間が足りなくなります。先に設問を読んで、「本文で何を探せばよいか」を決めてから読み始めましょう。\n\n| 設問の形 | 本文で探すもの |\n|---|---|\n| Why 〜?（なぜ） | 理由を表す語の近く |\n| What・When 〜? | 設問と同じ名前・数 |\n| 下線部の意味 | 下線部の前後1〜2文 |\n| 空欄に入る語 | 空欄の前後のつながり |\n| 内容と一致するもの | 選択肢の人・数・場所 |\n\n表の補足です。\n・理由を表す語は、because（〜なので）や so（だから）など。くわしくは次の説明で見る\n・What（何）・When（いつ）の設問では、設問と同じ人の名前・数・場所を本文から探す\n・内容と一致するものを選ぶ設問では、選択肢を1つずつ本文と照らし合わせる\n\nたとえば設問が Why did Ken leave early?（ケンはなぜ早く帰ったのか）なら、本文で Ken と leave early を探し、その近くにある理由を読めばよいとわかります。"
     },
     {
       "title": "本文の中で、答えの場所を探す",
@@ -35,7 +35,7 @@
     },
     {
       "title": "正解は「言いかえ」で書かれている",
-      "body": "内容一致の問題では、正解の選択肢は本文と同じ言葉ではなく、同じ意味の別の言葉で書かれていることがよくあります。これを言いかえ（パラフレーズ）と言います。\n\n| 本文 | 選択肢での言いかえ |\n|---|---|\n| could not decide（決められなかった） | had trouble choosing（選ぶのに困った） |\n| began（始まった） | started（始まった） |\n| for free（無料で） | without paying（お金を払わずに） |\n| by themselves（自分たちだけで） | without help（助けなしで） |\n| was not able to（〜できなかった） | could not（〜できなかった） |\n\n反対に、本文と同じ言葉をたくさん使っているのに、意味が少しだけちがう選択肢は、ひっかけのことがあります。言葉が同じかどうかではなく、意味が同じかどうかで比べましょう。",
+      "body": "内容一致の問題では、正解の選択肢は本文と同じ言葉ではなく、同じ意味の別の言葉で書かれていることがよくあります。これを言いかえ（パラフレーズ）と言います。\n\n本文の言葉 → 選択肢での言いかえ の例です。\n・could not decide（決められなかった）→ had trouble choosing（選ぶのに困った）\n・began → started（どちらも「始まった」）\n・for free（無料で）→ without paying（お金を払わずに）\n・by themselves（自分たちだけで）→ without help（助けなしで）\n・was not able to → could not（どちらも「〜できなかった」）\n\n反対に、本文と同じ言葉をたくさん使っているのに、意味が少しだけちがう選択肢は、ひっかけのことがあります。言葉が同じかどうかではなく、意味が同じかどうかで比べましょう。",
       "example": {
         "id": "tut-en-chobun-2",
         "passage": "Once a month, students from Westbrook High School hold a smartphone class for older people at the town's community center. The students do not charge any money for the class. Instead of doing everything for the visitors, they explain each step slowly and let the visitors do it themselves. In this way, the visitors can use their phones without help after they go home.\n\nWhen the class began two years ago, only five people came. Now about forty people come each time. The students say they have also learned a lot, because explaining something simply is harder than it looks.",
@@ -54,7 +54,7 @@
           "The students usually do everything for the visitors（学生はふだん、参加者のために何でもしてあげる）は、本文の Instead of doing everything for the visitors（参加者のために何でもしてあげる代わりに）と反対なので消す。",
           "About forty people came to the first class（最初の教室には約40人が来た）は、数のすり替え。本文では最初は five people（5人）で、約40人は今の人数なので消す。",
           "The class is held at the high school every week（教室は毎週、高校で開かれる）は、本文の Once a month（月に1回）・at the town's community center（町の公民館で）と合わないので消す。",
-          "残った The class helps older people learn to use their phones on their own（教室は、お年寄りが自分だけで電話を使えるようになる手助けをしている）は、本文の can use their phones without help（助けなしで電話を使える）の言いかえ。これが答え。"
+          "残った The class helps older people learn to use their phones on their own（教室は、お年寄りが自分だけでスマートフォンを使えるようになる手助けをしている）は、本文の can use their phones without help（助けなしでスマートフォンを使える）の言いかえ。これが答え。"
         ],
         "point": "The students usually do everything for the visitors. を選んだ人は、本文の doing everything for the visitors と同じ言葉なので正しく見えたのかもしれません。前に付いている Instead of（〜の代わりに）まで読むと、意味が反対だとわかります。"
       }
@@ -69,19 +69,19 @@
         "choices": [
           "この取り組みは、すべての図書館で行われている。",
           "犬は、子どもが読みまちがえたときに、やさしく直してくれる。",
-          "子どもたちは、犬の前では緊張して、いつもより短い時間しか読まない。",
+          "先生たちによると、子どもたちは家でも本を楽しむようになった。",
           "この取り組みは、ふだんの授業の代わりとして行われている。",
           "犬に向かって声に出して読むと、子どもが落ち着いて本を読めることがある。"
         ],
         "answer": 4,
         "steps": [
           "設問は「本文の内容と一致するもの」。まず言いすぎを探す。「すべての図書館で」は、本文の In some libraries（一部の図書館では）の言いすぎなので消す。",
+          "次にすり替えを探す。家でも本を楽しむようになったと伝えているのは、本文では Some parents（一部の親）。「先生たちによると」は、言っている人が親から先生にすり替わっているので消す。",
           "「やさしく直してくれる」は、本文の never laughs at them or corrects them（決して笑ったり、まちがいを直したりしない）と反対なので消す。",
-          "「緊張して、いつもより短い時間しか読まない」は、本文の the children relax and often read for longer than usual（子どもたちは落ち着き、いつもより長く読むことが多い）と反対なので消す。",
-          "「ふだんの授業の代わりとして」は、本文の together with regular lessons, not instead of them（ふだんの授業の代わりではなく、いっしょに）のすり替えなので消す。",
+          "「ふだんの授業の代わりとして」は、本文の together with regular lessons, not instead of them（ふだんの授業の代わりではなく、いっしょに）と反対なので消す。",
           "残った「犬に向かって声に出して読むと、子どもが落ち着いて本を読めることがある」は、本文の read books aloud to a dog（犬に向かって本を声に出して読む）と the children relax（子どもたちは落ち着く）の言いかえ。これが答え。"
         ],
-        "point": "「ふだんの授業の代わりとして」を選んだ人は、本文の instead of（〜の代わりに）だけを見たのかもしれません。本文では前に not が付いていて、「代わりではない」と言っています。not を見落とすと、このすり替えにだまされます。"
+        "point": "「ふだんの授業の代わりとして」を選んだ人は、本文の instead of（〜の代わりに）だけを見たのかもしれません。本文では前に not が付いていて、「代わりではない」と反対のことを言っています。"
       }
     }
   ],
