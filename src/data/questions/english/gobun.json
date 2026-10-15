@@ -708,7 +708,7 @@
     "field": "english",
     "category": "gobun",
     "difficulty": 3,
-    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【Seeing】 from the top of the tower, the town ②【looks】 like ③【a model】 ④【made of】 toy blocks.",
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【Writing】 in plain English, the manual ②【is】 easy ③【for】 beginners ④【to follow】.",
     "choices": [
       "①",
       "②",
@@ -716,8 +716,8 @@
       "④"
     ],
     "answer": 0,
-    "explanation": "文法事項：分詞構文（現在分詞と過去分詞の選択）\n\n正しくは ① Seeing → Seen。\n\n手順1：文頭の ① from the top of the tower, は分詞構文で、意味上の主語は主節の主語 the town である。\n手順2：町は塔の上から「見る」側ではなく、「見られる」側である。受け身の関係なので過去分詞を使い、Seen from the top of the tower（塔の上から見ると）とする（When it is seen from 〜 と同じ意味）。Seeing にすると「町が塔の上から何かを見ると」という意味になり、通らない。\n\n訳：塔の上から見ると、町はおもちゃのブロックで作った模型のように見える。\n\n②looks は look like ＋ 名詞（〜のように見える）の形で、主語 the town に合う三人称単数で正しい。③a model（模型）は正しい。④made of は「〜で作られた」と a model を後ろから修飾する過去分詞で、材料（おもちゃのブロック）が見てわかるときの of なので正しい。",
-    "tips": "文頭の分詞は、コンマの後ろの主語と結び付けて「〜する」か「〜される」かを判断する。Seen from 〜・Compared with 〜・Written in 〜 は過去分詞で始まる分詞構文の定番。"
+    "explanation": "文法事項：分詞構文（現在分詞と過去分詞の選択）\n\n正しくは ① Writing → Written。\n\n手順1：文頭の ① in plain English, は分詞構文で、意味上の主語は主節の主語 the manual（説明書）である。\n手順2：説明書は「書く」側ではなく、「書かれる」側である。受け身の関係なので過去分詞を使い、Written in plain English（わかりやすい英語で書かれているので）とする（Because it is written in 〜 と同じ意味）。Writing にすると「説明書がわかりやすい英語で何かを書くので」という意味になり、通らない。\n\n訳：わかりやすい英語で書かれているので、その説明書は初心者にも使い方をたどりやすい。\n\n②is は主語 the manual（単数）に合っていて正しい。③for と ④to follow は「be easy for 人 to 動詞」（人が〜するのは簡単だ）の形で正しい。",
+    "tips": "文頭の分詞は、コンマの後ろの主語と結び付けて「〜する」か「〜される」かを判断する。Written in 〜・Seen from 〜・Compared with 〜 は過去分詞で始まる分詞構文の定番。"
   },
   {
     "id": "en-gobun-046",
