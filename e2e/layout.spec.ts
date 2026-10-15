@@ -248,7 +248,8 @@ test('学習記録・模試：どの幅でも上から下に並べ（左右の�
 
 test('入門編：どの幅でも説明 → 例題の設問 → 選択肢と縦に並ぶ（左右に分けない）', async ({ page }) => {
   await page.goto('learn/higengo/wariai')
-  const lesson = page.getByRole('heading', { level: 2 }).first()
+  // 最初の「考え方」の見出し（「本番ではこう出る」は枠の中なので、列の左端の比べには使わない）
+  const lesson = page.locator('#lesson-0')
   const example = page.locator('main').getByText('例題 1', { exact: true })
   const firstChoice = page.getByRole('button', { name: /^A：/ }).first()
   await expect(firstChoice).toBeVisible()
