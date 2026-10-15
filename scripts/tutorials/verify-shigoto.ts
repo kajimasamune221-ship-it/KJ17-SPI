@@ -17,23 +17,25 @@ const lcm = (a: number, b: number) => (a / gcd(a, b)) * b
   v.num('tut-hg-shigoto-1', total / (a + b))
 }
 
-// tut-hg-shigoto-2: Aは18日、Bは27日。2人で6日行ってBが抜け、残りをAが1人で → 始めてから終わるまでの日数
+// tut-hg-shigoto-2: Aは10日、Bは25日。2人で5日行ってBが抜け、残りをAが1人で → 始めてから終わるまでの日数
 {
-  const total = lcm(18, 27)
-  const a = total / 18
-  const b = total / 27
-  const together = 6
+  const total = lcm(10, 25)
+  const a = total / 10
+  const b = total / 25
+  const together = 5
   const rest = total - (a + b) * together
+  if (rest <= 0) throw new Error('tut-hg-shigoto-2: 2人で作っている間に終わってしまう')
   v.num('tut-hg-shigoto-2', together + rest / a)
 }
 
-// tut-hg-shigoto-3: 給水Aは18分で満水、排水Bは45分で空。最初の10分はA・Bとも開き、そのあとAだけ → 満水になるのは何分後か
+// tut-hg-shigoto-3: 給水Aは12分で満水、排水Bは30分で空。最初の5分はA・Bとも開き、そのあとAだけ → 満水になるのは何分後か
 {
-  const full = lcm(18, 45)
-  const fill = full / 18
-  const drain = full / 45
-  const bothOpen = 10
+  const full = lcm(12, 30)
+  const fill = full / 12
+  const drain = full / 30
+  const bothOpen = 5
   const rest = full - (fill - drain) * bothOpen
+  if (rest <= 0) throw new Error('tut-hg-shigoto-3: Bを閉める前に満水になってしまう')
   v.num('tut-hg-shigoto-3', bothOpen + rest / fill)
 }
 
