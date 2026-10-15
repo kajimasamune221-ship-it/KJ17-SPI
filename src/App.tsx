@@ -7,6 +7,7 @@ import ResultPage from './pages/ResultPage'
 import MockPage from './pages/MockPage'
 import HistoryPage from './pages/HistoryPage'
 import NotFoundPage from './pages/NotFoundPage'
+import { LearnIndexPage, TutorialPage } from './pages/LearnPage'
 
 function Root() {
   return (
@@ -27,6 +28,8 @@ export const routes: RouteObject[] = [
       { path: 'result', element: <ResultPage /> },
       { path: 'mock', element: <MockPage /> },
       { path: 'history', element: <HistoryPage /> },
+      { path: 'learn', element: <LearnIndexPage /> },
+      { path: 'learn/:field/:category', element: <TutorialPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

@@ -35,6 +35,8 @@ interface Props {
   footer?: ReactNode
   /** 電卓など。広い画面でだけ、いちばん下に置く（スマホ・タブレットでは各画面が別に固定表示する） */
   tools?: ReactNode
+  /** いちばん上の行（ふつうはカテゴリ名と難易度）。入門編の例題では「例題1」などに差し替える */
+  heading?: ReactNode
 }
 
 /**
@@ -43,7 +45,7 @@ interface Props {
  * どの幅でも上から下への縦1列（問題集と同じ並び）：カテゴリ・難易度 → 本文（長文・表・組問） → 設問 → 選択肢（横長のバー）。
  * 採点後は選択肢の場所が「解説／選択肢」のタブになる。左右に分けて並べることはしない（読みにくいので）
  */
-export default function QuestionView({ question: q, selected, revealed, onSelect, after, footer, tools }: Props) {
+export default function QuestionView({ question: q, selected, revealed, onSelect, after, footer, tools, heading }: Props) {
   const cat = findCategory(q.field, q.category)
   const [passageOpen, setPassageOpen] = useState(true)
   const longPassage = (q.passage?.length ?? 0) > 400
@@ -93,10 +95,12 @@ export default function QuestionView({ question: q, selected, revealed, onSelect
 
   return (
     <div className="flex flex-col gap-4 lg:gap-5">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 lg:text-sm">
-        <span className="font-medium text-indigo-700">{cat?.name ?? q.category}</span>
-        <DifficultyBadge level={q.difficulty} />
-      </div>
+      {heading ?? (
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 lg:text-sm">
+          <span className="font-medium text-indigo-700">{cat?.name ?? q.category}</span>
+          <DifficultyBadge level={q.difficulty} />
+        </div>
+      )}
 
       {q.passage && (
         <section aria-label="本文" className="rounded-xl border border-slate-200 bg-white p-4 text-[15px] lg:rounded-2xl lg:px-7 lg:py-6 lg:text-base">
