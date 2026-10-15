@@ -52,7 +52,7 @@ function Table({ source, wrap }: { source: string; wrap: boolean }) {
         <thead>
           <tr>
             {header.map((h, i) => (
-              <th key={i} className={`border border-slate-300 bg-slate-100 px-2 py-1.5 text-center font-bold ${wrap ? 'min-w-[4.5em]' : 'whitespace-nowrap lg:whitespace-normal'}`}>
+              <th key={i} className={`border border-slate-300 bg-slate-100 px-2 py-1.5 text-center font-bold ${wrap ? 'min-w-[3em]' : 'whitespace-nowrap lg:whitespace-normal'}`}>
                 <Inline text={h} />
               </th>
             ))}
@@ -64,7 +64,7 @@ function Table({ source, wrap }: { source: string; wrap: boolean }) {
               {row.map((c, i) => (
                 <td
                   key={i}
-                  className={`border border-slate-300 px-2 py-1.5 ${i === 0 ? 'bg-slate-50 font-medium' : ''} ${numeric(c) ? 'whitespace-nowrap text-right tabular-nums' : wrap ? 'min-w-[4.5em]' : 'whitespace-nowrap lg:whitespace-normal'}`}
+                  className={`border border-slate-300 px-2 py-1.5 ${i === 0 ? 'bg-slate-50 font-medium' : ''} ${numeric(c) ? 'whitespace-nowrap text-right tabular-nums' : wrap ? 'min-w-[3em]' : 'whitespace-nowrap lg:whitespace-normal'}`}
                 >
                   <Inline text={c} />
                 </td>
