@@ -2,7 +2,7 @@
  * 入門編「表の読み取り」（src/data/tutorials/higengo/hyo.json）の例題の検算。
  * 例題の表の数値を配列で持ち、passage の表と一致することを確かめてから、設問の条件どおりに計算し直す。
  */
-import { verifyTutorial, parseNumber } from '../verify-lib.ts'
+import { verifyTutorial, parseNumber, nearlyEqual } from '../verify-lib.ts'
 
 const v = verifyTutorial('higengo', 'hyo')
 
@@ -54,20 +54,26 @@ function mistake(id: string, choice: string, value: number) {
   mistake(id, '12,200人', (t.市民プール[1] + t.東公園プール[1] + t.西公園プール[1]) * UNIT) // 3つとも足した
 }
 
-{ // tut-hg-hyo-2: 部活動の人数。2年生のうち文化部の割合
+{ // tut-hg-hyo-2: ハンバーガー店の注文の件数。南口店の注文のうち持ち帰りの割合
   const id = 'tut-hg-hyo-2'
-  const grades = { '1年': [54, 26], '2年': [45, 30], '3年': [41, 24] }
-  const rows = Object.entries(grades).map(([g, [s, c]]) => [g, s, c, s + c])
-  const sports = rows.reduce((a, r) => a + (r[1] as number), 0)
-  const culture = rows.reduce((a, r) => a + (r[2] as number), 0)
-  checkTable(id, [...rows, ['合計', sports, culture, sports + culture]])
-  const [s2, c2] = grades['2年']
-  v.num(id, (c2 / (s2 + c2)) * 100)
-  mistake(id, '37.5%', (c2 / culture) * 100) // 文化部の合計をもとにした
-  mistake(id, '約14%', (c2 / (sports + culture)) * 100) // 全体をもとにした
-  mistake(id, '約34%', ((s2 + c2) / (sports + culture)) * 100) // 2年生が全体に占める割合
-  mistake(id, '60%', (s2 / (s2 + c2)) * 100) // 運動部の列を読んだ
-  mistake(id, '約67%', (c2 / s2) * 100) // 運動部をもとにした
+  const shops = { 北口店: [62, 38], 南口店: [35, 15], 本町店: [33, 47] }
+  const rows = Object.entries(shops).map(([s, [eat, out]]) => [s, eat, out, eat + out])
+  const eatIn = rows.reduce((a, r) => a + (r[1] as number), 0)
+  const takeOut = rows.reduce((a, r) => a + (r[2] as number), 0)
+  const all = eatIn + takeOut
+  checkTable(id, [...rows, ['合計', eatIn, takeOut, all]])
+  const [eat, out] = shops.南口店
+  const answer = (out / (eat + out)) * 100
+  v.num(id, answer)
+  mistake(id, '15%', (out / takeOut) * 100) // 持ち帰りの合計をもとにした（point）
+  mistake(id, '約7%', (out / all) * 100) // 全体をもとにした
+  mistake(id, '約22%', ((eat + out) / all) * 100) // 南口店が全体に占める割合
+  mistake(id, '約43%', (out / eat) * 100) // 店内をもとにした
+  mistake(id, '70%', (eat / (eat + out)) * 100) // 店内の列を読んだ
+  // ほかの店の行を読みちがえても、正答と同じ割合にならない（偶然の正解を防ぐ）
+  for (const [s, [e, o]] of Object.entries(shops)) {
+    if (s !== '南口店' && Math.abs((o / (e + o)) * 100 - answer) < 3) throw new Error(`${id}: ${s}の持ち帰りの割合が正答に近すぎる`)
+  }
 }
 
 { // tut-hg-hyo-3: 駅の乗車人数。中央駅の2024年→2025年の増加率（約何%）
@@ -75,9 +81,14 @@ function mistake(id: string, choice: string, value: number) {
   const t = { 北駅: [3120, 3380], 中央駅: [4870, 5860], 南駅: [2640, 2510], 港駅: [5950, 6300] }
   checkTable(id, Object.entries(t).map(([k, [a, b]]) => [k, a, b]))
   const [before, after] = t.中央駅
-  approx(id, ((after - before) / before) * 100, 2)
-  mistake(id, '約17%', ((after - before) / after) * 100) // 2025年をもとにした
-  mistake(id, '約25%', (1000 / 4000) * 100) // 4,870 を 4,000 に丸めすぎた
+  const diff = after - before
+  approx(id, (diff / before) * 100, 2)
+  // 手順4の概算：上から1けたに四捨五入（990 → 1,000、4,870 → 5,000）すると、正答の約20%になる
+  const round1 = (n: number) => { const p = 10 ** Math.floor(Math.log10(n)); return Math.round(n / p) * p }
+  const ans = v.get(id).choices[v.get(id).answer]
+  if (!nearlyEqual(parseNumber(ans) ?? NaN, (round1(diff) / round1(before)) * 100)) throw new Error(`${id}: 手順4の概算 ${round1(diff)} ÷ ${round1(before)} が正答と合わない`)
+  mistake(id, '約17%', (diff / after) * 100) // 2025年をもとにした
+  mistake(id, '約25%', (round1(diff) / (Math.floor(before / 1000) * 1000)) * 100) // 4,870 を 4,000 に切り捨てて丸めすぎた
   mistake(id, '約83%', (before / after) * 100) // 2024年 ÷ 2025年
   mistake(id, '約120%', (after / before) * 100) // 2025年 ÷ 2024年（増加率ではなく前年比）
 }

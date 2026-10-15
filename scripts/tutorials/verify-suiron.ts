@@ -79,24 +79,32 @@ function certain<T>(id: string, sols: T[], opts: Record<string, (s: T) => boolea
   ))
 }
 
-{ // tut-hg-suiron-3: 12人を3つの班に。どの班も3人以上、Pが最も多い、QとRの差は1人
-  const sols = product([range(0, 12), range(0, 12), range(0, 12)]).filter(([p, q, r]) =>
-    p + q + r === 12 && p >= 3 && q >= 3 && r >= 3 && p > q && p > r && Math.abs(q - r) === 1)
-  const ps = [...new Set(sols.map(([p]) => p))]
-  if (ps.length !== 1) throw new Error(`tut-hg-suiron-3: P班の人数が1つに決まらない（${ps.join(' / ')}）`)
-  v.num('tut-hg-suiron-3', ps[0])
+{ // tut-hg-suiron-3: 14人が3つのテントに。どのテントも2人以上、人数はすべて異なる、最も多いテントは6人
+  const TOTAL = 14, MIN = 2, MAX = 6
+  const all = product([range(0, TOTAL), range(0, TOTAL), range(0, TOTAL)]).filter((t) =>
+    t[0] + t[1] + t[2] === TOTAL && t.every((n) => n >= MIN) && Math.max(...t) === MAX)
+  const sols = all.filter((t) => new Set(t).size === 3)
+  const mins = [...new Set(sols.map((t) => Math.min(...t)))]
+  if (mins.length !== 1) throw new Error(`tut-hg-suiron-3: 最も少ないテントの人数が1つに決まらない（${mins.join(' / ')}）`)
+  v.num('tut-hg-suiron-3', mins[0])
+  // point：「すべて異なる」を見落とすと、残りの (14 − 6) ÷ 2 ＝ 4人ずつ（6・4・4）も入ってしまう
+  if (!all.some((t) => Math.min(...t) === (TOTAL - MAX) / 2)) throw new Error('tut-hg-suiron-3: point の「4人」の説明が条件と合わない')
 }
 
-{ // tut-hg-suiron-4: メロンパンの個数の発言（0〜200個の整数を総当たり）
+{ // tut-hg-suiron-4: 池のカモの数の発言（0〜200羽の整数を総当たり）
   const domain = range(0, 200)
-  const X = (n: number) => n >= 30
-  const Y = (n: number) => n < 40
-  const Z = (n: number) => n >= 33 && n <= 36
+  const X = (n: number) => n <= 40
+  const Y = (n: number) => n > 25
+  const Z = (n: number) => n >= 30 && n <= 35
   v.text('tut-hg-suiron-4', which([
-    implies(domain, Y, X),
     implies(domain, Z, X),
     implies(domain, X, Y),
+    implies(domain, Z, Y),
   ]))
+  // 手順・図の反例（20羽・25羽はXに入るがYに入らない）と、point の「XとYは26〜40羽で重なる」
+  for (const n of [20, 25]) if (!(X(n) && !Y(n))) throw new Error(`tut-hg-suiron-4: ${n}羽がイの反例になっていない`)
+  const both = domain.filter((n) => X(n) && Y(n))
+  if (both[0] !== 26 || both[both.length - 1] !== 40) throw new Error(`tut-hg-suiron-4: XとYの重なりが26〜40羽でない（${both[0]}〜${both[both.length - 1]}）`)
 }
 
 v.done()
