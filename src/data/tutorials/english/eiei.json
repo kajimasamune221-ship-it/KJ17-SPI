@@ -29,7 +29,7 @@
     },
     {
       "title": "中心の語を見つけて、うしろの説明でしぼる",
-      "body": "定義文は、たいてい「中心の語 ＋ くわしい説明」の形です。最初に出てくる名詞（tool（道具）、building（建物）、animal（動物）など）が中心の語です。ここで「何の仲間か」が決まります。\n\n問題：次の英文は、何を説明しているか。\na tool used for cutting paper\n\n中心の語と、くわしい説明に分けます。\n【a tool】 used for cutting paper\n（道具 ＋ 紙を切るのに使う）\n中心の語 a tool から、答えは「道具」の仲間です。うしろの説明から「紙を切るのに使う道具」だとわかります。\n\n答え：scissors（はさみ）。\n\n選択肢には、中心の語は同じでも、説明が合わない語がよく入っています。たとえば同じ「建物」の仲間でも、hospital（病院）と school（学校）では、中ですることがちがいます。where や who のうしろの説明まで読んで、1つにしぼりましょう。",
+      "body": "定義文は、たいてい「中心の語 ＋ くわしい説明」の形です。最初に出てくる名詞（tool（道具）、building（建物）、animal（動物）など）が中心の語です。ここで「何の仲間か」が決まります。\n\n問題：次の英文は、何を説明しているか。\na tool used for cutting paper\n\n中心の語と、くわしい説明に分けます。\na tool（中心の語：道具）＋ used for cutting paper（くわしい説明：紙を切るのに使う）\n中心の語 a tool から、答えは「道具」の仲間です。うしろの説明から「紙を切るのに使う道具」だとわかります。\n\n答え：scissors（はさみ）。\n\n選択肢には、中心の語は同じでも、説明が合わない語がよく入っています。たとえば同じ「建物」の仲間でも、hospital（病院）と school（学校）では、中ですることがちがいます。where や who のうしろの説明まで読んで、1つにしぼりましょう。",
       "example": {
         "id": "tut-en-eiei-2",
         "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na building where people go to watch films on a large screen",

@@ -6,7 +6,7 @@
   "lessons": [
     {
       "title": "主語と動詞の組をそろえる",
-      "body": "誤文訂正では、次の順番で下線部を調べます。上のものほど見つけやすく、よく出るまちがいです。\n\n| 順番 | 調べること | まちがいの例 |\n|---|---|---|\n| 1 | 主語と動詞の一致 | He play → He plays |\n| 2 | 時制 | go yesterday → went yesterday |\n| 3 | 品詞 | sing beautiful → sing beautifully |\n| 4 | 前置詞・冠詞 | visit to Kyoto → visit Kyoto |\n| 5 | 語法 | enjoy to swim → enjoy swimming |\n\nいちばん最初に見るのは、主語（「〜は」「〜が」にあたる語）と動詞（「〜する」「〜だ」にあたる語）の組です。\n\n主語が He・She・My mother のような「自分と相手以外の1人（1つ）」で、今のことを言うときは、動詞に s を付けます。これを三単現の s と言います（三人称・単数・現在の略）。\n・He plays tennis.（彼はテニスをする）\n\n主語が2人以上（複数）なら、s は付けません。has と have、is と are も同じように使い分けます。\n・They play tennis.（彼らはテニスをする）\n・My parents have a car.（両親は車を持っている）\n\n1つの文に、主語と動詞の組が2つ以上あることもあります。and や but のあとも、組ごとに確かめましょう。",
+      "body": "誤文訂正では、次の表の順番で下線部を調べます。表の上の行（順番が早いもの）ほど、見つけやすく、よく出るまちがいです。それぞれの見方は、考え方1〜5で一つずつ説明します。\n\n| 順番 | 調べること | まちがいの例 |\n|---|---|---|\n| 1 | 主語と動詞の一致 | He play → He plays |\n| 2 | 時制 | go yesterday → went yesterday |\n| 3 | 品詞 | sing beautiful → sing beautifully |\n| 4 | 前置詞・冠詞 | visit to Kyoto → visit Kyoto |\n| 5 | 語法 | enjoy to swim → enjoy swimming |\n\nいちばん最初に見るのは、主語（「〜は」「〜が」にあたる語）と動詞（「〜する」「〜だ」にあたる語）の組です。\n\n主語が He・She・My mother のような「自分と相手以外の1人（1つ）」で、今のことを言うときは、動詞に s を付けます。これを三単現の s と言います（三人称・単数・現在の略）。\n・He plays tennis.（彼はテニスをする）\n\n主語が2人以上（複数）なら、s は付けません。has と have、is と are も同じように使い分けます。\n・They play tennis.（彼らはテニスをする）\n・My parents have a car.（両親は車を持っている）\n\n1つの文に、主語と動詞の組が2つ以上あることもあります。and や but のあとも、組ごとに確かめましょう。",
       "example": {
         "id": "tut-en-gobun-1",
         "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy grandparents ①【has】 a small farm ②【in the mountains】, and they ③【grow】 rice and vegetables ④【there】.",
