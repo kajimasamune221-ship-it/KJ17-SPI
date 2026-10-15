@@ -7,13 +7,13 @@ import { verifyTutorial } from '../verify-lib.ts'
 
 const v = verifyTutorial('higengo', 'waribiki')
 
-// tut-hg-waribiki-1: 1人800円、10人以上の団体は全員2割5分引き、12人 → 合計
+// tut-hg-waribiki-1: 1人2,000円、5人以上のグループは全員3割引、7人 → 合計
 {
-  const people = 12
-  const each = people >= 10 ? 800 * (1 - 0.25) : 800
+  const people = 7
+  const each = people >= 5 ? 2000 * (1 - 0.3) : 2000
   v.num('tut-hg-waribiki-1', each * people)
 }
-// tut-hg-waribiki-2: 1人3,000円、11人目からは1人あたり2割引、18人 → 合計
+// tut-hg-waribiki-2: 1人3,000円、団体は11人目から1人あたり2割引、18人 → 合計
 {
   let total = 0
   for (let k = 1; k <= 18; k++) total += k >= 11 ? 3000 * (1 - 0.2) : 3000
@@ -25,10 +25,10 @@ const v = verifyTutorial('higengo', 'waribiki')
   for (let k = 1; k <= 130; k++) total += k <= 30 ? 40 : k <= 100 ? 25 : 15
   v.num('tut-hg-waribiki-3', total)
 }
-// tut-hg-waribiki-4: 1回600円、年会費1,000円で1回450円 → 会員のほうが安くなる最小の回数
+// tut-hg-waribiki-4: 1回800円、入会金1,500円で1回600円 → 会員のほうが安くなる最小の回数
 {
-  const normal = (n: number) => 600 * n
-  const member = (n: number) => 1000 + 450 * n
+  const normal = (n: number) => 800 * n
+  const member = (n: number) => 1500 + 600 * n
   let n = 1
   while (!(member(n) < normal(n))) n++
   v.num('tut-hg-waribiki-4', n)

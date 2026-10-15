@@ -45,17 +45,22 @@ function settle(paid: Record<string, number>, choice: string): Record<string, nu
   )
 }
 
-// tut-hg-seisan-3: A 7,200円・B 4,500円・C 0円を3人で均等に。CはAから1,000円借りている → CがAに払う額
+// tut-hg-seisan-3: A 8,200円・B 2,200円・C 1,000円を3人で均等に。AはBから700円借りている
+//   → BとCがそれぞれAに払って精算するとき、BがAに払う額
 {
-  const paid = { A: 7200, B: 4500, C: 0 }
+  const paid = { A: 8200, B: 2200, C: 1000 }
   const share = (paid.A + paid.B + paid.C) / 3
-  const loanCtoA = 1000 // CがAに返す額
-  // CがAとBにそれぞれ払う。Aへは「Aの払いすぎ＋返すお金」、Bへは「Bの払いすぎ」
-  const toA = paid.A - share + loanCtoA
-  const toB = paid.B - share
-  // Cが払う合計が「1人分＋返すお金」になることも確かめる
-  if (toA + toB !== share - paid.C + loanCtoA) throw new Error('tut-hg-seisan-3: Cの支払いの合計が合わない')
-  v.num('tut-hg-seisan-3', toA)
+  const loanAfromB = 700 // AがBに返す額
+  // 差し引きの残高（＋は受け取る、−は払う）＝「払った額 − 1人分」＋ 貸している額 − 借りている額
+  const balance = {
+    A: paid.A - share - loanAfromB,
+    B: paid.B - share + loanAfromB,
+    C: paid.C - share,
+  }
+  if (balance.A + balance.B + balance.C !== 0) throw new Error('tut-hg-seisan-3: 残高の合計が0にならない')
+  // 「BとCがそれぞれAに払う」形になること（B・Cが払う側、Aが受け取る側）
+  if (!(balance.A > 0 && balance.B < 0 && balance.C < 0)) throw new Error('tut-hg-seisan-3: BとCがAに払う形にならない')
+  v.num('tut-hg-seisan-3', -balance.B)
 }
 
 v.done()
