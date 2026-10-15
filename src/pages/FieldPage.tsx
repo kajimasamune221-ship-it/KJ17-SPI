@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Calculator, Check, Play } from 'lucide-react'
+import { ArrowLeft, Calculator, Check, ChevronRight, GraduationCap, Play } from 'lucide-react'
 import { FIELDS, categoriesOf, fieldInfo } from '../data/categories'
 import { loadCategories } from '../lib/questions'
 import { setupToQuery, type PracticeSetup } from '../lib/session'
@@ -103,6 +103,9 @@ function FieldSetup({ field }: { field: Field }) {
         <div>
           <h1 className="text-xl font-bold lg:text-3xl">{info.name}の練習</h1>
           <p className="mt-1 text-sm text-slate-500 lg:mt-2 lg:text-base">{info.description}</p>
+          <Link to={`/learn#${field}`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-100 lg:text-sm">
+            <GraduationCap className="h-4 w-4" />はじめての人は、入門編で考え方を読む<ChevronRight className="h-4 w-4" />
+          </Link>
         </div>
 
         <section className="space-y-2 lg:space-y-3">

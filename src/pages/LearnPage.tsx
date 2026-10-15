@@ -1,0 +1,294 @@
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronRight, GraduationCap, Lightbulb, Play, RotateCcw, Settings2, X } from 'lucide-react'
+import FigureView from '../components/Figure'
+import QuestionView, { choiceLabel } from '../components/QuestionView'
+import RichText from '../components/RichText'
+import { CATEGORIES, FIELDS, categoriesOf, fieldInfo, findCategory } from '../data/categories'
+import { setupToQuery } from '../lib/session'
+import { hasTutorial, loadTutorial } from '../lib/tutorials'
+import type { Field, Figure, Question, Tutorial, TutorialExample } from '../lib/types'
+import NotFoundPage from './NotFoundPage'
+
+const FIELD_COLOR: Record<Field, string> = {
+  higengo: 'bg-indigo-600',
+  gengo: 'bg-emerald-600',
+  english: 'bg-sky-600',
+  kozo: 'bg-amber-500',
+}
+
+/** 入門編の一覧（/learn）。分野ごとに、章（カテゴリ）を横長のバーで縦に並べる */
+export function LearnIndexPage() {
+  const { hash } = useLocation()
+  // 分野選択の画面から「#higengo」付きで来たら、その分野の見出しまで送る
+  useEffect(() => {
+    const id = decodeURIComponent(hash.replace(/^#/, ''))
+    if (id) document.getElementById(`learn-${id}`)?.scrollIntoView({ block: 'start' })
+  }, [hash])
+
+  return (
+    <div className="mx-auto w-full max-w-4xl space-y-6 lg:space-y-8">
+      <section>
+        <h1 className="flex items-center gap-2 text-xl font-bold lg:text-3xl"><GraduationCap className="h-6 w-6 text-indigo-600 lg:h-8 lg:w-8" />入門編</h1>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600 lg:text-base">
+          はじめて SPI の勉強をする人のために、章（カテゴリ）ごとの<strong>考え方</strong>を、例題を解きながら一歩ずつ説明します。
+          読み終えたら、その章のやさしい問題を解いて確かめましょう。
+        </p>
+        <p className="mt-2 text-xs text-slate-500 lg:text-sm">迷ったら、非言語の「推論」「割合と比」、言語の「二語の関係」から始めるのがおすすめです。</p>
+      </section>
+
+      {FIELDS.map((f) => (
+        <section key={f.id} id={`learn-${f.id}`} className="scroll-mt-20 space-y-2 lg:scroll-mt-24 lg:space-y-3">
+          <h2 className="flex items-center gap-2 font-bold lg:text-xl">
+            <span className={`flex h-7 w-7 items-center justify-center rounded-lg text-sm text-white lg:h-8 lg:w-8 ${FIELD_COLOR[f.id]}`}>{f.short}</span>
+            {f.name}
+          </h2>
+          <ul className="grid gap-2 lg:gap-3">
+            {categoriesOf(f.id).map((c, i) => {
+              const ready = hasTutorial(f.id, c.id)
+              const inner = (
+                <>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600 lg:h-8 lg:w-8 lg:text-sm">{i + 1}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-bold lg:text-lg">{c.name}</span>
+                    <span className="block text-xs text-slate-500 lg:mt-0.5 lg:text-sm">{c.description}</span>
+                  </span>
+                  {ready ? <ChevronRight className="h-5 w-5 shrink-0 text-slate-300" /> : <span className="shrink-0 text-xs text-slate-400">準備中</span>}
+                </>
+              )
+              const cls = 'flex w-full items-center gap-3 rounded-xl border-2 bg-white p-3 text-left lg:gap-5 lg:rounded-2xl lg:px-6 lg:py-4'
+              return (
+                <li key={c.id}>
+                  {ready ? (
+                    <Link to={`/learn/${f.id}/${c.id}`} className={`${cls} border-slate-200 transition hover:border-indigo-300 lg:hover:shadow-md lg:hover:shadow-indigo-50`}>{inner}</Link>
+                  ) : (
+                    <div aria-disabled className={`${cls} border-slate-100 opacity-60`}>{inner}</div>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+/** 入門編の1章（/learn/:field/:category） */
+export function TutorialPage() {
+  const params = useParams()
+  const field = params.field as Field
+  const cat = FIELDS.some((f) => f.id === field) ? findCategory(field, params.category ?? '') : undefined
+  const [tutorial, setTutorial] = useState<Tutorial | null | undefined>(undefined)
+  const [loadError, setLoadError] = useState(false)
+
+  useEffect(() => {
+    if (!cat) return
+    let alive = true
+    setTutorial(undefined)
+    setLoadError(false)
+    loadTutorial(cat.field, cat.id).then(
+      (t) => alive && setTutorial(t),
+      () => alive && setLoadError(true),
+    )
+    window.scrollTo({ top: 0 })
+    return () => { alive = false }
+  }, [cat])
+
+  if (!cat) return <NotFoundPage />
+  if (loadError) {
+    return (
+      <div className="mx-auto max-w-4xl rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-sm text-rose-700">
+        <p>入門編を読み込めませんでした。通信状態を確認してください。</p>
+        <button onClick={() => window.location.reload()} className="mt-2 rounded-lg bg-rose-500 px-4 py-2 font-bold text-white">再読み込みする</button>
+      </div>
+    )
+  }
+  if (tutorial === undefined) return <p className="py-10 text-center text-sm text-slate-400">読み込み中…</p>
+  if (tutorial === null) return <NotFoundPage />
+
+  const info = fieldInfo(cat.field)
+  const order = CATEGORIES.filter((c) => hasTutorial(c.field, c.id))
+  const at = order.findIndex((c) => c.field === cat.field && c.id === cat.id)
+  const prev = at > 0 ? order[at - 1] : undefined
+  const next = at >= 0 && at < order.length - 1 ? order[at + 1] : undefined
+  const tryUrl = `/quiz?${setupToQuery({ field: cat.field, categories: [cat.id], difficulties: [1], count: 5, calculator: false })}`
+  let exampleNo = 0
+
+  return (
+    <article className="mx-auto w-full max-w-4xl space-y-6 lg:space-y-8">
+      <div className="space-y-4">
+        <Link to={`/learn#${cat.field}`} className="inline-flex items-center gap-1 text-sm text-slate-500 transition-colors hover:text-slate-800"><ArrowLeft className="h-4 w-4" />入門編</Link>
+        <div>
+          <p className="flex items-center gap-2 text-xs font-medium text-slate-500 lg:text-sm">
+            <span className={`rounded-md px-2 py-0.5 text-white ${FIELD_COLOR[cat.field]}`}>{info.name}</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-indigo-700"><GraduationCap className="h-3.5 w-3.5" />入門編</span>
+          </p>
+          <h1 className="mt-2 text-2xl font-bold lg:text-4xl">{cat.name}の考え方</h1>
+        </div>
+        <div className="rounded-2xl border-2 border-indigo-200 bg-indigo-50 p-4 lg:p-6">
+          <p className="mb-1 text-xs font-bold text-indigo-700 lg:text-sm">ひとことで言うと</p>
+          <RichText text={tutorial.lead} className="text-base font-bold leading-relaxed text-indigo-950 lg:text-xl" />
+        </div>
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 lg:p-6">
+          <h2 className="mb-2 flex items-center gap-1.5 text-sm font-bold text-slate-600 lg:text-base"><BookOpen className="h-4 w-4" />本番ではこう出る</h2>
+          <RichText text={tutorial.about} wrapTables className="text-[15px] leading-relaxed lg:text-base" />
+        </section>
+      </div>
+
+      {tutorial.lessons.map((lesson, i) => {
+        const example = lesson.example
+        if (example) exampleNo += 1
+        return (
+          <section key={i} aria-labelledby={`lesson-${i}`} className="space-y-4 border-t border-slate-200 pt-6 lg:pt-8">
+            <div>
+              <p className="text-xs font-bold text-indigo-600 lg:text-sm">考え方 {i + 1}</p>
+              <h2 id={`lesson-${i}`} className="mt-1 text-lg font-bold lg:text-2xl">{lesson.title}</h2>
+            </div>
+            <RichText text={lesson.body} wrapTables className="text-[15px] leading-relaxed lg:text-[17px]" />
+            {lesson.figures && <Figures figures={lesson.figures} />}
+            {example && <ExampleBlock key={example.id} example={example} no={exampleNo} field={cat.field} category={cat.id} />}
+          </section>
+        )
+      })}
+
+      <section className="space-y-3 border-t border-slate-200 pt-6 lg:pt-8">
+        <h2 className="flex items-center gap-2 text-lg font-bold lg:text-2xl"><AlertTriangle className="h-5 w-5 text-rose-500 lg:h-6 lg:w-6" />よくあるまちがい</h2>
+        <ul className="space-y-2">
+          {tutorial.pitfalls.map((p, i) => (
+            <li key={i} className="flex gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-[15px] leading-relaxed text-rose-950 lg:rounded-2xl lg:px-5 lg:py-4 lg:text-base">
+              <X className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" />
+              <RichText text={p} wrapTables />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 lg:p-6">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-emerald-900 lg:text-2xl"><CheckCircle2 className="h-5 w-5 lg:h-6 lg:w-6" />まとめ</h2>
+        <ul className="space-y-2">
+          {tutorial.summary.map((s, i) => (
+            <li key={i} className="flex gap-2.5 text-[15px] leading-relaxed text-emerald-950 lg:text-base">
+              <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+              <RichText text={s} wrapTables />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-sm font-bold text-slate-600 lg:text-base">読んだら、問題を解いて確かめよう</h2>
+        <Link to={tryUrl} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow-lg transition hover:bg-indigo-700 lg:py-4 lg:text-lg lg:shadow-indigo-200">
+          <Play className="h-5 w-5" />{cat.name}のやさしい問題を5問解く
+        </Link>
+        <Link to={`/field/${cat.field}`} className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white py-3 text-sm font-bold text-slate-600 transition hover:border-slate-400 lg:text-base">
+          <Settings2 className="h-4 w-4" />難易度・問題数を選んで練習する（{info.name}）
+        </Link>
+      </section>
+
+      {(prev || next) && (
+        <nav aria-label="ほかの章" className="space-y-2 border-t border-slate-200 pt-6">
+          {next && <ChapterLink to={next} label="次の章" icon="next" />}
+          {prev && <ChapterLink to={prev} label="前の章" icon="prev" />}
+        </nav>
+      )}
+    </article>
+  )
+}
+
+function ChapterLink({ to, label, icon }: { to: { field: Field; id: string; name: string }; label: string; icon: 'next' | 'prev' }) {
+  return (
+    <Link to={`/learn/${to.field}/${to.id}`} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-indigo-300 lg:rounded-2xl lg:px-5 lg:py-4">
+      {icon === 'prev' ? <ArrowLeft className="h-5 w-5 shrink-0 text-slate-400" /> : <ArrowRight className="h-5 w-5 shrink-0 text-indigo-500" />}
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs text-slate-500">{label}（{fieldInfo(to.field).name}）</span>
+        <span className="block font-bold lg:text-lg">{to.name}の考え方</span>
+      </span>
+    </Link>
+  )
+}
+
+function Figures({ figures }: { figures: Figure[] }) {
+  return (
+    <div className="space-y-4 rounded-xl bg-slate-50 p-3 lg:rounded-2xl lg:p-4">
+      {figures.map((f, i) => <FigureView key={i} figure={f} />)}
+    </div>
+  )
+}
+
+/**
+ * 例題。練習と同じ問題の表示（設問 → 選択肢のバー）で解いてもらい、選ぶと「解説／選択肢」のタブで手順つきの解き方を出す。
+ * 学習記録には残さない（何度でも解き直せる）
+ */
+function ExampleBlock({ example: ex, no, field, category }: { example: TutorialExample; no: number; field: Field; category: string }) {
+  const [selected, setSelected] = useState<number | null>(null)
+  const [round, setRound] = useState(0)
+  const question: Question = {
+    id: ex.id,
+    field,
+    category,
+    difficulty: 1,
+    passage: ex.passage,
+    stem: ex.stem,
+    choices: ex.choices,
+    answer: ex.answer,
+    explanation: '',
+  }
+  const revealed = selected !== null
+  return (
+    <div className="rounded-2xl border-2 border-indigo-100 bg-white p-4 shadow-sm lg:p-6">
+      <QuestionView
+        key={round}
+        question={question}
+        selected={selected}
+        revealed={revealed}
+        onSelect={setSelected}
+        heading={
+          <p className="flex items-center gap-2 text-sm font-bold text-indigo-700 lg:text-base">
+            <span className="rounded-lg bg-indigo-600 px-2.5 py-1 text-white">例題 {no}</span>
+            <span className="text-xs font-medium text-slate-500 lg:text-sm">選択肢を選ぶと、解き方が出ます</span>
+          </p>
+        }
+        after={revealed && <ExampleSolution example={ex} selected={selected} />}
+        footer={
+          revealed && (
+            <button
+              onClick={() => { setSelected(null); setRound((r) => r + 1) }}
+              className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white py-3 text-sm font-bold text-slate-600 hover:border-slate-400 lg:text-base"
+            >
+              <RotateCcw className="h-4 w-4" />もう一度解く
+            </button>
+          )
+        }
+      />
+    </div>
+  )
+}
+
+function ExampleSolution({ example: ex, selected }: { example: TutorialExample; selected: number | null }) {
+  const correct = selected === ex.answer
+  return (
+    <div className="animate-fade-in space-y-3">
+      <div className={`flex flex-wrap items-center gap-2 rounded-xl px-4 py-3 font-bold lg:rounded-2xl lg:px-5 lg:py-3.5 lg:text-lg ${correct ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}`}>
+        {correct ? <Check className="h-5 w-5" /> : <Lightbulb className="h-5 w-5" />}
+        {correct ? '正解！' : 'おしい！ 解き方を見てみよう'}
+        <span className="ml-auto text-sm font-medium lg:text-base">正答：{choiceLabel(ex.answer)}　{ex.choices[ex.answer]}</span>
+      </div>
+      {ex.figures && <Figures figures={ex.figures} />}
+      <ol className="space-y-2">
+        {ex.steps.map((s, i) => (
+          <li key={i} className="rounded-xl border border-slate-200 bg-white p-3 lg:rounded-2xl lg:px-5 lg:py-4">
+            <p className="mb-1 text-xs font-bold text-indigo-600 lg:text-sm">手順 {i + 1}</p>
+            <RichText text={s} wrapTables className="text-[15px] leading-relaxed lg:text-base" />
+          </li>
+        ))}
+      </ol>
+      {ex.point && (
+        <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-[15px] lg:rounded-2xl lg:p-5 lg:text-base">
+          <h3 className="mb-1 flex items-center gap-1 text-sm font-bold text-amber-700"><Lightbulb className="h-4 w-4" />ここがポイント</h3>
+          <RichText text={ex.point} wrapTables />
+        </section>
+      )}
+    </div>
+  )
+}

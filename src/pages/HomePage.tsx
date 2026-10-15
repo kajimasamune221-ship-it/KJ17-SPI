@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertTriangle, BarChart3, BookOpen, CheckCircle2, ChevronRight, Layers, Plane, RotateCcw, Sparkles, Target, Timer } from 'lucide-react'
+import { AlertTriangle, BarChart3, BookOpen, CheckCircle2, ChevronRight, GraduationCap, Layers, Plane, RotateCcw, Sparkles, Target, Timer } from 'lucide-react'
 import { FIELDS, categoriesOf } from '../data/categories'
 import { statsByCategory, wrongQuestionIds } from '../lib/history'
 import { useKnownQuestionIds } from '../lib/useKnownIds'
@@ -72,6 +72,19 @@ export default function HomePage() {
       </section>
 
       {!wide && <OfflineGuide status={offline} />}
+
+      {/* はじめての人向けの入門編（章ごとの考え方を例題で説明する）。分野の一覧より先に見せる */}
+      <Link
+        to="/learn"
+        className={`group flex items-center gap-3 rounded-2xl border-2 border-indigo-200 bg-indigo-50 p-4 hover:border-indigo-300 ${CARD} sm:hover:shadow-indigo-100`}
+      >
+        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white ${ICON}`}><GraduationCap className="h-6 w-6" /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold text-indigo-950 sm:text-lg">はじめての人は入門編から</span>
+          <span className="block text-xs text-indigo-900/70 sm:mt-1 sm:text-sm">推論・割合と比・二語の関係など、章ごとの考え方を例題で一歩ずつ説明します</span>
+        </span>
+        <ChevronRight className="h-5 w-5 shrink-0 text-indigo-300 transition-transform sm:h-6 sm:w-6 sm:group-hover:translate-x-0.5" />
+      </Link>
 
       <section className="space-y-3 sm:space-y-4">
         <div className="hidden sm:block">

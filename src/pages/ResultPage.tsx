@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Check, ChevronDown, ChevronUp, Clock, Home, RotateCcw, X } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp, Clock, GraduationCap, Home, RotateCcw, X } from 'lucide-react'
 import QuestionView, { Explanation } from '../components/QuestionView'
 import { CATEGORIES, fieldInfo, findCategory } from '../data/categories'
 import type { SessionResult } from '../lib/session'
+import { tutorialPathOf } from '../lib/tutorials'
 
 export function formatDuration(ms: number): string {
   const sec = Math.round(ms / 1000)
@@ -39,12 +40,12 @@ export default function ResultPage() {
   // カテゴリ別の成績
   // 分野をまたぐ結果（模試など）では「空欄補充」「長文読解」のように同名のカテゴリがあるので、分野名も添える
   const multiField = new Set(items.map((it) => it.question.field)).size > 1
-  const byCat = new Map<string, { key: string; name: string; total: number; correct: number; ms: number }>()
+  const byCat = new Map<string, { key: string; name: string; learn: string | null; total: number; correct: number; ms: number }>()
   for (const it of items) {
     const key = `${it.question.field}/${it.question.category}`
     const catName = CATEGORIES.find((c) => c.field === it.question.field && c.id === it.question.category)?.name ?? it.question.category
     const name = multiField ? `${fieldInfo(it.question.field).name}・${catName}` : catName
-    const row = byCat.get(key) ?? { key, name, total: 0, correct: 0, ms: 0 }
+    const row = byCat.get(key) ?? { key, name, learn: tutorialPathOf(it.question.field, it.question.category), total: 0, correct: 0, ms: 0 }
     row.total += 1
     row.correct += it.correct ? 1 : 0
     row.ms += it.timeMs
@@ -80,6 +81,12 @@ export default function ResultPage() {
               <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100">
                 <div className={`h-full ${rateColor(row.correct / row.total)}`} style={{ width: `${(row.correct / row.total) * 100}%` }} />
               </div>
+              {/* 正答率が低いカテゴリは、入門編で考え方を読み直せるようにする */}
+              {row.learn && row.correct / row.total < 0.6 && (
+                <Link to={row.learn} className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline lg:text-sm">
+                  <GraduationCap className="h-3.5 w-3.5" />入門編で考え方を読む
+                </Link>
+              )}
             </li>
           ))}
         </ul>

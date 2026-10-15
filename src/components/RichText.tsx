@@ -5,11 +5,14 @@ import { Fragment } from 'react'
  *  - 空行（\n\n）で段落を分け、段落内の \n は改行として扱う
  *  - 「|」で始まる行が2行以上続く部分は Markdown の表として描画する
  *  - 【 】で囲んだ部分は下線部として強調する
+ *
+ * wrapTables：表の文字のセルを、どの幅でも折り返す（入門編の説明の表のように、文が入る表で使う。
+ * 問題の資料の表は、スマホでは折り返さずに横へスクロールさせる）
  */
-export default function RichText({ text, className = '' }: { text: string; className?: string }) {
+export default function RichText({ text, className = '', wrapTables = false }: { text: string; className?: string; wrapTables?: boolean }) {
   return (
     <div className={`space-y-3 ${className}`}>
-      {splitBlocks(text).map((b, i) => (b.table ? <Table key={i} source={b.text} /> : <Paragraph key={i} text={b.text} />))}
+      {splitBlocks(text).map((b, i) => (b.table ? <Table key={i} source={b.text} wrap={wrapTables} /> : <Paragraph key={i} text={b.text} />))}
     </div>
   )
 }
@@ -37,7 +40,7 @@ function cells(line: string): string[] {
 }
 
 /** 広い画面では本文の列が画面の半分になるので、見出しと文字のセルは折り返して列に収める（数値のセルは折り返さない） */
-function Table({ source }: { source: string }) {
+function Table({ source, wrap }: { source: string; wrap: boolean }) {
   const lines = source.trim().split('\n')
   const isSeparator = (l: string) => cells(l).every((c) => /^:?-{2,}:?$/.test(c))
   const header = cells(lines[0])
@@ -49,7 +52,7 @@ function Table({ source }: { source: string }) {
         <thead>
           <tr>
             {header.map((h, i) => (
-              <th key={i} className="whitespace-nowrap border border-slate-300 lg:whitespace-normal bg-slate-100 px-2 py-1.5 text-center font-bold">
+              <th key={i} className={`border border-slate-300 bg-slate-100 px-2 py-1.5 text-center font-bold ${wrap ? 'min-w-[3em]' : 'whitespace-nowrap lg:whitespace-normal'}`}>
                 <Inline text={h} />
               </th>
             ))}
@@ -61,7 +64,7 @@ function Table({ source }: { source: string }) {
               {row.map((c, i) => (
                 <td
                   key={i}
-                  className={`whitespace-nowrap border border-slate-300 px-2 py-1.5 ${i === 0 ? 'bg-slate-50 font-medium' : ''} ${numeric(c) ? 'text-right tabular-nums' : 'lg:whitespace-normal'}`}
+                  className={`border border-slate-300 px-2 py-1.5 ${i === 0 ? 'bg-slate-50 font-medium' : ''} ${numeric(c) ? 'whitespace-nowrap text-right tabular-nums' : wrap ? 'min-w-[3em]' : 'whitespace-nowrap lg:whitespace-normal'}`}
                 >
                   <Inline text={c} />
                 </td>
