@@ -429,7 +429,7 @@
     "field": "english",
     "category": "eiei",
     "difficulty": 1,
-    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na printed chart, usually put up on a wall, that lets you see every date of the year at a glance",
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na printed page or set of pages, often hung on a wall, that shows all the dates of a year, usually arranged month by month",
     "choices": [
       "clock",
       "diary",
@@ -438,7 +438,7 @@
       "calendar"
     ],
     "answer": 4,
-    "explanation": "英文は「たいてい壁に貼られ、1年のすべての日付をひと目で確かめられる印刷された表」という意味で、calendar（名詞）「カレンダー、暦」が当てはまる。\n\n誤答の意味\n・clock（名詞）「（掛け・置き）時計」：壁に掛けることはあるが、示すのは時刻で、日付ではない。\n・diary（名詞）「日記、手帳」：その日の出来事や予定を自分で書き込み、1ページずつめくって使う冊子で、壁に貼って1年の日付をひと目で見るものではない。\n・calculator（名詞）「計算機、電卓」：cal- の綴りが共通するだけ。\n・colander（名詞）「（料理用の）水切りボウル、ざる」：c で始まり、l・n・d の並びが calendar とよく似ているだけ。",
+    "explanation": "英文は「壁に掛けて使うことが多く、1年のすべての日付を、ふつう月ごとに並べて示す、印刷された1枚または何枚かの紙」という意味で、calendar（名詞）「カレンダー、暦」が当てはまる。\n\n誤答の意味\n・clock（名詞）「（掛け・置き）時計」：壁に掛けることはあるが、示すのは時刻で、日付ではない。\n・diary（名詞）「日記、手帳」：その日の出来事や予定を自分で書き込む冊子で、壁に掛けて日付を確かめるための紙ではない。\n・calculator（名詞）「計算機、電卓」：cal- の綴りが共通するだけ。\n・colander（名詞）「（料理用の）水切りボウル、ざる」：c で始まり、l・n・d の並びが calendar とよく似ているだけ。",
     "tips": "綴りの似た語（calendar / colander / calculator）が並ぶときは、母音まで確かめて選ぶ（cal-en-dar と col-an-der）。時に関わる道具は「時刻＝clock / watch」「日付＝calendar」「記録＝diary」と、何を示すかで区別する。"
   },
   {
@@ -1126,7 +1126,7 @@
     "field": "english",
     "category": "eiei",
     "difficulty": 3,
-    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person who is walking along a street or road in a town, rather than travelling in a car or on a bicycle",
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person who is walking along a street or road in a town, rather than traveling in a car or on a bicycle",
     "choices": [
       "pediatrician",
       "commuter",
