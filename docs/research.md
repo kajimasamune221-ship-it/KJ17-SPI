@@ -56,6 +56,7 @@ SPI の出題分野・形式・難易度感を決めるために参照した資�
 - https://www.kotora.jp/c/105756-2/ （言語の分野別解説）
 - https://jo-katsu.com/?p=5332 （言語の形式と対策）
 - https://apps.apple.com/jp/app/id1667295196 （言語の分野構成・二語の関係の分類：分類名のみ参照）
+- https://reashu.com/spi_jyukugo/ （熟語の成り立ちは主に WEB テスティングで出る：入門編の「本番ではこう出る」の根拠）
 
 ## 4. 英語
 
