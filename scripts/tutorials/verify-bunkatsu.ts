@@ -14,13 +14,13 @@ const sub = (a: Frac, b: Frac): Frac => [a[0] * b[1] - b[0] * a[1], a[1] * b[1]]
 const mul = (a: Frac, b: Frac): Frac => [a[0] * b[0], a[1] * b[1]]
 const divInt = (a: Frac, n: number): Frac => [a[0], a[1] * n]
 
-// tut-hg-bunkatsu-1: 頭金が総額の3/10、残りを14回の均等払い（手数料なし）→ 1回分
+// tut-hg-bunkatsu-1: 頭金が代金の2/5、残りを12回に分けて同じ額ずつ（手数料なし）→ 1回分
 {
-  const rest = sub(ONE, [3, 10])
-  v.frac('tut-hg-bunkatsu-1', ...divInt(rest, 14))
+  const rest = sub(ONE, [2, 5])
+  v.frac('tut-hg-bunkatsu-1', ...divInt(rest, 12))
 }
 
-// tut-hg-bunkatsu-2: 注文時に総額の2/7、配達時にその時点の残額の3/10 → 配達後の未払い額
+// tut-hg-bunkatsu-2: 注文時に代金の2/7、届いたときにその時点の残額の3/10 → 2回の支払いのあとの未払い額
 {
   const rest1 = sub(ONE, [2, 7])
   const atDelivery = mul(rest1, [3, 10])
