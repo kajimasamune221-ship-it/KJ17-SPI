@@ -1,0 +1,102 @@
+{
+  "field": "english",
+  "category": "chobun",
+  "lead": "長文読解は、「設問を先に読み、答えの書いてある場所を本文から探す」問題です。\n正解の選択肢は、本文の言葉を別の言葉に言いかえて（パラフレーズして）書かれていることが多いので、意味が同じかどうかで比べます。",
+  "about": "英語の文章を読み、1つの文章について3〜4問の設問に答えます。よく出る設問は、下線部の意味、空欄に入る語、本文の内容と一致する（しない）もの、理由などを英語でたずねる質問、タイトルです。\n本番の文章は長めで、全部をていねいに訳している時間はありません。本文を読む時間も入れて1問1分くらいをめやすに、設問に関係する場所を中心に読みましょう。",
+  "lessons": [
+    {
+      "title": "設問を先に読み、何を探すか決める",
+      "body": "長い英文を最初から最後までていねいに訳してから設問を見ると、時間が足りなくなります。先に設問を読んで、「本文で何を探せばよいか」を決めてから読み始めましょう。\n\n| 設問の形 | 本文で探すもの |\n|---|---|\n| Why 〜?（なぜ） | 理由を表す語の近く |\n| What・When 〜? | 設問と同じ名前・数 |\n| 下線部の意味 | 下線部の前後1〜2文 |\n| 空欄に入る語 | 空欄の前後のつながり |\n| 内容と一致するもの | 選択肢の人・数・場所 |\n\n表の補足です。\n・理由を表す語は、because（〜なので）や so（だから）など。くわしくは次の説明で見る\n・What（何）・When（いつ）の設問では、設問と同じ人の名前・数・場所を本文から探す\n・内容と一致するものを選ぶ設問では、選択肢を1つずつ本文と照らし合わせる\n\nたとえば設問が Why did Ken leave early?（ケンはなぜ早く帰ったのか）なら、本文で Ken と leave early を探し、その近くにある理由を読めばよいとわかります。"
+    },
+    {
+      "title": "本文の中で、答えの場所を探す",
+      "body": "設問を読んだら、設問の中の目印になる語（人の名前・数・めずらしい単語）を、本文から探します。見つけたら、その文と前後の1〜2文だけをていねいに読みます。\n\n理由を聞かれたときは、次のような「つなぎの語」が手がかりになります。\n・because 〜（〜なので）\n・so 〜（だから〜、そこで〜）\n・That is why 〜（そういうわけで〜）\n\nso の前に理由、後ろに結果が来ます。\n・It was raining, so we stayed home.（雨が降っていた。だから家にいた）\n→ 家にいた理由は「雨が降っていたから」\n\n本文には、理由だけでなく「そのあとどうなったか（結果）」も書かれています。理由を聞かれているのに、結果を選ばないように気をつけましょう。",
+      "example": {
+        "id": "tut-en-chobun-1",
+        "passage": "Maya Chen runs a small bookstore near a university. Last year, she noticed that many customers walked around the store for a long time but left without buying anything. When she asked them why, several people said there were so many books that they could not decide which one to buy.\n\nSo Maya tried a new idea. She wrapped some books in brown paper and wrote just three words about the story on each one, for example, \"funny, short, travel.\" Customers could not see the title or the cover. To her surprise, all the wrapped books sold out in two weeks. Now she prepares a new set every Friday, and some students come every week to choose one.",
+        "stem": "本文の内容から、次の問いの答えとして最も適切なものを選びなさい。\nWhy did Maya Chen start wrapping some books in brown paper?",
+        "choices": [
+          "Because the covers of many books were damaged.",
+          "Because her customers had trouble choosing a book.",
+          "Because some students asked her to sell cheaper books.",
+          "Because she wanted to hide the prices of the books.",
+          "Because the wrapped books sold out in two weeks."
+        ],
+        "answer": 1,
+        "steps": [
+          "設問を先に読む。Why did Maya Chen start wrapping some books in brown paper?（マヤ・チェンは、なぜ一部の本を茶色の紙で包み始めたのか）なので、「本を包んだ理由」を探す。",
+          "本文で、包んだ（wrapped）場所を探す。第2段落の初めに So Maya tried a new idea.（そこでマヤは新しい考えを試した）とある。So の前に理由が書かれているはず。",
+          "So の前の文を読む。客たちは there were so many books that they could not decide which one to buy（本が多すぎて、どれを買うか決められなかった）と言っていた。これが理由。",
+          "選択肢と比べる。had trouble choosing a book（本を選ぶのに困っていた）は、could not decide which one to buy（どれを買うか決められなかった）の言いかえなので、これが答え。",
+          "ほかの選択肢を確かめる。本の表紙が傷んでいた（covers were damaged）、学生が安い本を求めた（asked her to sell cheaper books）、値段を隠したかった（hide the prices）は、どれも本文に書かれていない。"
+        ],
+        "point": "Because the wrapped books sold out in two weeks. を選んだ人は、本文と同じ言葉が使われているので正しく見えたのかもしれません。これは本を包んだ「あと」に起きた結果で、理由ではありません。"
+      }
+    },
+    {
+      "title": "正解は「言いかえ」で書かれている",
+      "body": "内容一致の問題では、正解の選択肢は本文と同じ言葉ではなく、同じ意味の別の言葉で書かれていることがよくあります。これを言いかえ（パラフレーズ）と言います。\n\n本文の言葉 → 選択肢での言いかえ の例です。\n・could not decide（決められなかった）→ had trouble choosing（選ぶのに困った）\n・began → started（どちらも「始まった」）\n・for free（無料で）→ without paying（お金を払わずに）\n・by themselves（自分たちだけで）→ without help（助けなしで）\n・was not able to → could not（どちらも「〜できなかった」）\n\n反対に、本文と同じ言葉をたくさん使っているのに、意味が少しだけちがう選択肢は、ひっかけのことがあります。言葉が同じかどうかではなく、意味が同じかどうかで比べましょう。",
+      "example": {
+        "id": "tut-en-chobun-2",
+        "passage": "Once a month, students from Westbrook High School hold a smartphone class for older people at the town's community center. The students do not charge any money for the class. Instead of doing everything for the visitors, they explain each step slowly and let the visitors do it themselves. In this way, the visitors can use their phones without help after they go home.\n\nWhen the class began two years ago, only five people came. Now about forty people come each time. The students say they have also learned a lot, because explaining something simply is harder than it looks.",
+        "stem": "本文の内容と一致するものを選びなさい。",
+        "choices": [
+          "Visitors must pay a small fee to join the class.",
+          "The students usually do everything for the visitors.",
+          "About forty people came to the first class.",
+          "The class helps older people learn to use their phones on their own.",
+          "The class is held at the high school every week."
+        ],
+        "answer": 3,
+        "steps": [
+          "設問は「本文の内容と一致するもの」。選択肢ごとに、人・数・場所を本文と照らし合わせる。",
+          "Visitors must pay a small fee（参加者は少しの料金を払わなければならない）は、本文の do not charge any money（お金をとらない）と反対なので消す。",
+          "The students usually do everything for the visitors（学生はふだん、参加者のために何でもしてあげる）は、本文の Instead of doing everything for the visitors（参加者のために何でもしてあげる代わりに）と反対なので消す。",
+          "About forty people came to the first class（最初の教室には約40人が来た）は、数のすり替え。本文では最初は five people（5人）で、約40人は今の人数なので消す。",
+          "The class is held at the high school every week（教室は毎週、高校で開かれる）は、本文の Once a month（月に1回）・at the town's community center（町の公民館で）と合わないので消す。",
+          "残った The class helps older people learn to use their phones on their own（教室は、お年寄りが自分だけでスマートフォンを使えるようになる手助けをしている）は、本文の can use their phones without help（助けなしでスマートフォンを使える）の言いかえ。これが答え。"
+        ],
+        "point": "The students usually do everything for the visitors. を選んだ人は、本文の doing everything for the visitors と同じ言葉なので正しく見えたのかもしれません。前に付いている Instead of（〜の代わりに）まで読むと、意味が反対だとわかります。"
+      }
+    },
+    {
+      "title": "「言いすぎ」と「すり替え」を消す",
+      "body": "まちがいの選択肢には、よくある作り方が2つあります。\n\n1つ目は「言いすぎ」です。本文では some（一部の）や often（よく）と書かれているのに、選択肢では all（すべての）・always（いつも）・never（決して〜ない）や、「必ず」「〜だけ」のように強く言い切っています。\n・本文：Some students walk to school.（歩いて通学する生徒もいる）\n・選択肢：すべての生徒が歩いて通学している。→ 言いすぎ\n\n2つ目は「すり替え」です。人・数・場所・理由と結果などを、こっそり入れかえています。\n・本文：Ken lent Mary a book.（ケンがメアリーに本を貸した）\n・選択肢：メアリーがケンに本を貸した。→ 人のすり替え\n\n日本語の選択肢でも英語の選択肢でも、言いすぎとすり替えを先に消すと、正解が早く見つかります。",
+      "example": {
+        "id": "tut-en-chobun-3",
+        "passage": "In some libraries, children who find reading difficult can read books aloud to a dog. The dogs are specially trained to sit quietly and listen. Teachers say that many children feel nervous when they read in front of their classmates, because they are afraid of making mistakes. A dog, however, never laughs at them or corrects them. As a result, the children relax and often read for longer than usual.\n\nSome parents report that their children have started to enjoy books at home, too. Of course, a dog cannot teach reading skills, so the program is used together with regular lessons, not instead of them.",
+        "stem": "本文の内容と一致するものを選びなさい。",
+        "choices": [
+          "この取り組みは、すべての図書館で行われている。",
+          "犬は、子どもが読みまちがえたときに、やさしく直してくれる。",
+          "先生たちによると、子どもたちは家でも本を楽しむようになった。",
+          "この取り組みは、ふだんの授業の代わりとして行われている。",
+          "犬に向かって声に出して読むと、子どもが落ち着いて本を読めることがある。"
+        ],
+        "answer": 4,
+        "steps": [
+          "設問は「本文の内容と一致するもの」。まず言いすぎを探す。「すべての図書館で」は、本文の In some libraries（一部の図書館では）の言いすぎなので消す。",
+          "次にすり替えを探す。家でも本を楽しむようになったと伝えているのは、本文では Some parents（一部の親）。「先生たちによると」は、言っている人が親から先生にすり替わっているので消す。",
+          "「やさしく直してくれる」は、本文の never laughs at them or corrects them（決して笑ったり、まちがいを直したりしない）と反対なので消す。",
+          "「ふだんの授業の代わりとして」は、本文の together with regular lessons, not instead of them（ふだんの授業の代わりではなく、いっしょに）と反対なので消す。",
+          "残った「犬に向かって声に出して読むと、子どもが落ち着いて本を読めることがある」は、本文の read books aloud to a dog（犬に向かって本を声に出して読む）と the children relax（子どもたちは落ち着く）の言いかえ。これが答え。"
+        ],
+        "point": "「ふだんの授業の代わりとして」を選んだ人は、本文の instead of（〜の代わりに）だけを見たのかもしれません。本文では前に not が付いていて、「代わりではない」と反対のことを言っています。"
+      }
+    }
+  ],
+  "pitfalls": [
+    "本文を最初から全部訳そうとして、時間が足りなくなる。先に設問を読み、探す場所を決めてから読みます。",
+    "本文と同じ単語が多い選択肢を、正解だと思ってしまう。not や instead of のような小さな語で、意味が反対になっていることがあります。",
+    "理由を聞かれているのに、そのあとに起きた「結果」を選んでしまう。because や so の前後を確かめます。",
+    "本文の some（一部の）を、選択肢の「すべての」と同じだと思ってしまう。all・always・never のような強い言葉は、言いすぎを疑います。",
+    "「最初は5人、今は40人」のように2つ出てくる数を取り違える。数が出てきたら、それがいつの数かを確かめます。"
+  ],
+  "summary": [
+    "設問を先に読み、本文で何を探すかを決める。",
+    "設問の中の人の名前・数・めずらしい単語を本文から探し、その前後1〜2文をていねいに読む。",
+    "理由は because（〜なので）や so（だから）の近くにある。so の前が理由、後ろが結果。",
+    "正解は本文の言いかえ（パラフレーズ）。言葉が同じかではなく、意味が同じかで比べる。",
+    "言いすぎ（all・always・never・すべて）と、すり替え（人・数・場所・理由と結果）を先に消す。"
+  ]
+}

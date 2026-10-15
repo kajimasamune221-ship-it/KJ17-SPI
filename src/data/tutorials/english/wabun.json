@@ -1,0 +1,98 @@
+{
+  "field": "english",
+  "category": "wabun",
+  "lead": "和文英訳は、日本文の「だれが・何を・いつ」を先に決めてから、選択肢を比べる問題です。\n主語と時制が合わない選択肢から消していけば、迷わずに答えが残ります。",
+  "about": "日本文が1つ示され、その意味に最も近い英文を5つの選択肢から選びます。まちがいの選択肢は、時制（いつのことか）がちがう、主語や「だれが・だれを」の向きが入れかわっている、not・few・than などの小さな語で意味が変わっている、というものがほとんどです。英語の検査は約20分で30問ほどなので、1問を30〜40秒くらいで解けるのが目安です。",
+  "lessons": [
+    {
+      "title": "先に「だれが・何を・いつ」を書き出す",
+      "body": "英文を読み比べる前に、日本文から次のことを抜き出します。\n・だれが（主語。「〜は」「〜が」にあたる語）\n・何を（目的語。「〜を」にあたる語）\n・どうした（動詞。「〜する」「〜した」にあたる語）\n・いつ（時制を決める手がかり）\n\nたとえば「弟は毎朝、牛乳を飲む。」なら、次のようになります。\n・だれが……弟（my brother）\n・何を……牛乳（milk）\n・どうした……飲む（drinks）\n・いつ……毎朝（every morning）。ふだんの習慣なので現在形\n\n英文にすると My brother drinks milk every morning. です。\n\n日本語では「私は」がよく省かれます。「昨日、傘をなくした。」の「だれが」は私（I）です。書かれていない主語も補っておきましょう。\n\nこうして決めたものと、選択肢の英文を1つずつ照らし合わせて、合わないものを消していきます。",
+      "example": {
+        "id": "tut-en-wabun-1",
+        "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「姉は先週、新しい自転車を買った。」",
+        "choices": [
+          "I bought a new bicycle for my sister last week.",
+          "My sister will buy a new bicycle next week.",
+          "My sister bought a new bicycle last week.",
+          "My sister sold her new bicycle last week.",
+          "My sister wanted to buy a new bicycle last week."
+        ],
+        "answer": 2,
+        "steps": [
+          "日本文から書き出す。だれが＝姉（my sister）、何を＝新しい自転車（a new bicycle）、どうした＝買った（bought）、いつ＝先週（last week）。",
+          "「だれが」で比べる。I bought a new bicycle for my sister は主語が I（私）で、「私が姉に自転車を買った」になるので消す。",
+          "「いつ」で比べる。will buy 〜 next week は「来週買うだろう」で、未来のことなので消す。",
+          "「どうした」で比べる。sold は「売った」、wanted to buy は「買いたかった」（本当に買ったかはわからない）なので、どちらも消す。",
+          "残った My sister bought a new bicycle last week. が答え。だれが・何を・どうした・いつが、すべて日本文と合っている。"
+        ],
+        "point": "My sister wanted to buy 〜 を選んだ人は、bicycle・last week など同じ単語が多いので正しく見えたのかもしれません。wanted to 〜 は「〜したかった」で、「買った」とは意味がちがいます。"
+      }
+    },
+    {
+      "title": "「いつ」から時制を決める",
+      "body": "日本語の「〜している」は、英語ではいくつかの形に分かれます。「いつのことか」「今も続いているか」で決めましょう。\n\n| 日本文 | 英語の形 |\n|---|---|\n| 今、〜している | be ＋ -ing |\n| ふだん〜している | 現在形 |\n| ずっと〜している | have ＋ 過去分詞 |\n\n例文です。\n・She is reading now.（彼女は今、読んでいる）……進行形\n・She walks to school every day.（彼女は毎日歩いて通学している）……現在形\n・She has lived here for five years.（彼女は5年間ここに住んでいる）……現在完了\n\n表と例文の中のことばの意味です。\n・be……is・am・are のこと\n・進行形……be ＋ -ing で、今している最中のことを表す形\n・現在形……walks・drinks のように、ふだんのことを表す形\n・現在完了……have ＋ 過去分詞で、過去から今までつながっていることを表す形。過去分詞は lived・been のような動詞の形の一つ。主語が She・My father のような1人のときは has になる\n\n「〜している」のほかに、次の2つもいっしょに覚えましょう。\n・〜したことがある……これも現在完了。She has been to Paris.（彼女はパリに行ったことがある）\n・（昨日・〜前に）〜した……過去形。She bought it yesterday.（彼女は昨日それを買った）\n\n「10年間」「3時間」のような期間には for、「2020年から」「去年から」のような始まりの時点には since を使います。",
+      "example": {
+        "id": "tut-en-wabun-2",
+        "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「父はこの会社で10年間働いている。」",
+        "choices": [
+          "My father has worked for this company for ten years.",
+          "My father worked for this company for ten years.",
+          "My father is working for this company ten years ago.",
+          "My father will work for this company for ten years.",
+          "My father has worked for this company since ten years."
+        ],
+        "answer": 0,
+        "steps": [
+          "日本文から書き出す。だれが＝父（my father）、どうしている＝働いている、どれくらい＝10年間。10年前に働き始めて、今も働いている。",
+          "時制を決める。「前から今までずっと〜している」なので、現在完了の has worked（働いてきた）を使う。10年間は期間なので for ten years。",
+          "時制がちがうものを消す。worked は過去形で「（以前に）10年間働いていた」、つまり今はもう働いていない意味になる。will work は未来なので、これも消す。",
+          "文法がおかしいものを消す。is working（今働いている）と ten years ago（10年前）は、今と過去がぶつかっている。since ten years は、since のあとに期間を置いていてまちがい（since のあとは「2016年」のような始まりの時点）。",
+          "残った My father has worked for this company for ten years. が答え。"
+        ],
+        "point": "My father worked 〜 を選んだ人は、「10年間」を過去のことだと考えたのかもしれません。過去形は「今はもう働いていない」意味になるので、「今も続いているか」を必ず確かめましょう。"
+      }
+    },
+    {
+      "title": "主語と「向き」をそろえる（〜される）",
+      "body": "日本文の「〜は」にあたるものを、英文の主語にした選択肢から見ていくと速く比べられます。\n\n「〜される」「〜された」は、受け身（受動態）の形 be ＋ 過去分詞 で表します。\n・Ken was helped by Tom.（ケンはトムに助けられた）\nby 〜 は「〜によって」です。\n\n気をつけたいのは、「だれが・だれを」の向きです。\n・Tom helped Ken.（トムがケンを助けた）\n・Ken helped Tom.（ケンがトムを助けた）\n使っている単語は同じでも、主語と目的語を入れかえると、意味が反対になります。\n\nなお、Ken was helped by Tom. と Tom helped Ken. は、形はちがっても意味は同じです。形がそろっているかではなく、「だれが・だれを」の向きが日本文と合っているかで比べましょう。",
+      "example": {
+        "id": "tut-en-wabun-3",
+        "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「この絵は有名な画家によって描かれた。」",
+        "choices": [
+          "This picture painted a famous artist.",
+          "A famous artist was painted in this picture.",
+          "This picture will be painted by a famous artist.",
+          "This picture was painted by a famous artist.",
+          "This picture was not painted by a famous artist."
+        ],
+        "answer": 3,
+        "steps": [
+          "日本文から書き出す。何が（主語）＝この絵（this picture）、どうされた＝描かれた（受け身）、だれによって＝有名な画家（by a famous artist）、いつ＝過去。",
+          "受け身になっているかを見る。「描かれた」は be ＋ 過去分詞の was painted。This picture painted a famous artist. は be がなく、「この絵が有名な画家を描いた」という意味になるので消す。",
+          "向きを見る。A famous artist was painted in this picture. は主語が画家で、「有名な画家が（この絵の中に）描かれた」となる。描いた人と描かれたものが入れかわっているので消す。",
+          "時制と否定を見る。will be painted は「描かれるだろう」で未来、was not painted は「描かれなかった」で否定なので、どちらも消す。",
+          "残った This picture was painted by a famous artist. が答え。"
+        ],
+        "point": "This picture painted a famous artist. を選んだ人は、「この絵は」を主語にしたまま、「描いた」の painted だけを使ってしまったのかもしれません。主語が「される側」のときは、be ＋ 過去分詞にします。"
+      }
+    },
+    {
+      "title": "最後は否定・数・比較の小さな語で比べる",
+      "body": "主語と時制で選択肢を2〜3個にしぼったら、残りを1語ずつ見比べます。意味を大きく変えるのは、次のような小さな語です。\n\n| 語 | 意味 |\n|---|---|\n| not・never | 〜ない・一度も〜ない |\n| a few・few | 少しある・ほとんどない |\n| always・often | いつも・よく |\n| only | 〜だけ |\n| 比較級 ＋ than | 〜より…だ |\n\n例文です。\n・I have never seen it.（一度も見たことがない）\n・I have a few friends.（友達が少しいる）\n・I have few friends.（友達がほとんどいない）\n・He is always late.（彼はいつも遅れる）\n・Only Ken came.（ケンだけが来た）\n・Ken is taller than Tom.（ケンはトムより背が高い）\n\n比較級は、taller（より背が高い）のように -er の付いた形や、more difficult（よりむずかしい）のように more の付いた形のことです。a few と few のように、a があるかないかだけで意味が大きく変わる語もあります。\n\nまた、正解の英文は日本文の直訳とはかぎりません。「彼は泳ぐのが上手だ。」は、He swims well.（彼は上手に泳ぐ）でも、He is a good swimmer.（彼は上手な泳ぎ手だ）でも同じ意味です。\n\n単語が日本文と1対1で対応しているかではなく、意味が同じかどうかで判断しましょう。"
+    }
+  ],
+  "pitfalls": [
+    "日本文で省かれた「私は」を補わずに読み、主語が my friend などに変わった選択肢に気づかない。",
+    "「〜している」を、いつも進行形（be ＋ -ing）だと思ってしまう。「ずっと〜している」なら現在完了、「ふだん〜している」なら現在形です。",
+    "yesterday や ago といっしょに現在完了（have ＋ 過去分詞）を使った選択肢を、正しいと思ってしまう。",
+    "「〜される」を be のない形（painted など）で選んでしまい、「だれが・だれを」の向きが逆になる。",
+    "日本文と同じ単語が多い選択肢を、正解だと思ってしまう。not・few・only などの小さな語で、意味が変わっていることがあります。"
+  ],
+  "summary": [
+    "最初に日本文から「だれが・何を・どうした・いつ」を抜き出す。",
+    "主語がちがう選択肢、時制がちがう選択肢から消していく。",
+    "「ずっと〜している」「〜したことがある」は have ＋ 過去分詞（現在完了）。期間は for、始まりの時点は since。",
+    "「〜される」は be ＋ 過去分詞。「だれが・だれを」の向きを日本文と合わせる。",
+    "最後は not・few・only・than などの小さな語で、意味が同じかを比べる。"
+  ]
+}
