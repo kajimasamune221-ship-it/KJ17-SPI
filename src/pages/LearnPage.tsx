@@ -145,8 +145,7 @@ export function TutorialPage() {
               <p className="text-xs font-bold text-indigo-600 lg:text-sm">考え方 {i + 1}</p>
               <h2 id={`lesson-${i}`} className="mt-1 text-lg font-bold lg:text-2xl">{lesson.title}</h2>
             </div>
-            <RichText text={lesson.body} wrapTables boxes className="text-[15px] leading-relaxed lg:text-[17px]" />
-            {lesson.figures && <Figures figures={lesson.figures} />}
+            <LessonBody body={lesson.body} figures={lesson.figures} />
             {example && <ExampleBlock key={example.id} example={example} no={exampleNo} field={cat.field} category={cat.id} />}
           </section>
         )
@@ -194,6 +193,19 @@ export function TutorialPage() {
       )}
     </article>
   )
+}
+
+/**
+ * 考え方の本文と図。図は、本文の中で「下の図」「下のようになります」と書いた段落のすぐ下に置く
+ * （図の前に、何の図かを読めるように）。そういう段落が無ければ本文の後ろ
+ */
+function LessonBody({ body, figures }: { body: string; figures?: Figure[] }) {
+  const text = (t: string) => <RichText text={t} wrapTables boxes className="text-[15px] leading-relaxed lg:text-[17px]" />
+  if (!figures) return text(body)
+  const sections = body.split(/\n{2,}/)
+  const at = sections.findIndex((p) => /下の図|下のようにな/.test(p))
+  if (at < 0 || at === sections.length - 1) return <>{text(body)}<Figures figures={figures} /></>
+  return <>{text(sections.slice(0, at + 1).join('\n\n'))}<Figures figures={figures} />{text(sections.slice(at + 1).join('\n\n'))}</>
 }
 
 function ChapterLink({ to, label, icon }: { to: { field: Field; id: string; name: string }; label: string; icon: 'next' | 'prev' }) {
