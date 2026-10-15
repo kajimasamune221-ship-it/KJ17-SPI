@@ -24,15 +24,15 @@
           "残りの下線部も確かめる。②in the mountains（山の中に）、④there（そこで）も正しい。",
           "答えは①。正しい文は My grandparents have a small farm in the mountains, and they grow rice and vegetables there.（祖父母は山の中に小さな農場を持っていて、そこで米と野菜を育てている）"
         ],
-        "point": "③を選んだ人は、「and のあとの動詞にも s が要る」と思いこんだのかもしれません。s が要るかどうかは、その動詞の主語（ここでは they）で決まります。"
+        "point": "③を選んだ人は、①の has を正しいと思いこみ、それに合わせて grows にすべきだと考えたのかもしれません。s が要るかどうかは、その動詞の主語（ここでは they）で決まります。"
       }
     },
     {
       "title": "時制は「時を表す語」で決める",
-      "body": "時制は、いつのことかを表す動詞の形です。文の中の「時を表す語」を手がかりに決めます。\n\n| 時を表す語 | 動詞の形 | 例 |\n|---|---|---|\n| yesterday（昨日）・〜 ago（〜前）・last 〜（この前の〜） | 過去形 | I visited Nara last week.（先週、奈良を訪れた） |\n| now（今） | be ＋ -ing（進行形） | She is cooking now.（彼女は今、料理をしている） |\n| since 〜（〜から）・for 〜（〜の間） | have ＋ 過去分詞（現在完了） | I have lived here for three years.（3年間ここに住んでいる） |\n| tomorrow（明日）・next 〜（次の〜） | will ＋ 動詞の原形 | It will rain tomorrow.（明日は雨が降るだろう） |\n\n表の中のことばの意味です。\n・過去形……visited・went のように、過去のことを表す形\n・be……is・am・are のこと\n・現在完了……have ＋ 過去分詞で、「過去から今までつながっていること」を表す形。過去分詞は lived・seen のような動詞の形の一つ\n・動詞の原形……s や ed の付かない、もとの形（go・rain など）\n\n大事な決まりが1つあります。ago（〜前）や when I was 〜（私が〜だったとき）のように、過去の一点をはっきり指す語は、現在完了といっしょに使えません。\n・× I have visited Nara two years ago.\n・○ I visited Nara two years ago.（2年前に奈良を訪れた）\n\n時を表す語は、下線の外にあることが多いです。まず文全体から探しましょう。",
+      "body": "時制は、いつのことかを表す動詞の形です。文の中の「時を表す語」を手がかりに決めます。\n\n| 時を表す語 | 動詞の形 |\n|---|---|\n| yesterday・ago・last 〜 | 過去形 |\n| now | be ＋ -ing |\n| since 〜 | have ＋ 過去分詞 |\n| tomorrow・next 〜 | will ＋ 原形 |\n\n時を表す語の意味は、yesterday（昨日）、〜 ago（〜前）、last 〜（この前の〜）、now（今）、since 〜（〜から今まで）、tomorrow（明日）、next 〜（次の〜）です。\n\n動詞の形の意味と、例文です。\n・過去形……visited・went のように、過去のことを表す形\n　例：I visited Nara last week.（先週、奈良を訪れた）\n・be ＋ -ing（進行形）……今している最中のことを表す形。be は is・am・are のこと\n　例：She is cooking now.（彼女は今、料理をしている）\n・have ＋ 過去分詞（現在完了）……過去から今までつながっていることを表す形。過去分詞は lived・seen のような動詞の形の一つ。主語が He・She なら has を使う\n　例：I have lived here since 2020.（2020年からここに住んでいる）\n・will ＋ 原形……これからのことを表す形。原形は s や ed の付かない、もとの形（go・rain など）\n　例：It will rain tomorrow.（明日は雨が降るだろう）\n\nfor 〜（〜の間）は、今も続いていることなら現在完了、もう終わったことなら過去形を使います。\n・I have lived here for three years.（3年間ここに住んでいる。今も住んでいる）\n・I lived in Osaka for three years.（3年間大阪に住んでいた。今は住んでいない）\n\n大事な決まりが1つあります。ago（〜前）や when I was 〜（私が〜だったとき）のように、過去の一点をはっきり指す語は、現在完了といっしょに使えません。\n・× I have visited Nara two years ago.\n・○ I visited Nara two years ago.（2年前に奈良を訪れた）\n\n時を表す語は、下線の外にあることが多いです。まず文全体から探しましょう。",
       "example": {
         "id": "tut-en-gobun-2",
-        "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWe ①【have lived】 in this town ②【since】 2018. We ③【have moved】 here ④【from Kobe】 when I was ten years old.",
+        "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy father ①【has played】 the guitar ②【for】 thirty years. He ③【has bought】 his first guitar ④【at a small shop】 when he was fifteen.",
         "choices": [
           "①",
           "②",
@@ -41,13 +41,13 @@
         ],
         "answer": 2,
         "steps": [
-          "時を表す語を探す。since 2018（2018年から）と、when I was ten years old（私が10歳だったとき）の2つがある。",
-          "1つ目の文を確かめる。since 2018 は「2018年から今まで」なので、現在完了の have lived で正しい。①と②は正しい。",
-          "2つ目の文を確かめる。when I was ten years old は、過去の一点（10歳のとき）を指す。だから現在完了の have moved は使えず、過去形の moved にする。③がまちがい。",
-          "残りの④from Kobe（神戸から）も正しい。答えは③。",
-          "確かめる。正しい文は We have lived in this town since 2018. We moved here from Kobe when I was ten years old.（私たちは2018年からこの町に住んでいる。私が10歳のとき、神戸からここへ引っ越してきた）で、意味も通る。"
+          "時を表す語を探す。for thirty years（30年間）と、when he was fifteen（彼が15歳だったとき）の2つがある。",
+          "1つ目の文を確かめる。for thirty years は、30年前から今まで続いていることを表す。だから現在完了の has played（ずっと弾いている）で正しい。①と②は正しい。",
+          "2つ目の文を確かめる。when he was fifteen は、過去の一点（15歳のとき）を指す。だから現在完了の has bought は使えず、過去形の bought にする。③がまちがい。",
+          "残りの④at a small shop（小さな店で）も正しい。答えは③。",
+          "確かめる。正しい文は My father has played the guitar for thirty years. He bought his first guitar at a small shop when he was fifteen.（父は30年間ギターを弾いている。15歳のとき、小さな店で最初のギターを買った）で、意味も通る。"
         ],
-        "point": "①を選んだ人は、「2018年は昔のことだから過去形」と考えたのかもしれません。since 〜 は「〜から今まで」なので、今も住んでいることを表す現在完了が正しい形です。"
+        "point": "①を選んだ人は、「30年は長い昔のことだから過去形」と考えたのかもしれません。for 〜 で今も続いていることは、現在完了で表します。"
       }
     },
     {
@@ -56,11 +56,11 @@
     },
     {
       "title": "前置詞・冠詞：要るか、要らないか",
-      "body": "前置詞は、in・at・to・about のように、名詞の前に置く語です。日本語の「〜に」「〜について」につられて、要らない前置詞を足してしまうまちがいがよく出ます。\n\n| 前置詞が要らない | 前置詞が要る |\n|---|---|\n| visit Kyoto（京都を訪れる） | go to Kyoto（京都へ行く） |\n| reach the station（駅に着く） | arrive at the station（駅に着く） |\n| discuss the plan（計画について話し合う） | talk about the plan（計画について話す） |\n| enter the room（部屋に入る） | go into the room（部屋の中へ入る） |\n\n同じ「駅に着く」でも、reach には前置詞が要らず、arrive には at が要ります。動詞ごとに決まっているので、出てきたものから覚えましょう。\n\n冠詞は、a・an・the のことです。\n・母音（ア・イ・ウ・エ・オ）の音で始まる語の前は an にする。an apple（りんご）、an hour（1時間。h は読まないので「ア」の音で始まる）\n・a university（大学）は「ユ」の音で始まるので a のまま\n・information（情報）・advice（助言）・homework（宿題）は数えられない名詞なので、a も s も付けない\n\n下線部に前置詞や a・an があったら、「本当に要るか」を確かめましょう。"
+      "body": "前置詞は、in・at・to・about のように、名詞の前に置く語です。日本語の「〜に」「〜について」につられて、要らない前置詞を足してしまうまちがいがよく出ます。\n\n| 前置詞が要らない | 前置詞が要る |\n|---|---|\n| visit Kyoto | go to Kyoto |\n| reach the station | arrive at the station |\n| discuss the plan | talk about the plan |\n| enter the room | go into the room |\n\nそれぞれの意味です。\n・visit（〜を訪れる）、go to（〜へ行く）\n・reach、arrive at（どちらも「〜に着く」）\n・discuss（〜について話し合う）、talk about（〜について話す）\n・enter（〜に入る）、go into（〜の中へ入る）\n\n同じ「駅に着く」でも、reach には前置詞が要らず、arrive には at が要ります。動詞ごとに決まっているので、出てきたものから覚えましょう。\n\n冠詞は、a・an・the のことです。\n・母音（ア・イ・ウ・エ・オ）の音で始まる語の前は an にする。an apple（りんご）、an hour（1時間。h は読まないので「ア」の音で始まる）\n・a university（大学）は「ユ」の音で始まるので a のまま\n・information（情報）・advice（助言）・homework（宿題）は数えられない名詞なので、a も s も付けない\n\n下線部に前置詞や a・an があったら、「本当に要るか」を確かめましょう。"
     },
     {
       "title": "語法：動詞ごとに決まった形を確かめる",
-      "body": "語法は、その語ごとに決まっている使い方のことです。いちばんよく出るのは、動詞のあとに続く形です。\n\n| 動詞 | あとに続く形 | 例 |\n|---|---|---|\n| enjoy（楽しむ）・finish（終える）・stop（やめる） | -ing（〜すること） | finish reading（読み終える） |\n| want（〜したい）・decide（決める）・hope（望む） | to ＋ 動詞の原形 | decide to go（行くことに決める） |\n| make・let（人に〜させる） | 人 ＋ 動詞の原形 | let me go（私を行かせる） |\n\n動詞の原形は、s や ed の付かない、もとの形（go・read など）です。この表は、出てきたものから少しずつ覚えれば十分です。\n\nここまでの5つのチェックを、いつも同じ順番で使いましょう。下線部ごとに「これは何のチェックに当たるか」を考え、1 主語と動詞 → 2 時制 → 3 品詞 → 4 前置詞・冠詞 → 5 語法 の順に確かめていきます。慣れてくると、1つ目か2つ目のチェックで答えが見つかる問題も多く、時間の節約になります。",
+      "body": "語法は、その語ごとに決まっている使い方のことです。いちばんよく出るのは、動詞のあとに続く形です。\n\n| 動詞 | あとに続く形 |\n|---|---|\n| enjoy・finish・stop | -ing |\n| want・decide・hope | to ＋ 原形 |\n| make・let | 人 ＋ 原形 |\n\n・enjoy（楽しむ）・finish（終える）・stop（やめる）のあとは、-ing（〜すること）の形\n　例：finish reading（読み終える）\n・want（〜したい）・decide（決める）・hope（望む）のあとは、to ＋ 動詞の原形\n　例：decide to go（行くことに決める）\n・make・let（人に〜させる）のあとは、人 ＋ 動詞の原形\n　例：let me go（私を行かせる）\n\n動詞の原形は、s や ed の付かない、もとの形（go・read など）です。この表は、出てきたものから少しずつ覚えれば十分です。\n\nここまでの5つのチェックを、いつも同じ順番で使いましょう。下線部ごとに「これは何のチェックに当たるか」を考え、1 主語と動詞 → 2 時制 → 3 品詞 → 4 前置詞・冠詞 → 5 語法 の順に確かめていきます。慣れてくると、1つ目か2つ目のチェックで答えが見つかる問題も多く、時間の節約になります。",
       "example": {
         "id": "tut-en-gobun-3",
         "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy sister ①【quickly】 finished ②【to write】 her report, and now she ③【is helping】 our father ④【in】 the kitchen.",
@@ -94,7 +94,7 @@
     "下線の外はすべて正しい。主語や時を表す語のヒントは、下線の外からも探す。",
     "チェックの順番は、主語と動詞の一致 → 時制 → 品詞 → 前置詞・冠詞 → 語法。",
     "動詞の s、has と have、is と are は、その動詞の主語で決める。",
-    "yesterday・ago は過去形、since・for は現在完了、now は進行形。",
+    "yesterday・ago は過去形、since（〜から今まで）は現在完了、now は進行形。",
     "名詞を説明するのは形容詞、動詞を説明するのは副詞（-ly の形が多い）。",
     "enjoy・finish・stop のあとは -ing、want・decide・hope のあとは to ＋ 動詞の原形。"
   ]
