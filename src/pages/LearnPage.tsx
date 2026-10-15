@@ -132,7 +132,7 @@ export function TutorialPage() {
         </div>
         <section className="rounded-2xl border border-slate-200 bg-white p-4 lg:p-6">
           <h2 className="mb-2 flex items-center gap-1.5 text-sm font-bold text-slate-600 lg:text-base"><BookOpen className="h-4 w-4" />本番ではこう出る</h2>
-          <RichText text={tutorial.about} className="text-[15px] leading-relaxed lg:text-base" />
+          <RichText text={tutorial.about} wrapTables className="text-[15px] leading-relaxed lg:text-base" />
         </section>
       </div>
 
@@ -145,7 +145,7 @@ export function TutorialPage() {
               <p className="text-xs font-bold text-indigo-600 lg:text-sm">考え方 {i + 1}</p>
               <h2 id={`lesson-${i}`} className="mt-1 text-lg font-bold lg:text-2xl">{lesson.title}</h2>
             </div>
-            <RichText text={lesson.body} className="text-[15px] leading-relaxed lg:text-[17px]" />
+            <RichText text={lesson.body} wrapTables className="text-[15px] leading-relaxed lg:text-[17px]" />
             {lesson.figures && <Figures figures={lesson.figures} />}
             {example && <ExampleBlock key={example.id} example={example} no={exampleNo} field={cat.field} category={cat.id} />}
           </section>
@@ -158,7 +158,7 @@ export function TutorialPage() {
           {tutorial.pitfalls.map((p, i) => (
             <li key={i} className="flex gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-[15px] leading-relaxed text-rose-950 lg:rounded-2xl lg:px-5 lg:py-4 lg:text-base">
               <X className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" />
-              <RichText text={p} />
+              <RichText text={p} wrapTables />
             </li>
           ))}
         </ul>
@@ -170,7 +170,7 @@ export function TutorialPage() {
           {tutorial.summary.map((s, i) => (
             <li key={i} className="flex gap-2.5 text-[15px] leading-relaxed text-emerald-950 lg:text-base">
               <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-              <RichText text={s} />
+              <RichText text={s} wrapTables />
             </li>
           ))}
         </ul>
@@ -279,14 +279,14 @@ function ExampleSolution({ example: ex, selected }: { example: TutorialExample; 
         {ex.steps.map((s, i) => (
           <li key={i} className="rounded-xl border border-slate-200 bg-white p-3 lg:rounded-2xl lg:px-5 lg:py-4">
             <p className="mb-1 text-xs font-bold text-indigo-600 lg:text-sm">手順 {i + 1}</p>
-            <RichText text={s} className="text-[15px] leading-relaxed lg:text-base" />
+            <RichText text={s} wrapTables className="text-[15px] leading-relaxed lg:text-base" />
           </li>
         ))}
       </ol>
       {ex.point && (
         <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-[15px] lg:rounded-2xl lg:p-5 lg:text-base">
           <h3 className="mb-1 flex items-center gap-1 text-sm font-bold text-amber-700"><Lightbulb className="h-4 w-4" />ここがポイント</h3>
-          <RichText text={ex.point} />
+          <RichText text={ex.point} wrapTables />
         </section>
       )}
     </div>
