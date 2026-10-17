@@ -1117,5 +1117,80 @@ function newtonBase(n1: number, t1: number, n2: number, t2: number): [Fr, Fr] {
   if (!left.ge(0)) throw new Error('hg-shigoto-204: 午前中に終わる')
   v.text('hg-shigoto-204', clock(13 * 60 + left.div(sum(a, b, c)).mul(60).value))
 }
+{ // 205: 古着480着、A毎時40着、B毎時24着 → 2人で（時間→分）
+  minutes('hg-shigoto-205', f(480, 40 + 24).mul(60))
+}
+{ // 206: AとBで10日、BとCで15日。AB4日＋C12日で完成 → B1人
+  const ab = rate(10), bc = rate(15)
+  const c = ONE.sub(ab.mul(4)).div(12)
+  const b = bc.sub(c)
+  if (!b.ge(0) || b.n === 0) throw new Error('hg-shigoto-206: Bの量が正にならない')
+  v.num('hg-shigoto-206', ONE.div(b).value)
+}
+{ // 207: 給水15分、排水30分。6分後に排水も始まる → 満水（分）
+  const fill = rate(15), drain = rate(30), at = 6
+  const left = ONE.sub(fill.mul(at))
+  minutes('hg-shigoto-207', left.div(fill.sub(drain)).add(at))
+}
+{ // 208: 4トン×4台×3往復 → 2トン×3台で何往復
+  const total = 4 * 4 * 3
+  if (total % (2 * 3) !== 0) throw new Error('hg-shigoto-208: 往復の回数が整数にならない')
+  v.num('hg-shigoto-208', total / (2 * 3))
+}
+{ // 209: P42人日、Q28人日、10人で同じ日に終える → Qの人数（総当たり）
+  const p = 42, q = 28, people = 10
+  const sols: number[] = []
+  for (let nq = 1; nq < people; nq++) if (f(p, people - nq).sub(f(q, nq)).n === 0) sols.push(nq)
+  if (sols.length !== 1) throw new Error('hg-shigoto-209: 解が1つに決まらない')
+  v.num('hg-shigoto-209', sols[0])
+}
+{ // 210: A12日、B20日。A2日→B5日→Aで残り → 全体の日数
+  const a = rate(12), b = rate(20)
+  const left = ONE.sub(a.mul(2)).sub(b.mul(5))
+  v.num('hg-shigoto-210', left.div(a).add(2 + 5).value)
+}
+{ // 211: A8日、B12日、C24日。A→B→C、Aの日数＝Cの日数、B＝Aの2倍 → 全体（総当たり）
+  const a = rate(8), b = rate(12), c = rate(24)
+  const sols: number[] = []
+  for (let x = 1; x <= 30; x++) if (a.mul(x).add(b.mul(2 * x)).add(c.mul(x)).sub(ONE).n === 0) sols.push(x + 2 * x + x)
+  if (sols.length !== 1) throw new Error('hg-shigoto-211: 解が1つに決まらない')
+  v.num('hg-shigoto-211', sols[0])
+}
+{ // 212: 排水B40分、給水A60分。途中からAも開き、52分で空 → Aが開いた時刻（分）
+  const b = rate(40), a = rate(60), total = 52
+  // b·x＋(b−a)(total−x)＝1
+  const x = ONE.sub(b.sub(a).mul(total)).div(a)
+  if (!x.ge(0) || !f(total).ge(x)) throw new Error('hg-shigoto-212: 時刻が範囲外')
+  minutes('hg-shigoto-212', x)
+}
+{ // 213: 180人、毎分2人加わる、窓口1つ毎分5人。窓口1→2、30分で列がなくなる → 増やした時刻（分）
+  const initial = 180, join = 2, gate = 5, total = 30
+  const one = gate - join, two = gate * 2 - join
+  // one·x＋two·(total−x)＝initial
+  const x = f(two * total - initial, two - one)
+  if (!x.ge(0) || !f(total).ge(x)) throw new Error('hg-shigoto-213: 時刻が範囲外')
+  minutes('hg-shigoto-213', x)
+}
+{ // 214: はじめ4日は1日1/12、5日目から1日1/8 → 何日目
+  const daily: Fr[] = [f(1, 12), f(1, 12), f(1, 12), f(1, 12)]
+  let done = f(0), day = 0
+  while (!done.ge(ONE)) {
+    done = done.add(day < daily.length ? daily[day] : f(1, 8))
+    day++
+    if (day > 1000) throw new Error('hg-shigoto-214: 終わらない')
+  }
+  v.num('hg-shigoto-214', day)
+}
+{ // 215: Aの2日分＝Bの3日分。AB6日→B9日で完成 → B1人
+  const b = ONE, a = b.mul(3).div(2) // Bの1日の量を1とする。2日分のA＝3日分のB なので 2a＝3b
+  const total = sum(a, b).mul(6).add(b.mul(9))
+  v.num('hg-shigoto-215', total.div(b).value)
+}
+{ // 216: 270人、はじめ15分は毎分10人、その後毎分4人加わる、ゲート2つ×毎分12人 → 何分後
+  const initial = 270, gate = 12 * 2, first = 10, later = 4, at = 15
+  const left = f(initial - (gate - first) * at)
+  if (!left.ge(1)) throw new Error('hg-shigoto-216: 加わる人数が変わる前に列がなくなる')
+  minutes('hg-shigoto-216', left.div(gate - later).add(at))
+}
 
 v.done()
