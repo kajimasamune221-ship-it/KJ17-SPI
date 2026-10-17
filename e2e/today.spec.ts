@@ -126,7 +126,8 @@ test('今日のテスト：言語から始まり、正誤で次の難しさが�
     const note = page.getByText(/次の難しさ/)
     if (await note.count()) {
       const text = await note.innerText()
-      expect(text).toMatch(correct ? /難しく|次も難しい/ : /やさしく|次もやさしい/)
+      // 理由は正誤と合っている（「正解したので」はまちがいのあとに出ない）
+      expect(text).not.toMatch(correct ? /まちがえたので/ : /正解したので/)
       const nextStars = text.match(/[★☆]{3}/)![0]
       await page.getByRole('button', { name: '次の問題へ' }).click()
       expect(await stars()).toBe(nextStars)

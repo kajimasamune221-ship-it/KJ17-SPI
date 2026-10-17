@@ -145,6 +145,8 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
   const [state, setState] = useState(initial)
   const [pools, setPools] = useState<Partial<Record<Field, Question[]>> | null>(null)
   const [question, setQuestion] = useState<Question | null>(null)
+  // 解答した時点で決めた次の問題と、難しさの案内を出すか（組問の続き・復習・別の分野でなく、正誤で選んだ問題のとき）
+  const [upcoming, setUpcoming] = useState<{ question: Question; note: boolean } | null>(null)
   const [selected, setSelected] = useState<number | null>(null)
   const [loadError, setLoadError] = useState(false)
   const shownAt = useRef(performance.now())
@@ -162,6 +164,7 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
     writeTodayState(r.state)
     setState(r.state)
     setQuestion(r.question)
+    setUpcoming(null)
     setSelected(null)
     shownAt.current = performance.now()
     window.scrollTo({ top: 0 })
@@ -192,21 +195,35 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
   const isLast = pos + 1 >= total
   const isReview = isReviewAt(state, pos, q.id)
   const correctCount = state.items.filter((it) => it.correct).length
-  // 次が組問の続きでも復習でもなければ、いまの難しさで選ぶ
-  const nextSlot = state.slots[pos + 1]
-  const showLevelNote = revealed && !isLast && !isReview && state.served.length <= pos + 1 && nextSlot && !('review' in nextSlot) && nextSlot.field === q.field
 
   const choose = (i: number) => {
     if (revealed) return
     const timeMs = Math.round(performance.now() - shownAt.current)
-    const s = recordAnswer(state, q, i, timeMs)
+    let s = recordAnswer(state, q, i, timeMs)
+    addAttempt({ id: q.id, correct: i === q.answer, timeMs, mode: 'today', selected: i })
+    // 次の問題をこの時点で決める（案内に、実際に出る問題の難しさを出せるように）
+    if (!isLast) {
+      const continued = s.served.length > pos + 1
+      const r = serveNext(s, pools, getAttempts())
+      if (r) {
+        s = r.state
+        const note = !continued && !isReview && !isReviewAt(s, pos + 1, r.question.id) && r.question.field === q.field
+        setUpcoming({ question: r.question, note })
+      }
+    }
     writeTodayState(s)
     setState(s)
     setSelected(i)
-    addAttempt({ id: q.id, correct: i === q.answer, timeMs, mode: 'today', selected: i })
   }
 
-  const next = () => (isLast ? finish(state) : serve(state, pools))
+  const next = () => {
+    if (isLast || !upcoming) return finish(state)
+    setQuestion(upcoming.question)
+    setUpcoming(null)
+    setSelected(null)
+    shownAt.current = performance.now()
+    window.scrollTo({ top: 0 })
+  }
 
   const quit = () => {
     if (window.confirm('今日のテストを中断しますか？ 今日のうちなら、ここから続きを解けます。')) navigate('/')
@@ -244,7 +261,7 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
         footer={
           revealed && (
             <div className="space-y-2">
-              {showLevelNote && <NextLevelNote from={q.difficulty} to={state.levels[q.field] ?? q.difficulty} />}
+              {upcoming?.note && <NextLevelNote correct={selected === q.answer} from={q.difficulty} to={upcoming.question.difficulty} />}
               <button onClick={next} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700">
                 {isLast ? '結果を見る' : '次の問題へ'}
                 <ArrowRight className="h-5 w-5" />

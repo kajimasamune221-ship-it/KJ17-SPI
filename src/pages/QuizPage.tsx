@@ -31,11 +31,11 @@ export default function QuizPage() {
   const [selected, setSelected] = useState<number | null>(null)
   const [items, setItems] = useState<AnswerItem[]>([])
   const [loadError, setLoadError] = useState(false)
-  // 適応型：出題のもとになる問題・解いた日時・いまの難しさ・出す問題数
+  // 適応型：出題のもとになる問題・解いた日時・出す問題数・解答したときに次の問題を新しく選んだか（案内を出すため）
   const pool = useRef<Question[]>([])
   const seen = useRef<Map<string, string>>(new Map())
-  const [level, setLevel] = useState<Level>(2)
   const [target, setTarget] = useState(0)
+  const [pickedNext, setPickedNext] = useState(false)
   // 電卓の計算途中の値は、問題を進めても・画面の幅が変わっても残す
   const calc = useCalculator()
   // 経過時間は端末の時計の変更に影響されない performance.now() で測る
@@ -90,7 +90,6 @@ export default function QuizPage() {
             const start = startLevel(attempts, s!.field, s!.difficulties)
             pool.current = candidates
             seen.current = lastSeen
-            setLevel(start)
             setTarget(n)
             return (pickUnit(candidates, start, new Set(), lastSeen) ?? []).slice(0, n)
           }
@@ -117,7 +116,7 @@ export default function QuizPage() {
   const revealed = selected !== null
   const total = adaptive ? target : questions.length
   const isLast = index + 1 >= total
-  // 次に新しい問題を選ぶか（組問の続きでなければ、いまの難しさで選ぶ）
+  // 次に新しい問題を選ぶか（組問の続きでなければ、正誤で決めた難しさで選ぶ）
   const choosesNext = adaptive && !isLast && index + 1 >= questions.length
 
   const choose = (i: number) => {
@@ -127,18 +126,19 @@ export default function QuizPage() {
     setSelected(i)
     setItems((cur) => [...cur, { question: q, selected: i, correct, timeMs }])
     addAttempt({ id: q.id, correct, timeMs, mode: isReview ? 'review' : 'practice', selected: i })
-    if (adaptive && setup) setLevel(nextLevel(q.difficulty, correct, setup.difficulties))
+    // 解答した時点で次の問題を決める（案内に、実際に出る問題の難しさを出せるように。その難しさの問題が残っていなければ近い難しさになる）
+    if (choosesNext && setup) {
+      const unit = pickUnit(pool.current, nextLevel(q.difficulty, correct, setup.difficulties), new Set(questions.map((x) => x.id)), seen.current)
+      if (unit) setQuestions([...questions, ...unit.slice(0, target - questions.length)])
+      setPickedNext(!!unit)
+    }
   }
 
   const next = () => {
-    if (isLast) return finish(items)
-    if (choosesNext) {
-      const unit = pickUnit(pool.current, level, new Set(questions.map((x) => x.id)), seen.current)
-      // 出せる問題が無くなったら、そこで終える
-      if (!unit) return finish(items)
-      setQuestions([...questions, ...unit.slice(0, target - questions.length)])
-    }
+    // 出せる問題が無くなったら、そこで終える
+    if (isLast || index + 1 >= questions.length) return finish(items)
     setIndex(index + 1)
+    setPickedNext(false)
     setSelected(null)
     shownAt.current = performance.now()
     window.scrollTo({ top: 0 })
@@ -175,7 +175,7 @@ export default function QuizPage() {
         footer={
           revealed && (
             <div className="space-y-2">
-              {choosesNext && <NextLevelNote from={q.difficulty} to={level} />}
+              {pickedNext && questions[index + 1] && <NextLevelNote correct={selected === q.answer} from={q.difficulty} to={questions[index + 1].difficulty} />}
               <button
                 onClick={next}
                 className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700"
@@ -193,9 +193,11 @@ export default function QuizPage() {
   )
 }
 
-/** 適応型で、次の問題の難しさがどう変わるか */
-export function NextLevelNote({ from, to }: { from: Level; to: Level }) {
-  const text = to > from ? '正解したので、次は少し難しく' : to < from ? '間違えたので、次は少しやさしく' : to === 3 ? '次も難しい問題' : to === 1 ? '次もやさしい問題で確かめましょう' : '次も同じくらいの難しさ'
+/** 適応型で、次に出る問題の難しさ（実際に選んだ問題の難易度）がどう変わるか */
+export function NextLevelNote({ correct, from, to }: { correct: boolean; from: Level; to: Level }) {
+  const text = to > from ? `${correct ? '正解したので、' : ''}次は少し難しい問題です`
+    : to < from ? `${correct ? '' : 'まちがえたので、'}次は少しやさしい問題です`
+    : '次も同じくらいの難しさです'
   return (
     <p className="text-center text-xs text-slate-500 lg:text-sm">
       {text}（次の難しさ <span className="text-amber-500">{levelStars(to)}</span>）
