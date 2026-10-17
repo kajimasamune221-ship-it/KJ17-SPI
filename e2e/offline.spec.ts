@@ -121,3 +121,42 @@ test('初回の保存が途中で失敗しても、通信が戻れば開いた�
   await page.evaluate(() => window.dispatchEvent(new Event('online')))
   await expect(page.getByRole('status').filter({ hasText: '機内モードOK' })).toBeVisible({ timeout: 60_000 })
 })
+
+// 機内モードの準備の案内は、開いている環境に合わせて出し分ける（iPhone は「ホーム画面に追加」、Mac の Safari は「Dockに追加」）
+const UA = {
+  iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+  macSafari: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15',
+  macChrome: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+}
+
+test.describe('機内モードの案内：iPhone', () => {
+  test.use({ userAgent: UA.iphone })
+  test('「共有」→「ホーム画面に追加」を案内し、Dock の案内は出さない', async ({ page }) => {
+    await page.goto('./')
+    await expect(page.getByText(/「ホーム画面に追加」/).first()).toBeVisible()
+    await expect(page.getByText(/Dockに追加/)).toHaveCount(0)
+  })
+})
+
+test.describe('機内モードの案内：Mac の Safari', () => {
+  test.use({ userAgent: UA.macSafari })
+  test('「共有」→「Dockに追加」を案内し、ホーム画面の案内は出さない（準備中・準備完了のどちらでも）', async ({ page }) => {
+    await page.goto('./')
+    await expect(page.getByText(/「Dockに追加」/).first()).toBeVisible()
+    await expect(page.getByText(/ホーム画面に追加/)).toHaveCount(0)
+    await waitForServiceWorker(page)
+    await expect(page.getByText(/全問題をこのブラウザに保存済みです/)).toBeVisible()
+    await expect(page.getByText(/「Dockに追加」/).first()).toBeVisible()
+    await expect(page.getByText(/ホーム画面に追加/)).toHaveCount(0)
+  })
+})
+
+test.describe('機内モードの案内：Mac の Chrome', () => {
+  test.use({ userAgent: UA.macChrome })
+  test('Safari 向けの「Dockに追加」「ホーム画面に追加」は出さない', async ({ page }) => {
+    await page.goto('./')
+    await waitForServiceWorker(page)
+    await expect(page.getByText(/全問題をこのブラウザに保存済みです/)).toBeVisible()
+    await expect(page.getByText(/Dockに追加|ホーム画面に追加/)).toHaveCount(0)
+  })
+})

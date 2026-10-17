@@ -8,7 +8,15 @@ export function isIOS(): boolean {
   return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
 }
 
-/** ホーム画面に追加したアプリとして開いているか */
+/** Mac の Safari か（「共有」に「ホーム画面に追加」は無く、代わりに「Dockに追加」がある） */
+export function isMacSafari(): boolean {
+  const ua = navigator.userAgent
+  if (!/Macintosh/.test(ua) || navigator.maxTouchPoints > 1) return false
+  // Chrome・Edge・Firefox なども UA に Safari を含むので、Safari だけが持つ Version/ と、ほかのブラウザの名前で見分ける
+  return /Version\/[\d.]+.*Safari\//.test(ua) && !/Chrome|Chromium|Edg\/|OPR\/|Firefox/.test(ua)
+}
+
+/** ホーム画面（Mac は Dock）に追加したアプリとして開いているか */
 export function isStandalone(): boolean {
   return window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true
 }
