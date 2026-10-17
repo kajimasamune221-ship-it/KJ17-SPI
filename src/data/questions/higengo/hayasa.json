@@ -1449,22 +1449,32 @@
         "type": "bar",
         "rows": [
           {
-            "label": "Q港〜R港",
+            "label": "Q港〜R港（9:52の時点）",
             "total": "18km",
             "parts": [
               {
+                "value": 14.4,
+                "text": "残り 14.4km"
+              },
+              {
+                "value": 3.6,
+                "text": "先に 3.6km",
+                "arrow": "left"
+              }
+            ]
+          },
+          {
+            "label": "9:52から16分で出会う",
+            "total": "14.4km",
+            "parts": [
+              {
                 "value": 9.6,
-                "text": "フェリー 16分 9.6km",
+                "text": "フェリー 9.6km",
                 "arrow": "right"
               },
               {
                 "value": 4.8,
-                "text": "別の船 16分 4.8km",
-                "arrow": "left"
-              },
-              {
-                "value": 3.6,
-                "text": "先に12分 3.6km",
+                "text": "別の船 4.8km",
                 "arrow": "left"
               }
             ]
@@ -5417,9 +5427,8 @@
               },
               {
                 "value": 1.2,
-                "text": "戻る 1.2km",
-                "tone": "accent",
-                "arrow": "left"
+                "text": "1.2km",
+                "tone": "accent"
               }
             ]
           },
@@ -5440,7 +5449,7 @@
             ]
           }
         ],
-        "caption": "2人の合計はPQ間3つ分 → Aは 1.8×3＝5.4km＝PQ間＋1.2km"
+        "caption": "2人の合計はPQ間3つ分 → Aは 1.8×3＝5.4km＝PQ間＋Qから戻った1.2km"
       }
     ]
   },
@@ -5927,7 +5936,7 @@
             ]
           },
           {
-            "label": "同じときのB",
+            "label": "同じときのB（Aとの差 520m）",
             "total": "2,080m",
             "parts": [
               {
@@ -5937,7 +5946,7 @@
               },
               {
                 "value": 520,
-                "text": "差 520m",
+                "text": "差",
                 "tone": "accent"
               }
             ]
@@ -6965,8 +6974,7 @@
               {
                 "value": 80,
                 "text": "車 80m",
-                "tone": "accent",
-                "arrow": "right"
+                "tone": "accent"
               },
               {
                 "value": 640,
@@ -6987,7 +6995,7 @@
             ]
           }
         ],
-        "caption": "(1,360＋80)÷2＝720m"
+        "caption": "車は4秒で 20×4＝80m 進む → (1,360＋80)÷2＝720m"
       }
     ]
   },
@@ -8270,16 +8278,17 @@
             "parts": [
               {
                 "value": 140,
-                "text": "高速道路 140km 1時間45分"
+                "text": "高速道路 140km"
               },
               {
                 "value": 40,
-                "text": "一般道 40km 1時間",
+                "text": "一般道 40km",
                 "tone": "accent"
               }
             ]
           }
-        ]
+        ],
+        "caption": "高速道路 140÷80＝1時間45分 ＋ 一般道 40÷40＝1時間 ＝ 2時間45分"
       }
     ]
   },
