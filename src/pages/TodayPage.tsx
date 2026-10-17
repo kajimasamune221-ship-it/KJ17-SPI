@@ -6,10 +6,11 @@ import QuestionView, { Explanation } from '../components/QuestionView'
 import { FIELDS, categoriesOf, fieldInfo, findCategory } from '../data/categories'
 import { LEVEL_NAME, levelStars, type Level } from '../lib/adaptive'
 import { addAttempt, getAttempts, parseQuestionId } from '../lib/history'
-import { loadCategories } from '../lib/questions'
+import { hasCategory, loadCategories } from '../lib/questions'
+import { tutorialPathOf } from '../lib/tutorials'
 import { setupToQuery } from '../lib/session'
 import {
-  TODAY_COUNTS, completeToday, fieldCounts, localDate, newTodayState, readTodayLog, readTodaySettings, readTodayState, recordAnswer, reviewAdvice, serveNext,
+  TODAY_COUNTS, completeToday, fieldCounts, isReviewAt, localDate, newTodayState, readTodayLog, readTodaySettings, readTodayState, recordAnswer, reviewAdvice, serveNext,
   streakDays, writeTodaySettings, writeTodayState, type TodaySettings, type TodayState, type UnitAdvice,
 } from '../lib/today'
 import type { Field, Question } from '../lib/types'
@@ -25,7 +26,7 @@ import { formatDuration } from './ResultPage'
 export default function TodayPage() {
   const [state, setState] = useState<TodayState | null>(() => readTodayState())
   const again = (settings: TodaySettings) => {
-    const s = newTodayState(settings, getAttempts())
+    const s = newTodayState(settings, getAttempts(), hasCategory)
     writeTodayState(s)
     setState(s)
   }
@@ -85,7 +86,7 @@ function TodayStart({ onStart }: { onStart: (s: TodayState) => void }) {
 
   const start = () => {
     writeTodaySettings(settings)
-    const s = newTodayState(settings, getAttempts())
+    const s = newTodayState(settings, getAttempts(), hasCategory)
     writeTodayState(s)
     onStart(s)
   }
@@ -189,7 +190,7 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
   const total = state.slots.length
   const revealed = selected !== null
   const isLast = pos + 1 >= total
-  const isReview = 'review' in (state.slots[pos] ?? {}) && state.served[pos] === q.id
+  const isReview = isReviewAt(state, pos, q.id)
   const correctCount = state.items.filter((it) => it.correct).length
   // 次が組問の続きでも復習でもなければ、いまの難しさで選ぶ
   const nextSlot = state.slots[pos + 1]
@@ -311,8 +312,8 @@ function TodayResult({ state, onAgain }: { state: TodayState; onAgain: () => voi
                 </p>
                 <p className="mt-1 text-sm text-slate-600">{a.reason}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {a.learnPath && (
-                    <Link to={a.learnPath} className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100 lg:text-sm">
+                  {tutorialPathOf(a.field, a.category) && (
+                    <Link to={tutorialPathOf(a.field, a.category)!} className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100 lg:text-sm">
                       <GraduationCap className="h-4 w-4" />入門編で考え方を読む
                     </Link>
                   )}

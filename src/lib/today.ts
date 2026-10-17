@@ -1,9 +1,7 @@
 import { CATEGORIES, FIELDS, categoriesOf } from '../data/categories'
 import { lastSeenMap, nextLevel, pickUnit, startLevel, type Level } from './adaptive'
 import { parseQuestionId, statsByCategory, wrongQuestionIds, type AttemptRecord } from './history'
-import { hasCategory } from './questions'
 import { readJSON, writeJSON } from './storage'
-import { tutorialPathOf } from './tutorials'
 import type { Field, Question } from './types'
 
 /**
@@ -12,6 +10,7 @@ import type { Field, Question } from './types'
  *  - 問題そのものは、解くたびに正誤に合わせて選ぶ（分野ごとに、正解で1段難しく・不正解で1段やさしく）
  *  - 途中の状態は端末に保存し、同じ日のうちなら続きから再開できる
  *  - 終わると、今日の結果とこれまでの記録から「復習すべき単元」を出す
+ * 問題データの読み込み（import.meta.glob）には頼らない（E2E テストから直接呼んで確かめられるように）。どの単元に問題があるかは引数で受け取る
  */
 export interface TodaySettings {
   count: number
@@ -149,7 +148,7 @@ export function fieldCounts(fields: Field[], count: number): Map<Field, number> 
  * 単元の重み：まだ解いていない（3問未満）単元は 1.6、解いた単元は正答率が低いほど重い（100% で 0.6、0% で 2.6）。
  * 1つ選ぶたびにその単元の重みを半分にして、同じ単元ばかりにならないようにする
  */
-export function planSlots(settings: TodaySettings, attempts: AttemptRecord[], random: () => number = Math.random): TodaySlot[] {
+export function planSlots(settings: TodaySettings, attempts: AttemptRecord[], available: (field: Field, category: string) => boolean, random: () => number = Math.random): TodaySlot[] {
   const stats = new Map(statsByCategory(attempts).map((s) => [`${s.field}/${s.category}`, s]))
   const wrong = wrongQuestionIds(attempts)
   const counts = fieldCounts(settings.fields, settings.count)
@@ -161,7 +160,7 @@ export function planSlots(settings: TodaySettings, attempts: AttemptRecord[], ra
     const reviews = wrong.filter((id) => parseQuestionId(id)?.field === field).slice(0, Math.min(reviewRoom, Math.floor(n / 6)))
     reviewRoom -= reviews.length
     for (const id of reviews) section.push({ field, review: id })
-    const cats = categoriesOf(field).filter((c) => hasCategory(field, c.id))
+    const cats = categoriesOf(field).filter((c) => available(field, c.id))
     const weight = new Map(cats.map((c) => {
       const s = stats.get(`${field}/${c.id}`)
       return [c.id, !s || s.attempts < 3 ? 1.6 : 0.6 + 2 * (1 - s.correct / s.attempts)]
@@ -182,10 +181,10 @@ export function planSlots(settings: TodaySettings, attempts: AttemptRecord[], ra
   return slots
 }
 
-export function newTodayState(settings: TodaySettings, attempts: AttemptRecord[], date = localDate()): TodayState {
+export function newTodayState(settings: TodaySettings, attempts: AttemptRecord[], available: (field: Field, category: string) => boolean, date = localDate()): TodayState {
   const levels: Partial<Record<Field, Level>> = {}
   for (const f of settings.fields) levels[f] = startLevel(attempts, f)
-  return { version: 1, date, settings, slots: planSlots(settings, attempts), served: [], items: [], levels, startLevels: { ...levels }, activeMs: 0, done: false }
+  return { version: 1, date, settings, slots: planSlots(settings, attempts, available), served: [], items: [], levels, startLevels: { ...levels }, activeMs: 0, done: false }
 }
 
 /**
@@ -213,20 +212,35 @@ export function serveNext(state: TodayState, pools: Partial<Record<Field, Questi
   } else {
     unit = pickUnit(pool.filter((q) => q.category === slot.category), state.levels[slot.field] ?? 2, used, seen)
   }
-  // その単元に出せる問題が無いときは、同じ分野のほかの単元から
-  unit ??= pickUnit(pool, state.levels[slot.field] ?? 2, used, seen)
-  if (!unit) return null
-  // 組問は、同じ分野の単元の枠が続くところまで（次の分野や復習の枠にはみ出さない。入りきらない設問は出さない）
-  let room = 1
-  while (pos + room < state.slots.length && !('review' in state.slots[pos + room]) && state.slots[pos + room].field === slot.field) room++
-  const served = [...state.served, ...unit.slice(0, room).map((q) => q.id)]
-  return { state: { ...state, served }, question: unit[0] }
+  // その単元に出せる問題が無いときは、同じ分野のほかの単元から（その1問だけ出す）
+  if (!unit) {
+    const other = pickUnit(pool, state.levels[slot.field] ?? 2, used, seen)
+    if (!other) return null
+    return { state: { ...state, served: [...state.served, other[0].id] }, question: other[0] }
+  }
+  // 組問は、この先の同じ単元の枠を手前に寄せて続けて出す（ほかの単元の枠は上書きしないので、単元ごとの問題数は段取りどおり）。
+  // 同じ単元の枠が足りなければ、入りきらない設問は出さない
+  let slots = state.slots
+  if (unit.length > 1 && !('review' in slot)) {
+    const later = slots.flatMap((s, j) => (j > pos && !('review' in s) && s.field === slot.field && s.category === slot.category ? [j] : [])).slice(0, unit.length - 1)
+    const moved = new Set(later)
+    slots = [...slots.slice(0, pos + 1), ...later.map((j) => slots[j]), ...slots.slice(pos + 1).filter((_, k) => !moved.has(pos + 1 + k))]
+    unit = unit.slice(0, 1 + later.length)
+  }
+  const served = [...state.served, ...unit.map((q) => q.id)]
+  return { state: { ...state, slots, served }, question: unit[0] }
+}
+
+/** いまの問題が、前にまちがえた問題の解き直しか（その枠の問題そのものを出したときだけ） */
+export function isReviewAt(state: TodayState, pos: number, id: string): boolean {
+  const slot = state.slots[pos]
+  return !!slot && 'review' in slot && slot.review === id
 }
 
 /** 解答を記録した新しい状態（難しさも更新する。復習の問題では難しさを変えない） */
 export function recordAnswer(state: TodayState, q: Question, selected: number, timeMs: number): TodayState {
   const correct = selected === q.answer
-  const review = state.slots[state.items.length] && 'review' in state.slots[state.items.length] && state.served[state.items.length] === q.id
+  const review = isReviewAt(state, state.items.length, q.id)
   const items = [...state.items, { id: q.id, selected, correct, timeMs, ...(review ? { review: true } : {}) }]
   const levels = review ? state.levels : { ...state.levels, [q.field]: nextLevel(q.difficulty, correct) }
   return { ...state, items, levels, activeMs: state.activeMs + timeMs }
@@ -245,7 +259,6 @@ export interface UnitAdvice {
   overallTotal: number
   /** 今日まちがえた問題 */
   wrongIds: string[]
-  learnPath: string | null
   /** なぜ復習をすすめるか */
   reason: string
 }
@@ -267,7 +280,7 @@ export function reviewAdvice(items: { id: string; correct: boolean }[], attempts
       ...p,
       name: CATEGORIES.find((c) => c.field === p.field && c.id === p.category)?.name ?? p.category,
       todayCorrect: 0, todayTotal: 0, overallCorrect: o?.correct ?? 0, overallTotal: o?.attempts ?? 0,
-      wrongIds: [], learnPath: tutorialPathOf(p.field, p.category), reason: '',
+      wrongIds: [], reason: '',
     }
     row.todayTotal++
     if (it.correct) row.todayCorrect++
@@ -275,9 +288,13 @@ export function reviewAdvice(items: { id: string; correct: boolean }[], attempts
     today.set(key, row)
   }
   const rate = (c: number, t: number) => (t ? c / t : 1)
+  // 並べ方：今日まちがえた数が多い順 → 今日の正答率が低い順（1問だけの差が大きく出ないよう、1問正解・1問不正解を足してならす）
+  // → 今日より前の正答率が低い順（記録が無ければ5割とみなす）
+  const smoothed = (r: UnitAdvice) => (r.todayCorrect + 1) / (r.todayTotal + 2)
+  const before = (r: UnitAdvice) => (r.overallTotal > r.todayTotal ? (r.overallCorrect - r.todayCorrect) / (r.overallTotal - r.todayTotal) : 0.5)
   const missed = [...today.values()]
     .filter((r) => r.wrongIds.length > 0)
-    .sort((a, b) => rate(a.todayCorrect, a.todayTotal) - rate(b.todayCorrect, b.todayTotal) || rate(a.overallCorrect, a.overallTotal) - rate(b.overallCorrect, b.overallTotal))
+    .sort((a, b) => b.wrongIds.length - a.wrongIds.length || smoothed(a) - smoothed(b) || before(a) - before(b))
   for (const r of missed) {
     r.reason = r.todayCorrect === 0
       ? `今日 ${r.todayCorrect}/${r.todayTotal}。考え方から確かめましょう`
@@ -288,7 +305,7 @@ export function reviewAdvice(items: { id: string; correct: boolean }[], attempts
     .sort((a, b) => a.correct / a.attempts - b.correct / b.attempts)
     .map((s) => ({
       field: s.field, category: s.category, name: s.name, todayCorrect: 0, todayTotal: 0, overallCorrect: s.correct, overallTotal: s.attempts,
-      wrongIds: [], learnPath: tutorialPathOf(s.field, s.category), reason: `これまで ${Math.round((s.correct / s.attempts) * 100)}%（${s.attempts}問）。前から苦手な単元です`,
+      wrongIds: [], reason: `これまで ${Math.round((s.correct / s.attempts) * 100)}%（${s.attempts}問）。前から苦手な単元です`,
     }))
   const review = [...missed, ...weakBefore].slice(0, 5)
   const strong = [...today.values()].filter((r) => r.todayTotal >= 2 && r.todayCorrect === r.todayTotal)

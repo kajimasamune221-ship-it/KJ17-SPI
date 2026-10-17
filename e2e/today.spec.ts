@@ -1,6 +1,11 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { test as base } from '@playwright/test'
+import { CATEGORIES } from '../src/data/categories'
 import { lastSeenMap, nextLevel, pickFresh, pickUnit } from '../src/lib/adaptive'
-import type { Question } from '../src/lib/types'
+import type { AttemptRecord } from '../src/lib/history'
+import { isReviewAt, newTodayState, recordAnswer, reviewAdvice, serveNext, type TodayState } from '../src/lib/today'
+import type { Field, Question } from '../src/lib/types'
 import { answer, expect, openField, progress, storedAttempts, test } from './fixtures'
 
 /**
@@ -34,6 +39,66 @@ base('適応型の選び方：難しさが近い → 解いたことがない �
   expect(pickUnit(pool, 1, new Set(pool.map((x) => x.id)), seen)).toBeNull()
   // まだ解いていない問題から：a2 は最後に回る
   expect(pickFresh(pool, 6, seen).map((x) => x.id).at(-1)).toBe('a2')
+})
+
+const QUESTIONS_DIR = fileURLToPath(new URL('../src/data/questions/', import.meta.url))
+const available = (f: Field, c: string) => existsSync(`${QUESTIONS_DIR}${f}/${c}.json`)
+const pools: Partial<Record<Field, Question[]>> = {}
+for (const c of CATEGORIES) if (available(c.field, c.id)) (pools[c.field] ??= []).push(...(JSON.parse(readFileSync(`${QUESTIONS_DIR}${c.field}/${c.id}.json`, 'utf8')) as Question[]))
+
+/** 今日のテストを最後まで解く（correct の割合で正解する）。出した問題の並びを返す */
+function runToday(s: TodayState, attempts: AttemptRecord[] = [], correctRate = 0.6) {
+  const shown: { q: Question; slot: TodayState['slots'][number]; review: boolean }[] = []
+  for (;;) {
+    const r = serveNext(s, pools, attempts)
+    if (!r) break
+    s = r.state
+    shown.push({ q: r.question, slot: s.slots[s.items.length], review: isReviewAt(s, s.items.length, r.question.id) })
+    s = recordAnswer(s, r.question, Math.random() < correctRate ? r.question.answer : (r.question.answer + 1) % r.question.choices.length, 1000)
+    if (s.items.length >= s.slots.length) break
+  }
+  return { state: s, shown }
+}
+
+base('今日のテストの段取り：組問が来ても、単元ごとの問題数は段取りどおり（ほかの単元の枠を上書きしない）。毎回ちょうど決めた問題数・言語が先', () => {
+  for (const fields of [['gengo', 'higengo'], ['gengo', 'higengo', 'english', 'kozo']] as Field[][]) {
+    for (let run = 0; run < 150; run++) {
+      const { state, shown } = runToday(newTodayState({ count: 30, fields, calculator: false }, [], available))
+      expect(shown).toHaveLength(30)
+      for (const { q, slot } of shown) {
+        expect(q.field).toBe(slot.field)
+        if ('category' in slot) expect(q.category).toBe(slot.category)
+      }
+      // 言語 → 非言語 → 英語 → 構造的把握 の順に並ぶ
+      const order = shown.map(({ q }) => ['gengo', 'higengo', 'english', 'kozo'].indexOf(q.field))
+      expect([...order].sort((a, b) => a - b)).toEqual(order)
+      expect(new Set(state.served).size).toBe(30)
+    }
+  }
+})
+
+base('今日のテストの復習：前にまちがえた問題そのものだけを「解き直し」として出す（データから消えた問題の代わりの問題には付けない）', () => {
+  const at = '2026-01-01T00:00:00Z'
+  const attempts: AttemptRecord[] = [
+    { id: 'gg-nigo-999', correct: false, timeMs: 1, at, mode: 'practice', selected: 0 },
+    { id: 'gg-nigo-001', correct: false, timeMs: 1, at, mode: 'practice', selected: 0 },
+  ]
+  for (let run = 0; run < 30; run++) {
+    const { shown } = runToday(newTodayState({ count: 30, fields: ['gengo', 'higengo'], calculator: false }, attempts, available), attempts)
+    for (const { q, review } of shown) expect(review).toBe(q.id === 'gg-nigo-001')
+  }
+})
+
+base('復習すべき単元：まちがえた数が多い単元が上（1問だけのまちがいより、何問もまちがえた単元を先に）', () => {
+  const at = '2026-01-01T00:00:00Z'
+  const items = [
+    { id: 'gg-nigo-001', correct: false },
+    { id: 'hg-bunkatsu-001', correct: false }, { id: 'hg-bunkatsu-002', correct: false },
+    ...[1, 2, 3, 4, 5, 6].map((n) => ({ id: `gg-narabekae-00${n}`, correct: n <= 2 })),
+  ]
+  const attempts = items.map((it) => ({ ...it, timeMs: 1, at, mode: 'today' as const, selected: 0 }))
+  const { review } = reviewAdvice(items, attempts, ['gengo', 'higengo'])
+  expect(review.map((r) => r.category)).toEqual(['narabekae', 'bunkatsu', 'nigo'])
 })
 
 test('今日のテスト：言語から始まり、正誤で次の難しさが変わり、途中で再読み込みしても続きから解ける。終わると復習すべき単元が出る', async ({ page }) => {

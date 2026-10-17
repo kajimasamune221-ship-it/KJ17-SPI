@@ -57,7 +57,7 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
         const field = plan.fields[0]
         const attempts = getAttempts()
         questions = (field && pickUnit(plan.pools[field] ?? [], startLevel(attempts, field), new Set(), lastSeenMap(attempts))) || []
-        questions = questions.slice(0, count)
+        questions = questions.slice(0, runOf(plan.fields, 0))
       } else {
         questions = await buildMock(preset, count)
       }
@@ -156,6 +156,13 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
   )
 }
 
+/** fields[from] から同じ分野が続く数 */
+function runOf(fields: Field[], from: number): number {
+  let n = 0
+  while (from + n < fields.length && fields[from + n] === fields[from]) n++
+  return n
+}
+
 function MockRunner({ questions: first, plan, title, scale }: Running) {
   const navigate = useNavigate()
   const [questions, setQuestions] = useState(first)
@@ -221,7 +228,8 @@ function MockRunner({ questions: first, plan, title, scale }: Running) {
         const level = levels.current[field] ?? (levels.current[field] = startLevel(attempts, field))
         const unit = pickUnit(plan.pools[field] ?? [], level, new Set(questions.map((x) => x.id)), seen.current)
         if (!unit) return finish()
-        setQuestions([...questions, ...unit.slice(0, total - questions.length)])
+        // 組問は、その分野の枠が続くところまで（言語の組問が非言語の枠にはみ出さない）
+        setQuestions([...questions, ...unit.slice(0, runOf(plan.fields, index + 1))])
       }
     }
     shownAt.current = performance.now()
