@@ -856,4 +856,287 @@ const kmProfit = (n: number) => (KM_FEE - KM_CLEAN) * n - KM_BUY
   v.text('hg-sonneki-168', `${hits[0]}%増し`)
 }
 
+// ---- 第5回（hg-sonneki-169〜216） ----
+/** 金額を「1,234」の形にする */
+const yen5 = (n: number) => Math.round(n).toLocaleString('en-US')
+
+// 組問 sonneki-r5-1: 卵 10個入り1パック320円、卵1個の原価20円、パック代1パック10円
+const EG_PRICE = 320, EG_PER = 10, EG_COST = 20, EG_PACK = 10
+const EG_PACK_COST = EG_COST * EG_PER + EG_PACK
+{ // hg-sonneki-169: 1パックが320円で売れたときの利益
+  v.num('hg-sonneki-169', EG_PRICE - EG_PACK_COST)
+}
+{ // hg-sonneki-170: 800個のうち5%はひび（1個10円で引き取り）、残りをパックにしてすべて売れた → 利益
+  const eggs = 800, cracked = eggs * 0.05, takeBack = 10
+  const packs = (eggs - cracked) / EG_PER
+  if (!Number.isInteger(packs)) throw new Error('hg-sonneki-170: パックの数が整数でない')
+  v.num('hg-sonneki-170', EG_PRICE * packs + takeBack * cracked - EG_COST * eggs - EG_PACK * packs)
+}
+{ // hg-sonneki-171: 90パック、売れ残りは1パック200円で引き取り、利益8,000円以上 → 320円で売る最少のパック数
+  const packs = 90, takeBack = 200, goal = 8000
+  const profit = (n: number) => EG_PRICE * n + takeBack * (packs - n) - EG_PACK_COST * packs
+  const n = findInt(packs, (k) => profit(k) >= goal)
+  for (let k = n; k <= packs; k++) if (profit(k) < goal) throw new Error('hg-sonneki-171: 単調でない')
+  v.num('hg-sonneki-171', n)
+}
+{ // hg-sonneki-172: 800円で買い取り2,000円で売る → 利益は買い取り価格の何%
+  const buy = 800, sell = 2000
+  v.num('hg-sonneki-172', ((sell - buy) / buy) * 100)
+}
+{ // hg-sonneki-173: 税抜き8,500円、A：2割引→消費税10%、B：消費税10%→2割引 → 支払額の比較
+  const base = 8500
+  const a = Math.round(base * (1 - 0.2) * (1 + 0.1)), b = Math.round(base * (1 + 0.1) * (1 - 0.2))
+  const label = a === b ? `どちらも${yen5(a)}円で同じ` : `${a < b ? 'A' : 'B'}のほうが${yen5(Math.abs(a - b))}円安い`
+  v.text('hg-sonneki-173', label)
+}
+{ // hg-sonneki-174: 100gあたりの値段は原価の1.5倍、250gで1,800円 → 100gあたりの原価
+  const grams = 250, price = 1800, mult = 1.5
+  v.num('hg-sonneki-174', price / (grams / 100) / mult)
+}
+{ // hg-sonneki-175: たこ焼き480個、8個入り500円 か 6個入り400円、1個25円・舟1舟10円 → どちらが何円多い
+  const total = 480, cost = 25, boat = 10
+  const profit = (per: number, price: number) => {
+    const boats = total / per
+    if (!Number.isInteger(boats)) throw new Error('hg-sonneki-175: 舟の数が整数でない')
+    return price * boats - cost * total - boat * boats
+  }
+  const p8 = profit(8, 500), p6 = profit(6, 400)
+  if (p8 === p6) throw new Error('hg-sonneki-175: 同じ')
+  v.text('hg-sonneki-175', `${p8 > p6 ? '8個入り' : '6個入り'}のほうが${yen5(Math.abs(p8 - p6))}円多い`)
+}
+{ // hg-sonneki-176: 宅配サービスのかつ丼 売価1,200円・手数料30%・原価300円 → 手数料40%で同じ利益になる売価
+  const price = 1200, mat = 300
+  const now = price * (1 - 0.3) - mat
+  const x = (now + mat) / (1 - 0.4)
+  if (Math.abs(x * (1 - 0.4) - mat - now) > 1e-9) throw new Error('hg-sonneki-176: 利益が同じでない')
+  v.num('hg-sonneki-176', x)
+}
+{ // hg-sonneki-177: 福袋 中身の定価合計は福袋の2倍、仕入れ値は定価の4割 → 利益は仕入れ値の合計の何%
+  const bag = 1, list = bag * 2, cost = list * 0.4
+  v.num('hg-sonneki-177', ((bag - cost) / cost) * 100)
+}
+{ // hg-sonneki-178: カプセルトイ 1回300円×100個、中身90円×80・150円×15・480円×5、場所代は売上の15% → 利益
+  const sales = 300 * 100
+  const cost = 90 * 80 + 150 * 15 + 480 * 5
+  if (80 + 15 + 5 !== 100) throw new Error('hg-sonneki-178: 個数の合計が100でない')
+  v.num('hg-sonneki-178', sales - sales * 0.15 - cost)
+}
+{ // hg-sonneki-179: 直売所（200円・手数料は売れた分の20%・袋代8円は全袋）とスーパー（120円で全部）→ 境目の売れる割合
+  const direct = (r: number) => 200 * r * (1 - 0.2) - 8
+  const superMarket = 120
+  // 1%刻みで、直売所のほうが多くなる最小の割合を探し、その1つ手前で同じになることを確かめる
+  let edge = -1
+  for (let p = 0; p <= 100; p++) if (direct(p / 100) > superMarket + 1e-9) { edge = p; break }
+  if (edge < 1 || Math.abs(direct((edge - 1) / 100) - superMarket) > 1e-9) throw new Error('hg-sonneki-179: 境目がちょうど同じにならない')
+  v.num('hg-sonneki-179', edge - 1)
+}
+{ // hg-sonneki-180: 6,000円・仕入れ2,400円・送料600円、100着中10着返品（返金・戻り送料600円・1,000円で引き取り）→ 返品なしより何円少ない
+  const price = 6000, cost = 2400, ship = 600, resale = 1000, sent = 100, back = 10
+  const none = price * sent - cost * sent - ship * sent
+  const real = price * (sent - back) + resale * back - cost * sent - ship * (sent + back)
+  v.num('hg-sonneki-180', none - real)
+}
+
+// 組問 sonneki-r5-2: ランチビュッフェ 大人3,600円（原価1,200円）・小学生1,800円（原価700円）、人件費など1日60,000円
+const BF_A = 3600, BF_AC = 1200, BF_K = 1800, BF_KC = 700, BF_FIX = 60000
+const bfProfit = (adults: number, kids: number, adultPrice = BF_A, kidPrice = BF_K) =>
+  (adultPrice - BF_AC) * adults + (kidPrice - BF_KC) * kids - BF_FIX
+const changeLabel = (d: number) => (d === 0 ? '変わらない' : `${yen5(Math.abs(d))}円${d > 0 ? '増える' : '減る'}`)
+{ // hg-sonneki-181: 大人40人・小学生10人の日の利益
+  v.num('hg-sonneki-181', bfProfit(40, 10))
+}
+{ // hg-sonneki-182: 小学生無料 → 大人48人・小学生30人。大人40人・小学生10人の日と比べて
+  v.text('hg-sonneki-182', changeLabel(bfProfit(48, 30, BF_A, 0) - bfProfit(40, 10)))
+}
+{ // hg-sonneki-183: 平日は大人だけ30人。料金3,000円で利益が下げる前より多くなる最少の人数
+  const before = bfProfit(30, 0)
+  const n = findInt(1000, (k) => bfProfit(k, 0, 3000) > before)
+  if (bfProfit(n - 1, 0, 3000) !== before) throw new Error('hg-sonneki-183: 1人少ないときに同じにならない')
+  v.num('hg-sonneki-183', n)
+}
+{ // hg-sonneki-184: 8,000円、カードは手数料3%、現金は2%引き → 手元に残るお金の差
+  const price = 8000
+  const cash = price * (1 - 0.02), card = price * (1 - 0.03)
+  const d = Math.round(cash - card)
+  v.text('hg-sonneki-184', d === 0 ? 'どちらも同じ' : `${d > 0 ? '現金払い' : 'カード払い'}のほうが${yen5(Math.abs(d))}円多い`)
+}
+{ // hg-sonneki-185: 定価12,000円 → 4割引 → 25%引き → 会員5%引き
+  v.num('hg-sonneki-185', 12000 * (1 - 0.4) * (1 - 0.25) * (1 - 0.05))
+}
+{ // hg-sonneki-186: いちご大福4個（120円）・みかん大福2個（150円）・箱代50円、1箱1,500円 → 利益
+  v.num('hg-sonneki-186', 1500 - (120 * 4 + 150 * 2 + 50))
+}
+{ // hg-sonneki-187: 180円×300個（原価60円）・人件費12,000円 → 200円×1割減・人件費14,400円
+  const now = (180 - 60) * 300 - 12000
+  const after = (200 - 60) * (300 * (1 - 0.1)) - 14400
+  v.text('hg-sonneki-187', changeLabel(Math.round(after - now)))
+}
+{ // hg-sonneki-188: 10,000円で20%のポイント → ポイントで2,000円の品物 → 値段の合計に対して何%引き
+  const first = 10000, points = first * 0.2, second = 2000
+  if (points !== second) throw new Error('hg-sonneki-188: ポイントで2つ目がちょうど買えない')
+  const pct = ((first + second - first) / (first + second)) * 100
+  v.text('hg-sonneki-188', Number.isInteger(pct) ? `${pct}%引き` : `約${Math.round(pct)}%引き`)
+}
+{ // hg-sonneki-189: 原価1,800円、定価の2割引で売ると値引き額と利益が等しい → 定価（1円刻みで総当たり）
+  const cost = 1800
+  const hits: number[] = []
+  for (let p = cost; p <= 20000; p++) if (Math.abs(p * 0.2 - (p * 0.8 - cost)) < 1e-9) hits.push(p)
+  if (hits.length !== 1) throw new Error('hg-sonneki-189: 解が1つでない')
+  v.num('hg-sonneki-189', hits[0])
+}
+{ // hg-sonneki-190: 80個焼き、8個は試食、60個は240円、残りは100円、原価90円 → 利益
+  const made = 80, sample = 8, full = 60
+  const rest = made - sample - full
+  v.num('hg-sonneki-190', 240 * full + 100 * rest - 90 * made)
+}
+{ // hg-sonneki-191: 原価の5割増しの定価、残りは定価の半額、利益を仕入れ総額の2割以上 → 定価で売る割合（1%刻み）
+  // 仕入れ100個・1個100円として整数で計算する
+  const n = 100, cost = 100, list = cost * 1.5, half = list / 2
+  const p = findInt(n, (k) => list * k + half * (n - k) >= cost * n * 1.2)
+  v.num('hg-sonneki-191', (p / n) * 100)
+}
+{ // hg-sonneki-192: 3,500円・食材費1,500円・準備費34,000円・スタッフは客20人ごとに1人（日当10,000円）→ 損をしない最少人数
+  const profit = (n: number) => (3500 - 1500) * n - 34000 - 10000 * Math.ceil(n / 20)
+  const n = findInt(60, (k) => k >= 1 && profit(k) >= 0)
+  for (let k = n; k <= 60; k++) if (profit(k) < 0) throw new Error('hg-sonneki-192: それより多い人数で損をする')
+  v.num('hg-sonneki-192', n)
+}
+
+// 組問 sonneki-r5-3: 燻製工房 生のサーモン1kgあたり2,400円、燻製にすると重さが2割減る
+const SM_PER_KG = 2400, SM_KEEP = 1 - 0.2
+/** 燻製100gあたりの原価（生のサーモンの仕入れ値） */
+const SM_COST100 = (100 / SM_KEEP) * (SM_PER_KG / 1000)
+{ // hg-sonneki-193: 100gあたり420円で売る → 100gあたりの利益
+  v.num('hg-sonneki-193', 420 - SM_COST100)
+}
+{ // hg-sonneki-194: 利益を売価の5割にする売価（100gあたり）
+  const price = SM_COST100 / (1 - 0.5)
+  if (Math.abs((price - SM_COST100) / price - 0.5) > 1e-9) throw new Error('hg-sonneki-194: 利益が売価の5割でない')
+  v.num('hg-sonneki-194', price)
+}
+{ // hg-sonneki-195: 100gあたり600円、月の費用180,000円、利益100,000円以上 → 最少の仕入れ量（kg、整数）
+  const profit = (kg: number) => kg * 1000 * SM_KEEP / 100 * 600 - SM_PER_KG * kg - 180000
+  const kg = findInt(1000, (k) => profit(k) >= 100000)
+  v.num('hg-sonneki-195', kg)
+}
+{ // hg-sonneki-196: 入浴料480円→540円、費用300円 → 1人あたりの利益の増加率（約◯%）
+  const before = 480 - 300, after = 540 - 300
+  const pct = ((after - before) / before) * 100
+  v.text('hg-sonneki-196', Number.isInteger(pct) ? `${pct}%` : `約${Math.round(pct)}%`)
+}
+{ // hg-sonneki-197: 定価1,500円 → 3割引 → その半額
+  v.num('hg-sonneki-197', 1500 * (1 - 0.3) * 0.5)
+}
+{ // hg-sonneki-198: 20着4,000円、15着600円・5着100円 → 利益
+  v.num('hg-sonneki-198', 600 * 15 + 100 * (20 - 15) - 4000)
+}
+{ // hg-sonneki-199: 仕入れ2,000円・定価2,500円、3割は400円引き、2割は1割引、残りは定価 → 平均の利益は仕入れ値の何%
+  const cost = 2000, list = 2500
+  const avg = 0.3 * (list - 400) + 0.2 * list * 0.9 + 0.5 * list
+  const pct = Math.round(((avg - cost) / cost) * 1000) / 10
+  v.text('hg-sonneki-199', `${pct}%`)
+}
+{ // hg-sonneki-200: 仕入れ値1,140円、利益が売価の2割以上、10円単位 → 最も安い売価（10円刻みで総当たり）
+  const cost = 1140
+  let best = -1
+  for (let x = 10; x <= 10000; x += 10) if (x - cost >= x * 0.2 - 1e-9) { best = x; break }
+  v.num('hg-sonneki-200', best)
+}
+{ // hg-sonneki-201: S350円（原価70）・M420円（100）・L520円（130）、200杯を2:5:3 → 利益
+  const total = 200, ratio = [2, 5, 3], unit = [350 - 70, 420 - 100, 520 - 130]
+  const sum = ratio.reduce((s, r) => s + r, 0)
+  const cups = ratio.map((r) => (total * r) / sum)
+  if (!cups.every(Number.isInteger)) throw new Error('hg-sonneki-201: 杯数が整数でない')
+  v.num('hg-sonneki-201', cups.reduce((s, c, i) => s + c * unit[i], 0))
+}
+{ // hg-sonneki-202: A 15%引き・B 3,000円引き・C 5%引き後1,500円引き → Aが最も安くなるのは定価が何円より高いとき（1円刻み）
+  const a = (x: number) => x * 0.85, b = (x: number) => x - 3000, c = (x: number) => x * 0.95 - 1500
+  const best = (x: number) => a(x) < b(x) - 1e-9 && a(x) < c(x) - 1e-9
+  let edge = -1
+  for (let x = 1; x <= 100000; x++) if (best(x)) { edge = x; break }
+  for (let x = edge; x <= 100000; x += 97) if (!best(x)) throw new Error('hg-sonneki-202: 境目より高いのにAが最も安くない')
+  // 境目の定価（ちょうどの金額ではAは最も安くない）
+  v.num('hg-sonneki-202', edge - 1)
+}
+{ // hg-sonneki-203: 定価は原価の1.6倍、「n枚買うと1枚無料」で利益を原価の合計の25%以上 → 最小のn
+  const n = findInt(100, (k) => k >= 1 && 1.6 * k >= 1.25 * (k + 1) - 1e-9)
+  v.text('hg-sonneki-203', `${n}枚`)
+}
+{ // hg-sonneki-204: チラシ4,000枚×10円、クーポン50円引き、250円・費用90円、もとからの300枚＋新しい420枚
+  const none = (250 - 90) * 300
+  const flyer = (250 - 50 - 90) * (300 + 420) - 10 * 4000
+  const d = flyer - none
+  v.text('hg-sonneki-204', `${yen5(Math.abs(d))}円${d > 0 ? '増えた' : '減った'}`)
+}
+
+// 組問 sonneki-r5-4: 野球場の生ビール 1杯800円・原価260円、売り子の固定給3,000円＋歩合給（売価の15%）
+const ST_PRICE = 800, ST_COST = 260, ST_FIX = 3000, ST_RATE = 0.15
+const ST_KEEP = ST_PRICE - ST_COST - ST_PRICE * ST_RATE
+{ // hg-sonneki-205: 1杯ごとに球場に残る金額
+  v.num('hg-sonneki-205', ST_KEEP)
+}
+{ // hg-sonneki-206: 球場に残る金額の合計を25,000円以上にする最少の杯数
+  const n = findInt(1000, (k) => ST_KEEP * k - ST_FIX >= 25000)
+  v.num('hg-sonneki-206', n)
+}
+{ // hg-sonneki-207: 新しいしくみ（固定給なし・歩合20%）より今のしくみの給料が少なくなる最少の杯数
+  const now = (n: number) => ST_FIX + ST_PRICE * ST_RATE * n
+  const next = (n: number) => ST_PRICE * 0.2 * n
+  const n = findInt(1000, (k) => now(k) < next(k) - 1e-9)
+  if (Math.abs(now(n - 1) - next(n - 1)) > 1e-9) throw new Error('hg-sonneki-207: 1杯少ないときに同じにならない')
+  v.num('hg-sonneki-207', n)
+}
+{ // hg-sonneki-208: 定価8,000円、2割引→会員15%引き、ただし値引きは合わせて定価の3割引まで
+  const list = 8000
+  const raw = list * (1 - 0.2) * (1 - 0.15)
+  v.num('hg-sonneki-208', Math.max(raw, list * (1 - 0.3)))
+}
+{ // hg-sonneki-209: 名刺 100枚1,500円・500枚4,500円 → 1枚あたり何%安い
+  const a = 1500 / 100, b = 4500 / 500
+  v.num('hg-sonneki-209', ((a - b) / a) * 100)
+}
+{ // hg-sonneki-210: おせち40個（原価9,000円・定価15,000円）、予約の12個は定価の1割引、残りの28個は定価 → 利益
+  const made = 40, cost = 9000, list = 15000, reserved = 12
+  const rest = made - reserved
+  v.num('hg-sonneki-210', list * (1 - 0.1) * reserved + list * rest - cost * made)
+}
+{ // hg-sonneki-211: うどん400円（原価120）×150杯、天ぷら150円（原価60）：6割が1個・残りの1/4が2個
+  const guests = 150
+  const one = guests * 0.6, two = (guests - one) / 4
+  if (!Number.isInteger(one) || !Number.isInteger(two)) throw new Error('hg-sonneki-211: 人数が整数でない')
+  const tempura = one + two * 2
+  v.num('hg-sonneki-211', (400 - 120) * guests + (150 - 60) * tempura)
+}
+{ // hg-sonneki-212: 仕入れ値1,900円、客の半分が1割引、平均の利益を仕入れ値の2割 → 定価（1円刻みで総当たり）
+  const cost = 1900
+  const hits: number[] = []
+  for (let p = cost; p <= 10000; p++) if (Math.abs((p + p * 0.9) / 2 - cost * 1.2) < 1e-9) hits.push(p)
+  if (hits.length !== 1) throw new Error('hg-sonneki-212: 解が1つでない')
+  v.num('hg-sonneki-212', hits[0])
+}
+{ // hg-sonneki-213: 原価の25%の利益を見込んだ定価、見込んだ利益の4割を値引き → 定価の何%
+  const cost = 1, list = cost * 1.25
+  v.num('hg-sonneki-213', (((list - cost) * 0.4) / list) * 100)
+}
+{ // hg-sonneki-214: 定価は原価の1.5倍、2割引・原価5%減 → 利益の合計が上回るのは売れる数が何倍を超えるとき
+  const before = 1.5 - 1, after = 1.5 * 0.8 - 1 * 0.95
+  const k = before / after
+  // 境目の倍率ちょうどで同じ、少し超えると多くなる
+  if (!(after * (k + 0.01) > before && Math.abs(after * k - before) < 1e-9)) throw new Error('hg-sonneki-214: 境目が正しくない')
+  v.text('hg-sonneki-214', Number.isInteger(Math.round(k * 1e9) / 1e9) ? `${Math.round(k)}倍` : `約${Math.round(k * 10) / 10}倍`)
+}
+{ // hg-sonneki-215: 300円・原価120円・売れ残り廃棄、200個 か 250個（売れる数は200個以上）→ 250個のほうが多くなる最少の売れる数
+  const profit = (made: number, demand: number) => 300 * Math.min(made, demand) - 120 * made
+  let s = -1
+  for (let d = 200; d <= 250; d++) if (profit(250, d) > profit(200, d)) { s = d; break }
+  for (let d = s; d <= 250; d++) if (!(profit(250, d) > profit(200, d))) throw new Error('hg-sonneki-215: 単調でない')
+  v.num('hg-sonneki-215', s)
+}
+{ // hg-sonneki-216: 税込み2,376円（店内10%・持ち帰り8%）、原価900円、持ち帰りだけ箱代50円、店内600・持ち帰り400 → 店内300・持ち帰り700
+  const inside = 2376 / 1.1 - 900, out = 2376 / 1.08 - 900 - 50
+  const month = (a: number, b: number) => inside * a + out * b
+  const d = Math.round(month(300, 700) - month(600, 400))
+  v.text('hg-sonneki-216', d === 0 ? '変わらなかった' : `${yen5(Math.abs(d))}円${d > 0 ? '増えた' : '減った'}`)
+}
+
 v.done()

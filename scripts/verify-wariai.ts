@@ -951,8 +951,11 @@ const vsLabel = (base: string, factor: number) => {
   const day = (75 * 4) / 100, stay = (25 * 24) / 100
   v.num('hg-wariai-186', (stay / (day + stay)) * 100, 1e-3)
 }
-{ // hg-wariai-187: 640枚、5:3 → 7:9（A店からB店へ移す） → 移した枚数はA店の在庫の何%
-  const A0 = (640 * 5) / 8, A1 = (640 * 7) / 16
+{ // hg-wariai-187: 630枚、5:2 → 4:3（A店からB店へ移す） → 移した枚数はA店の在庫の何%
+  const total = 630
+  const A0 = (total * 5) / (5 + 2), A1 = (total * 4) / (4 + 3)
+  const B0 = total - A0, B1 = total - A1
+  if (B1 - B0 !== A0 - A1) throw new Error('hg-wariai-187: 移した枚数が合わない')
   v.num('hg-wariai-187', ((A0 - A1) / A0) * 100)
 }
 { // hg-wariai-188: A×1/3＝B×1/4、B×2/5＝C×1/2、合計5,100m² → C（Aを1m²ずつ試す）
@@ -1028,9 +1031,10 @@ const vsLabel = (base: string, factor: number) => {
   for (let t = 1; t <= 1000; t++) if ((1000 + t) * (1000 + 2 * t) === 1320 * 1000) sols.push(t / 10)
   v.num('hg-wariai-201', sols.length === 1 ? sols[0] : NaN)
 }
-{ // hg-wariai-202: 12,000人、中学生35%、小学生だけ5%減 → 全体の減少率
-  const elem = (12000 * 65) / 100
-  v.num('hg-wariai-202', ((elem * 5) / 100 / 12000) * 100)
+{ // hg-wariai-202: 15,000人、中学生32%、小学生だけ5%減 → 全体の減少率
+  const total = 15000, junior = (total * 32) / 100
+  const elem = total - junior
+  v.num('hg-wariai-202', ((elem * 5) / 100 / total) * 100)
 }
 { // hg-wariai-203: 60匹、赤:黒＝7:3、赤だけ移して3:2 → 移した赤
   const red = (60 * 7) / 10, black = 60 - red
@@ -1047,21 +1051,22 @@ const vsLabel = (base: string, factor: number) => {
 { // hg-wariai-205: 1,080人が対象者の80% → 対象者
   v.num('hg-wariai-205', findInt(100000, (n) => n * 80 === 1080 * 100))
 }
-{ // hg-wariai-206: 果汁:ソーダ水＝2:3、果汁の1/4がレモン、1.5L → レモン果汁（mL）
-  const juice = (1500 * 2) / (2 + 3)
-  v.num('hg-wariai-206', juice / 4)
+{ // hg-wariai-206: 小麦粉:米粉＝2:3、小麦粉の1/4が全粒粉、1.5kg → 全粒粉（g）
+  const mix = 1.5 * 1000
+  const wheat = (mix * 2) / (2 + 3)
+  v.num('hg-wariai-206', wheat / 4)
 }
-{ // hg-wariai-207: 15%減って30,600人 → 前年
-  v.num('hg-wariai-207', findInt(1000000, (p) => p * 85 === 30600 * 100))
+{ // hg-wariai-207: 12%減って33,000人 → 前年
+  v.num('hg-wariai-207', findInt(1000000, (p) => p * (100 - 12) === 33000 * 100))
 }
 { // hg-wariai-208: 80%を出荷、出荷の15%が特選品で360個 → 収穫
   const shipped = findInt(100000, (s) => s * 15 === 360 * 100)
   v.num('hg-wariai-208', findInt(100000, (h) => h * 80 === shipped * 100))
 }
-{ // hg-wariai-209: A:B＝2:3、B:C＝4:5、C:D＝6:7 → A:D（A＝1,2,… と試して全員が整数になる最小の組）
+{ // hg-wariai-209: A:B＝3:2、B:C＝5:4、C:D＝6:5 → A:D（A＝1,2,… と試して全員が整数になる最小の組）
   let ad = ''
   for (let a = 1; a <= 1000 && !ad; a++) {
-    const b = (a * 3) / 2, c = (b * 5) / 4, d = (c * 7) / 6
+    const b = (a * 2) / 3, c = (b * 4) / 5, d = (c * 5) / 6
     if ([b, c, d].every(Number.isInteger)) ad = ratio(a, d)
   }
   v.text('hg-wariai-209', ad)

@@ -986,13 +986,14 @@ const adjacentOnCircle = (p: number[], x: number, y: number) => {
   check('hg-baai-121', brute, P(9, 3))
 }
 
-{ // hg-baai-122: 正八角形の8頂点から4個を選んでできる四角形
-  // 正八角形の頂点 (cos, sin) で、どの3点も一直線上にないことを確かめてから、4点の組を数える
-  const pts = range(0, 7).map((k) => [Math.cos((Math.PI * k) / 4), Math.sin((Math.PI * k) / 4)])
+{ // hg-baai-122: 正十角形の10頂点から4個を選んでできる四角形
+  // 正十角形の頂点 (cos, sin) で、どの3点も一直線上にないことを確かめてから、4点の組を数える
+  const n = 10
+  const pts = range(0, n - 1).map((k) => [Math.cos((2 * Math.PI * k) / n), Math.sin((2 * Math.PI * k) / n)])
   const area2 = (a: number[], b: number[], c: number[]) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
   const straight = combinations(pts, 3).some(([a, b, c]) => Math.abs(area2(a, b, c)) < 1e-9)
   if (straight) v.match('hg-baai-122', () => false, '一直線上に並ぶ3頂点がある')
-  else check('hg-baai-122', combinations(pts, 4).length, C(8, 4))
+  else check('hg-baai-122', combinations(pts, 4).length, P(n, 4) / fact(4))
 }
 
 { // hg-baai-123: 1〜9の9枚から4枚、最も小さい数字が3
@@ -1292,11 +1293,19 @@ const adjacentOnCircle = (p: number[], x: number, y: number) => {
   check('hg-baai-162', distinct(rows), formula)
 }
 
-{ // hg-baai-163: 同じ団子6個をA・B・Cに（0個可・1人3個まで）
-  const c = range(0, 3)
-  const brute = product([c, c, c]).filter((r) => r[0] + r[1] + r[2] === 6).length
-  // 上限なし 8C2 から、1人が4個以上になる分（1人につき残り2個を3人で 4C2）を引く
-  check('hg-baai-163', brute, C(8, 2) - 3 * C(4, 2))
+{ // hg-baai-163: 同じコップ8個を上・中・下の3段に（0個の段可・1段4個まで）
+  const total = 8, cap = 4, shelves = 3
+  const c = range(0, cap)
+  const brute = product([c, c, c]).filter((r) => r[0] + r[1] + r[2] === total).length
+  // 上限なし（8個と2本の仕切り）10C2 から、1つの段が5個以上になる分（その段に5個置き、残り3個を3段に 5C2）を3段分引く。
+  // 2つの段が同時に5個以上になるのは 5 + 5 > 8 なのでない
+  const over = total - (cap + 1)
+  const formula = C(total + shelves - 1, shelves - 1) - shelves * C(over + shelves - 1, shelves - 1)
+  // 個数の組（大きい順）ごとの割り当て数の和でも確かめる
+  const shapes = product([c, c, c]).filter((r) => r[0] + r[1] + r[2] === total && r[0] >= r[1] && r[1] >= r[2])
+  const byShape = shapes.reduce((s, r) => s + fact(3) / [...new Set(r)].reduce((d, x) => d * fact(r.filter((y) => y === x).length), 1), 0)
+  if (byShape !== formula) v.match('hg-baai-163', () => false, `組ごとの和 ${byShape} と公式 ${formula} が不一致`)
+  else check('hg-baai-163', brute, formula)
 }
 
 { // hg-baai-164: 100円・200円・300円の品で合計1,200円（0個可）
@@ -1328,6 +1337,436 @@ const adjacentOnCircle = (p: number[], x: number, y: number) => {
     return y - x >= 2
   }).length
   check('hg-baai-168', brute, (C(5, 2) - 4) * fact(3))
+}
+
+// ---- r5（hg-baai-169〜216）----
+
+/** 人の列を2人ずつの組に分ける分け方（組の順番は区別しない）をすべて列挙する */
+function pairings<T>(items: T[]): [T, T][][] {
+  if (items.length === 0) return [[]]
+  const [first, ...rest] = items
+  return rest.flatMap((x, i) =>
+    pairings([...rest.slice(0, i), ...rest.slice(i + 1)]).map((ps) => [[first, x] as [T, T], ...ps]))
+}
+
+/** 東（E）・北（N）の並びで表した最短経路を、通る交差点の列（[東, 北]）に直す */
+const walk = (route: string[]) => {
+  const pts: [number, number][] = [[0, 0]]
+  for (const s of route) {
+    const [x, y] = pts[pts.length - 1]
+    pts.push(s === 'E' ? [x + 1, y] : [x, y + 1])
+  }
+  return pts
+}
+/** 東 e 区画・北 n 区画の最短経路をすべて列挙する */
+const routes = (e: number, n: number) =>
+  [...new Set(permutations([...'E'.repeat(e) + 'N'.repeat(n)]).map((r) => r.join('')))].map((s) => [...s])
+
+/** 完全順列（だれも元の位置にいない並べ方）の数を総当たりで数える */
+const derangements = (n: number) => permutations(range(0, n - 1)).filter((p) => p.every((x, i) => x !== i)).length
+
+{ // hg-baai-169: 5人が5席（運転席・助手席・後部座席3席）、運転席はAかB
+  // p[i] は席 i（0 が運転席）に座る人。A = 0、B = 1
+  const brute = permutations(range(0, 4)).filter((p) => p[0] === 0 || p[0] === 1).length
+  check('hg-baai-169', brute, 2 * fact(4))
+}
+
+{ // hg-baai-170: 9種類のアトラクションから3種類（順番は考えない）
+  check('hg-baai-170', combinations(range(1, 9), 3).length, C(9, 3))
+}
+
+{ // hg-baai-171: 1〜12の12枚から2枚、積が3の倍数
+  const cards = range(1, 12)
+  const brute = combinations(cards, 2).filter(([a, b]) => (a * b) % 3 === 0).length
+  const non3 = cards.filter((x) => x % 3 !== 0).length
+  check('hg-baai-171', brute, C(12, 2) - C(non3, 2))
+}
+
+{ // hg-baai-172: 10円・50円・100円を投げ、表の合計が60円以上（60円を含む）
+  const brute = product([[0, 10], [0, 50], [0, 100]]).filter((r) => r[0] + r[1] + r[2] >= 60).length
+  // 100円玉が表なら 2 × 2 通りすべて、裏なら 10円・50円がともに表の1通り
+  check('hg-baai-172', brute, 2 * 2 + 1)
+}
+
+{ // hg-baai-173: 3けたの整数で、各位の数字がすべて偶数（0 は偶数）
+  const brute = range(100, 999).filter((n) => [...String(n)].every((d) => Number(d) % 2 === 0)).length
+  check('hg-baai-173', brute, 4 * 5 * 5)
+}
+
+{ // hg-baai-174: 数学3冊・英語2冊を、教科ごとにまとめて一列に並べる
+  const books = ['M1', 'M2', 'M3', 'E1', 'E2']
+  const together = (p: string[], s: string) => {
+    const idx = p.map((b, i) => (b[0] === s ? i : -1)).filter((i) => i >= 0)
+    return idx[idx.length - 1] - idx[0] === idx.length - 1
+  }
+  const brute = permutations(books).filter((p) => together(p, 'M') && together(p, 'E')).length
+  check('hg-baai-174', brute, fact(2) * fact(3) * fact(2))
+}
+
+{ // hg-baai-175: 梅2・さけ2・こんぶ2 のおにぎりを A〜F の6人に1個ずつ配る（同じ具は区別しない）、AとBの具が違う
+  // r[i] は人 i（0 = A、1 = B、2〜5 = C〜F）に配る具
+  const all = [...new Set(permutations(['梅', '梅', 'さけ', 'さけ', 'こんぶ', 'こんぶ']).map((r) => r.join(',')))].map((s) => s.split(','))
+  const brute = all.filter((r) => r[0] !== r[1]).length
+  // Aの具3通り × Bの具（Aと違う）2通り × 残り4個（1個・1個・2個）の並べ方 4! ÷ 2!
+  const formula = 3 * 2 * (fact(4) / fact(2))
+  // 全体 6! ÷ (2!)^3 から、AとBが同じ具（3通り × 4! ÷ (2! × 2!)）を引いた数とも一致するか
+  const byComplement = fact(6) / fact(2) ** 3 - 3 * (fact(4) / (fact(2) * fact(2)))
+  check('hg-baai-175', brute, formula === byComplement ? formula : NaN)
+}
+
+{ // hg-baai-176: 男性4人（0〜3）と女性4人（4〜7）で、男女のペアを4組
+  const all = pairings(range(0, 7))
+  const brute = all.filter((ps) => ps.every(([a, b]) => (a < 4) !== (b < 4))).length
+  check('hg-baai-176', brute, fact(4))
+}
+
+{ // hg-baai-177: 円形の6席に4人（2席は空席）、回転して同じものは同一視
+  // r[i] は人 i（A〜D）の席番号。Aの席が0になるように回転したものを代表にする
+  const reps = new Set(arrangements(range(0, 5), 4).map((r) => r.map((s) => (s - r[0] + 6) % 6).join(',')))
+  check('hg-baai-177', reps.size, P(6, 4) / 6)
+}
+
+{ // hg-baai-178: 正三角形の頂点（0〜2）と辺の真ん中（3〜5）の6か所に異なる6色、回転のみ同一視
+  // 回転：頂点 i → i + 1、辺の真ん中 3 + i → 3 + (i + 1)（それぞれ3つの中で回る）
+  const rot = (pos: number) => (pos < 3 ? (pos + 1) % 3 : 3 + ((pos - 3 + 1) % 3))
+  const reps = new Set<string>()
+  for (const p of permutations(range(0, 5))) {
+    // p[pos] はその位置の色。回した並びの中で、文字列として最小のものを代表にする
+    const forms: string[] = []
+    let cur = p
+    for (let k = 0; k < 3; k++) {
+      const next = new Array(6)
+      cur.forEach((color, pos) => { next[rot(pos)] = color })
+      cur = next
+      forms.push(cur.join(','))
+    }
+    reps.add(forms.sort()[0])
+  }
+  // 赤が頂点にあるとき 5!、辺の真ん中にあるとき 5!（720 ÷ 3 とも一致する）
+  const formula = fact(5) + fact(5)
+  if (formula !== fact(6) / 3) v.match('hg-baai-178', () => false, `${formula} と 6!÷3 が不一致`)
+  else check('hg-baai-178', reps.size, formula)
+}
+
+{ // hg-baai-179: 円形に並んだ8本（1〜8）から、どの2本も隣り合わない3本
+  const near = (a: number, b: number) => Math.abs(a - b) === 1 || Math.abs(a - b) === 7
+  const brute = combinations(range(1, 8), 3).filter(([a, b, c]) => !near(a, b) && !near(a, c) && !near(b, c)).length
+  // 1番を選ぶ：3〜7番（5本）から隣り合わない2本 = (5 − 2 + 1)C2、選ばない：2〜8番（7本）から3本 = (7 − 3 + 1)C3
+  check('hg-baai-179', brute, C(5 - 2 + 1, 2) + C(7 - 3 + 1, 3))
+}
+
+{ // hg-baai-180: 5人の席替えで、ちょうど2人だけが前と同じ席
+  const brute = permutations(range(0, 4)).filter((p) => p.filter((x, i) => x === i).length === 2).length
+  check('hg-baai-180', brute, C(5, 2) * derangements(3))
+}
+
+{ // hg-baai-181: 4個のランプが「消」「赤」「緑」のどれか、4個とも消えている状態は除く
+  const states = ['消', '赤', '緑']
+  const brute = product(Array.from({ length: 4 }, () => states)).filter((r) => r.some((s) => s !== '消')).length
+  check('hg-baai-181', brute, 3 ** 4 - 1)
+}
+
+{ // hg-baai-182: 立方体の8頂点を結ぶ線分のうち、辺でないもの
+  // 頂点は (x, y, z)（各 0 か 1）。辺は、ちょうど1つの座標だけが違う2頂点を結ぶ
+  const verts = product([[0, 1], [0, 1], [0, 1]])
+  const diff = (a: number[], b: number[]) => a.filter((x, i) => x !== b[i]).length
+  const segs = combinations(verts, 2)
+  const edges = segs.filter(([a, b]) => diff(a, b) === 1).length
+  const brute = segs.filter(([a, b]) => diff(a, b) >= 2).length
+  check('hg-baai-182', brute, C(8, 2) - edges)
+}
+
+{ // hg-baai-183: 10人から4人、AとBの2人とも必ず選ぶ
+  const brute = combinations(range(1, 10), 4).filter((c) => c.includes(1) && c.includes(2)).length
+  check('hg-baai-183', brute, C(10 - 2, 4 - 2))
+}
+
+{ // hg-baai-184: 30人のトーナメント戦の試合数（不戦勝は数えない）
+  // 1回戦から順に、残り人数を半分（切り上げ）にしながら試合数を足していく
+  let left = 30, games = 0
+  while (left > 1) {
+    games += Math.floor(left / 2)
+    left = Math.ceil(left / 2)
+  }
+  check('hg-baai-184', games, 30 - 1)
+}
+
+{ // hg-baai-185: 英字（a〜e、重複可）3文字＋数字（1〜4）1文字の4文字パスワード
+  const letters = [...'abcde'], digits = [...'1234']
+  const chars = [...letters, ...digits]
+  const brute = product(Array.from({ length: 4 }, () => chars))
+    .filter((r) => r.filter((c) => digits.includes(c)).length === 1).length
+  check('hg-baai-185', brute, 4 * 4 * 5 ** 3)
+}
+
+{ // hg-baai-186: 1点・3点・5点の的に3回、合計がちょうど9点（順番を区別）
+  const pts = [1, 3, 5]
+  const brute = product([pts, pts, pts]).filter((r) => r[0] + r[1] + r[2] === 9).length
+  // 1回目・2回目を決めると3回目が決まる：3回目の点が 1・3・5 のどれかになる組を数える
+  const formula = product([pts, pts]).filter(([a, b]) => pts.includes(9 - a - b)).length
+  check('hg-baai-186', brute, formula)
+}
+
+{ // hg-baai-187: 2けたの整数で、十の位 ＞ 一の位
+  const brute = range(10, 99).filter((n) => Math.floor(n / 10) > n % 10).length
+  check('hg-baai-187', brute, C(10, 2))
+}
+
+{ // hg-baai-188: 身長の違う5人、いちばん背の高い子が真ん中で、左右の端へ向かって低くなる
+  // 0 がいちばん高く、数が大きいほど低い
+  const brute = permutations(range(0, 4)).filter((p) =>
+    p[2] === 0 && p[1] < p[0] && p[2] < p[1] && p[2] < p[3] && p[3] < p[4]).length
+  check('hg-baai-188', brute, C(4, 2))
+}
+
+{ // hg-baai-189: 異なる6個を3人に、3個・2個・1個（だれが何個かは決まっていない）
+  const brute = product(Array.from({ length: 6 }, () => [0, 1, 2])).filter((r) => {
+    const counts = [0, 1, 2].map((k) => r.filter((x) => x === k).length).sort()
+    return counts.join(',') === '1,2,3'
+  }).length
+  check('hg-baai-189', brute, fact(3) * C(6, 3) * C(3, 2))
+}
+
+{ // hg-baai-190: 5種類のメニューを4日間（重複可）、カレーとそばをどちらも少なくとも1日
+  const menus = ['カレー', 'そば', 'うどん', '定食', '丼']
+  const brute = product(Array.from({ length: 4 }, () => menus)).filter((r) => r.includes('カレー') && r.includes('そば')).length
+  check('hg-baai-190', brute, 5 ** 4 - (4 ** 4 + 4 ** 4 - 3 ** 4))
+}
+
+{ // hg-baai-191: 正六角形の6頂点と中心の7点から、三角形をつくる3点
+  const pts: number[][] = [[0, 0], ...range(0, 5).map((k) => [Math.cos((Math.PI * k) / 3), Math.sin((Math.PI * k) / 3)])]
+  const area2 = (a: number[], b: number[], c: number[]) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+  const triples = combinations(pts, 3)
+  const straight = triples.filter(([a, b, c]) => Math.abs(area2(a, b, c)) < 1e-9).length
+  const brute = triples.length - straight
+  check('hg-baai-191', brute, C(7, 3) - 6 / 2)
+}
+
+{ // hg-baai-192: 百の位＝一の位の3けたの整数（aba）で、6の倍数
+  const brute = range(100, 999).filter((n) => Math.floor(n / 100) === n % 10 && n % 6 === 0).length
+  // a（偶数）ごとに、2a + b が3の倍数になる b（0〜9）の個数を足す
+  const formula = [2, 4, 6, 8].reduce((s, a) => s + range(0, 9).filter((b) => (2 * a + b) % 3 === 0).length, 0)
+  check('hg-baai-192', brute, formula)
+}
+
+{ // hg-baai-193: Aを含む6人が一列、Aの両隣にBとC（人0・1・2）
+  const brute = permutations(range(0, 5)).filter((p) => {
+    const a = p.indexOf(0), b = p.indexOf(1), c = p.indexOf(2)
+    return Math.abs(b - a) === 1 && Math.abs(c - a) === 1
+  }).length
+  // B・A・C のまとまりとほかの3人の4つを並べ、まとまりの中は BとC の入れかえ2通り
+  check('hg-baai-193', brute, fact(4) * 2)
+}
+
+{ // hg-baai-194: SUCCESS の7文字の並べ方（同じ文字は区別しない）
+  const word = [...'SUCCESS']
+  const count = (ch: string) => word.filter((x) => x === ch).length
+  check('hg-baai-194', distinct(permutations(word)), fact(7) / (fact(count('S')) * fact(count('C'))))
+}
+
+{ // hg-baai-195: 異なる5個を、Aの袋に2個・Bの袋に2個・残り1個
+  // r[i] はお菓子 i の行き先（0 = A、1 = B、2 = 自分）
+  const brute = product(Array.from({ length: 5 }, () => [0, 1, 2]))
+    .filter((r) => r.filter((x) => x === 0).length === 2 && r.filter((x) => x === 1).length === 2).length
+  check('hg-baai-195', brute, C(5, 2) * C(3, 2))
+}
+
+{ // hg-baai-196: 異なる8種類の皿を回転テーブルに（回転で同じものは同一視）
+  check('hg-baai-196', distinct(permutations(range(0, 7)).map(rotateTo0)), fact(8 - 1))
+}
+
+{ // hg-baai-197: 凸八角形の対角線の、内部の交点の数（3本が1点で交わらない）
+  // 円周上の不規則な角度に8点をとり（凸八角形）、対角線どうしの交点を実際に求めて、異なる点を数える
+  const ang = [0, 0.71, 1.53, 2.2, 3.05, 3.82, 4.49, 5.37]
+  const pt = ang.map((t) => [Math.cos(t), Math.sin(t)])
+  const diags = combinations(range(0, 7), 2).filter(([i, j]) => j - i !== 1 && !(i === 0 && j === 7))
+  const cross = (a: number[], b: number[], c: number[]) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+  const points: number[][] = []
+  for (const [[i, j], [k, l]] of combinations(diags, 2)) {
+    if (new Set([i, j, k, l]).size < 4) continue
+    const [p1, p2, p3, p4] = [pt[i], pt[j], pt[k], pt[l]]
+    const d1 = cross(p1, p2, p3), d2 = cross(p1, p2, p4), d3 = cross(p3, p4, p1), d4 = cross(p3, p4, p2)
+    if (d1 * d2 < 0 && d3 * d4 < 0) {
+      const t = d3 / (d3 - d4)
+      points.push([p1[0] + t * (p2[0] - p1[0]), p1[1] + t * (p2[1] - p1[1])])
+    }
+  }
+  const uniq = points.filter((p, idx) => points.findIndex((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-9) === idx)
+  // 3本が1点で交わっていない（交わる対角線の組の数と、異なる交点の数が同じ）ことも確かめる
+  if (uniq.length !== points.length) v.match('hg-baai-197', () => false, '3本の対角線が1点で交わっている')
+  else check('hg-baai-197', uniq.length, C(8, 4))
+}
+
+{ // hg-baai-198: 11人から4人、AとBのちょうど一方だけを入れる
+  const brute = combinations(range(1, 11), 4).filter((c) => c.includes(1) !== c.includes(2)).length
+  check('hg-baai-198', brute, C(9, 3) * 2)
+}
+
+{ // hg-baai-199: 360個を同じ個数ずつ袋に分ける（1個ずつ・360個も含む）＝360の約数の個数
+  const brute = range(1, 360).filter((d) => 360 % d === 0).length
+  // 360 = 2^3 × 3^2 × 5 の指数を求めて (a + 1)(b + 1)(c + 1)
+  const exps: number[] = []
+  let n = 360
+  for (const p of [2, 3, 5]) {
+    let e = 0
+    while (n % p === 0) { n /= p; e++ }
+    exps.push(e)
+  }
+  const formula = n === 1 ? exps.reduce((s, e) => s * (e + 1), 1) : NaN
+  check('hg-baai-199', brute, formula)
+}
+
+{ // hg-baai-200: 1〜9の9枚から3枚で3けた、偶数の数字がちょうど1つ
+  const cards = range(1, 9)
+  const brute = arrangements(cards, 3).filter((r) => r.filter((d) => d % 2 === 0).length === 1).length
+  const even = cards.filter((d) => d % 2 === 0).length, odd = cards.length - even
+  // 偶数を置く位3通り × 偶数の選び方 × 残り2つの位に奇数を並べる
+  check('hg-baai-200', brute, 3 * even * P(odd, 2))
+}
+
+{ // hg-baai-201: 東3・北2 の行き（最短）と、行きを逆向きにたどらない帰り（西3・南2 の最短）の組
+  const go = routes(3, 2).map(walk)
+  // 帰りは図書館（東3・北2）から西（W）か南（S）へ進む。通る交差点の列をつくる
+  const back = [...new Set(permutations([...'WWWSS']).map((r) => r.join('')))].map((r) => {
+    const pts: [number, number][] = [[3, 2]]
+    for (const s of r) {
+      const [x, y] = pts[pts.length - 1]
+      pts.push(s === 'W' ? [x - 1, y] : [x, y - 1])
+    }
+    return pts
+  })
+  // 帰りの交差点の列を逆にしたものが行きと一致するとき、行きを逆向きにたどる道順
+  const sameRoute = (g: [number, number][], b: [number, number][]) => JSON.stringify(g) === JSON.stringify([...b].reverse())
+  let brute = 0
+  for (const g of go) for (const b of back) if (!sameRoute(g, b)) brute++
+  check('hg-baai-201', brute, C(5, 2) * (C(5, 2) - 1))
+}
+
+{ // hg-baai-202: 1〜15の15枚から3枚、和が3の倍数
+  const brute = combinations(range(1, 15), 3).filter(([a, b, c]) => (a + b + c) % 3 === 0).length
+  const per = range(1, 15).filter((x) => x % 3 === 0).length // 余りごとの枚数（どの余りも5枚）
+  check('hg-baai-202', brute, C(per, 3) * 3 + per ** 3)
+}
+
+{ // hg-baai-203: 男子3人・女子3人が一列、女子のちょうど2人だけが隣り合う（3人続くのは除く）
+  const girl = (x: number) => x >= 3
+  const brute = permutations(range(0, 5)).filter((p) => {
+    const g = p.map(girl)
+    let adjPairs = 0
+    for (let i = 0; i + 1 < g.length; i++) if (g[i] && g[i + 1]) adjPairs++
+    return adjPairs === 1
+  }).length
+  check('hg-baai-203', brute, fact(3) * C(3, 2) * fact(2) * P(4, 2))
+}
+
+{ // hg-baai-204: A3勝・B3勝の6回で、どの回の終わりでもBの勝ち数がAを上回らない
+  const seqs = [...new Set(permutations([...'AAABBB']).map((r) => r.join('')))]
+  const brute = seqs.filter((s) => {
+    let a = 0, b = 0
+    for (const ch of s) {
+      if (ch === 'A') a++
+      else b++
+      if (b > a) return false
+    }
+    return true
+  }).length
+  // 1回目はA、6回目はBに決まる。残り4回（A2・B2）を2回ずつ区切って書き出した5通り
+  const listed = ['AAABBB', 'AABABB', 'AABBAB', 'ABAABB', 'ABABAB']
+  const ok = listed.every((s) => seqs.includes(s))
+  check('hg-baai-204', brute, ok ? listed.length : NaN)
+}
+
+{ // hg-baai-205〜207（組問 baai-r5-1）: 新入社員8人（男性0〜4、女性5〜7）を東京・大阪に4人ずつ
+  const women = [5, 6, 7]
+  const tokyoSets = combinations(range(0, 7), 4) // 東京会場の4人（大阪は残り）
+  // 205: 振り分け方の全体
+  check('hg-baai-205', tokyoSets.length, C(8, 4))
+  // 206: どちらの会場にも女性が少なくとも1人
+  const both = tokyoSets.filter((t) => {
+    const w = t.filter((x) => women.includes(x)).length
+    return w >= 1 && w <= 2
+  })
+  check('hg-baai-206', both.length, C(8, 4) - C(5, 1) * 2)
+  // 207: 各会場でリーダーを1人ずつ選び、2人とも女性
+  let brute = 0
+  for (const t of tokyoSets) {
+    const o = range(0, 7).filter((x) => !t.includes(x))
+    for (const lt of t) for (const lo of o) if (women.includes(lt) && women.includes(lo)) brute++
+  }
+  check('hg-baai-207', brute, 3 * 2 * C(6, 3))
+}
+
+{ // hg-baai-208〜210（組問 baai-r5-2）: 5つの部の発表順（0 合唱・1 吹奏楽・2 軽音楽・3 演劇・4 ダンス）
+  const orders = permutations(range(0, 4))
+  // 208: 順番の全体
+  check('hg-baai-208', orders.length, fact(5))
+  // 209: 吹奏楽部（1）と軽音楽部（2）が隣り合わない
+  const brute209 = orders.filter((p) => Math.abs(p.indexOf(1) - p.indexOf(2)) !== 1).length
+  check('hg-baai-209', brute209, fact(3) * P(4, 2))
+  // 210: 間（0〜3：k 番目と k+1 番目の発表の間）の2か所に休憩、演劇部（3）のすぐあとに休憩
+  let brute210 = 0
+  for (const p of orders) for (const gaps of combinations(range(0, 3), 2)) {
+    const k = p.indexOf(3)
+    if (k < 4 && gaps.includes(k)) brute210++
+  }
+  check('hg-baai-210', brute210, 4 * fact(4) * 3)
+}
+
+{ // hg-baai-211: 4組の夫婦（夫 2i・妻 2i+1）が一列、どの夫婦も隣り合う
+  const brute = permutations(range(0, 7)).filter((p) =>
+    range(0, 3).every((i) => Math.abs(p.indexOf(2 * i) - p.indexOf(2 * i + 1)) === 1)).length
+  check('hg-baai-211', brute, fact(4) * 2 ** 4)
+}
+
+{ // hg-baai-212: 男子4人（0〜3）・女子2人（4・5）を3人ずつの班に（班に区別なし）、女子が1人ずつ
+  // 0 を含む班を代表にして、班の区別をなくす
+  const splits = combinations(range(0, 5), 3).filter((g) => g.includes(0))
+  const brute = splits.filter((g) => g.filter((x) => x >= 4).length === 1).length
+  check('hg-baai-212', brute, C(4, 2))
+}
+
+{ // hg-baai-213: 正四面体の4面を4色で塗る（回転で同じものは同一視）
+  // 面 0〜3（面 i は頂点 i の向かいの面）。回転は頂点の偶置換（12通り）で、面も同じように移る
+  const parity = (p: number[]) => {
+    let inv = 0
+    for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) if (p[i] > p[j]) inv++
+    return inv % 2
+  }
+  const rotations = permutations(range(0, 3)).filter((g) => parity(g) === 0)
+  const reps = new Set<string>()
+  for (const coloring of permutations(range(0, 3))) {
+    // 回転 g で、面 i の色は面 g[i] へ移る
+    const forms = rotations.map((g) => {
+      const next = new Array(4)
+      coloring.forEach((c, i) => { next[g[i]] = c })
+      return next.join(',')
+    })
+    reps.add(forms.sort()[0])
+  }
+  check('hg-baai-213', reps.size, fact(3 - 1))
+}
+
+{ // hg-baai-214: 円卓8席に8人、AとBが隣り合わず真向かいでもない（回転で同じものは同一視）
+  // circular(8)：人0（A）を席0 に固定した並び。B（人1）の席 s が 1・7（隣）と 4（真向かい）以外
+  const brute = circular(8).filter((p) => {
+    const s = p.indexOf(1)
+    return s !== 1 && s !== 7 && s !== 4
+  }).length
+  check('hg-baai-214', brute, (7 - 2 - 1) * fact(6))
+}
+
+{ // hg-baai-215: 区別のないクッキー10枚を A・B・C に（各1枚以上）、AがBより多く、Cより多い
+  const triples = product([range(1, 10), range(1, 10)]).map(([a, b]) => [a, b, 10 - a - b]).filter((r) => r[2] >= 1)
+  const brute = triples.filter(([a, b, c]) => a > b && a > c).length
+  // Aの個数 a ごとに、B + C = 10 − a、1 ≦ B ≦ a − 1、1 ≦ C ≦ a − 1 となる (B, C) の個数を足す（a = 4〜8 だけが1通り以上になる）
+  const formula = range(1, 10).reduce((s, a) => s + range(1, a - 1).filter((b) => 10 - a - b >= 1 && 10 - a - b <= a - 1).length, 0)
+  check('hg-baai-215', brute, formula)
+}
+
+{ // hg-baai-216: 8人の円卓で、A・B・C（人0・1・2）のどの2人も隣り合わない
+  const brute = circular(8).filter((p) => !adjacentOnCircle(p, 0, 1) && !adjacentOnCircle(p, 0, 2) && !adjacentOnCircle(p, 1, 2)).length
+  // ほかの5人の円順列 (5 − 1)! × 5か所のすき間に3人を入れる 5P3
+  check('hg-baai-216', brute, fact(5 - 1) * P(5, 3))
 }
 
 v.done()

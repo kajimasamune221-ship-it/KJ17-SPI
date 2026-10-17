@@ -3370,7 +3370,7 @@
     "field": "english",
     "category": "kuran",
     "difficulty": 2,
-    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nOur teacher gave us (　　　) homework this weekend, so I can't go to the movies.",
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nOur teacher gave us (　　　) homework for the weekend, so I can't go to the movies.",
     "choices": [
       "many",
       "a few",
@@ -3379,7 +3379,7 @@
       "a lot of"
     ],
     "answer": 4,
-    "explanation": "文法事項：数えられない名詞 homework と a lot of\n\n手順1：空所の後ろの homework（宿題）は数えられない名詞で、homeworks のように複数形にしない。\n手順2：数えられる名詞にも数えられない名詞にも使えて「たくさんの」を表すのは a lot of。a lot of homework で「たくさんの宿題」になる。\n\n訳：今週末は先生が宿題をたくさん出したので、映画に行けない。\n\nmany・a few・several・a number of は、数えられる名詞の複数形といっしょに使う語（many books・a few books・several books・a number of books）で、数えられない homework には使えない。",
+    "explanation": "文法事項：数えられない名詞 homework と a lot of\n\n手順1：空所の後ろの homework（宿題）は数えられない名詞で、homeworks のように複数形にしない。\n手順2：数えられる名詞にも数えられない名詞にも使えて「たくさんの」を表すのは a lot of。a lot of homework で「たくさんの宿題」になる。\n\n訳：先生が週末の宿題をたくさん出したので、（週末は）映画に行けない。\n\nmany・a few・several・a number of は、数えられる名詞の複数形といっしょに使う語（many books・a few books・several books・a number of books）で、数えられない homework には使えない。",
     "tips": "homework・information・advice・furniture・baggage は数えられない名詞。量の多さは a lot of・much、少しは a little で表し、many・a few は使わない。"
   },
   {

@@ -708,5 +708,414 @@ function newtonBase(n1: number, t1: number, n2: number, t2: number): [Fr, Fr] {
   const rest = f(q).sub(b.mul(tP))
   minutes('hg-shigoto-132', tP.add(rest.div(a.add(b))))
 }
+{ // 133: パイプいす A30分、B1時間10分（70分） → 2人で（分）
+  minutes('hg-shigoto-133', ONE.div(sum(rate(30), rate(60 + 10))))
+}
+{ // 134: A毎分16Lで45分、2本で30分 → Bの毎分の量（L）
+  const a = 16, cap = a * 45
+  const both = f(cap, 30)
+  v.num('hg-shigoto-134', both.sub(a).value)
+}
+{ // 135: 9人で14日 → 10日以内に終える最低人数
+  const total = 9 * 14, days = 10
+  let n = 1
+  while (n * days < total) n++
+  v.num('hg-shigoto-135', n)
+}
+{ // 136: モップ A50分、B1時間20分（80分）。A20分 → 残りB（分）
+  const a = rate(50), b = rate(60 + 20), first = 20
+  minutes('hg-shigoto-136', ONE.sub(a.mul(first)).div(b).add(first))
+}
+{ // 137: AB20日、BC30日、CA24日 → 3人で
+  const pairs = sum(rate(20), rate(30), rate(24))
+  v.num('hg-shigoto-137', ONE.div(pairs.div(2)).value)
+}
+{ // 138: AとB1.5時間で3/5、残りB3時間 → A1人（時間→分）
+  const done = f(3, 5), both = done.div(f(3, 2))
+  const b = ONE.sub(done).div(3)
+  minutes('hg-shigoto-138', ONE.div(both.sub(b)).mul(60))
+}
+{ // 139: AとBで12日、AがBより全体の1/5多く塗った → B1人
+  const days = 12, diff = f(1, 5)
+  const bShare = ONE.sub(diff).div(2)
+  v.num('hg-shigoto-139', f(days).div(bShare).value)
+}
+{ // 140: 4人で18日。4人→7人で計12日 → 4人の日数（総当たり）
+  const total = 4 * 18, days = 12
+  const sols: number[] = []
+  for (let x = 0; x <= days; x++) if (4 * x + 7 * (days - x) === total) sols.push(x)
+  if (sols.length !== 1) throw new Error('hg-shigoto-140: 解が1つに決まらない')
+  v.num('hg-shigoto-140', sols[0])
+}
+{ // 141: 150件、毎時30件届く、3人×毎時20件、正午〜13時は昼休み → なくなる時刻
+  const reply = 20 * 3, arrive = 30
+  const noon = f(150 - (reply - arrive) * 3)
+  if (!noon.ge(1)) throw new Error('hg-shigoto-141: 昼休みの前に終わる')
+  const after = noon.add(arrive * 1)
+  v.text('hg-shigoto-141', clock(13 * 60 + after.div(reply - arrive).mul(60).value))
+}
+{ // 142: A＝Bの1.5倍、2人だとAだけより4日早い → 2人で
+  const a = f(3, 2), b = ONE, diff = 4
+  // S/a − S/(a＋b)＝diff
+  const S = f(diff).div(ONE.div(a).sub(ONE.div(a.add(b))))
+  v.num('hg-shigoto-142', S.div(a.add(b)).value)
+}
+{ // 143: A10日、B18日。Aは奇数日だけ来る、Bは3の倍数の日は休む → 何日目
+  const a = rate(10), b = rate(18)
+  let done = f(0), day = 0
+  while (!done.ge(ONE)) {
+    day++
+    if (day > 1000) throw new Error('hg-shigoto-143: 終わらない')
+    if (day % 2 === 1) done = done.add(a) // Aは1日おき（奇数日）に来る
+    if (day % 3 !== 0) done = done.add(b) // Bは3の倍数の日は来ない
+  }
+  v.num('hg-shigoto-143', day)
+}
+{ // 144: ショベルカー＋4人で6日、ショベルカー＋10人で4日 → 作業員だけで8日の人数
+  // 6(m＋4)＝4(m＋10)
+  const m = f(4 * 10 - 6 * 4, 6 - 4)
+  const total = m.add(4).mul(6)
+  if (total.sub(m.add(10).mul(4)).n !== 0) throw new Error('hg-shigoto-144: 2つの条件が合わない')
+  const need = total.div(8)
+  if (need.d !== 1) throw new Error('hg-shigoto-144: 人数が整数にならない')
+  v.num('hg-shigoto-144', need.value)
+}
+{ // 145: AとBで6日、Aは1日に1/18 → B1人
+  const both = rate(6), a = f(1, 18)
+  v.num('hg-shigoto-145', ONE.div(both.sub(a)).value)
+}
+{ // 146: Aは2時間で1/5、Bは3時間で1/5 → 2人で（時間→分）
+  const a = f(1, 5).div(2), b = f(1, 5).div(3)
+  minutes('hg-shigoto-146', ONE.div(sum(a, b)).mul(60))
+}
+{ // 147: 720台、毎分30台加わる、ゲート9つ×毎分10台 → 何分後
+  minutes('hg-shigoto-147', f(720, 10 * 9 - 30))
+}
+{ // 148: A合計14時間、B21時間、毎日1時間ずつ2人で → 何日目
+  const a = rate(14), b = rate(21)
+  v.num('hg-shigoto-148', finishDay([sum(a, b)]))
+}
+{ // 149: 1,200L、給水毎分30L、はじめの15分は毎分20L流出 → 満水（分）
+  const cap = 1200, inflow = 30, leak = 20, open = 15
+  minutes('hg-shigoto-149', f(cap - (inflow - leak) * open, inflow).add(open))
+}
+{ // 150: 付録 A1時間、B1時間30分。Aは42分作業、Bは遅れて加わる → 遅れ（分）
+  const a = rate(60), b = rate(90), total = 42
+  if (ONE.div(sum(a, b)).sub(36).n !== 0) throw new Error('hg-shigoto-150: 予定の36分と合わない')
+  const bWork = ONE.sub(a.mul(total)).div(b)
+  minutes('hg-shigoto-150', f(total).sub(bWork))
+}
+{ // 151: A15日、B20日、C30日。3人で3/4まで → Aが抜けてBとC → 全体の日数
+  const a = rate(15), b = rate(20), c = rate(30), mark = f(3, 4)
+  const all3 = mark.div(sum(a, b, c))
+  const bc = ONE.sub(mark).div(sum(b, c))
+  v.num('hg-shigoto-151', all3.add(bc).value)
+}
+{ // 152: A30時間、B45時間、毎日9〜17時（12〜13時は昼休み）に2人で → 終わる日と時刻
+  const hours = ONE.div(sum(rate(30), rate(45))) // 2人で作業する時間の合計
+  const am = 3, pm = 4, perDay = am + pm
+  const day = Math.ceil(hours.value / perDay)
+  const rest = hours.sub(perDay * (day - 1)) // 最終日に作業する時間
+  // 午前の3時間で終わらなければ、昼休みをはさんで午後1時から続ける
+  const end = f(am).ge(rest) ? 9 * 60 + rest.mul(60).value : 13 * 60 + rest.sub(am).mul(60).value
+  v.text('hg-shigoto-152', `${day}日目の${clock(end)}`)
+}
+{ // 153: 250人、毎分15人加わる、窓口3つ×毎分2人＋券売機×毎分3人、20分以内 → 最低台数
+  const initial = 250, join = 15, limit = 20
+  let n = 0
+  while ((2 * 3 + 3 * n - join) * limit < initial) n++
+  v.num('hg-shigoto-153', n)
+}
+{ // 154: A＝Bの2倍。AB4日＋C4日、BC6日 → C1人
+  const ratio = 2
+  // 4(ratio·b＋b)＋4c＝1、6b＋6c＝1
+  const [, c] = solve2(4 * (ratio + 1), 4, 1, 6, 6, 1)
+  v.num('hg-shigoto-154', ONE.div(c).value)
+}
+{ // 155: A12日、B20日、13日で終了、Bの休み＝Aの休みの2倍 → Aの休み（総当たり）
+  const a = rate(12), b = rate(20), days = 13
+  const sols: number[] = []
+  for (let x = 0; 2 * x <= days; x++) if (a.mul(days - x).add(b.mul(days - 2 * x)).sub(ONE).n === 0) sols.push(x)
+  if (sols.length !== 1) throw new Error('hg-shigoto-155: 解が1つに決まらない')
+  v.num('hg-shigoto-155', sols[0])
+}
+{ // 156: A12日、B18日。A→2人で3日→B、AとBの量が同じ → 全体の日数（総当たり）
+  const a = rate(12), b = rate(18), both = 3
+  const sols: number[] = []
+  for (let x = 1; x <= 40; x++) {
+    for (let y = 1; y <= 40; y++) {
+      const wa = a.mul(x + both), wb = b.mul(both + y)
+      if (wa.sub(wb).n === 0 && wa.add(wb).sub(ONE).n === 0) sols.push(x + both + y)
+    }
+  }
+  if (sols.length !== 1) throw new Error('hg-shigoto-156: 解が1つに決まらない')
+  v.num('hg-shigoto-156', sols[0])
+}
+{ // 157: 浴槽 A2時間、B3時間。Bを途中で止めて1時間36分 → Bを止めた時間（分）
+  const a = rate(2 * 60), b = rate(3 * 60), total = 60 + 36
+  const bOpen = ONE.sub(a.mul(total)).div(b)
+  minutes('hg-shigoto-157', f(total).sub(bOpen))
+}
+{ // 158: 8人×8時間×9日 → 1日6時間で8日で終える人数
+  const total = 8 * 8 * 9, per = 6 * 8
+  if (total % per !== 0) throw new Error('hg-shigoto-158: 人数が整数にならない')
+  v.num('hg-shigoto-158', total / per)
+}
+{ // 159: 山車 A12日、B16日、C24日。3人で4日 → 残りの割合
+  const a = rate(12), b = rate(16), c = rate(24)
+  const left = ONE.sub(sum(a, b, c).mul(4))
+  v.frac('hg-shigoto-159', left.n, left.d)
+}
+{ // 160: 山車 A12日、B16日、C24日。3人で → 何日目
+  const a = rate(12), b = rate(16), c = rate(24)
+  v.num('hg-shigoto-160', finishDay([sum(a, b, c)]))
+}
+{ // 161: 山車 A12日、B16日、C24日。3人→BとC→Cの各区間が同じ日数 → 全体の日数
+  const a = rate(12), b = rate(16), c = rate(24)
+  const x = ONE.div(sum(a, b, c).add(sum(b, c)).add(c))
+  v.num('hg-shigoto-161', x.mul(3).value)
+}
+{ // 162: AとBで6時〜8時、Aは6時〜9時40分（休憩20分） → B1人（分）
+  const both = 8 * 60 - 6 * 60
+  const aOnly = 9 * 60 + 40 - 6 * 60 - 20
+  minutes('hg-shigoto-162', ONE.div(rate(both).sub(rate(aOnly))))
+}
+{ // 163: P社4人で15日、Q社5人で18日 → P社3人＋Q社3人
+  const p = f(1, 4 * 15), q = f(1, 5 * 18)
+  v.num('hg-shigoto-163', ONE.div(p.mul(3).add(q.mul(3))).value)
+}
+{ // 164: 5人で20日。6日目まで5人、7日目から8人 → 何日目
+  const total = 5 * 20
+  let done = 0, day = 0
+  while (done < total) {
+    day++
+    done += day <= 6 ? 5 : 8
+  }
+  v.num('hg-shigoto-164', day)
+}
+{ // 165: A10日、B20日。A→Bに交代、Aの日数＝Bの日数の2倍 → 全体（総当たり）
+  const a = rate(10), b = rate(20)
+  const sols: number[] = []
+  for (let x = 1; x <= 40; x++) if (a.mul(2 * x).add(b.mul(x)).sub(ONE).n === 0) sols.push(2 * x + x)
+  if (sols.length !== 1) throw new Error('hg-shigoto-165: 解が1つに決まらない')
+  v.num('hg-shigoto-165', sols[0])
+}
+{ // 166: A18分、B36分。途中でAの水量が半分、15分で満水 → 半分になった時刻（分）
+  const a = rate(18), b = rate(36), total = 15
+  const after = a.div(2).add(b)
+  // (a＋b)x＋after×(total−x)＝1
+  const x = ONE.sub(after.mul(total)).div(sum(a, b).sub(after))
+  if (!x.ge(0) || !f(total).ge(x)) throw new Error('hg-shigoto-166: 詰まった時刻が範囲外')
+  minutes('hg-shigoto-166', x)
+}
+{ // 167: A30日、B15日。A10日 → Aの能率1/2＋Bで残り → 全体の日数
+  const a = rate(30), b = rate(15), first = 10
+  const left = ONE.sub(a.mul(first))
+  v.num('hg-shigoto-167', left.div(a.div(2).add(b)).add(first).value)
+}
+{ // 168: 300人、毎分15人加わる（20分で締め切り）、窓口2つ×毎分12人 → 何分後
+  const initial = 300, join = 15, cut = 20, gate = 12 * 2
+  const atCut = f(initial - (gate - join) * cut)
+  if (!atCut.ge(1)) throw new Error('hg-shigoto-168: 締め切りの前に列がなくなる')
+  minutes('hg-shigoto-168', atCut.div(gate).add(cut))
+}
+
+// ---- r5（hg-shigoto-169〜）----
+{ // 169: 卒業証書 A5時間、B20時間 → 2人で（時間→分）
+  minutes('hg-shigoto-169', ONE.div(sum(rate(5), rate(20))).mul(60))
+}
+{ // 170: テーブルの準備 A3時間20分、B5時間 → 2人で（分）
+  const a = 3 * 60 + 20, b = 5 * 60
+  minutes('hg-shigoto-170', ONE.div(sum(rate(a), rate(b))))
+}
+{ // 171: 雪像 1人で30日。1日目2人、毎日1人ずつ増やす → 何日目
+  const total = 30
+  let done = 0, day = 0
+  while (done < total) {
+    day++
+    done += day + 1 // day日目の人数は day＋1 人
+  }
+  v.num('hg-shigoto-171', day)
+}
+{ // 172: リフト 180人、毎分8人加わる、1本毎分12人。15分後から2本 → 何分後
+  const initial = 180, join = 8, lift = 12, switchAt = 15
+  const atSwitch = f(initial - (lift - join) * switchAt)
+  if (!atSwitch.ge(1)) throw new Error('hg-shigoto-172: 1本のうちに列がなくなる')
+  minutes('hg-shigoto-172', atSwitch.div(lift * 2 - join).add(switchAt))
+}
+{ // 173: 噴水の池 給水3時間、排水5時間を同時に（時間→分）
+  minutes('hg-shigoto-173', ONE.div(rate(3).sub(rate(5))).mul(60))
+}
+{ // 174: 点字 AとBで8日、A10日 → B1人
+  v.num('hg-shigoto-174', ONE.div(rate(8).sub(rate(10))).value)
+}
+{ // 175: 提灯 A18日、B12日、C36日。AB3日→BC4日 → 残りの割合
+  const a = rate(18), b = rate(12), c = rate(36)
+  const left = ONE.sub(sum(a, b).mul(3)).sub(sum(b, c).mul(4))
+  v.frac('hg-shigoto-175', left.n, left.d)
+}
+{ // 176: 写真 A9日（3日作業して1日休む）、B27日（毎日） → 何日目
+  const a = rate(9), b = rate(27)
+  let done = f(0), day = 0
+  while (!done.ge(ONE)) {
+    day++
+    if (day > 1000) throw new Error('hg-shigoto-176: 終わらない')
+    if (day % 4 !== 0) done = done.add(a) // Aは4日目・8日目…は休む
+    done = done.add(b)
+  }
+  v.num('hg-shigoto-176', day)
+}
+{ // 177: ベンチ A9日、B18日。Aが1/3を塗ってBと交代 → 全体の日数
+  const share = f(1, 3)
+  v.num('hg-shigoto-177', share.div(rate(9)).add(ONE.sub(share).div(rate(18))).value)
+}
+{ // 178: 福袋 レジ4台で40分、6台で20分 → 8台（分）
+  const [n1, t1, n2, t2, n3] = [4, 40, 6, 20, 8]
+  const join = f(n1 * t1 - n2 * t2, t1 - t2) // 1分間に加わる人数（レジ1台の1分を1とする）
+  const initial = f(n2 * t2).sub(join.mul(t2))
+  minutes('hg-shigoto-178', initial.div(f(n3).sub(join)))
+}
+{ // 179: 階段 A21日、B42日。A1人x日→2人→B1人x日、合計18日 → 2人の日数（総当たり）
+  const a = rate(21), b = rate(42), days = 18
+  const sols: number[] = []
+  for (let x = 1; 2 * x < days; x++) {
+    const both = days - 2 * x
+    if (a.mul(x).add(sum(a, b).mul(both)).add(b.mul(x)).sub(ONE).n === 0) sols.push(both)
+  }
+  if (sols.length !== 1) throw new Error('hg-shigoto-179: 解が1つに決まらない')
+  v.num('hg-shigoto-179', sols[0])
+}
+{ // 180: 2人の日数＝Aの日数の3/5、B30日 → A1人（総当たり）
+  const b = rate(30), ratio = f(3, 5)
+  const sols: number[] = []
+  for (let t = 1; t <= 200; t++) {
+    const both = ONE.div(sum(rate(t), b))
+    if (both.sub(ratio.mul(t)).n === 0) sols.push(t)
+  }
+  if (sols.length !== 1) throw new Error('hg-shigoto-180: 解が1つに決まらない')
+  v.num('hg-shigoto-180', sols[0])
+}
+{ // 181: タイヤ交換72台、1台30分。9時〜正午は6人、昼休み1時間、午後は4人 → 終わる時刻
+  const cars = 72, per = 30
+  const morning = (12 * 60 - 9 * 60) / per * 6 // 午前に交換できる台数
+  if (morning >= cars) throw new Error('hg-shigoto-181: 午前中に終わる')
+  const afternoon = f((cars - morning) * per, 4) // 午後に4人でかかる時間（分）
+  v.text('hg-shigoto-181', clock(13 * 60 + afternoon.value))
+}
+{ // 182: シュレッダー A36分、B45分、C1時間（60分） → 3台で（分）
+  minutes('hg-shigoto-182', ONE.div(sum(rate(36), rate(45), rate(60))))
+}
+{ // 183: フェリー 96台、毎分2台加わる、乗船口2つ×毎分5台 → 何分後
+  minutes('hg-shigoto-183', f(96, 5 * 2 - 2))
+}
+{ // 184: ごみ600トン、毎日80トン、炉1基120トン。3日間1基、4日目から2基 → 何日後
+  const initial = 600, inflow = 80, furnace = 120, first = 3
+  const after = f(initial - (furnace - inflow) * first)
+  if (!after.ge(1)) throw new Error('hg-shigoto-184: 1基のうちになくなる')
+  v.num('hg-shigoto-184', after.div(furnace * 2 - inflow).add(first).value)
+}
+{ // 185: A＝Bの1.5倍、2台で18分 → Bだけ（分）
+  const b = ONE, a = f(3, 2)
+  const cap = sum(a, b).mul(18)
+  minutes('hg-shigoto-185', cap.div(b))
+}
+{ // 186: AとBで10日、BとCで12日、A＝Cの2倍 → B1人
+  // a＋b＝1/10、b＋c＝1/12、a＝2c → a−c＝c
+  const c = rate(10).sub(rate(12))
+  const a = c.mul(2), b = rate(10).sub(a)
+  if (sum(b, c).sub(rate(12)).n !== 0) throw new Error('hg-shigoto-186: 条件が合わない')
+  v.num('hg-shigoto-186', ONE.div(b).value)
+}
+{ // 187: Aが6日で2/5、残りをAとB（Aの半分）で → あと何日
+  const a = f(2, 5).div(6), b = a.div(2)
+  v.num('hg-shigoto-187', ONE.sub(f(2, 5)).div(sum(a, b)).value)
+}
+{ // 188: A7日、B21日 → 2人で何日目
+  v.num('hg-shigoto-188', finishDay([sum(rate(7), rate(21))]))
+}
+{ // 189: A8日、B12日。A→B→2人 のくり返し → 何日目
+  const a = rate(8), b = rate(12)
+  v.num('hg-shigoto-189', finishDay([a, b, sum(a, b)]))
+}
+{ // 190: A12日、B18日、C36日。A3日→AB3日→ABCで残り → 全体の日数
+  const a = rate(12), b = rate(18), c = rate(36)
+  const left = ONE.sub(a.mul(3)).sub(sum(a, b).mul(3))
+  v.num('hg-shigoto-190', left.div(sum(a, b, c)).add(3 + 3).value)
+}
+{ // 191: A12日、B24日、C36日。AB→BC（AとCが交代）、合計12日 → Aの日数（総当たり）
+  const a = rate(12), b = rate(24), c = rate(36), days = 12
+  const sols: number[] = []
+  for (let x = 1; x < days; x++) if (sum(a, b).mul(x).add(sum(b, c).mul(days - x)).sub(ONE).n === 0) sols.push(x)
+  if (sols.length !== 1) throw new Error('hg-shigoto-191: 解が1つに決まらない')
+  v.num('hg-shigoto-191', sols[0])
+}
+{ // 192: 職人＝新人の2倍。職人2＋新人4が1日6時間で9日 → 新人4人が1日9時間
+  const total = (2 * 2 + 4) * 6 * 9
+  v.num('hg-shigoto-192', total / (4 * 9))
+}
+{ // 193: 池 A20分、B30分（Cは閉じる） → 2本で（分）
+  minutes('hg-shigoto-193', ONE.div(sum(rate(20), rate(30))))
+}
+{ // 194: 池 B30分で給水、C40分で排水が開いている → 満水（分）
+  minutes('hg-shigoto-194', ONE.div(rate(30).sub(rate(40))))
+}
+{ // 195: 池 A20分、B30分、C40分。A・B・Cで始め、途中でCを閉じて15分で満水 → 閉じた時刻（分）
+  const a = rate(20), b = rate(30), c = rate(40), total = 15
+  // (a＋b−c)x＋(a＋b)(total−x)＝1
+  const x = sum(a, b).mul(total).sub(ONE).div(c)
+  if (!x.ge(0) || !f(total).ge(x)) throw new Error('hg-shigoto-195: 閉じた時刻が範囲外')
+  if (sum(a, b).sub(c).mul(x).add(sum(a, b).mul(f(total).sub(x))).sub(ONE).n !== 0) throw new Error('hg-shigoto-195: 量が合わない')
+  minutes('hg-shigoto-195', x)
+}
+{ // 196: 紙コップ A24分、B1時間12分（72分） → 2人で（分）
+  minutes('hg-shigoto-196', ONE.div(sum(rate(24), rate(60 + 12))))
+}
+{ // 197: 花かご A1時間20分（80分）、B2時間（120分）。同時に始めて同時に終える → Aの量の割合
+  const a = rate(60 + 20), b = rate(2 * 60)
+  const time = ONE.div(sum(a, b))
+  const share = a.mul(time)
+  v.frac('hg-shigoto-197', share.n, share.d)
+}
+{ // 198: トマト 3人で2時間に450パック → 5人で1,500パック（時間→分）
+  const per = f(450, 3 * 2) // 1人1時間あたり
+  minutes('hg-shigoto-198', f(1500).div(per.mul(5)).mul(60))
+}
+{ // 199: 雪60トン、毎時30トン降る、除雪車1台毎時20トン、2時間以内 → 最低台数
+  const initial = 60, fall = 30, truck = 20, limit = 2
+  let n = 0
+  while (truck * n * limit < initial + fall * limit) n++ // 2時間ちょうどで終わる場合も「以内」に入れる
+  v.num('hg-shigoto-199', n)
+}
+{ // 200: 地図 AとBで12日、A20日 → B1人
+  v.num('hg-shigoto-200', ONE.div(rate(12).sub(rate(20))).value)
+}
+{ // 201: B＝Aの3/4、C＝Bの2/3、A18日 → C1人
+  const a = rate(18), b = a.mul(f(3, 4)), c = b.mul(f(2, 3))
+  v.num('hg-shigoto-201', ONE.div(c).value)
+}
+{ // 202: Aは3/5を9日、Bは2/5を9＋3日 → 2人で一緒に
+  const a = f(3, 5).div(9), b = f(2, 5).div(9 + 3)
+  v.num('hg-shigoto-202', ONE.div(sum(a, b)).value)
+}
+{ // 203: A18日（月〜土）、B27日（月〜金）、月曜日に始める → 終わる日
+  const a = rate(18), b = rate(27)
+  const names = ['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日']
+  const weeks = ['始めた週の', '翌週の', '翌々週の']
+  let done = f(0), i = -1
+  while (!done.ge(ONE)) {
+    i++
+    if (i >= 21) throw new Error('hg-shigoto-203: 3週間で終わらない')
+    const wd = i % 7 // 0＝月曜日
+    if (wd <= 5) done = done.add(a)
+    if (wd <= 4) done = done.add(b)
+  }
+  v.text('hg-shigoto-203', weeks[Math.floor(i / 7)] + names[i % 7])
+}
+{ // 204: A6時間、B8時間、C12時間。9時A、10時からB、正午〜13時休み、13時からC → 終わる時刻
+  const a = rate(6), b = rate(8), c = rate(12)
+  const left = ONE.sub(a.mul(1)).sub(sum(a, b).mul(2))
+  if (!left.ge(0)) throw new Error('hg-shigoto-204: 午前中に終わる')
+  v.text('hg-shigoto-204', clock(13 * 60 + left.div(sum(a, b, c)).mul(60).value))
+}
 
 v.done()
