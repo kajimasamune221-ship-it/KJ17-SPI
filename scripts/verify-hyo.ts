@@ -1032,4 +1032,219 @@ function comboLabel(truth: boolean[]): string {
   }
 }
 
+// ---------------------------------------------------------------------------
+{ // hyo-r3-15: 携帯電話の料金プラン（基本料・含まれるデータ量・超過分の1GBごとの料金）。通話料は30秒ごとに20円
+  const plans = ['ライト', 'スタンダード', 'ラージ']
+  const base = [1080, 2480, 4980]
+  const incl = [3, 20, 50]
+  const over = [500, 300, 200]
+  checkTable('hg-hyo-097', plans.map((p, i) => [p, base[i], incl[i], over[i]]))
+  mustInclude('hg-hyo-097', '1GBに満たない端数も1GBとして数える', '30秒ごとに20円', '30秒に満たない端数も30秒として数える')
+  const CALL = 20
+  const [LITE, STD, LARGE] = [0, 1, 2]
+  /** データ使用量 tenths（0.1GB単位の整数）と通話秒数 sec のときの料金 */
+  const fee = (p: number, tenths: number, sec = 0) =>
+    base[p] + Math.ceil(Math.max(0, tenths - incl[p] * 10) / 10) * over[p] + Math.ceil(sec / 30) * CALL
+  const usage = Array.from({ length: 1001 }, (_, i) => i) // 0.0GB〜100.0GB
+
+  { // hg-hyo-097: ライト 5.4GB・通話なし
+    mustInclude('hg-hyo-097', 'ライトプランで、ある月にデータを5.4GB使い、通話はしなかった')
+    v.num('hg-hyo-097', fee(LITE, 54))
+  }
+  { // hg-hyo-098: スタンダード 22GB・通話なし → 料金 ÷ 22
+    mustInclude('hg-hyo-098', 'スタンダードプランで、ある月にデータをちょうど22GB使い')
+    v.num('hg-hyo-098', fee(STD, 220) / 22)
+  }
+  { // hg-hyo-099: ラージ 53.2GB・通話12分40秒
+    mustInclude('hg-hyo-099', 'ラージプランで、ある月にデータを53.2GB使い、通話時間の合計は12分40秒')
+    v.num('hg-hyo-099', fee(LARGE, 532, 12 * 60 + 40))
+  }
+  { // hg-hyo-100: ア 10GB で STD < LITE / イ どの使用量でも STD ≦ LARGE / ウ 5.5GB で LITE > STD（通話なし）
+    const a = fee(STD, 100) < fee(LITE, 100)
+    const b = usage.every((u) => fee(STD, u) <= fee(LARGE, u))
+    const c = fee(LITE, 55) > fee(STD, 55)
+    v.text('hg-hyo-100', comboLabel([a, b, c]))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-16: 従業員数と雇用形態別の構成比（%）。列は 正社員・契約社員・パート・アルバイト
+  const years = ['2015年', '2020年', '2025年']
+  const total = [1200, 1500, 1600]
+  const share = [
+    [40, 15, 45],
+    [36, 14, 50],
+    [35, 10, 55],
+  ]
+  if (!share.every((r) => sum(r) === 100)) throw new Error('hyo-r3-16: 構成比の合計が100%でない')
+  checkTable('hg-hyo-101', years.map((y, i) => [y, total[i], ...share[i]]))
+  const cnt = share.map((r, i) => r.map((s) => (total[i] * s) / 100))
+  const [Y15, Y20, Y25] = [0, 1, 2]
+  const [REG, CON, PART] = [0, 1, 2]
+
+  { // hg-hyo-101: 2020年のパート・アルバイトの人数
+    v.num('hg-hyo-101', cnt[Y20][PART])
+  }
+  { // hg-hyo-102: 正社員の人数の2015→2025年の変化（%）。「◯%増えた／減った」と符号つきで照合
+    const rate = ((cnt[Y25][REG] - cnt[Y15][REG]) / cnt[Y15][REG]) * 100
+    const q = v.get('hg-hyo-102')
+    v.match('hg-hyo-102', (c) => {
+      const n = parseNumber(c)
+      if (n === null) return false
+      const signed = c.includes('減った') ? -n : n
+      return c === q.choices[q.answer] ? Math.abs(signed - rate) <= 0.5 : Math.abs(signed - rate) < 2
+    }, `${rate.toFixed(2)}%`)
+  }
+  { // hg-hyo-103: 増えた従業員のうちパート・アルバイトの増加分が占める割合（%）
+    v.num('hg-hyo-103', ((cnt[Y25][PART] - cnt[Y15][PART]) / (total[Y25] - total[Y15])) * 100)
+  }
+  { // hg-hyo-104: 確実にいえるもの
+    judge('hg-hyo-104', {
+      '2025年の契約社員の人数は、2015年の契約社員の人数より少ない。': cnt[Y25][CON] < cnt[Y15][CON],
+      '正社員の人数は、2015年から2020年にかけて減っている。': cnt[Y20][REG] < cnt[Y15][REG],
+      '正社員の人数に対するパート・アルバイトの人数の比は、2020年のほうが2025年より大きい。':
+        cnt[Y20][PART] / cnt[Y20][REG] > cnt[Y25][PART] / cnt[Y25][REG],
+      '2015年から2025年にかけての人数の増加率は、パート・アルバイトのほうが従業員全体より低い。':
+        cnt[Y25][PART] / cnt[Y15][PART] < total[Y25] / total[Y15],
+      'パート・アルバイトの人数の増え方は、2020年から2025年にかけてのほうが、2015年から2020年にかけてより大きい。':
+        cnt[Y25][PART] - cnt[Y20][PART] > cnt[Y20][PART] - cnt[Y15][PART],
+    })
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-17: 製造ラインの稼働時間（時間）・生産数（個）・不良品の数（個）
+  const lines = ['第1ライン', '第2ライン', '第3ライン', '第4ライン']
+  const hours = [12, 8, 10, 6]
+  const prod = [6000, 2400, 4000, 3600]
+  const bad = [60, 96, 60, 72]
+  checkTable('hg-hyo-105', lines.map((l, i) => [l, hours[i], prod[i], bad[i]]))
+  const badRate = bad.map((b, i) => b / prod[i])
+  const [L1, L2, L3, L4] = [0, 1, 2, 3]
+
+  { // hg-hyo-105: 第4ラインの1時間あたりの生産数
+    v.num('hg-hyo-105', prod[L4] / hours[L4])
+  }
+  { // hg-hyo-106: 第2ラインの不良品率 ÷ 第1ラインの不良品率
+    v.num('hg-hyo-106', badRate[L2] / badRate[L1])
+  }
+  { // hg-hyo-107: 4ライン全体の不良品率（%）= 不良品の合計 ÷ 生産数の合計
+    v.num('hg-hyo-107', (sum(bad) / sum(prod)) * 100)
+  }
+  { // hg-hyo-108: 第2ラインで良品2,880個 → 生産数（1個きざみで総当たり：良品 = 生産数 × (1 − 不良品率)）
+    mustInclude('hg-hyo-108', '良品（不良品でない製品）をちょうど2,880個')
+    const sols: number[] = []
+    for (let n = 1; n <= 10000; n++) if (Math.abs(n * (1 - badRate[L2]) - 2880) < 1e-9) sols.push(n)
+    if (sols.length !== 1) throw new Error(`hg-hyo-108: 生産数が1つに決まらない（${sols}）`)
+    v.num('hg-hyo-108', sols[0])
+    void L3
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-18: 家庭の2020年の1か月の支出（円）と、2025年の物価の指数（2020年 = 100）
+  const items = ['食料', '住居', '光熱・水道', '交通・通信', '教養娯楽']
+  const spend = [80000, 70000, 20000, 30000, 40000]
+  const idx = [115, 101, 130, 95, 105]
+  checkTable('hg-hyo-109', items.map((x, i) => [x, spend[i], idx[i]]))
+  mustInclude('hg-hyo-109', '2025年も2020年と同じ量のものやサービスを買う')
+  const spend25 = spend.map((s, i) => (s * idx[i]) / 100)
+  const inc = spend25.map((s, i) => s - spend[i])
+  const [FOOD, HOUSE, UTIL, TRANS, LEISURE] = [0, 1, 2, 3, 4]
+
+  { // hg-hyo-109: 2025年の光熱・水道の支出
+    v.num('hg-hyo-109', spend25[UTIL])
+  }
+  { // hg-hyo-110: 増えた金額が最も大きい費目（並びが無いこと）
+    if (inc.filter((x) => Math.abs(x - Math.max(...inc)) < 1e-9).length !== 1) throw new Error('hg-hyo-110: 最大が並んでいる')
+    v.text('hg-hyo-110', items[argmax(inc)])
+    void FOOD; void HOUSE; void TRANS; void LEISURE
+  }
+  { // hg-hyo-111: 支出の合計の増加率（%）
+    v.num('hg-hyo-111', ((sum(spend25) - sum(spend)) / sum(spend)) * 100)
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-19: 架空の国の人口（万人）とGDP（億ドル）
+  const countries = ['P国', 'Q国', 'R国', 'S国', 'T国']
+  const pop = [2000, 500, 8000, 1200, 300]
+  const gdp = [9000, 3000, 24000, 6600, 2400]
+  checkTable('hg-hyo-112', countries.map((c, i) => [c, pop[i], gdp[i]]))
+  /** 1人あたりGDP（ドル）= 億ドル × 1億 ÷ (万人 × 1万) */
+  const perCap = gdp.map((g, i) => (g * 1e8) / (pop[i] * 1e4))
+  const [P, Q, R, S] = [0, 1, 2, 3]
+
+  { // hg-hyo-112: S国の1人あたりGDP（ドル）
+    v.num('hg-hyo-112', perCap[S])
+  }
+  { // hg-hyo-113: 1人あたりGDPが2番目に高い国（並びが無いこと）
+    const order = countries.map((_, i) => i).sort((a, b) => perCap[b] - perCap[a])
+    if (new Set(perCap).size !== perCap.length) throw new Error('hg-hyo-113: 1人あたりGDPが並んでいる')
+    v.text('hg-hyo-113', countries[order[1]])
+  }
+  { // hg-hyo-114: R国の1人あたりGDP ÷ (P国とQ国を合わせた地域の1人あたりGDP)
+    const pq = ((gdp[P] + gdp[Q]) * 1e8) / ((pop[P] + pop[Q]) * 1e4)
+    v.num('hg-hyo-114', perCap[R] / pq)
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-20: スポーツクラブの会員数（人）・1か月の会費（円）・1人あたりの平均利用回数（回）
+  const kinds = ['全日会員', '平日昼間会員', '夜間会員', '週末会員', '学生会員']
+  const members = [600, 250, 400, 150, 300]
+  const fee = [9000, 6000, 7500, 5000, 4500]
+  const visits = [12, 10, 8, 5, 9]
+  checkTable('hg-hyo-115', kinds.map((k, i) => [k, members[i], fee[i], visits[i]]))
+  mustInclude('hg-hyo-115', '会費収入は「会員数 × 1か月の会費」', '利用1回あたりの会費は「1か月の会費 ÷ 1人あたりの平均利用回数」')
+  const income = members.map((m, i) => m * fee[i])
+  const totalVisits = members.map((m, i) => m * visits[i])
+  const perVisit = fee.map((f, i) => f / visits[i])
+  const [ALL, DAY, NIGHT, WEEKEND, STUDENT] = [0, 1, 2, 3, 4]
+
+  { // hg-hyo-115: 会費収入の合計に占める学生会員の割合（%）
+    v.num('hg-hyo-115', (income[STUDENT] / sum(income)) * 100)
+  }
+  { // hg-hyo-116: 学生会員の利用1回あたりの会費
+    v.num('hg-hyo-116', perVisit[STUDENT])
+  }
+  { // hg-hyo-117: 確実にいえるもの
+    judge('hg-hyo-117', {
+      '利用1回あたりの会費が最も高いのは、夜間会員である。': argmax(perVisit) === NIGHT,
+      '1か月の利用回数の合計は、夜間会員のほうが学生会員より少ない。': totalVisits[NIGHT] < totalVisits[STUDENT],
+      '全日会員の会費収入は、ほかの4種類の会員の会費収入の合計より多い。': income[ALL] > sum(income) - income[ALL],
+      '週末会員の1か月の利用回数の合計は、平日昼間会員の1か月の利用回数の合計の3分の1より多い。':
+        totalVisits[WEEKEND] > totalVisits[DAY] / 3,
+      '全会員の1か月の会費収入の合計を、全会員の1か月の利用回数の合計で割った値は、750円より小さい。':
+        sum(income) / sum(totalVisits) < 750,
+    })
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-21: 映画館のスクリーン別の座席数（席）・1週間の上映回数（回）・入場者数（人）
+  const screens = ['スクリーン1', 'スクリーン2', 'スクリーン3', 'スクリーン4', 'スクリーン5']
+  const seats = [250, 200, 150, 80, 60]
+  const shows = [28, 30, 28, 35, 30]
+  const visitors = [5600, 3300, 2520, 1960, 1620]
+  checkTable('hg-hyo-118', screens.map((s, i) => [s, seats[i], shows[i], visitors[i]]))
+  mustInclude('hg-hyo-118', '座席の利用率は、入場者数を「座席数 × 上映回数」で割った値', '1週間（7日間）')
+  const util = visitors.map((x, i) => x / (seats[i] * shows[i]))
+  const [S1, , S3] = [0, 1, 2]
+
+  { // hg-hyo-118: スクリーン3の上映1回あたりの入場者数
+    v.num('hg-hyo-118', visitors[S3] / shows[S3])
+  }
+  { // hg-hyo-119: 座席の利用率が最も高いスクリーン（並びが無いこと）
+    if (util.filter((u) => Math.abs(u - Math.max(...util)) < 1e-9).length !== 1) throw new Error('hg-hyo-119: 最大が並んでいる')
+    v.text('hg-hyo-119', screens[argmax(util)])
+  }
+  { // hg-hyo-120: スクリーン1だけ15%減 → 合計の減少率（%）
+    mustInclude('hg-hyo-120', 'スクリーン1の入場者数がこの週より15%減り', 'ほかの4つのスクリーンの入場者数はこの週と同じ')
+    const next = visitors.slice()
+    next[S1] = visitors[S1] * (1 - 0.15)
+    v.num('hg-hyo-120', ((sum(visitors) - sum(next)) / sum(visitors)) * 100)
+  }
+}
+
 v.done()

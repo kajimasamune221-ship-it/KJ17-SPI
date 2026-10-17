@@ -1222,5 +1222,821 @@
     "answer": 3,
     "explanation": "英文は「すべての細かい点が確かめられ、何も見落とされないように、とても注意深く完全に」という意味で、thoroughly（副詞）「徹底的に、念入りに」が当てはまる。\n\n誤答の意味\n・roughly（副詞）「おおざっぱに、およそ」：細部を気にしないやり方で、反対の意味。\n・partially（副詞）「部分的に」：一部だけで完全ではないことを表し、completely と合わない。\n・thoughtlessly（副詞）「軽率に、考えなしに」：注意が足りない様子で、反対に近い。thou- の綴りが似ている。\n・throughout（前置詞・副詞）「〜の間ずっと、至るところに」：thorough- の部分と綴りがよく似ているが、場所や時間の広がりを表し、注意深さは表さない。",
     "tips": "carefully and completely（注意深く完全に）が決め手で、反対の roughly / partially はすぐ外せる。thorough（徹底的な）、through（〜を通って）、though（〜だけれども）、thought（考え）は綴りが似ているので、母音の並び（thor-ough）で見分ける。"
+  },
+  {
+    "id": "en-eiei-073",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person whose job is to examine people's teeth and treat any problems with them",
+    "choices": [
+      "barber",
+      "dentist",
+      "dental",
+      "detective",
+      "plumber"
+    ],
+    "answer": 1,
+    "explanation": "英文は「人の歯を診察し、歯に問題があれば治療することを仕事にしている人」という意味で、dentist（名詞）「歯科医、歯医者」が当てはまる。\n\n誤答の意味\n・dental（形容詞）「歯の、歯科の」：dental care（歯の手入れ）のように名詞の前に置く語で、a person（人）を説明する名詞ではない。dentist と綴りが最も似ている。\n・barber（名詞）「理髪師、床屋」：髪を切る人で、歯は扱わない。\n・plumber（名詞）「配管工」：水道管などを取り付けたり直したりする人。\n・detective（名詞）「探偵、刑事」：de- で始まる綴りが似ているだけ。",
+    "tips": "teeth（歯）が決め手。dental（歯の）と dentist（歯医者）は同じ dent-（歯）から来た語で、定義文が a person whose job is to ～（～を仕事にする人）なら人を表す名詞の dentist を選ぶ。"
+  },
+  {
+    "id": "en-eiei-074",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na skilled cook, especially the one who is in charge of the kitchen in a restaurant or hotel",
+    "choices": [
+      "chef",
+      "chief",
+      "waiter",
+      "cashier",
+      "guest"
+    ],
+    "answer": 0,
+    "explanation": "英文は「腕のいい料理人、特にレストランやホテルの厨房を任されている人」という意味で、chef（名詞）「料理長、シェフ」が当てはまる。\n\n誤答の意味\n・chief（名詞）「（組織や集団の）長、責任者」：in charge of（～を任されている）に引っぱられやすいが、chief そのものに「料理人」の意味はない。chef と1字違いで最も紛らわしい。\n・waiter（名詞）「給仕係、ウェイター」：料理を客の席へ運ぶ人で、料理は作らない。\n・cashier（名詞）「レジ係、会計係」：代金を受け取る人。\n・guest（名詞）「客、招待客」：料理を出してもらう側の人。",
+    "tips": "定義文の中心は a skilled cook（腕のいい料理人）で、in charge of the kitchen は補足。chef はフランス語から来た語で「シェフ」と読み、chief（チーフ、長）とは綴りも発音も違う。"
+  },
+  {
+    "id": "en-eiei-075",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na place where many kinds of wild animals are kept so that people can come and look at them",
+    "choices": [
+      "farm",
+      "jungle",
+      "nest",
+      "zoo",
+      "zone"
+    ],
+    "answer": 3,
+    "explanation": "英文は「人々が見に来られるように、いろいろな種類の野生動物が飼われている場所」という意味で、zoo（名詞）「動物園」が当てはまる。\n\n誤答の意味\n・farm（名詞）「農場」：作物を育てたり、牛やにわとりなどの家畜を飼ったりする場所で、野生動物を見せるための場所ではない。\n・jungle（名詞）「ジャングル、密林」：野生動物がすんでいるが、人に飼われているわけではない（are kept に合わない）。\n・nest（名詞）「巣」：鳥などが卵を産み、ひなを育てる所。\n・zone（名詞）「地帯、区域」：特定の目的や特徴をもつ地域で、z- の綴りが共通するだけ。",
+    "tips": "wild animals are kept（野生動物が飼われている）と so that people can come and look（人が見に来られるように）の2点がそろうのは zoo。動物がいる場所でも、飼う目的が違う farm、飼われていない jungle はここで外せる。"
+  },
+  {
+    "id": "en-eiei-076",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nan area outside, especially at a school or in a park, where children can play",
+    "choices": [
+      "background",
+      "classroom",
+      "playground",
+      "kindergarten",
+      "playwright"
+    ],
+    "answer": 2,
+    "explanation": "英文は「特に学校や公園にある、子どもたちが遊べる屋外の場所」という意味で、playground（名詞）「（学校の）運動場、（公園の）遊び場」が当てはまる。\n\n誤答の意味\n・classroom（名詞）「教室」：授業を受ける屋内の部屋で、outside（屋外）に合わない。\n・kindergarten（名詞）「幼稚園」：小さな子どもが通う施設そのもので、屋外の遊び場を指す語ではない。\n・background（名詞）「背景、経歴」：-ground の部分が共通するだけ。\n・playwright（名詞）「劇作家」：play（劇）を書く人で、場所ではない。play- の綴りが共通する。",
+    "tips": "an area outside（屋外の場所）と children can play（子どもが遊べる）を合わせれば playground。ground（地面、場所）を含む語は background のように意味が離れたものもあるので、play（遊ぶ）との組み合わせで判断する。"
+  },
+  {
+    "id": "en-eiei-077",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na thing that you hold above your head to stay dry when it rains, and that you can fold up when you are not using it",
+    "choices": [
+      "raincoat",
+      "towel",
+      "umpire",
+      "uniform",
+      "umbrella"
+    ],
+    "answer": 4,
+    "explanation": "英文は「雨が降っているときにぬれないよう頭の上にかざして持ち、使わないときにはたためる物」という意味で、umbrella（名詞）「傘」が当てはまる。\n\n誤答の意味\n・raincoat（名詞）「レインコート」：雨の日にぬれないための物だが、体に着るもので、頭の上にかざして持つ物ではない。\n・towel（名詞）「タオル」：ぬれた体や物をふく布。\n・umpire（名詞）「（野球などの）審判」：um- で始まる綴りが似ているだけ。\n・uniform（名詞）「制服、ユニフォーム」：u- で始まる身につける物で、雨とは関係がない。",
+    "tips": "hold above your head（頭の上にかざして持つ）と fold up（たたむ）が決め手。雨の日に使う物は raincoat も同じ場面に出てくるので、「持つ」か「着る」かの動作で区別する。"
+  },
+  {
+    "id": "en-eiei-078",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na small flat case, usually made of leather, that you keep paper money and cards in and carry in your pocket or bag",
+    "choices": [
+      "wallet",
+      "pocket",
+      "coin",
+      "label",
+      "wall"
+    ],
+    "answer": 0,
+    "explanation": "英文は「ふつう革でできた小さく平たい入れ物で、紙幣やカードを入れておき、ポケットやかばんに入れて持ち歩く物」という意味で、wallet（名詞）「財布、札入れ」が当てはまる。\n\n誤答の意味\n・pocket（名詞）「ポケット」：服に付いている小さな袋で、定義文では財布を入れる場所として出てくる語。説明されている物そのものではない。\n・coin（名詞）「硬貨」：財布に入れるお金で、入れ物ではない。\n・label（名詞）「ラベル、札」：物に付けて名前や情報を示す紙など。\n・wall（名詞）「壁」：wallet の前半と綴りが同じなだけ。",
+    "tips": "定義文の中心は a small flat case（小さく平たい入れ物）。定義文に出てくる語（pocket, money）は、説明されている物の「置き場所」や「中身」であって答えではないことが多い。"
+  },
+  {
+    "id": "en-eiei-079",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nthe pictures and events that you see and experience in your mind while you are asleep",
+    "choices": [
+      "drama",
+      "sleep",
+      "dream",
+      "memory",
+      "cream"
+    ],
+    "answer": 2,
+    "explanation": "英文は「眠っている間に心の中で見たり体験したりする光景や出来事」という意味で、dream（名詞）「夢」が当てはまる。\n\n誤答の意味\n・sleep（名詞）「睡眠、眠り」：眠っている状態そのもので、眠っている間に見る光景ではない。asleep（眠っている）と結び付けて選びやすい。\n・memory（名詞）「記憶、思い出」：起きているときに過去のことを思い出す力や、その内容。\n・drama（名詞）「劇、ドラマ」：舞台や放送で演じられる物語。dr- の綴りが共通する。\n・cream（名詞）「クリーム」：-eam の綴りが共通するだけ。",
+    "tips": "while you are asleep（眠っている間に）は「いつ」を表す部分で、説明されているのは the pictures and events（光景や出来事）。定義文の語に似た sleep は、意味の中心がずれているので外す。"
+  },
+  {
+    "id": "en-eiei-080",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nwords that you say or write to tell someone that you will certainly do something",
+    "choices": [
+      "purpose",
+      "excuse",
+      "prize",
+      "promise",
+      "process"
+    ],
+    "answer": 3,
+    "explanation": "英文は「自分が必ず何かをすると相手に伝えるために、言ったり書いたりすることば」という意味で、promise（名詞）「約束」が当てはまる。\n\n誤答の意味\n・excuse（名詞）「言い訳、弁解」：自分がしたこと（しなかったこと）の理由を説明することばで、これから必ずすると伝えるものではない。\n・purpose（名詞）「目的」：何かをする理由やねらい。\n・prize（名詞）「賞、賞品」：競技などで勝った人に与えられる物。\n・process（名詞）「過程、手順」：pro- で始まる綴りが promise と共通するだけ。",
+    "tips": "you will certainly do something（必ず～すると）が決め手。make a promise（約束する）、keep a promise（約束を守る）、break a promise（約束を破る）の組で覚えておくと、定義文の形にすぐ気づける。"
+  },
+  {
+    "id": "en-eiei-081",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto take and use something that belongs to someone else, with their permission, and give it back later",
+    "choices": [
+      "borrow",
+      "lend",
+      "steal",
+      "bother",
+      "buy"
+    ],
+    "answer": 0,
+    "explanation": "英文は「ほかの人の物を、その人の許可を得て受け取って使い、あとで返す」という意味で、borrow（動詞）「借りる」が当てはまる。\n\n誤答の意味\n・lend（動詞）「貸す」：自分の物をほかの人に使わせる側の行為で、物の動く向きが borrow と逆。\n・steal（動詞）「盗む」：許可なく取り、返さない行為で、with their permission と give it back later の両方に合わない。\n・buy（動詞）「買う」：お金を払って自分の物にすることで、あとで返さない。\n・bother（動詞）「悩ませる、邪魔をする」：bo- で始まる綴りが似ているだけ。",
+    "tips": "borrow（借りる）と lend（貸す）は、物が「自分のところへ来る」か「相手のところへ行く」かで逆になる。定義文の主語（you）が物を受け取る側なら borrow。"
+  },
+  {
+    "id": "en-eiei-082",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto go up something such as a ladder, a tree, or a mountain, using your feet and often your hands",
+    "choices": [
+      "crawl",
+      "climb",
+      "climate",
+      "jump",
+      "slip"
+    ],
+    "answer": 1,
+    "explanation": "英文は「はしご・木・山などを、足と、しばしば手も使って上がっていく」という意味で、climb（動詞）「登る」が当てはまる。\n\n誤答の意味\n・crawl（動詞）「はう」：手とひざを床について進むことで、上へ上がることではない。\n・jump（動詞）「跳ぶ」：足で地面をけって空中へ上がることで、はしごや山を上がっていく動作ではない。\n・slip（動詞）「すべる」：足元がすべって転びそうになること。\n・climate（名詞）「気候」：cli- の綴りが共通するだけで、動詞でもない。",
+    "tips": "go up（上がる）＋ a ladder, a tree, a mountain（はしご・木・山）が決め手。climb の最後の b は発音しない（クライム）。定義文が to ～ で始まるので、名詞の climate はすぐ外せる。"
+  },
+  {
+    "id": "en-eiei-083",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto know the meaning of words, a language, or what someone is telling you",
+    "choices": [
+      "explain",
+      "underline",
+      "misunderstand",
+      "undertake",
+      "understand"
+    ],
+    "answer": 4,
+    "explanation": "英文は「ことば・言語、または相手が言っていることの意味がわかる」という意味で、understand（動詞）「理解する、わかる」が当てはまる。\n\n誤答の意味\n・explain（動詞）「説明する」：意味を相手にわからせる側の行為で、自分が意味をわかることではない。\n・misunderstand（動詞）「誤解する」：mis-（誤って）が付き、意味を取り違えることで、反対の内容になる。\n・underline（動詞）「下線を引く」：under- の綴りが共通するだけ。\n・undertake（動詞）「（仕事などを）引き受ける」：同じく under- で始まるだけ。",
+    "tips": "know the meaning（意味がわかる）＝ understand。explain（説明する）は「わからせる」側、mis- が付くと「誤って～する」で逆の意味になる。under- で始まる語は後ろの部分で意味を見分ける。"
+  },
+  {
+    "id": "en-eiei-084",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto think that something is true, or that someone is telling you the truth",
+    "choices": [
+      "doubt",
+      "belong",
+      "believe",
+      "receive",
+      "deceive"
+    ],
+    "answer": 2,
+    "explanation": "英文は「物事が本当だと思う、または相手が本当のことを言っていると思う」という意味で、believe（動詞）「信じる」が当てはまる。\n\n誤答の意味\n・doubt（動詞）「疑う」：本当かどうかわからない、本当ではないだろうと思うことで、反対の意味。\n・deceive（動詞）「だます」：本当ではないことを相手に信じさせる行為で、自分が本当だと思うことではない。\n・belong（動詞）「（～に）属する、（～の）ものである」：be- で始まる綴りが似ているだけ。\n・receive（動詞）「受け取る」：-ceive の綴りが deceive と共通するだけ。",
+    "tips": "think that something is true（本当だと思う）＝ believe。deceive（だます）は「相手に believe させる」側の行為なので、定義文の主語（you）の立場で外せる。believe の名詞は belief（信じること、信念）。"
+  },
+  {
+    "id": "en-eiei-085",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nwith nothing inside, or with no people in it",
+    "choices": [
+      "full",
+      "empty",
+      "heavy",
+      "early",
+      "envy"
+    ],
+    "answer": 1,
+    "explanation": "英文は「中に何も入っていない、または人が誰もいない」という意味で、empty（形容詞）「空の、誰もいない」が当てはまる。\n\n誤答の意味\n・full（形容詞）「いっぱいの、満員の」：中身が詰まっている状態で、反対の意味。\n・heavy（形容詞）「重い」：中身が多いと重くなることはあるが、中身がないことは表さない。\n・early（形容詞）「早い、初期の」：e- で始まる綴りが似ているだけ。\n・envy（名詞・動詞）「ねたみ、うらやむ」：形容詞ではなく、意味も関係がない。",
+    "tips": "nothing inside / no people（何も入っていない・誰もいない）が決め手。an empty box（空の箱）、an empty seat（空いている席）のように、物にも場所にも使う。反対の full とセットで覚える。"
+  },
+  {
+    "id": "en-eiei-086",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nwilling to do dangerous or difficult things and not showing that you are afraid",
+    "choices": [
+      "afraid",
+      "shy",
+      "bright",
+      "brave",
+      "grave"
+    ],
+    "answer": 3,
+    "explanation": "英文は「危険なことや難しいことを進んでし、怖がっている様子を見せない」という意味で、brave（形容詞）「勇敢な」が当てはまる。\n\n誤答の意味\n・afraid（形容詞）「怖がって」：定義文の中に出てくる語で、not showing that you are afraid（怖がる様子を見せない）とは反対の状態。\n・shy（形容詞）「恥ずかしがりの、内気な」：人前でおどおどする性格で、反対に近い。\n・bright（形容詞）「頭のよい、明るい」：br- で始まる綴りが似ているだけ。\n・grave（形容詞）「重大な、深刻な」：-rave の綴りが brave と同じなだけ。",
+    "tips": "dangerous or difficult things（危険なこと・難しいこと）＋ not ... afraid（怖がらない）＝ brave。定義文に出てくる afraid を選ぶと、not の意味を落とした誤り。名詞は bravery（勇気）。"
+  },
+  {
+    "id": "en-eiei-087",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nfeeling that you need to rest or sleep because you have worked hard or have not slept enough",
+    "choices": [
+      "tired",
+      "tied",
+      "excited",
+      "retired",
+      "thirsty"
+    ],
+    "answer": 0,
+    "explanation": "英文は「よく働いたり、十分に眠っていなかったりして、休みたい・眠りたいと感じている」という意味で、tired（形容詞）「疲れた」が当てはまる。\n\n誤答の意味\n・retired（形容詞）「引退した、退職した」：年齢などの理由で仕事をやめた状態。綴りの中に tired を含むので最も紛らわしい。\n・tied（形容詞）「結ばれた、（予定などに）縛られた」：tie（結ぶ）から来た語で、tired と1字違い。\n・excited（形容詞）「わくわくした、興奮した」：元気があって落ち着かない状態で、休みたい気持ちとは反対に近い。\n・thirsty（形容詞）「のどが渇いた」：体の欲求を表すが、休みたいのではなく飲みたい状態。",
+    "tips": "need to rest or sleep（休みたい・眠りたい）と、その理由の because you have worked hard（よく働いたので）を合わせれば tired。綴りの一部が同じ retired / tied は意味がまったく違う。"
+  },
+  {
+    "id": "en-eiei-088",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 1,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nwith another person or other people, rather than alone",
+    "choices": [
+      "alone",
+      "altogether",
+      "forever",
+      "either",
+      "together"
+    ],
+    "answer": 4,
+    "explanation": "英文は「ひとりでではなく、ほかの人と、またはほかの人たちと」という意味で、together（副詞）「一緒に」が当てはまる。\n\n誤答の意味\n・alone（副詞）「ひとりで」：定義文の rather than alone（ひとりでではなく）で否定されている語で、反対の意味。\n・altogether（副詞）「まったく、全部で」：綴りに together を含むが、「完全に」「合計で」を表し、人と一緒にという意味はない。\n・forever（副詞）「永遠に」：-ever の綴りが似ているだけ。\n・either（副詞）「（否定文で）～もまた」：-ther の綴りが共通するだけ。",
+    "tips": "with another person（ほかの人と）＝ together。altogether（全部で、まったく）は together を含むので最も紛らわしいが、意味は「全体として」。rather than A（A ではなく）の A は、答えと反対の語になる。"
+  },
+  {
+    "id": "en-eiei-089",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person who owns a house, an apartment, or a room and lets other people live there in return for rent",
+    "choices": [
+      "tenant",
+      "landmark",
+      "landlord",
+      "architect",
+      "carpenter"
+    ],
+    "answer": 2,
+    "explanation": "英文は「家・アパート・部屋を所有していて、家賃と引き換えにほかの人を住まわせる人」という意味で、landlord（名詞）「家主、大家」が当てはまる。\n\n誤答の意味\n・tenant（名詞）「借家人、入居者」：家賃を払って住む側の人で、立場が反対。\n・architect（名詞）「建築家」：建物を設計する人で、建物を持っていて貸す人ではない。\n・carpenter（名詞）「大工」：家を建てたり直したりする人。\n・landmark（名詞）「目印となる建物、名所」：land- の綴りが共通するだけで、人ではない。",
+    "tips": "owns（所有している）と lets other people live there（ほかの人を住まわせる）で、「貸す側」とわかる。借りる側の tenant と組で覚える。女性の家主は landlady とも言う。"
+  },
+  {
+    "id": "en-eiei-090",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person who sees something happen, such as a crime or an accident, and can later describe what happened",
+    "choices": [
+      "witness",
+      "suspect",
+      "victim",
+      "attorney",
+      "wisdom"
+    ],
+    "answer": 0,
+    "explanation": "英文は「犯罪や事故などが起こるのを見ていて、あとで何が起こったかを説明できる人」という意味で、witness（名詞）「目撃者、証人」が当てはまる。\n\n誤答の意味\n・suspect（名詞）「容疑者」：犯罪をしたと疑われている人で、出来事を見ていた人ではない。\n・victim（名詞）「被害者、犠牲者」：犯罪や事故で害を受けた人。見ていたかどうかではなく、害を受けたことを表す。\n・attorney（名詞）「弁護士、代理人」：法律の専門家として依頼人の代わりに手続きをする人。\n・wisdom（名詞）「知恵、賢明さ」：wi- で始まる綴りが似ているだけで、人ではない。",
+    "tips": "sees something happen（出来事が起こるのを見る）＋ describe（説明する）＝ witness。事件の場面に出てくる人（suspect・victim・attorney）は、何をした人かで区別する。witness は動詞としても witness an accident（事故を目撃する）と使う。"
+  },
+  {
+    "id": "en-eiei-091",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na shop, or a part of a shop, where medicines are prepared and sold",
+    "choices": [
+      "clinic",
+      "pharmacy",
+      "pharmacist",
+      "therapy",
+      "harmony"
+    ],
+    "answer": 1,
+    "explanation": "英文は「薬を調合して売る店、または店の中のその売り場」という意味で、pharmacy（名詞）「薬局」が当てはまる。\n\n誤答の意味\n・pharmacist（名詞）「薬剤師」：薬局で薬を調合する人で、店（場所）ではない。pharmacy と前半の綴りが同じなので最も紛らわしい。\n・clinic（名詞）「診療所」：医師の診察や治療を受ける所で、薬を売る店ではない。\n・therapy（名詞）「治療、療法」：病気やけがを治す方法そのもの。\n・harmony（名詞）「調和」：-armony の綴りが似ているだけ。",
+    "tips": "定義文の中心は a shop（店）なので、場所を表す語を選ぶ。-ist が付くと「人」になる（pharmacy 薬局 → pharmacist 薬剤師）。アメリカ英語では drugstore とも言う。"
+  },
+  {
+    "id": "en-eiei-092",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nan area where people live that is near the edge of a large city, away from its center",
+    "choices": [
+      "downtown",
+      "subway",
+      "countryside",
+      "suburb",
+      "superb"
+    ],
+    "answer": 3,
+    "explanation": "英文は「大都市の端の近くにあって、中心から離れた、人々が住む地域」という意味で、suburb（名詞）「郊外」が当てはまる。\n\n誤答の意味\n・downtown（名詞）「中心街、繁華街」：都市の中心部で、away from its center（中心から離れた）と反対。\n・countryside（名詞）「田舎、田園地帯」：都市から遠く離れた土地で、都市の端の近くではない。\n・subway（名詞）「地下鉄」：sub- の綴りが共通するだけで、住む地域ではない。\n・superb（形容詞）「見事な、すばらしい」：su-b の綴りが似ているだけで、名詞でもない。",
+    "tips": "near the edge of a large city（大都市の端の近く）＋ away from its center（中心から離れた）＝ suburb。sub-（そば）＋ urb（都市）の組み立てで、urban（都市の）と同じ urb- を含む。"
+  },
+  {
+    "id": "en-eiei-093",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na flat paper cover that you put a letter or a card in before you send it by post",
+    "choices": [
+      "stamp",
+      "postcard",
+      "parcel",
+      "envelop",
+      "envelope"
+    ],
+    "answer": 4,
+    "explanation": "英文は「郵便で送る前に、手紙やカードを入れる平たい紙の袋」という意味で、envelope（名詞）「封筒」が当てはまる。\n\n誤答の意味\n・envelop（動詞）「包み込む、覆う」：envelope から最後の e を除いた綴りで、名詞ではなく動詞。\n・stamp（名詞）「切手」：封筒にはる物で、手紙を入れる物ではない。\n・postcard（名詞）「はがき」：封筒に入れずにそのまま送るカード。\n・parcel（名詞）「小包」：箱や紙で包んで送る荷物そのもので、手紙を入れる紙の袋ではない。",
+    "tips": "put a letter in（手紙を入れる）＋ a flat paper cover（平たい紙の袋）＝ envelope。envelope（名詞「封筒」、前にアクセント）と envelop（動詞「包み込む」、2つ目の音節にアクセント）は最後の e の有無で品詞が変わる。"
+  },
+  {
+    "id": "en-eiei-094",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nsomething that you buy or keep to help you remember a place you have visited or a special event",
+    "choices": [
+      "souvenir",
+      "passport",
+      "antique",
+      "survey",
+      "sovereign"
+    ],
+    "answer": 0,
+    "explanation": "英文は「訪れた場所や特別な出来事を思い出すために、買ったり取っておいたりする物」という意味で、souvenir（名詞）「記念品、土産物」が当てはまる。\n\n誤答の意味\n・passport（名詞）「旅券、パスポート」：旅行のときに持つ物だが、思い出すための物ではない。\n・antique（名詞）「骨董品」：古くて価値のある物で、訪れた場所を思い出すための物ではない。\n・survey（名詞）「調査」：su- で始まる綴りが似ているだけ。\n・sovereign（名詞）「君主、主権者」：so- で始まり、souvenir と綴りの印象が似ているだけ。",
+    "tips": "to help you remember（思い出すために）＋ a place you have visited（訪れた場所）＝ souvenir。フランス語から来た語で「スーヴェニア」と読む。旅行の場面の語（passport）でも、目的が「思い出す」かどうかで判断する。"
+  },
+  {
+    "id": "en-eiei-095",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na sudden and dangerous situation, such as a fire or a serious accident, that needs action immediately",
+    "choices": [
+      "emergence",
+      "routine",
+      "emergency",
+      "agency",
+      "energy"
+    ],
+    "answer": 2,
+    "explanation": "英文は「火事や大きな事故のように、突然起こる危険な状況で、すぐに対処が必要なもの」という意味で、emergency（名詞）「緊急事態」が当てはまる。\n\n誤答の意味\n・emergence（名詞）「出現、台頭」：emerge（現れる）の名詞で、危険な状況の意味はない。emergency と語末だけが違うので最も紛らわしい。\n・routine（名詞）「決まった手順、日課」：毎日のように繰り返すことで、sudden（突然の）と反対。\n・agency（名詞）「代理店、（政府の）機関」：-gency の綴りが共通するだけ。\n・energy（名詞）「エネルギー、活力」：e- で始まり -gy で終わる綴りが似ているだけ。",
+    "tips": "sudden（突然の）＋ dangerous（危険な）＋ needs action immediately（すぐ対処が必要）＝ emergency。emergency exit（非常口）、in an emergency（緊急のときは）のように使う。-cy と -ce の語末の違いに注意する。"
+  },
+  {
+    "id": "en-eiei-096",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nsomething that puts you in a better position than other people and makes success more likely",
+    "choices": [
+      "disadvantage",
+      "advantage",
+      "adventure",
+      "advance",
+      "average"
+    ],
+    "answer": 1,
+    "explanation": "英文は「ほかの人よりよい立場に立たせ、成功しやすくしてくれるもの」という意味で、advantage（名詞）「有利な点、強み」が当てはまる。\n\n誤答の意味\n・disadvantage（名詞）「不利な点」：dis-（反対）が付いた語で、反対の意味。\n・advance（名詞）「前進、進歩」：前へ進むこと（物事がよくなること）で、ほかの人と比べてよい立場にあることではない。\n・adventure（名詞）「冒険」：ad-ven の綴りが似ているだけ。\n・average（名詞）「平均」：a- で始まり -age で終わる綴りが似ているだけ。",
+    "tips": "a better position than other people（ほかの人よりよい立場）が決め手。dis- が付くと反対の意味（disadvantage 不利な点）。take advantage of ～（～を利用する）も頻出の言い方。"
+  },
+  {
+    "id": "en-eiei-097",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto tell someone that you are happy for them because something good has happened to them or because they have done well",
+    "choices": [
+      "console",
+      "concentrate",
+      "celebrate",
+      "congratulate",
+      "contribute"
+    ],
+    "answer": 3,
+    "explanation": "英文は「相手によいことが起こったり、相手がうまくやり遂げたりしたので、よかったねと相手に伝える」という意味で、congratulate（動詞）「祝う、祝いのことばを述べる」が当てはまる。\n\n誤答の意味\n・celebrate（動詞）「（行事や出来事を）祝う」：誕生日などの特別な日を、パーティーなどで楽しんで祝うこと。目的語は行事や出来事で、「人に向かって、よかったねと伝える」ことは表さない。\n・console（動詞）「慰める」：悲しんでいる人やつらい思いをしている人を元気づけることで、よいことが起こった場面とは反対。\n・concentrate（動詞）「集中する」：con- で始まり -ate で終わる綴りが似ているだけ。\n・contribute（動詞）「貢献する、寄付する」：同じく con- で始まる綴りが似ているだけ。",
+    "tips": "tell someone（人に伝える）が中心なので、人を目的語にとる congratulate を選ぶ。congratulate ＋人＋ on ～（～のことで人を祝う）、celebrate ＋行事（celebrate a birthday）の違いで覚える。Congratulations!（おめでとう）はこの語の名詞形。"
+  },
+  {
+    "id": "en-eiei-098",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto change written or spoken words from one language into another language",
+    "choices": [
+      "transform",
+      "translate",
+      "translator",
+      "transport",
+      "transmit"
+    ],
+    "answer": 1,
+    "explanation": "英文は「書かれたことばや話されたことばを、ある言語から別の言語へ変える」という意味で、translate（動詞）「翻訳する、訳す」が当てはまる。\n\n誤答の意味\n・translator（名詞）「翻訳者、通訳者」：翻訳をする人を表す名詞で、to ～ で始まる動詞の定義文には当てはまらない。\n・transform（動詞）「（形や性質を）一変させる」：change（変える）に引っぱられやすいが、物事をすっかり別の姿にすることで、言語を変える意味はない。\n・transport（動詞）「輸送する」：人や物をある場所から別の場所へ運ぶこと。\n・transmit（動詞）「送信する、伝える」：信号や情報、病気などを相手へ送り伝えること。",
+    "tips": "定義文が to ～ で始まれば動詞を選ぶので、-or（～する人）の付いた translator は外せる。trans-（向こうへ、別の状態へ）で始まる語は多いので、後半（-late・-form・-port・-mit）で意味を見分ける。"
+  },
+  {
+    "id": "en-eiei-099",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto stop for a moment before you do or say something, because you are not sure or feel nervous about it",
+    "choices": [
+      "hurry",
+      "insist",
+      "imitate",
+      "irritate",
+      "hesitate"
+    ],
+    "answer": 4,
+    "explanation": "英文は「確信がなかったり不安だったりして、何かをする前や言う前に少しの間止まる」という意味で、hesitate（動詞）「ためらう」が当てはまる。\n\n誤答の意味\n・hurry（動詞）「急ぐ」：止まらずに急いで行うことで、反対の意味に近い。\n・insist（動詞）「言い張る、強く主張する」：ためらわずに自分の考えを強く言うこと。\n・imitate（動詞）「まねる」：-itate の綴りが hesitate と共通するだけ。\n・irritate（動詞）「いらいらさせる」：同じく -itate で終わる綴りが似ているだけ。",
+    "tips": "stop for a moment（少しの間止まる）＋ not sure（確信がない）＝ hesitate。Please don't hesitate to ask.（遠慮なくお尋ねください）はビジネス英語の決まり文句。-itate で終わる動詞は前半で区別する。"
+  },
+  {
+    "id": "en-eiei-100",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto look at two or more things together in order to see how they are alike and how they are different",
+    "choices": [
+      "compare",
+      "compete",
+      "combine",
+      "compose",
+      "compile"
+    ],
+    "answer": 0,
+    "explanation": "英文は「2つ以上のものを並べて見て、どこが似ていてどこが違うかを確かめる」という意味で、compare（動詞）「比べる、比較する」が当てはまる。\n\n誤答の意味\n・combine（動詞）「結合させる、組み合わせる」：2つ以上のものを1つに合わせることで、違いを確かめることではない。\n・compete（動詞）「競争する」：相手に勝とうとして争うこと。\n・compose（動詞）「作曲する、組み立てる」：音楽や文章などを作ること。\n・compile（動詞）「（資料を集めて）まとめる、編集する」：情報を集めて一覧や本にすること。",
+    "tips": "how they are alike and how they are different（どこが似ていて、どこが違うか）＝ compare。compare A with B（A と B を比べる）の形で使う。com- で始まる語が並ぶので、後半の -pare・-pete・-bine を見分ける。"
+  },
+  {
+    "id": "en-eiei-101",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nbelonging to a period of history that was thousands of years ago",
+    "choices": [
+      "modern",
+      "recent",
+      "ancient",
+      "current",
+      "efficient"
+    ],
+    "answer": 2,
+    "explanation": "英文は「何千年も前の、歴史上の時代に属する」という意味で、ancient（形容詞）「古代の」が当てはまる。\n\n誤答の意味\n・modern（形容詞）「現代の、近代的な」：今の時代のことで、反対の意味。\n・recent（形容詞）「最近の」：少し前に起こったことで、何千年も前とは反対。\n・current（形容詞）「現在の、最新の」：今まさにそうであることを表す。\n・efficient（形容詞）「効率のよい」：-cient で終わる綴りが ancient と共通するだけ。",
+    "tips": "thousands of years ago（何千年も前）＝ ancient。ancient Rome（古代ローマ）、ancient history（古代史）のように使う。時を表す形容詞は ancient（古代）・recent（最近）・current（現在）・modern（現代）を並べて覚える。"
+  },
+  {
+    "id": "en-eiei-102",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\neasy to use or easy to get to, so that it saves you time or effort",
+    "choices": [
+      "conventional",
+      "inconvenient",
+      "contemporary",
+      "convenient",
+      "consistent"
+    ],
+    "answer": 3,
+    "explanation": "英文は「使いやすい、または行きやすいので、時間や手間が省ける」という意味で、convenient（形容詞）「便利な、都合のよい」が当てはまる。\n\n誤答の意味\n・inconvenient（形容詞）「不便な、都合の悪い」：in-（否定）が付いた語で、反対の意味。\n・conventional（形容詞）「従来の、型にはまった」：conven- までの綴りが convenient と同じなので最も紛らわしいが、昔からのやり方に従っていることを表す。\n・contemporary（形容詞）「現代の、同時代の」：con- で始まる綴りが似ているだけ。\n・consistent（形容詞）「一貫した、矛盾のない」：同じく con- で始まる綴りが似ているだけ。",
+    "tips": "saves you time or effort（時間や手間が省ける）が決め手。convenience store（コンビニ）の convenience は名詞形。conventional（従来の）とは conven- まで同じなので、語末まで読んで区別する。"
+  },
+  {
+    "id": "en-eiei-103",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nnot happening or found very often, so that it is unusual to see",
+    "choices": [
+      "common",
+      "rare",
+      "raw",
+      "rear",
+      "rapid"
+    ],
+    "answer": 1,
+    "explanation": "英文は「あまり起こらない、またはあまり見つからないので、目にすることが珍しい」という意味で、rare（形容詞）「まれな、珍しい」が当てはまる。\n\n誤答の意味\n・common（形容詞）「よくある、ありふれた」：よく起こる・よく見つかることで、反対の意味。\n・raw（形容詞）「生の、加工していない」：ra- の綴りが似ているだけ。\n・rear（形容詞）「後ろの、後部の」：rare と同じ文字（r・a・e・r）を並べ替えた綴りで紛らわしい。\n・rapid（形容詞）「速い、急速な」：ra- で始まる綴りが似ているだけ。",
+    "tips": "not ... very often（あまり～ない）＝ rare。a rare bird（珍しい鳥）のように使い、副詞の rarely は「めったに～ない」。rare / rear / raw は綴りが似ているので、母音の並びで見分ける。"
+  },
+  {
+    "id": "en-eiei-104",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nfeeling that you want to thank someone because they have been kind to you or have helped you",
+    "choices": [
+      "graceful",
+      "greedy",
+      "generous",
+      "guilty",
+      "grateful"
+    ],
+    "answer": 4,
+    "explanation": "英文は「相手が親切にしてくれたり助けてくれたりしたので、お礼を言いたいと感じている」という意味で、grateful（形容詞）「感謝している」が当てはまる。\n\n誤答の意味\n・graceful（形容詞）「優雅な、しとやかな」：動きや姿が美しいことを表す。grateful と1字違いなので最も紛らわしい。\n・generous（形容詞）「気前のよい、寛大な」：人に親切にしたり物を惜しまず与えたりする側の性質で、親切にされて感謝する側の気持ちではない。\n・greedy（形容詞）「欲張りな」：必要以上に欲しがる性質。\n・guilty（形容詞）「罪悪感のある、有罪の」：悪いことをしたと感じている状態。",
+    "tips": "want to thank someone（人にお礼を言いたい）＝ grateful。be grateful to 人 for ～（～のことで人に感謝している）の形で使う。graceful（優雅な）とは t と c の1字違いなので、綴りを最後まで確かめる。"
+  },
+  {
+    "id": "en-eiei-105",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nnot willing to change your opinion or what you have decided to do, even when other people give you good reasons to",
+    "choices": [
+      "flexible",
+      "sturdy",
+      "stubborn",
+      "humble",
+      "timid"
+    ],
+    "answer": 2,
+    "explanation": "英文は「ほかの人からもっともな理由を示されても、自分の意見や決めたことを変えようとしない」という意味で、stubborn（形容詞）「頑固な」が当てはまる。\n\n誤答の意味\n・flexible（形容詞）「柔軟な、融通がきく」：状況に合わせて考えを変えられることで、反対の意味。\n・sturdy（形容詞）「頑丈な、たくましい」：物や体がしっかりしていて壊れにくいことで、考えを変えないことではない。st- の綴りが共通する。\n・humble（形容詞）「謙虚な、控えめな」：自分を偉いと思わない態度。\n・timid（形容詞）「臆病な、気の弱い」：自信がなく、怖がりな性格。",
+    "tips": "not willing to change your opinion（意見を変えようとしない）＝ stubborn。even when ... good reasons（もっともな理由があっても）が「頑固さ」を強めている。反対の flexible と組で覚える。"
+  },
+  {
+    "id": "en-eiei-106",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nat the end of a process, especially after a long time, a lot of delays, or many problems",
+    "choices": [
+      "eventually",
+      "occasionally",
+      "instantly",
+      "evidently",
+      "essentially"
+    ],
+    "answer": 0,
+    "explanation": "英文は「ある過程の終わりに、特に長い時間や多くの遅れ、たくさんの問題のあとで」という意味で、eventually（副詞）「最終的に、ついに、結局」が当てはまる。\n\n誤答の意味\n・instantly（副詞）「すぐに、即座に」：時間をかけずに起こることで、after a long time（長い時間のあとで）と反対。\n・occasionally（副詞）「ときどき」：頻度を表す語で、過程の終わりを表すのではない。\n・evidently（副詞）「明らかに」：ev- で始まり -ently で終わる綴りが似ているだけ。\n・essentially（副詞）「本質的に、基本的に」：e- で始まり -tially で終わる綴りが似ているだけ。",
+    "tips": "at the end（最後に）＋ after a long time（長い時間のあとで）＝ eventually。形容詞 eventual（最終的な）に -ly が付いた語。He eventually found a job.（彼は結局、仕事を見つけた）のように「時間はかかったが最後には」の感じで使う。"
+  },
+  {
+    "id": "en-eiei-107",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 2,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nalmost, but not quite or not completely",
+    "choices": [
+      "nearby",
+      "merely",
+      "clearly",
+      "nearly",
+      "newly"
+    ],
+    "answer": 3,
+    "explanation": "英文は「ほとんど、しかし完全にではなく」という意味で、nearly（副詞）「ほとんど、ほぼ」が当てはまる。\n\n誤答の意味\n・nearby（副詞）「近くに」：場所が近いことを表し、程度の「ほとんど」の意味はない。near- の綴りが共通するので最も紛らわしい。\n・merely（副詞）「単に、ただ～にすぎない」：-erely の綴りが nearly と似ているだけ。\n・clearly（副詞）「はっきりと」：-early の綴りが共通するだけ。\n・newly（副詞）「新たに、最近」：ne- で始まり -ly で終わる綴りが似ているだけ。",
+    "tips": "almost（ほとんど）を言いかえた定義文なので nearly。nearly finished（ほぼ終わった）、nearly 100 people（100人近く）のように使う。nearby（近くに）は場所の近さで、意味が違う。"
+  },
+  {
+    "id": "en-eiei-108",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na person who has the legal right to receive the money, property, or title of another person when that person dies",
+    "choices": [
+      "ancestor",
+      "heir",
+      "heritage",
+      "hermit",
+      "debtor"
+    ],
+    "answer": 1,
+    "explanation": "英文は「ある人が亡くなったときに、その人のお金・財産・称号を受け取る法的な権利をもつ人」という意味で、heir（名詞）「相続人、跡取り」が当てはまる。\n\n誤答の意味\n・heritage（名詞）「（受け継がれた）遺産、伝統」：受け継がれる「もの」で、受け取る人ではない。heir と前半の綴りが似ているので最も紛らわしい。\n・ancestor（名詞）「祖先」：自分より前の世代の人（先祖）を表す語で、財産を受け取る権利をもつ人という意味はない。\n・hermit（名詞）「隠者、世捨て人」：社会から離れてひとりで暮らす人。her- の綴りが似ているだけ。\n・debtor（名詞）「債務者、借り主」：お金を借りていて返す義務がある人。",
+    "tips": "receive ... when that person dies（その人が亡くなったときに受け取る）＝ heir。h を発音せず、air と同じ「エア」と読む。inherit（相続する）、inheritance（相続財産）と一緒に覚えると、定義文の receive ... property から結び付けやすい。"
+  },
+  {
+    "id": "en-eiei-109",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na piece of land where dead people are buried, often with stones that show their names",
+    "choices": [
+      "ceremony",
+      "monastery",
+      "cemetery",
+      "cellar",
+      "century"
+    ],
+    "answer": 2,
+    "explanation": "英文は「亡くなった人が埋葬されている土地で、名前を刻んだ石が置かれていることが多い場所」という意味で、cemetery（名詞）「（共同）墓地」が当てはまる。\n\n誤答の意味\n・ceremony（名詞）「儀式、式典」：葬式（a funeral ceremony）も含むが、行事のことで土地ではない。ce- で始まる綴りも似ているので最も紛らわしい。\n・monastery（名詞）「修道院」：修道士が共同で暮らす建物。-tery／-stery の語末が似ている。\n・cellar（名詞）「地下室、地下貯蔵庫」：ワインなどを保管する地下の部屋で、人を埋葬する場所ではない。\n・century（名詞）「世紀」：cen- の綴りが似ているだけで、場所ではない。",
+    "tips": "land where dead people are buried（死者が埋葬される土地）＝ cemetery。1人分の墓は grave、墓石は gravestone。ceremony（儀式）とは ce- の部分しか同じでないので、-metery の綴りで見分ける。"
+  },
+  {
+    "id": "en-eiei-110",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na very large mass of ice that moves very slowly down a mountain or across land",
+    "choices": [
+      "avalanche",
+      "iceberg",
+      "blizzard",
+      "galaxy",
+      "glacier"
+    ],
+    "answer": 4,
+    "explanation": "英文は「山を下ったり陸の上を進んだりして、とてもゆっくり動く巨大な氷の塊」という意味で、glacier（名詞）「氷河」が当てはまる。\n\n誤答の意味\n・avalanche（名詞）「なだれ」：大量の雪や氷が山の斜面を一気に崩れ落ちるもので、moves very slowly（とてもゆっくり動く）と合わない。\n・iceberg（名詞）「氷山」：海に浮かぶ大きな氷の塊で、山や陸の上を動くものではない（氷河の先が海に崩れ落ちてできることが多い）。\n・blizzard（名詞）「猛吹雪」：強い風を伴う激しい雪の嵐で、氷の塊ではない。\n・galaxy（名詞）「銀河」：g-a-l の文字が glacier の g-l-a と似ているだけ。",
+    "tips": "moves very slowly（とてもゆっくり動く）と down a mountain or across land（山を下る・陸の上を進む）の2点で、速い avalanche と海に浮かぶ iceberg を外す。氷や雪の自然現象の語は「動く速さ」と「場所」で区別する。"
+  },
+  {
+    "id": "en-eiei-111",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na substance, usually given by injection, that helps the body protect itself against a particular disease",
+    "choices": [
+      "vaccine",
+      "virus",
+      "antibiotic",
+      "vacuum",
+      "vacancy"
+    ],
+    "answer": 0,
+    "explanation": "英文は「ふつうは注射で体に入れて、特定の病気から体が自分を守れるようにする物質」という意味で、vaccine（名詞）「ワクチン」が当てはまる。\n\n誤答の意味\n・antibiotic（名詞）「抗生物質」：細菌による病気にかかったあとに、細菌を殺して治す薬。体に守る力をつけさせて病気を防ぐ物質ではない。\n・virus（名詞）「ウイルス」：病気を引き起こす側のもので、病気から守るものではない。\n・vacuum（名詞）「真空、掃除機」：vac- の綴りが共通するだけ。\n・vacancy（名詞）「空き部屋、欠員」：同じく vac- で始まる綴りが似ているだけ。",
+    "tips": "helps the body protect itself（体が自分を守れるようにする）が決め手で、「病気を防ぐ」物質を選ぶ。病気を「治す」薬（antibiotic, medicine）と「防ぐ」ための vaccine を区別する。vac- で始まる vacuum・vacancy は「空（から）」の意味の語。"
+  },
+  {
+    "id": "en-eiei-112",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na feeling of happiness mixed with a little sadness when you think about good times in the past",
+    "choices": [
+      "anticipation",
+      "nausea",
+      "hostility",
+      "nostalgia",
+      "anxiety"
+    ],
+    "answer": 3,
+    "explanation": "英文は「過去の楽しかったころを思い出すときの、少し悲しさの混じった幸せな気持ち」という意味で、nostalgia（名詞）「懐かしさ、郷愁」が当てはまる。\n\n誤答の意味\n・anticipation（名詞）「期待、予想」：これから起こることを楽しみに待つ気持ちで、in the past（過去の）と時の向きが反対。\n・anxiety（名詞）「不安、心配」：これから悪いことが起こるかもしれないと心配する気持ちで、幸せな気持ちではない。\n・hostility（名詞）「敵意、反感」：相手に向ける強い嫌悪の気持ち。-os- の綴りが nostalgia と共通する。\n・nausea（名詞）「吐き気」：n で始まり、母音の多い綴りの印象が似ているだけ。",
+    "tips": "good times in the past（過去のよき時代）＋ happiness mixed with a little sadness（少し悲しさの混じった幸せ）＝ nostalgia。形容詞は nostalgic（懐かしい）。感情の名詞は、向いている時（過去か未来か）と、よい気持ちか悪い気持ちかで区別する。"
+  },
+  {
+    "id": "en-eiei-113",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nan opinion that all or most of the people in a group agree with",
+    "choices": [
+      "census",
+      "consensus",
+      "conscience",
+      "conflict",
+      "contrast"
+    ],
+    "answer": 1,
+    "explanation": "英文は「グループのすべての人、またはほとんどの人が賛成している意見」という意味で、consensus（名詞）「総意、合意」が当てはまる。\n\n誤答の意味\n・census（名詞）「国勢調査、人口調査」：国が住民の数や暮らしを調べることで、意見ではない。綴りが consensus の後半と同じなので最も紛らわしい。\n・conscience（名詞）「良心」：善悪を判断する心で、グループの意見ではない。cons- の綴りが共通する。\n・conflict（名詞）「対立、衝突」：意見が合わないことで、反対の意味に近い。\n・contrast（名詞）「対照、違い」：2つのものの違いがはっきりしていること。",
+    "tips": "all or most of the people in a group agree（グループのほぼ全員が賛成する）＝ consensus。reach a consensus（合意に達する）の形でよく使う。consensus の中に census（人口調査）がそのまま含まれるので、綴りの一部だけで選ばない。"
+  },
+  {
+    "id": "en-eiei-114",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto pay money back to someone who has spent it, for example on travel for their work",
+    "choices": [
+      "reinforce",
+      "charge",
+      "rehearse",
+      "relocate",
+      "reimburse"
+    ],
+    "answer": 4,
+    "explanation": "英文は「たとえば仕事の出張などでお金を使った人に、そのお金を払い戻す」という意味で、reimburse（動詞）「払い戻す、（立て替えた費用を）返す」が当てはまる。\n\n誤答の意味\n・charge（動詞）「（代金を）請求する」：相手にお金を払ってもらう側の行為で、お金を返す向きと反対。\n・reinforce（動詞）「強化する、補強する」：rei- で始まる綴りが reimburse と共通するだけ。\n・rehearse（動詞）「下稽古する、リハーサルをする」：re- で始まる綴りが似ているだけ。\n・relocate（動詞）「移転させる、移転する」：会社や人が別の場所へ移ること。",
+    "tips": "pay money back（お金を返す）＋ someone who has spent it（そのお金を使った人に）＝ reimburse。会社が社員の交通費や出張費を後から払う場面でよく使う（reimburse travel expenses）。re- で始まる動詞は後半の意味で区別する。"
+  },
+  {
+    "id": "en-eiei-115",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto become worse in quality or condition, often little by little",
+    "choices": [
+      "improve",
+      "determine",
+      "deteriorate",
+      "decorate",
+      "dedicate"
+    ],
+    "answer": 2,
+    "explanation": "英文は「質や状態が、しばしば少しずつ悪くなる」という意味で、deteriorate（動詞）「悪化する、劣化する」が当てはまる。\n\n誤答の意味\n・improve（動詞）「よくなる、改善する」：質や状態がよくなることで、反対の意味。\n・determine（動詞）「決定する、決心する」：dete- までの綴りが deteriorate と同じなので最も紛らわしい。\n・decorate（動詞）「飾る」：de- で始まり -orate で終わる綴りが似ているだけ。\n・dedicate（動詞）「ささげる」：de- で始まり -ate で終わる綴りが似ているだけ。",
+    "tips": "become worse（悪くなる）＝ deteriorate。主語そのものが悪くなる使い方が多い（His health deteriorated.　彼の健康状態が悪化した）。反対の improve と組で覚え、dete- まで同じ determine は語の後半で外す。"
+  },
+  {
+    "id": "en-eiei-116",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nto check that something is true or correct, for example by looking at evidence",
+    "choices": [
+      "verify",
+      "vary",
+      "modify",
+      "clarify",
+      "magnify"
+    ],
+    "answer": 0,
+    "explanation": "英文は「たとえば証拠を見るなどして、物事が本当か、正しいかを確かめる」という意味で、verify（動詞）「（正しいことを）確かめる、検証する」が当てはまる。\n\n誤答の意味\n・clarify（動詞）「（意味や考えを）はっきりさせる」：わかりにくいことを明らかにすることで、本当かどうかを確かめることではない。\n・modify（動詞）「（一部を）修正する、変更する」：内容を少し変えること。\n・magnify（動詞）「拡大する」：レンズなどで物を大きく見せること。\n・vary（動詞）「異なる、変わる」：v- で始まる綴りが似ているだけ。",
+    "tips": "check that something is true（本当か確かめる）＝ verify。ver- は「真実」を表す語根で、very（本当に）や verdict（評決）にも含まれる。-ify（～にする）で終わる動詞は前半の意味で見分ける。"
+  },
+  {
+    "id": "en-eiei-117",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\ncertain to happen, so that it cannot be avoided or prevented",
+    "choices": [
+      "invisible",
+      "invaluable",
+      "unpredictable",
+      "inevitable",
+      "inactive"
+    ],
+    "answer": 3,
+    "explanation": "英文は「必ず起こるので、避けることも防ぐこともできない」という意味で、inevitable（形容詞）「避けられない、必然の」が当てはまる。\n\n誤答の意味\n・unpredictable（形容詞）「予測できない」：起こるかどうか、どうなるかがわからないことで、certain to happen（必ず起こる）と反対に近い。\n・invaluable（形容詞）「計り知れないほど貴重な」：in- が付いているが「価値がない」ではなく「値段がつけられないほど価値がある」という意味。\n・invisible（形容詞）「目に見えない」：in-（否定）＋ visible（見える）で、i-n-v の綴りが似ているだけ。\n・inactive（形容詞）「活動していない、不活発な」：in- で始まる綴りが似ているだけ。",
+    "tips": "certain to happen（必ず起こる）＋ cannot be avoided（避けられない）＝ inevitable。in-（否定）＋ evitable（避けられる）の組み立て。in- で始まる語が並ぶので、in- を外した残りの部分の意味で見分ける。"
+  },
+  {
+    "id": "en-eiei-118",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nnot wanting to do something, and so doing it slowly or only because you have to",
+    "choices": [
+      "eager",
+      "redundant",
+      "reluctant",
+      "resilient",
+      "reliant"
+    ],
+    "answer": 2,
+    "explanation": "英文は「何かをしたくないので、ゆっくりとしか、またはしかたなくしかしない」という意味で、reluctant（形容詞）「気が進まない、しぶしぶの」が当てはまる。\n\n誤答の意味\n・eager（形容詞）「熱心な、しきりに～したがる」：何かをとてもしたいと思っていることで、反対の意味。\n・resilient（形容詞）「立ち直りの早い、回復力のある」：困難や失敗から早く元に戻れる性質。re- と -ent の綴りが共通する。\n・reliant（形容詞）「頼っている」：be reliant on ～（～に頼っている）と使う。rel- の綴りが共通する。\n・redundant（形容詞）「余分な、不要な」：必要以上にあって要らないことで、気持ちを表す語ではない。",
+    "tips": "not wanting to do something（したくない）＝ reluctant。be reluctant to do（～したがらない）の形で使い、反対は be eager to do（しきりに～したがる）。re- で始まる形容詞が並ぶので、中心の意味（したくない）から選ぶ。"
+  },
+  {
+    "id": "en-eiei-119",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nin a way that is planned or intended, and not by accident",
+    "choices": [
+      "accidentally",
+      "deliberately",
+      "delicately",
+      "desperately",
+      "definitely"
+    ],
+    "answer": 1,
+    "explanation": "英文は「偶然ではなく、計画されたり意図されたりしたやり方で」という意味で、deliberately（副詞）「わざと、故意に」が当てはまる。\n\n誤答の意味\n・accidentally（副詞）「偶然に、うっかり」：定義文の not by accident（偶然ではなく）で否定されているほうの意味で、反対。\n・delicately（副詞）「繊細に、優美に」：deli- の綴りが deliberately と同じなので最も紛らわしい。\n・desperately（副詞）「必死に、絶望的に」：de- で始まり -ately で終わる綴りが似ているだけ。\n・definitely（副詞）「確かに、間違いなく」：de- で始まり -ly で終わる綴りが似ているだけ。",
+    "tips": "planned or intended（計画された・意図された）＋ not by accident（偶然ではなく）＝ deliberately。on purpose（わざと）と同じ意味。de- で始まる副詞が並ぶので、綴りの中ほど（-liber-・-lica-・-sper-・-fini-）まで読んで区別する。"
+  },
+  {
+    "id": "en-eiei-120",
+    "field": "english",
+    "category": "eiei",
+    "difficulty": 3,
+    "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nfor a limited period of time only, and not permanently",
+    "choices": [
+      "permanently",
+      "tremendously",
+      "primarily",
+      "typically",
+      "temporarily"
+    ],
+    "answer": 4,
+    "explanation": "英文は「永久にではなく、限られた期間だけ」という意味で、temporarily（副詞）「一時的に、仮に」が当てはまる。\n\n誤答の意味\n・permanently（副詞）「永久に、ずっと」：定義文の not permanently（永久にではなく）で否定されている語で、反対の意味。\n・primarily（副詞）「主に、第一に」：-arily で終わる綴りが temporarily と共通するだけ。\n・typically（副詞）「典型的に、たいてい」：t- で始まり -ly で終わる綴りが似ているだけ。\n・tremendously（副詞）「ものすごく、非常に」：程度の大きさを表す語で、期間とは関係がない。",
+    "tips": "for a limited period of time only（限られた期間だけ）＝ temporarily。The shop is temporarily closed.（その店は一時休業中）のように使う。形容詞は temporary（一時的な）で、反対は permanent（永久の）。"
   }
 ]

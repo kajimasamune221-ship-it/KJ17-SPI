@@ -402,5 +402,252 @@ const bike = (rest * 3) / (3 + 2)
   const k = findInt(10000, (k) => 5 * k - moved === 3 * k && 3 * k + moved / 2 === 4 * k && 2 * k + moved / 2 === 3 * k)
   v.num('hg-wariai-072', 5 * k)
 }
+// ---- 第3回の追加（hg-wariai-073〜120） ----
+{ // hg-wariai-073: レビュー1,250件のうち星5つ475件 → 何%
+  const total = 1250, part = 475
+  v.num('hg-wariai-073', (part / total) * 100)
+}
+{ // hg-wariai-074: 25,000人 → 28,500人 の増加率
+  const before = 25000, now = 28500
+  v.num('hg-wariai-074', ((now - before) / before) * 100)
+}
+{ // hg-wariai-075: 入館料15%値上げ・入館者20%減 → 収入の増減
+  const price = 100 + 15, visitors = 100 - 20
+  v.text('hg-wariai-075', zogenLabel((price * visitors) / (100 * 100)))
+}
+{ // hg-wariai-076: 6,000個の5%が不合格、そのうち80%修理・残り廃棄 → 廃棄の個数
+  const made = 6000, failPct = 5, repairPct = 80
+  const fail = (made * failPct) / 100
+  v.num('hg-wariai-076', (fail * (100 - repairPct)) / 100)
+}
+{ // hg-wariai-077: 果汁30%と80%で50%を作る → 量の比（30%:80%）
+  const lo = 30, hi = 80, target = 50
+  // lo を x、hi を y 混ぜる：lo·x＋hi·y＝target·(x＋y) を満たす最小の整数の組を探す
+  let found = ''
+  for (let x = 1; x <= 20 && !found; x++) for (let y = 1; y <= 20 && !found; y++) {
+    if (lo * x + hi * y === target * (x + y) && gcd(x, y) === 1) found = `${x}:${y}`
+  }
+  v.text('hg-wariai-077', found)
+}
+{ // hg-wariai-078: 支出45万円の20%が行事費、行事費だけ5万円増 → 行事費の割合
+  const total = 45, pct = 20, add = 5
+  const event = (total * pct) / 100 + add
+  v.num('hg-wariai-078', (event / (total + add)) * 100)
+}
+{ // hg-wariai-079: 1人あたり大人:子ども＝5:2、大人8人・子ども6人で26,000円 → 大人1人
+  const total = 26000, [ra, rc] = [5, 2], [na, nc] = [8, 6]
+  const unit = total / (ra * na + rc * nc)
+  if (!Number.isInteger(unit)) throw new Error('079: 比の1が整数でない')
+  v.num('hg-wariai-079', unit * ra)
+}
+{ // hg-wariai-080: 売上の比5:4、社員数の比3:2、B支店の1人あたり60万円 → A支店の1人あたり
+  const [sa, sb] = [5, 4], [ea, eb] = [3, 2], perB = 60
+  v.num('hg-wariai-080', perB * ((sa / ea) / (sb / eb)))
+}
+{ // hg-wariai-081: 学生36%、学生以外が5人帰って学生40% → はじめの参加者
+  const before = 36, after = 40, left = 5
+  const n = findInt(10000, (n) => n * before === (n - left) * after && (n * before) % 100 === 0)
+  v.num('hg-wariai-081', n)
+}
+{ // hg-wariai-082: 昨年AはBより20%多い、今年Aは10%減、今年AはBより10%少ない → Bの増加率
+  const bLast = 1000
+  const aLast = (bLast * 120) / 100
+  const aNow = (aLast * 90) / 100
+  const bNow = (aNow * 100) / 90 // 今年のA＝今年のB×0.9
+  v.num('hg-wariai-082', ((bNow - bLast) / bLast) * 100)
+}
+{ // hg-wariai-083: x%上げて同じx%下げたら9%安い → x（整数%で探す）
+  const x = findInt(99, (x) => (100 + x) * (100 - x) === 100 * (100 - 9))
+  v.num('hg-wariai-083', x)
+}
+{ // hg-wariai-084: 3:2 の予定を 4:3 に変えてAが600円減 → 売上
+  const diff = 600
+  // A の取り分 3/5 → 4/7。T×3/5 − T×4/7 ＝ 600 を満たす T を探す（35T で比べる）
+  const T = findInt(1000000, (T) => T * 3 * 7 - T * 4 * 5 === diff * 35)
+  v.num('hg-wariai-084', T)
+}
+{ // hg-wariai-085: 3,500個の2割4分（＝2/10＋4/100）
+  const total = 3500, wari = 2, bu = 4
+  v.num('hg-wariai-085', total * (wari / 10 + bu / 100))
+}
+{ // hg-wariai-086: 1,600人が15%減
+  const last = 1600, pct = 15
+  v.num('hg-wariai-086', (last * (100 - pct)) / 100)
+}
+{ // hg-wariai-087: 500mLの2/5を飲み、残りの1/3を移す → 残り
+  const total = 500
+  const afterDrink = total - (total * 2) / 5
+  v.num('hg-wariai-087', afterDrink - afterDrink / 3)
+}
+{ // hg-wariai-088: 合計96点を9:7 → A
+  const total = 96, [a, b] = [9, 7]
+  v.num('hg-wariai-088', (total / (a + b)) * a)
+}
+{ // hg-wariai-089: 欠席4%→5.5%（9人増）、全校生徒は同じ → 全校生徒
+  // 1,000分率で比べる：N×55/1000 − N×40/1000 ＝ 9
+  const n = findInt(100000, (n) => n * 55 - n * 40 === 9 * 1000 && (n * 40) % 1000 === 0 && (n * 55) % 1000 === 0)
+  v.num('hg-wariai-089', n)
+}
+{ // hg-wariai-090: 4分 → 2分42秒 の減少率
+  const before = 4 * 60, after = 2 * 60 + 42
+  v.num('hg-wariai-090', ((before - after) / before) * 100)
+}
+{ // hg-wariai-091: A＝B×0.8、C＝B×1.5、D＝C×0.6 → DはAの何%
+  const B = 1000
+  const A = (B * 80) / 100, C = (B * 150) / 100, D = (C * 60) / 100
+  v.num('hg-wariai-091', (D / A) * 100)
+}
+{ // hg-wariai-092: テレワーク40%、そのうち30%が子育て中、子育て中は全体の20% → 子育て中のうちテレワーク
+  const all = 100, tele = (all * 40) / 100, both = (tele * 30) / 100, child = (all * 20) / 100
+  if (both > child) throw new Error('092: 重なりが子育て中より多い')
+  v.num('hg-wariai-092', (both / child) * 100)
+}
+{ // hg-wariai-093: 10%の食塩水360gに食塩xgを加えて20% → x
+  const w = 360, before = 10, after = 20
+  const salt = (w * before) / 100
+  const x = findInt(1000, (x) => (salt + x) * 100 === after * (w + x))
+  v.num('hg-wariai-093', x)
+}
+{ // hg-wariai-094: 昨年 食30・住25・他45、今年は総額10%減で 食35・住27・他38（ア 食費5%増 イ 住居費増 ウ その他20%以上減）
+  const last = { food: 30, house: 25, other: 45 }, now = { food: 35, house: 27, other: 38 }
+  const T0 = 1000, T1 = (T0 * 90) / 100
+  const amt = (T: number, pct: number) => (T * pct) / 100
+  v.text('hg-wariai-094', comboLabel({
+    ア: (amt(T1, now.food) - amt(T0, last.food)) * 100 === 5 * amt(T0, last.food),
+    イ: amt(T1, now.house) > amt(T0, last.house),
+    ウ: (amt(T0, last.other) - amt(T1, now.other)) * 100 >= 20 * amt(T0, last.other),
+  }))
+}
+{ // hg-wariai-095: 枚数の20%・売上の25%が当日券 → 当日券1枚は前売り券1枚の何倍
+  const dayCnt = 20, dayAmt = 25
+  const day = dayAmt / dayCnt, adv = (100 - dayAmt) / (100 - dayCnt)
+  v.num('hg-wariai-095', day / adv)
+}
+{ // hg-wariai-096: 正社員:契約＝5:3、正社員25%退職・契約18人採用で同数 → はじめの社員数
+  const k = findInt(10000, (k) => 5 * k * 75 === (3 * k + 18) * 100)
+  v.num('hg-wariai-096', 8 * k)
+}
+{ // hg-wariai-097: 12%の砂糖水300gに水150g → 濃度
+  const w = 300, pct = 12, water = 150
+  v.num('hg-wariai-097', ((w * pct) / 100 / (w + water)) * 100)
+}
+{ // hg-wariai-098: トマト75・なす25、なすだけ20%増 → 全体の増加率
+  const tomato = 75, egg = 25
+  const now = tomato + (egg * 120) / 100
+  v.num('hg-wariai-098', ((now - (tomato + egg)) / (tomato + egg)) * 100)
+}
+{ // hg-wariai-099: 3:2:4、にんじん（2）が160g → 合計
+  const r = [3, 2, 4], carrot = 160
+  const unit = carrot / r[1]
+  v.num('hg-wariai-099', unit * r.reduce((a, b) => a + b, 0))
+}
+{ // hg-wariai-100: 客数4:5、支払額3:2 → 売上の比
+  v.text('hg-wariai-100', ratio(4 * 3, 5 * 2))
+}
+{ // hg-wariai-101: 今年＝昨年の125%、昨年＝一昨年の160% → 一昨年は今年の何%
+  const y2 = 100
+  const y1 = (y2 * 160) / 100
+  const y0 = (y1 * 125) / 100
+  v.num('hg-wariai-101', (y2 / y0) * 100)
+}
+{ // hg-wariai-102: 1/4を売り、残りの2/5を出荷、その残りの1/3を加工、残り90kg → 収穫量
+  const rest = 90
+  const x = findInt(100000, (x) => x % 4 === 0 && ((x * 3) / 4) % 5 === 0 && ((x * 3 * 3) / 20) % 3 === 0 && (x * 3 * 3 * 2) / (4 * 5 * 3) === rest)
+  v.num('hg-wariai-102', x)
+}
+{ // hg-wariai-103: 15%の食塩水400gからxg取り出し、同じ重さの水を加えて12% → x
+  const w = 400, before = 15, after = 12
+  // 残った食塩水 (400−x)g の食塩が、水を加えた後の 400g の 12% に等しい
+  const x = findInt(w - 1, (x) => (w - x) * before === w * after)
+  v.num('hg-wariai-103', x)
+}
+{ // hg-wariai-104: 店頭70%・ネット30%、店頭10%減・ネット40%増 → ネットの割合
+  const store = (70 * 90) / 100, net = (30 * 140) / 100
+  v.num('hg-wariai-104', (net / (store + net)) * 100)
+}
+{ // hg-wariai-105: 40%が園芸、残りを日用品:工具＝5:3、日用品150品目 → 全体
+  const garden = 40, [d, t] = [5, 3], daily = 150
+  const n = findInt(100000, (n) => (n * (100 - garden) * d) === daily * 100 * (d + t))
+  v.num('hg-wariai-105', n)
+}
+{ // hg-wariai-106: 30人以上40人未満、眼鏡がちょうど37.5% → 眼鏡をかけていない人
+  const cand = [] as number[]
+  for (let n = 30; n < 40; n++) if ((n * 375) % 1000 === 0) cand.push(n)
+  if (cand.length !== 1) throw new Error(`106: クラスの人数の候補が ${cand.length} 通り`)
+  const n = cand[0]
+  v.num('hg-wariai-106', n - (n * 375) / 1000)
+}
+{ // hg-wariai-107: 3/5が売れ、その1/4は値下げ、値下げせず売れた本は売れなかった本より12冊多い → 全体
+  const diff = 12
+  const n = findInt(100000, (n) => n % 20 === 0 && (n * 3 * 3) / 20 - (n * 2) / 5 === diff)
+  v.num('hg-wariai-107', n)
+}
+{ // hg-wariai-108: 12%のジュース600Lに果汁100%をxL加えて20% → x
+  const w = 600, now = 12, target = 20
+  const x = findInt(10000, (x) => ((w * now) / 100 + x) * 100 === target * (w + x))
+  v.num('hg-wariai-108', x)
+}
+{ // hg-wariai-109: 座席の72%が埋まり空席154席 → 座席数
+  const filled = 72, empty = 154
+  const n = findInt(100000, (n) => n * (100 - filled) === empty * 100)
+  v.num('hg-wariai-109', n)
+}
+{ // hg-wariai-110: 赤:白＝5:6、赤:青＝3:4 → 白:青
+  const [r1, w] = [5, 6], [r2, b] = [3, 4]
+  const L = lcm(r1, r2)
+  v.text('hg-wariai-110', ratio((w * L) / r1, (b * L) / r2))
+}
+{ // hg-wariai-111: A:B＝5:3、合計64L → 同じにするには何L移すか
+  const total = 64, [a, b] = [5, 3]
+  const A0 = (total * a) / (a + b)
+  v.num('hg-wariai-111', A0 - total / 2)
+}
+{ // 組問 wariai-r3-2: 注文6,000件、スマホ3/5、パソコンは残りの3/4、残りが電話
+  const TOTAL = 6000
+  const sp = (TOTAL * 3) / 5
+  const pc = ((TOTAL - sp) * 3) / 4
+  const tel = TOTAL - sp - pc
+  // hg-wariai-112: 電話の件数
+  v.num('hg-wariai-112', tel)
+  // hg-wariai-113: 全体10%増、スマホ20%増 → パソコンと電話の合計の増減
+  const others0 = TOTAL - sp
+  const others1 = (TOTAL * 110) / 100 - (sp * 120) / 100
+  v.text('hg-wariai-113', zogenLabel(others1 / others0))
+  // hg-wariai-114: キャンセル スマホ5%・パソコン8%・全体6.5% → 電話のキャンセル率
+  const cancel = (TOTAL * 65) / 1000, cSp = (sp * 5) / 100, cPc = (pc * 8) / 100
+  v.num('hg-wariai-114', ((cancel - cSp - cPc) / tel) * 100)
+}
+{ // hg-wariai-115: からあげ180→216、サラダ60→81、コロッケ90→99（ア 増加額最大 イ 増加率最大 ウ 合計20%超）
+  const items = [{ name: 'からあげ', a: 180, b: 216 }, { name: 'サラダ', a: 60, b: 81 }, { name: 'コロッケ', a: 90, b: 99 }]
+  const inc = items.map((x) => x.b - x.a)
+  const rate = items.map((x) => (x.b - x.a) / x.a)
+  const sum0 = items.reduce((s, x) => s + x.a, 0), sum1 = items.reduce((s, x) => s + x.b, 0)
+  v.text('hg-wariai-115', comboLabel({
+    ア: inc[0] === Math.max(...inc) && inc.filter((d) => d === inc[0]).length === 1,
+    イ: rate[0] === Math.max(...rate),
+    ウ: (sum1 - sum0) * 100 > 20 * sum0, // 「20%を超えて」は 20% を含まない
+  }))
+}
+{ // hg-wariai-116: 羊:やぎ＝2:3、(羊＋やぎ):牛＝5:4、牛は羊より60頭多い → やぎ
+  const k = findInt(10000, (k) => ((2 * k + 3 * k) * 4) % 5 === 0 && ((2 * k + 3 * k) * 4) / 5 - 2 * k === 60)
+  v.num('hg-wariai-116', 3 * k)
+}
+{ // hg-wariai-117: 姉15,000円・妹9,000円、同じ値段のものを買って残り5:2 → 値段
+  const sis = 15000, little = 9000
+  const price = findInt(little - 1, (x) => (sis - x) * 2 === (little - x) * 5)
+  v.num('hg-wariai-117', price)
+}
+{ // hg-wariai-118: 支払額12%減、売上10%増 → 客数の増加率（整数%で探す）
+  const pct = findInt(1000, (p) => (100 - 12) * (100 + p) === (100 + 10) * 100)
+  v.num('hg-wariai-118', pct)
+}
+{ // hg-wariai-119: 運動部70%→63%、運動部は同じ、文化部だけ30人増 → 運動部の人数
+  const T = findInt(100000, (t) => t * 70 === 63 * (t + 30) && (t * 70) % 100 === 0)
+  v.num('hg-wariai-119', (T * 70) / 100)
+}
+{ // hg-wariai-120: 普通:軽＝3:2、普通8台出て軽4台入り5:4 → はじめの普通車
+  const x = findInt(10000, (x) => 4 * (3 * x - 8) === 5 * (2 * x + 4))
+  v.num('hg-wariai-120', 3 * x)
+}
 
 v.done()
