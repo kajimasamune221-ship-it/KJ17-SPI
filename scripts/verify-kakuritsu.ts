@@ -686,4 +686,1151 @@ const winsOf = (games: string[], school: string) => games.filter((w) => w === sc
   check('hg-kakuritsu-072', fav, leagueAll.length, add(cycle1, cycle2))
 }
 
+// ---- 第4回追加分（hg-kakuritsu-073〜120） ----
+/** items を2人ずつの組に分ける分け方をすべて列挙する（組にも組の中にも順番をつけない） */
+function pairings<T>(items: T[]): T[][][] {
+  if (items.length === 0) return [[]]
+  const [head, ...rest] = items
+  return rest.flatMap((partner, i) => pairings([...rest.slice(0, i), ...rest.slice(i + 1)]).map((ps) => [[head, partner], ...ps]))
+}
+
+{ // hg-kakuritsu-073: 大小2個のさいころ、大の目が小の目の2倍以上
+  const all = product([D, D])
+  const fav = all.filter(([big, small]) => big >= 2 * small).length
+  // 小の目 s ごとに、大の目は 2s〜6 の (6 − 2s + 1) 通り（負なら0通り）
+  check('hg-kakuritsu-073', fav, all.length, add(...D.map((s) => f(Math.max(0, 6 - 2 * s + 1), 36))))
+}
+
+{ // hg-kakuritsu-074: 青3本・黒5本から同時に3本、3本とも黒
+  const pens = [...Array(3).fill('青'), ...Array(5).fill('黒')]
+  const all = combinations(pens, 3)
+  const fav = all.filter((c) => c.every((x) => x === '黒')).length
+  check('hg-kakuritsu-074', fav, all.length, f(C(5, 3), C(8, 3)))
+}
+
+{ // hg-kakuritsu-075: 9通中3通に招待券、A→B の順に戻さず選ぶ。Aはなし、Bはあり
+  const envelopes = range(1, 9).map((i) => i <= 3)
+  const all = draws(envelopes, 2)
+  const fav = all.filter(([a, b]) => !a && b).length
+  check('hg-kakuritsu-075', fav, all.length, mul(f(6, 9), f(3, 8)))
+}
+
+{ // hg-kakuritsu-076: 遅れる確率 1/5 の電車に2本、少なくとも一方が遅れる
+  const train = chance(1, 5)
+  const all = product([train, train])
+  const fav = all.filter((xs) => xs.some((x) => x)).length
+  check('hg-kakuritsu-076', fav, all.length, comp(pow(comp(f(1, 5)), 2)))
+}
+
+{ // hg-kakuritsu-077: クレーンゲーム 1回目 1/5、2回目 1/4、3回目 1/3（取れたらやめる）、3回以内に取れる
+  // 各回の成否を独立に並べ、最初に成功した回で取れたとみなす（2回目の 1/4 は「1回目で取れなかったとき」の確率と一致する）
+  const all = product([chance(1, 5), chance(1, 4), chance(1, 3)])
+  const fav = all.filter((xs) => xs.some((x) => x)).length
+  check('hg-kakuritsu-077', fav, all.length, add(f(1, 5), mul(f(4, 5), f(1, 4)), mul(f(4, 5), f(3, 4), f(1, 3))))
+}
+
+{ // hg-kakuritsu-078: ヒット 1/4 の打者が4打席、2本以上
+  const bat = chance(1, 4)
+  const all = product([bat, bat, bat, bat])
+  const fav = all.filter((xs) => xs.filter((x) => x).length >= 2).length
+  const p = f(1, 4), q = comp(p)
+  check('hg-kakuritsu-078', fav, all.length, comp(add(pow(q, 4), mul(f(C(4, 1)), p, pow(q, 3)))))
+}
+
+{ // hg-kakuritsu-079: 0〜3 のカード2枚でつくる2けたの整数（十の位に0は置けない）から1つ、偶数
+  const nums = draws([0, 1, 2, 3], 2).filter(([t]) => t !== 0).map(([t, o]) => 10 * t + o)
+  const fav = nums.filter((x) => x % 2 === 0).length
+  // 一の位0：十の位は1〜3の3通り。一の位2：十の位は0と2以外の2通り。全体は十の位3通り × 一の位3通り
+  check('hg-kakuritsu-079', fav, nums.length, f(3 + 2, 3 * 3))
+}
+
+{ // hg-kakuritsu-080: 男子3人・女子2人が1列、男女が交互
+  const all = permutations(['男1', '男2', '男3', '女1', '女2'])
+  const fav = all.filter((s) => s.every((x, i) => i === 0 || x[0] !== s[i - 1][0])).length
+  check('hg-kakuritsu-080', fav, all.length, f(P(3, 3) * P(2, 2), P(5, 5)))
+}
+
+{ // hg-kakuritsu-081: 少なくとも一方が6とわかったとき、和が10以上
+  const all = product([D, D])
+  const cond = all.filter(([a, b]) => a === 6 || b === 6)
+  const fav = cond.filter(([a, b]) => a + b >= 10).length
+  // 6でない方の目が4以上：大が6のとき3通り＋小が6のとき3通り − (6,6)。分母は 36 − 5 × 5
+  check('hg-kakuritsu-081', fav, cond.length, f(3 + 3 - 1, 36 - 5 * 5))
+}
+
+{ // hg-kakuritsu-082: 3個のさいころ、最大の目 − 最小の目 = 2
+  const all = product([D, D, D])
+  const fav = all.filter((xs) => Math.max(...xs) - Math.min(...xs) === 2).length
+  // 最小 m（1〜4）ごとに、m〜m+2 の目で m と m+2 を両方含む：27 − 8 − 8 + 1
+  check('hg-kakuritsu-082', fav, all.length, f(4 * (3 ** 3 - 2 * 2 ** 3 + 1), 6 ** 3))
+}
+
+{ // hg-kakuritsu-083: 男子3人・女子3人を2人ずつ3組に分け、どの組も男女
+  const all = pairings(['男1', '男2', '男3', '女1', '女2', '女3'])
+  const fav = all.filter((ps) => ps.every(([a, b]) => a[0] !== b[0])).length
+  check('hg-kakuritsu-083', fav, all.length, mul(f(3, 5), f(2, 3)))
+}
+
+{ // hg-kakuritsu-084: 箱P（当2はずれ3）から同時に2本、箱Q（当1はずれ5）から1本、少なくとも1本当たり
+  const all = product<boolean[]>([combinations(chance(2, 5), 2), chance(1, 6).map((x) => [x])])
+  const fav = all.filter(([p, q]) => [...p, ...q].some((x) => x)).length
+  check('hg-kakuritsu-084', fav, all.length, comp(mul(f(C(3, 2), C(5, 2)), f(5, 6))))
+}
+
+{ // hg-kakuritsu-085: サーブ 1本目 3/5、（1本目が入らなかったとき）2本目 4/5。ダブルフォルト
+  const all = product([chance(3, 5), chance(4, 5)])
+  const fav = all.filter(([first, second]) => !first && !second).length
+  check('hg-kakuritsu-085', fav, all.length, mul(comp(f(3, 5)), comp(f(4, 5))))
+}
+
+{ // hg-kakuritsu-086: 成功率 3/4 のフリースローを3本、ちょうど2本成功
+  const shot = chance(3, 4)
+  const all = product([shot, shot, shot])
+  const fav = all.filter((xs) => xs.filter((x) => x).length === 2).length
+  check('hg-kakuritsu-086', fav, all.length, mul(f(C(3, 2)), pow(f(3, 4), 2), f(1, 4)))
+}
+
+{ // hg-kakuritsu-087: 1〜30 のカード、素数
+  const N = 30
+  const all = range(1, N)
+  const fav = all.filter(isPrime).length
+  // 2・3・5 の倍数（包除原理）を除いた残りは、1 と 7 以上の素数（7 × 7 > 30）。そこに 2・3・5 を足し戻す
+  const m = (k: number) => Math.floor(N / k)
+  const divisible = m(2) + m(3) + m(5) - m(6) - m(10) - m(15) + m(30)
+  check('hg-kakuritsu-087', fav, all.length, f(N - divisible - 1 + 3, N))
+}
+
+{ // hg-kakuritsu-088: A〜D の4人が1列、AとBが両端
+  const all = permutations(['A', 'B', 'C', 'D'])
+  const fav = all.filter((s) => new Set([s[0], s[3]]).size === 2 && [s[0], s[3]].every((x) => x === 'A' || x === 'B')).length
+  check('hg-kakuritsu-088', fav, all.length, mul(f(2, 4), f(1, 3)))
+}
+
+{ // hg-kakuritsu-089: 大小2個のさいころ、目の積が6の倍数
+  const all = product([D, D])
+  const fav = all.filter(([a, b]) => (a * b) % 6 === 0).length
+  // 余事象：3の倍数でない（2個とも 1・2・4・5）4 × 4、3の倍数だが奇数（2個とも奇数で3を含む）3 × 3 − 2 × 2
+  check('hg-kakuritsu-089', fav, all.length, comp(add(f(4 * 4, 36), f(3 * 3 - 2 * 2, 36))))
+}
+
+{ // hg-kakuritsu-090: 1〜10 から同時に3枚、最大が8
+  const all = combinations(range(1, 10), 3)
+  const fav = all.filter((c) => Math.max(...c) === 8).length
+  check('hg-kakuritsu-090', fav, all.length, f(C(8, 3) - C(7, 3), C(10, 3)))
+}
+
+{ // hg-kakuritsu-091: 8本中当たり2本、A→B→C の順に戻さず引く。ちょうど1人だけ当たり
+  const tickets = range(1, 8).map((i) => i <= 2)
+  const all = draws(tickets, 3)
+  const fav = all.filter((xs) => xs.filter((x) => x).length === 1).length
+  const onlyA = mul(f(2, 8), f(6, 7), f(5, 6)), onlyB = mul(f(6, 8), f(2, 7), f(5, 6)), onlyC = mul(f(6, 8), f(5, 7), f(2, 6))
+  check('hg-kakuritsu-091', fav, all.length, add(onlyA, onlyB, onlyC))
+}
+
+{ // hg-kakuritsu-092: 1年生4人・2年生3人から3人、両学年が少なくとも1人ずつ
+  const people = [...Array(4).fill(1), ...Array(3).fill(2)]
+  const all = combinations(people, 3)
+  const fav = all.filter((c) => c.includes(1) && c.includes(2)).length
+  check('hg-kakuritsu-092', fav, all.length, comp(f(C(4, 3) + C(3, 3), C(7, 3))))
+}
+
+{ // hg-kakuritsu-093: 社会人60%（初級25%）、学生40%（初級75%）。初級とわかったとき学生
+  // 100人に置きかえて1人ずつ並べる
+  const students = [
+    ...range(1, 60).map((i) => ({ kind: '社会人', beginner: i <= 60 * 0.25 })),
+    ...range(1, 40).map((i) => ({ kind: '学生', beginner: i <= 40 * 0.75 })),
+  ]
+  const cond = students.filter((s) => s.beginner)
+  const fav = cond.filter((s) => s.kind === '学生').length
+  const pS = mul(f(40, 100), f(75, 100)), pW = mul(f(60, 100), f(25, 100))
+  check('hg-kakuritsu-093', fav, cond.length, div(pS, add(pS, pW)))
+}
+
+{ // hg-kakuritsu-094: 6個中2個が不良品、1個ずつ検査して2個とも見つけたらやめる。ちょうど4個目で終わる
+  const all = permutations(['不1', '不2', '良1', '良2', '良3', '良4']) // 検査する順番（720通り）
+  const fav = all.filter((s) => {
+    const pos = s.map((x, i) => (x[0] === '不' ? i + 1 : 0)).filter((i) => i > 0)
+    return Math.max(...pos) === 4
+  }).length
+  // 1個目の不良品が1〜3個目のどこか（3通り）× 例「不良・良・良・不良」の確率
+  check('hg-kakuritsu-094', fav, all.length, mul(f(C(3, 1)), f(2, 6), f(4, 5), f(3, 4), f(1, 3)))
+}
+
+{ // hg-kakuritsu-095: 正方形 ABCD、4以下で時計回り・5以上で反時計回りに1つ。4回後にA
+  const all = product([D, D, D, D])
+  const fav = all.filter((rolls) => rolls.reduce((pos, d) => (pos + (d <= 4 ? 1 : 3)) % 4, 0) === 0).length
+  const cw = f(4, 6), ccw = f(2, 6)
+  check('hg-kakuritsu-095', fav, all.length, add(pow(cw, 4), mul(f(C(4, 2)), pow(cw, 2), pow(ccw, 2)), pow(ccw, 4)))
+}
+
+{ // hg-kakuritsu-096: 1〜6 から同時に3枚、和が3の倍数
+  const all = combinations(range(1, 6), 3)
+  const fav = all.filter((c) => (c[0] + c[1] + c[2]) % 3 === 0).length
+  // 3で割った余り 0・1・2 のグループ（各2枚）から1枚ずつ
+  const group = (r: number) => range(1, 6).filter((x) => x % 3 === r).length
+  check('hg-kakuritsu-096', fav, all.length, f(group(0) * group(1) * group(2), C(6, 3)))
+}
+
+{ // hg-kakuritsu-097: 大小2個のさいころ、目の和が5の倍数
+  const all = product([D, D])
+  const fav = all.filter(([a, b]) => (a + b) % 5 === 0).length
+  check('hg-kakuritsu-097', fav, all.length, f(sumWays(5) + sumWays(10), 36))
+}
+
+{ // hg-kakuritsu-098: ★3枚・無地2枚から戻して2回、2回とも同じ種類
+  const cards = [...Array(3).fill('★'), ...Array(2).fill('無')]
+  const all = product([cards, cards])
+  const fav = all.filter(([a, b]) => a === b).length
+  check('hg-kakuritsu-098', fav, all.length, add(pow(f(3, 5), 2), pow(f(2, 5), 2)))
+}
+
+{ // hg-kakuritsu-099: 大小2個のさいころ、目の和が10以下
+  const all = product([D, D])
+  const fav = all.filter(([a, b]) => a + b <= 10).length
+  check('hg-kakuritsu-099', fav, all.length, comp(f(sumWays(11) + sumWays(12), 36)))
+}
+
+{ // hg-kakuritsu-100: 通学方法の表。自転車とわかったとき1年生
+  const table: Record<string, number[]> = { '1年': [18, 42, 40], '2年': [22, 48, 30] } // 徒歩・自転車・電車バス
+  const BIKE = 1
+  const students = Object.entries(table).flatMap(([grade, counts]) => counts.flatMap((c, way) => Array.from({ length: c }, () => ({ grade, way }))))
+  const cond = students.filter((s) => s.way === BIKE)
+  const fav = cond.filter((s) => s.grade === '1年').length
+  check('hg-kakuritsu-100', fav, cond.length, f(table['1年'][BIKE], table['1年'][BIKE] + table['2年'][BIKE]))
+}
+
+{ // hg-kakuritsu-101: バスに乗れる 3/4（乗れたら遅刻 1/10、乗れなければ遅刻 3/5）。遅刻する
+  const all = product([chance(3, 4), chance(1, 10), chance(3, 5)])
+  const fav = all.filter(([caught, lateIfCaught, lateIfMissed]) => (caught ? lateIfCaught : lateIfMissed)).length
+  check('hg-kakuritsu-101', fav, all.length, add(mul(f(3, 4), f(1, 10)), mul(comp(f(3, 4)), f(3, 5))))
+}
+
+{ // hg-kakuritsu-102: ○×クイズ5問をでたらめに答え（各 1/2）、4問以上正解
+  const answer = [true, false] // 正解・不正解
+  const all = product([answer, answer, answer, answer, answer])
+  const fav = all.filter((xs) => xs.filter((x) => x).length >= 4).length
+  check('hg-kakuritsu-102', fav, all.length, f(C(5, 4) + C(5, 5), 2 ** 5))
+}
+
+{ // hg-kakuritsu-103: 1〜6 から同時に2枚、大きい方が小さい方で割り切れる
+  const all = combinations(range(1, 6), 2)
+  const fav = all.filter(([a, b]) => b % a === 0).length
+  // 小さい方 s ごとに、6以下の s の倍数（s 自身を除く）の個数
+  const pairs = range(1, 5).reduce((sum, s) => sum + Math.floor(6 / s) - 1, 0)
+  check('hg-kakuritsu-103', fav, all.length, f(pairs, C(6, 2)))
+}
+
+{ // hg-kakuritsu-104: 4人が3色から1色ずつ（重複可）、3色すべてが選ばれる
+  const colors = ['赤', '青', '黄']
+  const all = product([colors, colors, colors, colors])
+  const fav = all.filter((xs) => new Set(xs).size === 3).length
+  // 包除原理：81 − 3 × 2^4 + 3 × 1^4
+  check('hg-kakuritsu-104', fav, all.length, f(3 ** 4 - C(3, 1) * 2 ** 4 + C(3, 2) * 1 ** 4, 3 ** 4))
+}
+
+{ // hg-kakuritsu-105: 大・中・小のさいころ、大＞中＞小
+  const all = product([D, D, D])
+  const fav = all.filter(([a, b, c]) => a > b && b > c).length
+  check('hg-kakuritsu-105', fav, all.length, f(C(6, 3), 6 ** 3))
+}
+
+{ // hg-kakuritsu-106: 筆記 3/5・（筆記合格のとき）面接 2/3。取れなければ翌年もう一度。2年以内に取れる
+  const all = product([chance(3, 5), chance(2, 3), chance(3, 5), chance(2, 3)])
+  const fav = all.filter(([w1, i1, w2, i2]) => (w1 && i1) || (w2 && i2)).length // 1年目に取れたら2年目の結果は使わない
+  const year = mul(f(3, 5), f(2, 3))
+  check('hg-kakuritsu-106', fav, all.length, add(year, mul(comp(year), year)))
+}
+
+{ // hg-kakuritsu-107: チョコ4・あめ3・ガム2 から同時に4個、3種類すべてを含む
+  const sweets = [...Array(4).fill('チ'), ...Array(3).fill('あ'), ...Array(2).fill('ガ')]
+  const all = combinations(sweets, 4)
+  const fav = all.filter((c) => new Set(c).size === 3).length
+  check('hg-kakuritsu-107', fav, all.length, f(C(4, 2) * C(3, 1) * C(2, 1) + C(4, 1) * C(3, 2) * C(2, 1) + C(4, 1) * C(3, 1) * C(2, 2), C(9, 4)))
+}
+
+{ // hg-kakuritsu-108: 4人のプレゼント交換、だれも自分のものを受け取らない
+  const all = permutations([0, 1, 2, 3]) // i 番目の人が受け取るプレゼント
+  const fav = all.filter((s) => s.every((x, i) => x !== i)).length
+  // 包除原理：Σ (−1)^k × 4Ck × (4 − k)!
+  const derange = range(0, 4).reduce((sum, k) => sum + (-1) ** k * C(4, k) * P(4 - k, 4 - k), 0)
+  check('hg-kakuritsu-108', fav, all.length, f(derange, P(4, 4)))
+}
+
+{ // hg-kakuritsu-109: Aの入賞 1/4、Bの入賞 1/3。Aは入賞し、Bは入賞しない
+  const all = product([chance(1, 4), chance(1, 3)])
+  const fav = all.filter(([a, b]) => a && !b).length
+  check('hg-kakuritsu-109', fav, all.length, mul(f(1, 4), comp(f(1, 3))))
+}
+
+{ // hg-kakuritsu-110: 硬貨を4回、表と裏が交互
+  const coin = ['表', '裏']
+  const all = product([coin, coin, coin, coin])
+  const fav = all.filter((s) => s.every((x, i) => i === 0 || x !== s[i - 1])).length
+  check('hg-kakuritsu-110', fav, all.length, pow(f(1, 2), 3)) // 2回目以降の3回が前の回と違う面
+}
+
+{ // hg-kakuritsu-111: 1〜15、3の倍数とわかったとき奇数
+  const N = 15
+  const cond = range(1, N).filter((x) => x % 3 === 0)
+  const fav = cond.filter((x) => x % 2 === 1).length
+  const m = Math.floor(N / 3) // 3 × 1 〜 3 × m のうち、かける数が奇数のもの
+  check('hg-kakuritsu-111', fav, cond.length, f(Math.ceil(m / 2), m))
+}
+
+// 組問 kakuritsu-r3-2：福引き。赤1（500円）・青3（100円）・白6（はずれ）、戻さない
+const fukubiki = [...Array(1).fill('赤'), ...Array(3).fill('青'), ...Array(6).fill('白')]
+const prize: Record<string, number> = { 赤: 500, 青: 100, 白: 0 }
+
+{ // hg-kakuritsu-112: 2人とも白
+  const all = draws(fukubiki, 2)
+  const fav = all.filter((xs) => xs.every((x) => x === '白')).length
+  check('hg-kakuritsu-112', fav, all.length, mul(f(6, 10), f(5, 9)))
+}
+
+{ // hg-kakuritsu-113: 3人で少なくとも1人が1等か2等
+  const all = draws(fukubiki, 3)
+  const fav = all.filter((xs) => xs.some((x) => x !== '白')).length
+  check('hg-kakuritsu-113', fav, all.length, comp(mul(f(6, 10), f(5, 9), f(4, 8))))
+}
+
+{ // hg-kakuritsu-114: 3人の商品券の合計が600円以上
+  const all = draws(fukubiki, 3)
+  const fav = all.filter((xs) => xs.reduce((s, x) => s + prize[x], 0) >= 600).length
+  // 赤1・青1・白1 と 赤1・青2（組合せで数える）
+  check('hg-kakuritsu-114', fav, all.length, f(C(1, 1) * C(3, 1) * C(6, 1) + C(1, 1) * C(3, 2), C(10, 3)))
+}
+
+{ // hg-kakuritsu-115: A・Bを含む6人から3人、Aは選ばれBは選ばれない
+  const all = combinations(['A', 'B', 'C', 'D', 'E', 'F'], 3)
+  const fav = all.filter((c) => c.includes('A') && !c.includes('B')).length
+  check('hg-kakuritsu-115', fav, all.length, f(C(4, 2), C(6, 3)))
+}
+
+{ // hg-kakuritsu-116: 赤3・青2・黄1、戻して3回、3回とも異なる色
+  const balls = [...Array(3).fill('赤'), ...Array(2).fill('青'), ...Array(1).fill('黄')]
+  const all = product([balls, balls, balls])
+  const fav = all.filter((xs) => new Set(xs).size === 3).length
+  check('hg-kakuritsu-116', fav, all.length, mul(f(P(3, 3)), f(3, 6), f(2, 6), f(1, 6)))
+}
+
+{ // hg-kakuritsu-117: 1〜9 から同時に3枚、積が偶数
+  const all = combinations(range(1, 9), 3)
+  const fav = all.filter((c) => (c[0] * c[1] * c[2]) % 2 === 0).length
+  check('hg-kakuritsu-117', fav, all.length, comp(mul(f(5, 9), f(4, 8), f(3, 7))))
+}
+
+{ // hg-kakuritsu-118: 表で2マス・裏で1マス、5マス目にちょうど止まる
+  const coin = [2, 1]
+  const all = product([coin, coin, coin, coin, coin]) // 止まったあとも投げたとして32通りが同様に確からしい
+  const fav = all.filter((steps) => {
+    let pos = 0
+    for (const s of steps) { pos += s; if (pos >= 5) return pos === 5 }
+    return false
+  }).length
+  const h = f(1, 2)
+  // 表0回（5回投げる）・表1回（4回、並び4C1）・表2回（3回、並び3C1）
+  check('hg-kakuritsu-118', fav, all.length, add(pow(h, 5), mul(f(C(4, 1)), pow(h, 4)), mul(f(C(3, 1)), pow(h, 3))))
+}
+
+{ // hg-kakuritsu-119: 1〜7 から順に2枚で2けたの整数、4の倍数
+  const all = draws(range(1, 7), 2)
+  const fav = all.filter(([t, o]) => (10 * t + o) % 4 === 0).length
+  // 十の位が奇数なら一の位は2か6、十の位が偶数なら一の位は4か8（0は無い）。同じ数字は使えない
+  const digits = range(1, 7)
+  const count = digits.reduce((s, t) => s + (t % 2 === 1 ? [2, 6] : [4, 8]).filter((o) => digits.includes(o) && o !== t).length, 0)
+  check('hg-kakuritsu-119', fav, all.length, f(count, 7 * 6))
+}
+
+{ // hg-kakuritsu-120: 迷惑メール 1/5、迷惑なら警告 9/10、普通でも警告 1/20。警告ありのとき迷惑メール
+  const all = product([chance(1, 5), chance(9, 10), chance(1, 20)])
+  const cond = all.filter(([spam, warnSpam, warnNormal]) => (spam ? warnSpam : warnNormal))
+  const fav = cond.filter(([spam]) => spam).length
+  const pS = mul(f(1, 5), f(9, 10)), pN = mul(comp(f(1, 5)), f(1, 20))
+  check('hg-kakuritsu-120', fav, cond.length, div(pS, add(pS, pN)))
+}
+
+// ---- 第5回追加分（hg-kakuritsu-121〜168） ----
+const coin = ['表', '裏']
+/** 確率どうしの差など、分数で出した値を比べる問題用：総当たりの分数と公式の分数が一致したときだけ選択肢と照合する */
+function checkF(id: string, enumerated: F, formula: F) {
+  if (enumerated[0] !== formula[0] || enumerated[1] !== formula[1]) {
+    v.match(id, () => false, `総当たり ${enumerated[0]}/${enumerated[1]} と公式 ${formula[0]}/${formula[1]} が不一致`)
+    return
+  }
+  v.frac(id, enumerated[0], enumerated[1])
+}
+
+{ // hg-kakuritsu-121: 大小2個のさいころ、目の和が素数
+  const all = product([D, D])
+  const fav = all.filter(([a, b]) => isPrime(a + b)).length
+  const primeSums = range(2, 12).filter(isPrime) // 2・3・5・7・11
+  check('hg-kakuritsu-121', fav, all.length, f(primeSums.reduce((s, k) => s + sumWays(k), 0), 36))
+}
+
+{ // hg-kakuritsu-122: 月〜日の7日から2日を選ぶ、2日が連続（日曜日と翌週の月曜日は連続としない）
+  const days = range(1, 7)
+  const all = combinations(days, 2)
+  const fav = all.filter(([a, b]) => b - a === 1).length
+  check('hg-kakuritsu-122', fav, all.length, f(days.length - 1, C(7, 2)))
+}
+
+{ // hg-kakuritsu-123: 4本の鍵のうち1本が合う。合わない鍵はよけて試す。ちょうど3本目で開く
+  const orders = permutations([0, 1, 2, 3]) // 試す順番（0 が合う鍵）
+  const fav = orders.filter((o) => o.indexOf(0) === 2).length
+  check('hg-kakuritsu-123', fav, orders.length, mul(f(3, 4), f(2, 3), f(1, 2)))
+}
+
+{ // hg-kakuritsu-124: B・C・Dが参加する確率 1/2・2/3・3/4、少なくとも1人が参加
+  const all = product([chance(1, 2), chance(2, 3), chance(3, 4)])
+  const fav = all.filter((xs) => xs.some((x) => x)).length
+  check('hg-kakuritsu-124', fav, all.length, comp(mul(comp(f(1, 2)), comp(f(2, 3)), comp(f(3, 4)))))
+}
+
+{ // hg-kakuritsu-125: 3科目の合格 5/6・3/5・2/3、すべて合格
+  const all = product([chance(5, 6), chance(3, 5), chance(2, 3)])
+  const fav = all.filter((xs) => xs.every((x) => x)).length
+  check('hg-kakuritsu-125', fav, all.length, mul(f(5, 6), f(3, 5), f(2, 3)))
+}
+
+{ // hg-kakuritsu-126: 3個のさいころ、小さい順に並べると1ずつ増える3つの整数
+  const all = product([D, D, D])
+  const fav = all.filter((xs) => {
+    const s = [...xs].sort((a, b) => a - b)
+    return s[1] === s[0] + 1 && s[2] === s[1] + 1
+  }).length
+  const sets = 6 - 3 + 1 // いちばん小さい目が1〜4
+  check('hg-kakuritsu-126', fav, all.length, f(sets * P(3, 3), 6 ** 3))
+}
+
+{ // hg-kakuritsu-127: 白3・赤4の球根から3個、白が赤より多い
+  const bulbs = [...Array(3).fill('白'), ...Array(4).fill('赤')]
+  const all = combinations(bulbs, 3)
+  const count = (c: string[], x: string) => c.filter((y) => y === x).length
+  const fav = all.filter((c) => count(c, '白') > count(c, '赤')).length
+  check('hg-kakuritsu-127', fav, all.length, f(C(3, 2) * C(4, 1) + C(3, 3), C(7, 3)))
+}
+
+{ // hg-kakuritsu-128: 1局で勝つ確率 3/5、3局で2局以上勝つ
+  const g = chance(3, 5)
+  const all = product([g, g, g])
+  const fav = all.filter((xs) => xs.filter((x) => x).length >= 2).length
+  const p = f(3, 5)
+  check('hg-kakuritsu-128', fav, all.length, add(mul(f(C(3, 2)), pow(p, 2), comp(p)), pow(p, 3)))
+}
+
+{ // hg-kakuritsu-129: 1〜10から同時に2枚、差が3の倍数
+  const nums = range(1, 10)
+  const all = combinations(nums, 2)
+  const fav = all.filter(([a, b]) => (b - a) % 3 === 0).length
+  // 3で割った余りが同じ数のグループから2枚を選ぶ
+  const groups = [0, 1, 2].map((r) => nums.filter((x) => x % 3 === r).length)
+  check('hg-kakuritsu-129', fav, all.length, f(groups.reduce((s, k) => s + C(k, 2), 0), C(10, 2)))
+}
+
+{ // hg-kakuritsu-130: 60世帯、新聞35・自動車24・どちらでもない15。自動車の世帯から選ぶとき新聞も定期購読
+  const total = 60, paper = 35, car = 24, neither = 15
+  const both = paper + car - (total - neither)
+  const homes: [boolean, boolean][] = [ // [新聞, 自動車]
+    ...Array(both).fill([true, true]), ...Array(paper - both).fill([true, false]),
+    ...Array(car - both).fill([false, true]), ...Array(neither).fill([false, false]),
+  ]
+  const ok = both >= 0 && paper - both >= 0 && car - both >= 0 && homes.length === total &&
+    homes.filter(([p]) => p).length === paper && homes.filter(([, c]) => c).length === car &&
+    homes.filter(([p, c]) => !p && !c).length === neither
+  if (!ok) v.match('hg-kakuritsu-130', () => false, '世帯数が問題文の条件と合わない')
+  else {
+    const cond = homes.filter(([, c]) => c)
+    const fav = cond.filter(([p]) => p).length
+    check('hg-kakuritsu-130', fav, cond.length, f(both, car))
+  }
+}
+
+{ // hg-kakuritsu-131: 3個のさいころ、1の目と6の目がどちらも含まれる
+  const all = product([D, D, D])
+  const fav = all.filter((xs) => xs.includes(1) && xs.includes(6)).length
+  check('hg-kakuritsu-131', fav, all.length, f(6 ** 3 - 5 ** 3 - 5 ** 3 + 4 ** 3, 6 ** 3))
+}
+
+{ // hg-kakuritsu-132: 硬貨を5回、表が2回以上続けて出るところがある
+  const all = product(Array.from({ length: 5 }, () => coin))
+  const fav = all.filter((xs) => xs.some((x, i) => i > 0 && x === '表' && xs[i - 1] === '表')).length
+  // 余事象：表どうしが隣り合わない。表 k 回なら、裏 5 − k 回のすき間 6 − k か所から k か所を選ぶ
+  const none = range(0, 5).reduce((s, k) => s + C(6 - k, k), 0)
+  check('hg-kakuritsu-132', fav, all.length, comp(f(none, 2 ** 5)))
+}
+
+{ // hg-kakuritsu-133: 1〜100のカード、数字の7を含む
+  const nums = range(1, 100)
+  const fav = nums.filter((x) => String(x).includes('7')).length
+  const ones = (97 - 7) / 10 + 1 // 7、17、…、97
+  const tens = 79 - 70 + 1 // 70〜79
+  check('hg-kakuritsu-133', fav, nums.length, f(ones + tens - 1, 100)) // 77 を1回引く
+}
+
+{ // hg-kakuritsu-134: 5円・10円・50円・100円を投げ、表の合計が55円未満
+  const coins = [5, 10, 50, 100]
+  const all = product(coins.map((c) => [c, 0])) // 表ならその金額、裏なら0円
+  const fav = all.filter((xs) => xs.reduce((s, x) => s + x, 0) < 55).length
+  // 100円玉は裏。50円玉も裏なら5円・10円は何でも（2 × 2）、50円玉が表なら5円・10円とも裏の1通り
+  check('hg-kakuritsu-134', fav, all.length, f(2 * 2 + 1, 2 ** 4))
+}
+
+{ // hg-kakuritsu-135: マラソン大会の表、女性から選んでハーフマラソン
+  const table: Record<string, { 男: number; 女: number }> = { '10km': { 男: 60, 女: 90 }, ハーフ: { 男: 70, 女: 30 } }
+  const people = Object.entries(table).flatMap(([ev, c]) => [...Array(c.男).fill([ev, '男']), ...Array(c.女).fill([ev, '女'])]) as [string, string][]
+  // 表の合計の欄（150・100・130・120・250人）と一致するか
+  const ok = people.length === 250 && people.filter(([e]) => e === '10km').length === 150 && people.filter(([e]) => e === 'ハーフ').length === 100 &&
+    people.filter(([, s]) => s === '男').length === 130 && people.filter(([, s]) => s === '女').length === 120
+  if (!ok) v.match('hg-kakuritsu-135', () => false, '表の合計が合わない')
+  else {
+    const cond = people.filter(([, s]) => s === '女')
+    const fav = cond.filter(([e]) => e === 'ハーフ').length
+    check('hg-kakuritsu-135', fav, cond.length, f(table.ハーフ.女, table['10km'].女 + table.ハーフ.女))
+  }
+}
+
+// 組問 kakuritsu-r4-1：ダーツ。中心50点 1/10・内側20点 3/10・外側10点 1/2・外れ0点 1/10
+const darts = [50, 20, 20, 20, 10, 10, 10, 10, 10, 0] // 1本の得点（10通りが同様に確からしい）
+const dartP = (pt: number) => f(darts.filter((x) => x === pt).length, darts.length)
+
+{ // hg-kakuritsu-136: 2本とも10点以上
+  const all = product([darts, darts])
+  const fav = all.filter(([a, b]) => a >= 10 && b >= 10).length
+  check('hg-kakuritsu-136', fav, all.length, mul(comp(dartP(0)), comp(dartP(0))))
+}
+
+{ // hg-kakuritsu-137: 2本の合計がちょうど20点
+  const all = product([darts, darts])
+  const fav = all.filter(([a, b]) => a + b === 20).length
+  check('hg-kakuritsu-137', fav, all.length, add(mul(dartP(20), dartP(0)), mul(dartP(0), dartP(20)), mul(dartP(10), dartP(10))))
+}
+
+{ // hg-kakuritsu-138: 2本の合計が40点以上
+  const all = product([darts, darts])
+  const fav = all.filter(([a, b]) => a + b >= 40).length
+  // 少なくとも1本が中心（1 − 2本とも中心以外）と、内側2本（40点）
+  check('hg-kakuritsu-138', fav, all.length, add(comp(mul(comp(dartP(50)), comp(dartP(50)))), mul(dartP(20), dartP(20))))
+}
+
+{ // hg-kakuritsu-139: 6本中当たり2本、2回とも当たりの確率の「戻す」と「戻さない」の差
+  const tickets = [1, 1, 0, 0, 0, 0]
+  const withR = product([tickets, tickets])
+  const a = f(withR.filter(([x, y]) => x && y).length, withR.length)
+  const noR = draws(tickets, 2)
+  const b = f(noR.filter(([x, y]) => x && y).length, noR.length)
+  checkF('hg-kakuritsu-139', sub(a, b), sub(mul(f(2, 6), f(2, 6)), mul(f(2, 6), f(1, 5))))
+}
+
+{ // hg-kakuritsu-140: P店 2/5・Q店 1/2・R店 2/3 の順に回る。Q店かR店で買う
+  const all = product([chance(2, 5), chance(1, 2), chance(2, 3)])
+  const fav = all.filter(([p, q, r]) => !p && (q || r)).length
+  check('hg-kakuritsu-140', fav, all.length, add(mul(comp(f(2, 5)), f(1, 2)), mul(comp(f(2, 5)), comp(f(1, 2)), f(2, 3))))
+}
+
+{ // hg-kakuritsu-141: 6人が1列、AとBの間にちょうど1人
+  const all = permutations(['A', 'B', 'C', 'D', 'E', 'F'])
+  const fav = all.filter((o) => Math.abs(o.indexOf('A') - o.indexOf('B')) === 2).length
+  check('hg-kakuritsu-141', fav, all.length, f((6 - 2) * 2, 6 * 5))
+}
+
+{ // hg-kakuritsu-142: 1回 1/3 で出る。少なくとも1回出る確率が 9/10 より大きくなる最少の回数
+  let n = 1
+  // 1 − (2/3)^n ＞ 9/10 ⇔ 10 × (3^n − 2^n) ＞ 9 × 3^n
+  while (!(10 * (3 ** n - 2 ** n) > 9 * 3 ** n)) n++
+  // 総当たりでも確かめる：n回の結果（3通りのうち1通りが当たり）をすべて並べる
+  const atLeastOne = (k: number) => {
+    const all = product(Array.from({ length: k }, () => chance(1, 3)))
+    return f(all.filter((xs) => xs.some((x) => x)).length, all.length)
+  }
+  const gt = (a: F, b: F) => a[0] * b[1] > b[0] * a[1]
+  if (!gt(atLeastOne(n), f(9, 10)) || gt(atLeastOne(n - 1), f(9, 10))) v.match('hg-kakuritsu-142', () => false, '総当たりの結果と回数が合わない')
+  else v.num('hg-kakuritsu-142', n)
+}
+
+{ // hg-kakuritsu-143: 梅・鮭・昆布が3個ずつ、同時に3個、ちょうど2種類
+  const items = ['梅', '鮭', '昆布'].flatMap((k) => Array(3).fill(k))
+  const all = combinations(items, 3)
+  const fav = all.filter((c) => new Set(c).size === 2).length
+  check('hg-kakuritsu-143', fav, all.length, f(C(9, 3) - 3 * C(3, 3) - 3 ** 3, C(9, 3)))
+}
+
+{ // hg-kakuritsu-144: じゃんけん4回、Aの勝ち数とBの勝ち数が等しい
+  const hands = ['グー', 'チョキ', 'パー']
+  const beats = (x: string, y: string) => (x === 'グー' && y === 'チョキ') || (x === 'チョキ' && y === 'パー') || (x === 'パー' && y === 'グー')
+  const game = product([hands, hands]).map(([a, b]) => (beats(a, b) ? 'A' : beats(b, a) ? 'B' : '分'))
+  const all = product([game, game, game, game])
+  const fav = all.filter((xs) => xs.filter((x) => x === 'A').length === xs.filter((x) => x === 'B').length).length
+  // あいこ4回（1通り）・1勝1敗あいこ2回（4 × 3通り）・2勝2敗（4C2通り）。1つの並びは (1/3)^4
+  check('hg-kakuritsu-144', fav, all.length, f(1 + 4 * 3 + C(4, 2), 3 ** 4))
+}
+
+{ // hg-kakuritsu-145: 大小2個のさいころ、目の積が12以上
+  const all = product([D, D])
+  const fav = all.filter(([a, b]) => a * b >= 12).length
+  // 大の目 a ごとに、小の目が「12 ÷ a を切り上げた数」以上（6以下）になる数
+  const count = D.reduce((s, a) => s + Math.max(0, 6 - Math.ceil(12 / a) + 1), 0)
+  check('hg-kakuritsu-145', fav, all.length, f(count, 36))
+}
+
+{ // hg-kakuritsu-146: 100円玉2・50円玉3・10円玉1から同時に2枚、合計150円以上
+  const purse = [100, 100, 50, 50, 50, 10]
+  const all = combinations(purse, 2)
+  const fav = all.filter(([a, b]) => a + b >= 150).length
+  check('hg-kakuritsu-146', fav, all.length, f(C(2, 2) + 2 * 3, C(6, 2)))
+}
+
+{ // hg-kakuritsu-147: 硬貨を6回、表と裏がちょうど3回ずつ
+  const all = product(Array.from({ length: 6 }, () => coin))
+  const fav = all.filter((xs) => xs.filter((x) => x === '表').length === 3).length
+  check('hg-kakuritsu-147', fav, all.length, mul(f(C(6, 3)), pow(f(1, 2), 6)))
+}
+
+{ // hg-kakuritsu-148: A 3/5・B 2/3 で的に当たる、2人の結果が同じ
+  const all = product([chance(3, 5), chance(2, 3)])
+  const fav = all.filter(([a, b]) => a === b).length
+  check('hg-kakuritsu-148', fav, all.length, add(mul(f(3, 5), f(2, 3)), mul(comp(f(3, 5)), comp(f(2, 3)))))
+}
+
+{ // hg-kakuritsu-149: 目の和だけ進む（ゾロ目は和の2倍）、10マス以上
+  const all = product([D, D])
+  const move = ([a, b]: number[]) => (a === b ? 2 * (a + b) : a + b)
+  const fav = all.filter((xs) => move(xs) >= 10).length
+  // ゾロ目でない和10〜12（和が偶数ならゾロ目の1通りを除く）と、4k ≧ 10 のゾロ目
+  const normal = range(10, 12).reduce((s, k) => s + sumWays(k) - (k % 2 === 0 ? 1 : 0), 0)
+  const doubles = D.filter((k) => 4 * k >= 10).length
+  check('hg-kakuritsu-149', fav, all.length, f(normal + doubles, 36))
+}
+
+{ // hg-kakuritsu-150: 経験者4・初心者4から4人、2人ずつ
+  const people = [...Array(4).fill('経'), ...Array(4).fill('初')]
+  const all = combinations(people, 4)
+  const fav = all.filter((c) => c.filter((x) => x === '経').length === 2).length
+  check('hg-kakuritsu-150', fav, all.length, f(C(4, 2) * C(4, 2), C(8, 4)))
+}
+
+{ // hg-kakuritsu-151: 5本中当たり1本、A・B交互に引き先に当たった方の勝ち。Aが勝つ
+  const orders = permutations([1, 0, 0, 0, 0]) // 引く順に並べたくじ（1 が当たり。はずれも1本ずつ区別して並べる）
+  const fav = orders.filter((o) => o.indexOf(1) % 2 === 0).length // 1・3・5本目（0・2・4番目）はAが引く
+  check('hg-kakuritsu-151', fav, orders.length, f(Math.ceil(5 / 2), 5))
+}
+
+{ // hg-kakuritsu-152: さいころ2回、2回目が1回目より大きいとき、2回目が6
+  const all = product([D, D])
+  const cond = all.filter(([x, y]) => y > x)
+  const fav = cond.filter(([, y]) => y === 6).length
+  check('hg-kakuritsu-152', fav, cond.length, f(6 - 1, C(6, 2)))
+}
+
+{ // hg-kakuritsu-153: 1〜10の玉から同時に3個、すべて奇数またはすべて偶数
+  const balls = range(1, 10)
+  const all = combinations(balls, 3)
+  const fav = all.filter((c) => c.every((x) => x % 2 === 1) || c.every((x) => x % 2 === 0)).length
+  check('hg-kakuritsu-153', fav, all.length, f(C(5, 3) + C(5, 3), C(10, 3)))
+}
+
+{ // hg-kakuritsu-154: 1等1・2等3・はずれ6、戻さずA→B。Aの結果がBより良い
+  const tickets = [3, 2, 2, 2, 1, 1, 1, 1, 1, 1] // 3 = 1等、2 = 2等、1 = はずれ（大きいほど良い）
+  const all = draws(tickets, 2)
+  const fav = all.filter(([a, b]) => a > b).length
+  check('hg-kakuritsu-154', fav, all.length, add(mul(f(1, 10), f(9, 9)), mul(f(3, 10), f(6, 9))))
+}
+
+{ // hg-kakuritsu-155: 0〜4のカード3枚で3けたの整数（0は百の位に置けない）、3の倍数
+  const all = draws([0, 1, 2, 3, 4], 3).filter(([h]) => h !== 0)
+  const fav = all.filter(([h, t, o]) => (100 * h + 10 * t + o) % 3 === 0).length
+  // 和が3の倍数の組ごとに、0を含めば 3! − 2!（0が百の位の並びを除く）、含まなければ 3! 個
+  const sets = combinations([0, 1, 2, 3, 4], 3).filter((s) => (s[0] + s[1] + s[2]) % 3 === 0)
+  const count = sets.reduce((s, set) => s + (set.includes(0) ? P(3, 3) - P(2, 2) : P(3, 3)), 0)
+  check('hg-kakuritsu-155', fav, all.length, f(count, 4 * 4 * 3))
+}
+
+{ // hg-kakuritsu-156: A 2/3・B 3/5 で正解。ちょうど1人が正解とわかったとき、それがB
+  const all = product([chance(2, 3), chance(3, 5)])
+  const cond = all.filter(([a, b]) => a !== b)
+  const fav = cond.filter(([a, b]) => !a && b).length
+  const onlyA = mul(f(2, 3), comp(f(3, 5))), onlyB = mul(comp(f(2, 3)), f(3, 5))
+  check('hg-kakuritsu-156', fav, cond.length, div(onlyB, add(onlyA, onlyB)))
+}
+
+{ // hg-kakuritsu-157: 1回 1/6 で当たり、3本買って少なくとも1回当たり
+  const all = product([chance(1, 6), chance(1, 6), chance(1, 6)])
+  const fav = all.filter((xs) => xs.some((x) => x)).length
+  check('hg-kakuritsu-157', fav, all.length, comp(pow(comp(f(1, 6)), 3)))
+}
+
+{ // hg-kakuritsu-158: 1〜40のカード、6で割った余りが2
+  const nums = range(1, 40)
+  const fav = nums.filter((x) => x % 6 === 2).length
+  const last = 40 - ((40 - 2) % 6) // 40以下で余りが2になる最大の数（38）
+  check('hg-kakuritsu-158', fav, nums.length, f((last - 2) / 6 + 1, 40))
+}
+
+// 組問 kakuritsu-r4-2：トーナメント（1回戦 赤対青・黄対緑、勝者どうしが決勝）
+const winP: Record<string, F> = { 赤青: f(2, 3), 黄緑: f(2, 3), 赤黄: f(1, 2), 赤緑: f(3, 4), 青黄: f(1, 3), 青緑: f(1, 2) } // 前のチームが後のチームに勝つ確率
+const byP = (p: F) => chance(p[0], p[1])
+// 起こりうる6試合の勝敗をすべて並べ（実際に行われない試合の結果は使わないだけ）、同様に確からしい場合として数える
+const tournament = product(['赤青', '黄緑', '赤黄', '赤緑', '青黄', '青緑'].map((k) => byP(winP[k]))).map(([rb, yg, ry, rg, by, bg]) => {
+  const w1 = rb ? '赤' : '青', w2 = yg ? '黄' : '緑'
+  const firstWins = ({ 赤黄: ry, 赤緑: rg, 青黄: by, 青緑: bg } as Record<string, boolean>)[w1 + w2]
+  return { w1, w2, champ: firstWins ? w1 : w2 }
+})
+
+{ // hg-kakuritsu-159: 決勝が赤と黄
+  const fav = tournament.filter((t) => t.w1 === '赤' && t.w2 === '黄').length
+  check('hg-kakuritsu-159', fav, tournament.length, mul(winP.赤青, winP.黄緑))
+}
+
+{ // hg-kakuritsu-160: 赤が優勝
+  const fav = tournament.filter((t) => t.champ === '赤').length
+  check('hg-kakuritsu-160', fav, tournament.length, mul(winP.赤青, add(mul(winP.黄緑, winP.赤黄), mul(comp(winP.黄緑), winP.赤緑))))
+}
+
+{ // hg-kakuritsu-161: 赤が優勝したとき、決勝の相手が黄
+  const cond = tournament.filter((t) => t.champ === '赤')
+  const fav = cond.filter((t) => t.w2 === '黄').length
+  const viaY = mul(winP.赤青, winP.黄緑, winP.赤黄), viaG = mul(winP.赤青, comp(winP.黄緑), winP.赤緑)
+  check('hg-kakuritsu-161', fav, cond.length, div(viaY, add(viaY, viaG)))
+}
+
+{ // hg-kakuritsu-162: 赤・青・黄が2個ずつ、同時に3個、同じ色が少なくとも2個
+  const marbles = ['赤', '赤', '青', '青', '黄', '黄']
+  const all = combinations(marbles, 3)
+  const fav = all.filter((c) => new Set(c).size < 3).length
+  check('hg-kakuritsu-162', fav, all.length, comp(f(2 ** 3, C(6, 3))))
+}
+
+{ // hg-kakuritsu-163: 硬貨を4回、表と裏の回数の差が2以上
+  const all = product(Array.from({ length: 4 }, () => coin))
+  const fav = all.filter((xs) => {
+    const h = xs.filter((x) => x === '表').length
+    return Math.abs(h - (4 - h)) >= 2
+  }).length
+  check('hg-kakuritsu-163', fav, all.length, comp(f(C(4, 2), 2 ** 4))) // 差が0（2回ずつ）以外
+}
+
+{ // hg-kakuritsu-164: A定食 1/2・B 1/3・C 1/6、大盛りは 1/5・1/4・1/2
+  const menu = [...Array(3).fill('A'), ...Array(2).fill('B'), 'C'] // 6人に3人・2人・1人の割合
+  const all = product<string | boolean>([menu, chance(1, 5), chance(1, 4), chance(1, 2)])
+  const fav = all.filter(([m, a, b, c]) => (m === 'A' ? a : m === 'B' ? b : c)).length
+  check('hg-kakuritsu-164', fav, all.length, add(mul(f(1, 2), f(1, 5)), mul(f(1, 3), f(1, 4)), mul(f(1, 6), f(1, 2))))
+}
+
+{ // hg-kakuritsu-165: 4人が1列、Aが左端でなく、かつDが右端でない
+  const all = permutations(['A', 'B', 'C', 'D'])
+  const fav = all.filter((o) => o[0] !== 'A' && o[3] !== 'D').length
+  check('hg-kakuritsu-165', fav, all.length, f(P(4, 4) - (P(3, 3) + P(3, 3) - P(2, 2)), P(4, 4)))
+}
+
+{ // hg-kakuritsu-166: 親子3組の6人が1列、どの親子も隣り合う
+  const all = permutations(['親1', '子1', '親2', '子2', '親3', '子3'])
+  const fav = all.filter((o) => [1, 2, 3].every((k) => Math.abs(o.indexOf(`親${k}`) - o.indexOf(`子${k}`)) === 1)).length
+  check('hg-kakuritsu-166', fav, all.length, f(P(3, 3) * 2 ** 3, P(6, 6)))
+}
+
+{ // hg-kakuritsu-167: 普通の硬貨と両面表の硬貨から1枚、2回とも表だったとき両面表の硬貨
+  // 取り出す硬貨（true＝両面とも表）と、普通の硬貨を投げたときの2回の結果（true＝表）を総当たり
+  const all = product([chance(1, 2), chance(1, 2), chance(1, 2)])
+  const cond = all.filter(([special, t1, t2]) => special || (t1 && t2))
+  const fav = cond.filter(([special]) => special).length
+  check('hg-kakuritsu-167', fav, cond.length, div(f(1, 2), add(f(1, 2), mul(f(1, 2), pow(f(1, 2), 2)))))
+}
+
+{ // hg-kakuritsu-168: A 1/2・B 1/3 で2回ずつ撃つ。Aの当たった回数がBより多い
+  const all = product([chance(1, 2), chance(1, 2), chance(1, 3), chance(1, 3)])
+  const fav = all.filter(([a1, a2, b1, b2]) => Number(a1) + Number(a2) > Number(b1) + Number(b2)).length
+  // 2回中 0・1・2回当たる確率
+  const dist = (p: F) => [mul(comp(p), comp(p)), mul(f(2), p, comp(p)), mul(p, p)]
+  const [, a1, a2] = dist(f(1, 2))
+  const [b0, b1] = dist(f(1, 3))
+  check('hg-kakuritsu-168', fav, all.length, add(mul(a1, b0), mul(a2, add(b0, b1))))
+}
+
+// ---- 第5回の追加（hg-kakuritsu-169〜216） ----
+
+{ // hg-kakuritsu-169: 大小2個、小さい方の目（同じ目ならその目）が4
+  const all = product([D, D])
+  const fav = all.filter(([a, b]) => Math.min(a, b) === 4).length
+  check('hg-kakuritsu-169', fav, all.length, f(3 * 3 - 2 * 2, 6 * 6)) // 2つとも4以上 − 2つとも5以上
+}
+
+{ // hg-kakuritsu-170: プレーン5枚・チョコチップ4枚から同時に2枚、2枚ともチョコチップ
+  const cookies = [...Array(5).fill('プレーン'), ...Array(4).fill('チョコ')]
+  const all = combinations(cookies, 2)
+  const fav = all.filter((c) => c.every((x) => x === 'チョコ')).length
+  check('hg-kakuritsu-170', fav, all.length, f(C(4, 2), C(9, 2)))
+}
+
+{ // hg-kakuritsu-171: 10曲中お気に入り3曲を戻さず2曲、1曲目がお気に入りでなく2曲目がお気に入り
+  const songs = range(1, 10).map((i) => i <= 3) // true＝お気に入り
+  const all = draws(songs, 2)
+  const fav = all.filter(([a, b]) => !a && b).length
+  check('hg-kakuritsu-171', fav, all.length, mul(f(10 - 3, 10), f(3, 9)))
+}
+
+{ // hg-kakuritsu-172: Pの音で起きる 4/5、起きなかったときQの音で起きる 2/3。少なくとも一方で起きる
+  // Qの結果はPで起きなかったときだけ使う（Pで起きたときは何でもよい）ので、同様に確からしい組として並べる
+  const all = product([chance(4, 5), chance(2, 3)])
+  const fav = all.filter(([p, q]) => p || q).length
+  check('hg-kakuritsu-172', fav, all.length, comp(mul(comp(f(4, 5)), comp(f(2, 3)))))
+}
+
+{ // hg-kakuritsu-173: 当番2枚・白紙3枚を A〜E がこの順に引く（戻さない）。BとDがともに当番
+  const all = draws(['当番', '当番', '白紙', '白紙', '白紙'], 5) // 引いた順に A, B, C, D, E
+  const fav = all.filter((o) => o[1] === '当番' && o[3] === '当番').length
+  check('hg-kakuritsu-173', fav, all.length, mul(f(3, 5), f(2, 4), f(2, 3), f(1, 2)))
+}
+
+{ // hg-kakuritsu-174: 前3席・後ろ3席、AとBが左右か前後に隣り合う（ななめは含めない）
+  const seats = product([[0, 1], [0, 1, 2]]) // [列, 左からの位置]
+  const adj = ([r1, c1]: number[], [r2, c2]: number[]) => (r1 === r2 && Math.abs(c1 - c2) === 1) || (c1 === c2 && r1 !== r2)
+  const all = permutations(range(0, 5)) // 6人の席の割り当て（先頭2人を A・B とする）
+  const fav = all.filter((o) => adj(seats[o[0]], seats[o[1]])).length
+  check('hg-kakuritsu-174', fav, all.length, f(2 + 2 + 3, C(6, 2)))
+}
+
+{ // hg-kakuritsu-175: 1・2で+1、3・4で0、5・6で−1。3回後に原点
+  const step = (d: number) => (d <= 2 ? 1 : d <= 4 ? 0 : -1)
+  const all = product([D, D, D])
+  const fav = all.filter((xs) => xs.reduce((s, d) => s + step(d), 0) === 0).length
+  check('hg-kakuritsu-175', fav, all.length, f(1 + P(3, 3), 3 ** 3))
+}
+
+{ // hg-kakuritsu-176: 1〜6のカードから3枚を並べた3けたの整数が、400より大きい偶数
+  const all = draws(range(1, 6), 3)
+  const fav = all.filter(([h, t, u]) => { const n = 100 * h + 10 * t + u; return n > 400 && n % 2 === 0 }).length
+  check('hg-kakuritsu-176', fav, all.length, f((3 + 2 + 2) * 4, P(6, 3))) // 一の位が2・4・6のときの百の位の数 × 十の位4通り
+}
+
+{ // hg-kakuritsu-177: 2つの目の積が偶数だったとき、和が7
+  const cond = product([D, D]).filter(([a, b]) => (a * b) % 2 === 0)
+  const fav = cond.filter(([a, b]) => a + b === 7).length
+  // 和が7の出方（奇数と偶数の組なので、すべて積が偶数）÷ 積が偶数の出方（36 − 2つとも奇数）
+  check('hg-kakuritsu-177', fav, cond.length, f(sumWays(7), 6 * 6 - 3 * 3))
+}
+
+{ // hg-kakuritsu-178: 5人が1列、AがBともCとも隣り合わない
+  const all = permutations(['A', 'B', 'C', 'D', 'E'])
+  const fav = all.filter((o) => {
+    const i = o.indexOf('A')
+    return ![o[i - 1], o[i + 1]].some((x) => x === 'B' || x === 'C')
+  }).length
+  check('hg-kakuritsu-178', fav, all.length, f(2 * 2 * P(3, 3) + 3 * P(2, 2) * P(2, 2), P(5, 5)))
+}
+
+{ // hg-kakuritsu-179: 3個のさいころの目の積が36
+  const all = product([D, D, D])
+  const fav = all.filter(([a, b, c]) => a * b * c === 36).length
+  check('hg-kakuritsu-179', fav, all.length, f(3 + P(3, 3) + 3, 6 ** 3)) // 1・6・6、2・3・6、3・3・4
+}
+
+{ // hg-kakuritsu-180: 3回の伝達で、それぞれ 1/5 の確率で色が反対になる。Dに「赤」が伝わる
+  const all = product([chance(1, 5), chance(1, 5), chance(1, 5)]) // true＝聞き間違い
+  const fav = all.filter((xs) => xs.filter((x) => x).length % 2 === 0).length
+  check('hg-kakuritsu-180', fav, all.length, add(pow(f(4, 5), 3), mul(f(C(3, 2)), pow(f(1, 5), 2), f(4, 5))))
+}
+
+{ // hg-kakuritsu-181: 6人から委員長・副委員長を順に選ぶ。AとBがどちらも役に就く
+  const all = draws(['A', 'B', 'C', 'D', 'E', 'F'], 2) // [委員長, 副委員長]
+  const fav = all.filter((o) => o.includes('A') && o.includes('B')).length
+  check('hg-kakuritsu-181', fav, all.length, f(1, C(6, 2)))
+}
+
+{ // hg-kakuritsu-182: さいころを3回、3の倍数（3・6）がちょうど2回
+  const all = product([D, D, D])
+  const fav = all.filter((xs) => xs.filter((x) => x % 3 === 0).length === 2).length
+  check('hg-kakuritsu-182', fav, all.length, mul(f(C(3, 2)), pow(f(2, 6), 2), f(4, 6)))
+}
+
+{ // hg-kakuritsu-183: 10〜99 のカード1枚、一の位の数が十の位の数より大きい
+  const all = range(10, 99)
+  const fav = all.filter((n) => n % 10 > Math.floor(n / 10)).length
+  check('hg-kakuritsu-183', fav, all.length, f(range(1, 9).reduce((s, t) => s + (9 - t), 0), 9 * 10))
+}
+
+{ // hg-kakuritsu-184: 勝ち 1/2・分け 1/5・負け 3/10、勝ち点 3・1・0。2試合の合計がちょうど4点
+  const game = [...Array(5).fill(3), ...Array(2).fill(1), ...Array(3).fill(0)] // 同様に確からしい10通り
+  const all = product([game, game])
+  const fav = all.filter(([a, b]) => a + b === 4).length
+  check('hg-kakuritsu-184', fav, all.length, mul(f(2), f(1, 2), f(1, 5))) // 1勝1分の順番2通り
+}
+
+{ // hg-kakuritsu-185: 3個のさいころ、ちょうど2つだけ同じ目
+  const all = product([D, D, D])
+  const fav = all.filter((xs) => new Set(xs).size === 2).length
+  check('hg-kakuritsu-185', fav, all.length, f(6 * 5 * 3, 6 ** 3))
+}
+
+{ // hg-kakuritsu-186: 正六角形の頂点から3つ、二等辺三角形（正三角形を含む）
+  // 頂点を 0〜5 とし、2頂点の間の長さは「間にある辺の数」min(d, 6 − d) の 1・2・3 で決まる（それぞれ違う長さ）
+  const dist = (i: number, j: number) => Math.min(Math.abs(i - j), 6 - Math.abs(i - j))
+  const all = combinations(range(0, 5), 3)
+  const fav = all.filter(([a, b, c]) => new Set([dist(a, b), dist(b, c), dist(a, c)]).size < 3).length
+  check('hg-kakuritsu-186', fav, all.length, f(6 + 2, C(6, 3))) // となり合う3点6個 + 正三角形2個
+}
+
+{ // hg-kakuritsu-187: 1本目 3/4、決めたら2本目 4/5、外したら2本目 1/2。ちょうど1本決める
+  // 1本目と「決めたあとの2本目」「外したあとの2本目」を同様に確からしい組として並べ、実際に起こる方だけを使う
+  const all = product([chance(3, 4), chance(4, 5), chance(1, 2)])
+  const fav = all.filter(([first, afterIn, afterOut]) => Number(first) + Number(first ? afterIn : afterOut) === 1).length
+  check('hg-kakuritsu-187', fav, all.length, add(mul(f(3, 4), comp(f(4, 5))), mul(comp(f(3, 4)), f(1, 2))))
+}
+
+{ // hg-kakuritsu-188: さいころを3回、「2回目が1回目と同じ」と「3回目が2回目と同じ」の少なくとも一方
+  const all = product([D, D, D])
+  const fav = all.filter(([a, b, c]) => a === b || b === c).length
+  const byComp = comp(f(6 * 5 * 5, 6 ** 3)) // 1 − どちらも起こらない（2回目・3回目がそれぞれ直前と違う目）
+  const same = f(1, 6) // 直前の回と同じ目が出る確率
+  const byIncl = sub(add(same, same), mul(same, same)) // 足して、両方起こる（3回とも同じ目）を引く
+  if (byComp[0] !== byIncl[0] || byComp[1] !== byIncl[1]) v.match('hg-kakuritsu-188', () => false, '余事象と和の法則が不一致')
+  else check('hg-kakuritsu-188', fav, all.length, byComp)
+}
+
+{ // hg-kakuritsu-189: 先に3勝で優勝、Aが勝つ確率 1/2。5試合目が行われる
+  // 4試合目まで並べ（途中で決まったらそこで打ち切り）、4試合を終えてどちらも3勝に届いていない
+  const all = product(Array.from({ length: 4 }, () => ['A', 'B']))
+  const fav = all.filter((xs) => {
+    let a = 0
+    let b = 0
+    for (const x of xs) {
+      if (a === 3 || b === 3) break
+      if (x === 'A') a++
+      else b++
+    }
+    return a < 3 && b < 3
+  }).length
+  check('hg-kakuritsu-189', fav, all.length, f(C(4, 2), 2 ** 4))
+}
+
+{ // hg-kakuritsu-190: 8枚中当たり3枚。Aが同時に2枚、Bが残り6枚から同時に2枚。Bが少なくとも1枚当たる
+  const tickets = range(1, 8).map((i) => i <= 3) // true＝当たり
+  const all = draws(range(0, 7), 4) // 券を順に4枚（前の2枚がA、後の2枚がB）
+  const fav = all.filter((o) => tickets[o[2]] || tickets[o[3]]).length
+  const cases = [[C(5, 2), C(3, 2)], [3 * 5, C(4, 2)], [C(3, 2), C(5, 2)]] // [Aの引き方, Bが2枚ともはずれる引き方]
+  check('hg-kakuritsu-190', fav, all.length, add(...cases.map(([a, bMiss]) => mul(f(a, C(8, 2)), comp(f(bMiss, C(6, 2)))))))
+}
+
+{ // hg-kakuritsu-191: 4色の靴下が2枚ずつ、同時に4枚、同じ色の2枚が少なくとも1組そろう
+  const socks = ['白', '白', '黒', '黒', '紺', '紺', '灰', '灰']
+  const all = combinations(range(0, 7), 4).map((c) => c.map((i) => socks[i]))
+  const fav = all.filter((c) => new Set(c).size < 4).length
+  check('hg-kakuritsu-191', fav, all.length, comp(f(2 ** 4, C(8, 4))))
+}
+
+{ // hg-kakuritsu-192: 学生40%（利用50%）・社会人45%（20%）・シニア15%（40%）。利用者の中から1人選び学生
+  const groups = [['学生', 40, 50], ['社会人', 45, 20], ['シニア', 15, 40]] as const // [区分, 全体に占める%, 利用している%]
+  // 登録者を100人とみなし、1人ずつ並べる（同様に確からしい）
+  const people = groups.flatMap(([g, share, rate]) => range(1, share).map((i) => ({ g, use: i <= (share * rate) / 100 })))
+  const users = people.filter((p) => p.use)
+  const fav = users.filter((p) => p.g === '学生').length
+  const joint = groups.map(([, s, r]) => mul(f(s, 100), f(r, 100)))
+  check('hg-kakuritsu-192', fav, users.length, div(joint[0], add(...joint)))
+}
+
+{ // hg-kakuritsu-193: 大小2個、2つの目が異なり、和が偶数
+  const all = product([D, D])
+  const fav = all.filter(([a, b]) => a !== b && (a + b) % 2 === 0).length
+  check('hg-kakuritsu-193', fav, all.length, f(3 * 3 + 3 * 3 - 6, 6 * 6)) // 奇数どうし + 偶数どうし − 同じ目
+}
+
+{ // hg-kakuritsu-194: 10題中7題を覚えた。3題が出題され、3題とも覚えた問題
+  const problems = range(1, 10).map((i) => i <= 7) // true＝覚えた
+  const all = combinations(problems, 3)
+  const fav = all.filter((c) => c.every((x) => x)).length
+  check('hg-kakuritsu-194', fav, all.length, mul(f(7, 10), f(6, 9), f(5, 8)))
+}
+
+{ // hg-kakuritsu-195: 6人から2人の当番、AとBの少なくとも一方が選ばれる
+  const all = combinations(['A', 'B', 'C', 'D', 'E', 'F'], 2)
+  const fav = all.filter((c) => c.includes('A') || c.includes('B')).length
+  check('hg-kakuritsu-195', fav, all.length, comp(f(C(4, 2), C(6, 2))))
+}
+
+{ // hg-kakuritsu-196: 料理教室の表。40代以上の生徒から1人、和食コース
+  const table = { 和食: [8, 14, 18], 洋食: [22, 26, 12] } // 20代・30代・40代以上（人）
+  const people = Object.entries(table).flatMap(([course, ns]) => ns.flatMap((n, age) => range(1, n).map(() => ({ course, age }))))
+  const totalOk = people.length === 100 && [30, 40, 30].every((t, age) => people.filter((p) => p.age === age).length === t)
+  const cond = people.filter((p) => p.age === 2)
+  const fav = cond.filter((p) => p.course === '和食').length
+  if (!totalOk) v.match('hg-kakuritsu-196', () => false, '表の合計が合わない')
+  else check('hg-kakuritsu-196', fav, cond.length, f(table.和食[2], 30))
+}
+
+{ // hg-kakuritsu-197: 大小2個、2つの目の和が積より大きい
+  const all = product([D, D])
+  const fav = all.filter(([a, b]) => a + b > a * b).length
+  check('hg-kakuritsu-197', fav, all.length, f(6 * 6 - 5 * 5, 6 * 6)) // 少なくとも一方が1（2つとも2以上なら積 ≧ 和）
+}
+
+{ // hg-kakuritsu-198: 赤玉4個と白玉 n 個、同時に2個とも赤の確率が 2/15 → n を求める
+  const ns = range(1, 50).filter((n) => {
+    const [a, b] = f(C(4, 2), C(4 + n, 2))
+    return a === 2 && b === 15
+  })
+  // 解が1つだけのとき、その n で実際に取り出し方を総当たりして 2/15 になることも確かめる
+  const n = ns[0]
+  const balls = [...Array(4).fill('赤'), ...Array(n ?? 0).fill('白')]
+  const all = combinations(balls, 2)
+  const [a, b] = f(all.filter((c) => c.every((x) => x === '赤')).length, all.length)
+  if (ns.length === 1 && a === 2 && b === 15) v.num('hg-kakuritsu-198', n)
+  else v.match('hg-kakuritsu-198', () => false, `解が ${ns.length} 個`)
+}
+
+{ // hg-kakuritsu-199: 6人の発表順、B→A→C の順（間にほかの人がいてもよい）
+  const all = permutations(['A', 'B', 'C', 'D', 'E', 'F'])
+  const fav = all.filter((o) => o.indexOf('B') < o.indexOf('A') && o.indexOf('A') < o.indexOf('C')).length
+  check('hg-kakuritsu-199', fav, all.length, f(C(6, 3) * P(3, 3), P(6, 6)))
+}
+
+{ // hg-kakuritsu-200: 1個ごとに 1/4 で当たりシール、3個買って2枚以上
+  const all = product([chance(1, 4), chance(1, 4), chance(1, 4)])
+  const fav = all.filter((xs) => xs.filter((x) => x).length >= 2).length
+  check('hg-kakuritsu-200', fav, all.length, add(mul(f(C(3, 2)), pow(f(1, 4), 2), f(3, 4)), pow(f(1, 4), 3)))
+}
+
+{ // hg-kakuritsu-201: 2人ともグー 1/2・チョキ 1/4・パー 1/4 で出す。Aが勝つ
+  const hand = ['グー', 'グー', 'チョキ', 'パー'] // 同様に確からしい4通り
+  const beats: Record<string, string> = { グー: 'チョキ', チョキ: 'パー', パー: 'グー' }
+  const all = product([hand, hand])
+  const fav = all.filter(([a, b]) => beats[a] === b).length
+  check('hg-kakuritsu-201', fav, all.length, add(mul(f(1, 2), f(1, 4)), mul(f(1, 4), f(1, 4)), mul(f(1, 4), f(1, 2))))
+}
+
+{ // hg-kakuritsu-202: 横1列8区画に3台が1台ずつ空き区画を無作為に選ぶ。どの2台も隣り合わない
+  const all = draws(range(1, 8), 3) // 止めた区画（来た順）
+  const fav = all.filter((o) => {
+    const s = [...o].sort((x, y) => x - y)
+    return s[1] - s[0] >= 2 && s[2] - s[1] >= 2
+  }).length
+  check('hg-kakuritsu-202', fav, all.length, f(C(8, 3) - (6 + 2 * 5 + 5 * 4), C(8, 3)))
+}
+
+{ // hg-kakuritsu-203: 1点ごとにAが取る確率 2/3。2点差で勝ち、4点目までに決まらなければ引き分け。Aが勝つ
+  const pt = chance(2, 3) // true＝Aが取る
+  const all = product([pt, pt, pt, pt]) // 途中で決まっても4点分まで並べ、決まった時点の結果を使う
+  const fav = all.filter((xs) => {
+    let d = 0
+    for (const x of xs) {
+      d += x ? 1 : -1
+      if (Math.abs(d) === 2) return d === 2
+    }
+    return false
+  }).length
+  const AA = mul(f(2, 3), f(2, 3))
+  const tie = mul(f(2), f(2, 3), f(1, 3))
+  check('hg-kakuritsu-203', fav, all.length, add(AA, mul(tie, AA)))
+}
+
+{ // hg-kakuritsu-204: 1〜50 のカード、約数の個数が奇数
+  const all = range(1, 50)
+  const fav = all.filter((n) => range(1, n).filter((d) => n % d === 0).length % 2 === 1).length
+  check('hg-kakuritsu-204', fav, all.length, f(range(1, 7).length, 50)) // 平方数 1×1 〜 7×7
+}
+
+{ // hg-kakuritsu-205: アイス12本中当たり3本、兄・弟の順に1本ずつ（戻さない）。2人とも当たりでない
+  const ice = range(1, 12).map((i) => i <= 3) // true＝当たり
+  const all = draws(ice, 2)
+  const fav = all.filter(([a, b]) => !a && !b).length
+  check('hg-kakuritsu-205', fav, all.length, mul(f(12 - 3, 12), f(12 - 3 - 1, 11)))
+}
+
+{ // hg-kakuritsu-206: 000〜999 の番号、3けたの数字がすべて異なる
+  const all = range(0, 999)
+  const fav = all.filter((n) => new Set(String(n).padStart(3, '0')).size === 3).length
+  check('hg-kakuritsu-206', fav, all.length, f(P(10, 3), 10 ** 3))
+}
+
+{ // hg-kakuritsu-207: 先に2勝で優勝、Aが勝つ確率 3/5。2試合目で優勝が決まる（どちらかの2連勝）
+  const g = chance(3, 5) // true＝Aの勝ち
+  const all = product([g, g])
+  const fav = all.filter(([a, b]) => a === b).length
+  check('hg-kakuritsu-207', fav, all.length, comp(mul(f(2), f(3, 5), f(2, 5)))) // 1 − 1勝1敗
+}
+
+// hg-kakuritsu-208〜210（組問）：1が2面・2が3面・3が1面の特製さいころ
+const tokuten = [1, 1, 2, 2, 2, 3]
+const pt = (k: number) => f(tokuten.filter((x) => x === k).length, 6)
+
+{ // hg-kakuritsu-208: 2回投げて、合計がちょうど4点
+  const all = product([tokuten, tokuten])
+  const fav = all.filter(([a, b]) => a + b === 4).length
+  check('hg-kakuritsu-208', fav, all.length, add(mul(pt(1), pt(3)), mul(pt(2), pt(2)), mul(pt(3), pt(1))))
+}
+
+{ // hg-kakuritsu-209: 2回投げて、2回目の得点が1回目より高い
+  const all = product([tokuten, tokuten])
+  const fav = all.filter(([a, b]) => b > a).length
+  const same = add(...[1, 2, 3].map((k) => mul(pt(k), pt(k))))
+  check('hg-kakuritsu-209', fav, all.length, div(comp(same), f(2))) // (1 − 同点) ÷ 2
+}
+
+{ // hg-kakuritsu-210: 3回投げて、合計がちょうど6点
+  const all = product([tokuten, tokuten, tokuten])
+  const fav = all.filter((xs) => xs.reduce((s, x) => s + x, 0) === 6).length
+  check('hg-kakuritsu-210', fav, all.length, add(mul(f(P(3, 3)), pt(1), pt(2), pt(3)), pow(pt(2), 3)))
+}
+
+{ // hg-kakuritsu-211: 白3個・黒3個から戻さずに3個を順に並べ、白黒白か黒白黒になる
+  const stones = ['白', '白', '白', '黒', '黒', '黒']
+  const all = draws(stones, 3)
+  const fav = all.filter(([a, b, c]) => a !== b && b !== c).length
+  check('hg-kakuritsu-211', fav, all.length, mul(f(2), f(3, 6), f(3, 5), f(2, 4)))
+}
+
+{ // hg-kakuritsu-212: 4人がそれぞれ 2/3 で返信、少なくとも2人から返信
+  const r = chance(2, 3)
+  const all = product([r, r, r, r])
+  const fav = all.filter((xs) => xs.filter((x) => x).length >= 2).length
+  check('hg-kakuritsu-212', fav, all.length, comp(add(pow(f(1, 3), 4), mul(f(4), f(2, 3), pow(f(1, 3), 3)))))
+}
+
+{ // hg-kakuritsu-213: 大小2個、2つの目の最大公約数が1（(1,1) も含む）
+  const all = product([D, D])
+  const fav = all.filter(([a, b]) => gcd(a, b) === 1).length
+  check('hg-kakuritsu-213', fav, all.length, f(6 + 3 + 4 + 3 + 5 + 2, 6 * 6))
+}
+
+{ // hg-kakuritsu-214: 3人でじゃんけん、負けた人がぬける。ちょうど2回目で優勝者が決まる
+  const hands = ['グー', 'チョキ', 'パー']
+  const beats: Record<string, string> = { グー: 'チョキ', チョキ: 'パー', パー: 'グー' }
+  /** 1回のじゃんけんで残る人の添字（あいこなら全員） */
+  const winners = (hs: string[]) => {
+    const kinds = [...new Set(hs)]
+    if (kinds.length !== 2) return hs.map((_, i) => i)
+    const w = beats[kinds[0]] === kinds[1] ? kinds[0] : kinds[1]
+    return hs.map((h, i) => (h === w ? i : -1)).filter((i) => i >= 0)
+  }
+  // 1回目の3人の手と2回目の3人分の手をすべて並べ、2回目は残った人の手だけを使う
+  const all = product([hands, hands, hands, hands, hands, hands])
+  const fav = all.filter((xs) => {
+    const w1 = winners(xs.slice(0, 3))
+    if (w1.length === 1) return false
+    return winners(w1.map((i) => xs[3 + i])).length === 1
+  }).length
+  const one = f(3 * 3, 27), two = f(3 * 3, 27), aiko = sub(f(1), add(one, two)) // 3人のじゃんけん1回
+  check('hg-kakuritsu-214', fav, all.length, add(mul(aiko, one), mul(two, f(6, 9)))) // 2人で勝負がつく 6/9
+}
+
+{ // hg-kakuritsu-215: フリースロー A 1/2・B 1/4 で1本ずつ、一方だけ決めれば勝ち。決まらなければもう1本（2本まで）。Aが勝つ
+  const pa = f(1, 2)
+  const pb = f(1, 4)
+  const a = chance(pa[0], pa[1]) // true＝決める
+  const b = chance(pb[0], pb[1])
+  const all = product([a, b, a, b]) // [1本目A, 1本目B, 2本目A, 2本目B]
+  const fav = all.filter(([a1, b1, a2, b2]) => (a1 && !b1) || (a1 === b1 && a2 && !b2)).length
+  const aOnly = mul(pa, comp(pb))
+  const undecided = add(mul(pa, pb), mul(comp(pa), comp(pb))) // 2人とも決める＋2人とも外す
+  check('hg-kakuritsu-215', fav, all.length, add(aOnly, mul(undecided, aOnly)))
+}
+
+{ // hg-kakuritsu-216: 雨 2/5。雨なら必ず傘、雨でなければ 1/4 で傘。傘を持てば 1/5 で置き忘れる。傘なしで帰宅したとき雨
+  const all = product([chance(2, 5), chance(1, 4), chance(1, 5)]) // [雨, 雨でない日に傘を持つ, 置き忘れる]
+  const cond = all.filter(([rain, take, forget]) => !(rain || take) || forget) // 持たずに出たか、持って出て置き忘れた
+  const fav = cond.filter(([rain]) => rain).length
+  const rainNo = mul(f(2, 5), f(1, 5))
+  const dryNo = mul(f(3, 5), add(f(3, 4), mul(f(1, 4), f(1, 5))))
+  check('hg-kakuritsu-216', fav, cond.length, div(rainNo, add(rainNo, dryNo)))
+}
+
+// ---- 第5回の追加ここまで ----
+
 v.done()

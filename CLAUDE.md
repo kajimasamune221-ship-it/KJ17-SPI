@@ -51,6 +51,7 @@ scripts/verify-lib.ts        検算ヘルパー
 scripts/verify-<category>.ts 非言語の検算（カテゴリごと）
 scripts/tutorials/verify-<category>.ts 非言語の入門編の例題の検算（verify-lib.ts の verifyTutorial）
 scripts/verify-all.ts        npm run verify
+scripts/check-figures.ts     npm run check:figures（解説の図を実際の画面で調べる。先に build）
 docs/research.md             出題形式の調査記録（URL）
 docs/deploy.md               kajims.com 向けの配信設計・ローカル確認・本番に出す手順（VPS）・運用
 docs/share/                  URL 配布キット（正式 URL・LINE 用 URL・紹介文・QR コード・A4 チラシ）
@@ -99,7 +100,8 @@ export interface Question {
   表（`table`：推論の場合分けの候補・対応表・席の並び・発言の真偽。条件に合わない行は `muted`〈取り消し線〉、答えの行は `accent`）。
   推論は場合分け・対応づけで解く問題には勝敗表か表を付ける。表の読み取り・割引・言語・英語・構造的把握には付けていない。
   文章だけで十分な問題（語句・英文・長文など）には付けない。図の数は解説の計算と一致させる（`npm run validate` がベン図の合計・数直線の範囲・樹形図の深さ・お金の流れの人・勝敗表の○×の向き・表の列数と幅を検査する）。
-  図を足したら 390px と 1440px で描画を見て、文字の重なり・はみ出しが無いことを確かめる
+  図を足したら `npm run build` → `npm run check:figures`（図のある全問を 390px と 1440px の画面に出し、はみ出し・図の中の横スクロール・線分図の細い区切りでの3行以上の折り返しを調べる。
+  引数に id やカテゴリを渡すとそれだけ）で確かめる。validate の幅の見積もりは目安で、樹形図などは実際の表示でしか分からない
 
 ### 4.3 品質基準
 1. 全問に **正答・解説・（速解法があれば）時短テク** を付ける

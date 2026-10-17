@@ -1222,5 +1222,2453 @@
     "answer": 1,
     "explanation": "各組の意味を確かめる。\n・fertile「（土地が）肥えた、肥沃な」― barren「（土地が）不毛の、やせた」：反対の意味の組。\n・affluent「裕福な、豊かな」― wealthy「裕福な、富んだ」：同じ意味の組（同意語）。\n・frugal「質素な、倹約する」― extravagant「ぜいたくな、浪費する」：反対の意味の組。\n・concrete「具体的な」― abstract「抽象的な」：反対の意味の組。\n・rural「田舎の、農村の」― urban「都会の、都市の」：反対の意味の組。\n\nよって、2語が反対の意味になっていないのは affluent ― wealthy である。",
     "tips": "難しい語が並ぶ組合せ問題は、意味のわかる組から先に「反」と印を付けて消去する。concrete ↔ abstract、rural ↔ urban のように、対で覚えておくべき反意語の定番が多く含まれる。"
+  },
+  {
+    "id": "en-hanigo-073",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　remember",
+    "choices": [
+      "recall",
+      "forgive",
+      "remind",
+      "forget",
+      "remain"
+    ],
+    "answer": 3,
+    "explanation": "remember（動詞）は「覚えている、思い出す」という意味で、反対の意味を持つのは forget（動詞）「忘れる」である。remember his name（彼の名前を覚えている）↔ forget his name（彼の名前を忘れる）のように対で使う。\n\n誤答の意味\n・recall（動詞）「思い出す」：remember と同じ側の意味（同意語）。\n・forgive（動詞）「許す」：for- で始まり、forget と綴りが似ているだけ。\n・remind（動詞）「（人に）思い出させる、気づかせる」：remember と同じく「記憶」に関わる語で、反対の意味ではない。\n・remain（動詞）「残る、〜のままである」：rem- で始まり綴りが似ているだけ。",
+    "tips": "forget と forgive は綴りの後半が違うだけで取り違えやすい。remember と forget は、どちらも後ろに to 不定詞（これからすること：remember to do〈忘れずに〜する〉↔ forget to do〈〜し忘れる〉）と -ing（過去にしたこと）の両方を取る点も共通している。"
+  },
+  {
+    "id": "en-hanigo-074",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　always",
+    "choices": [
+      "usually",
+      "ever",
+      "never",
+      "forever",
+      "sometimes"
+    ],
+    "answer": 2,
+    "explanation": "always（副詞）は「いつも、常に」という意味で、反対の意味を持つのは never（副詞）「一度も〜ない、決して〜ない」である。He always eats breakfast.（彼はいつも朝食を食べる）↔ He never eats breakfast.（彼は朝食を決して食べない）のように、頻度の両端を表す。\n\n誤答の意味\n・usually（副詞）「たいてい、ふつうは」：頻度が高い側の語で、always に近い。\n・ever（副詞）「（疑問文・否定文で）これまでに、かつて」：never から n を取った綴りだが、反対の意味ではない。\n・forever（副詞）「永遠に、いつまでも」：「ずっと」の意味で always と同じ側。\n・sometimes（副詞）「ときどき」：頻度が中くらいの語で、always の反対（頻度ゼロ）ではない。",
+    "tips": "not always は「いつも〜とは限らない」（部分否定）という意味で、never（決して〜ない）とは違う。また never は語自体に否定の意味を含むので、not と一緒には使わない（He never eats 〜 とは言うが、He doesn't never eat 〜 とは言わない）。"
+  },
+  {
+    "id": "en-hanigo-075",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　war",
+    "choices": [
+      "fight",
+      "award",
+      "piece",
+      "conflict",
+      "peace"
+    ],
+    "answer": 4,
+    "explanation": "war（名詞）は「戦争」という意味で、反対の意味を持つのは peace（名詞）「平和」である。war and peace（戦争と平和）のように対で使われる。\n\n誤答の意味\n・fight（名詞）「戦い、けんか」：war と同じ側の意味。\n・award（名詞）「賞」：war の綴りがそのまま含まれるが、意味は関係がない。\n・piece（名詞）「一片、1つ」：peace と発音が同じ語（同音異義語）で、取り違えやすい。\n・conflict（名詞）「争い、衝突」：war と同じ側の意味（同意語）。",
+    "tips": "peace（平和）と piece（一片）は発音が同じなので、綴りで区別する。a piece of cake（ケーキ1切れ）の piece は物の数え方に使う語。"
+  },
+  {
+    "id": "en-hanigo-076",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "talk ― speak",
+      "full ― empty",
+      "rock ― stone",
+      "trip ― journey",
+      "pretty ― beautiful"
+    ],
+    "answer": 1,
+    "explanation": "各組の意味を確かめる。\n・talk「話す」― speak「話す」：同じ意味の組（同意語）。\n・full「いっぱいの、満ちた」― empty「空の、からっぽの」：反対の意味の組。\n・rock「岩、石」― stone「石」：同じ意味の組（同意語）。\n・trip「旅行」― journey「旅行、旅」：同じ意味の組（同意語）。\n・pretty「かわいい、きれいな」― beautiful「美しい」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっているのは full ― empty である。",
+    "tips": "組合せ問題は、2語を同じ名詞に付けて比べると速い。a full bottle（いっぱいの瓶）／ an empty bottle（空の瓶）のように意味が逆になれば反意語、a long trip ／ a long journey のように言いかえても意味が変わらなければ同意語。"
+  },
+  {
+    "id": "en-hanigo-077",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　reward",
+    "choices": [
+      "punish",
+      "compensate",
+      "publish",
+      "perish",
+      "review"
+    ],
+    "answer": 0,
+    "explanation": "reward（動詞）は「（良い行いに）報いる、ほうびを与える」という意味で、反対の意味を持つのは punish（動詞）「（悪い行いを）罰する、こらしめる」である。reward a child for honesty（正直さに対して子どもにほうびを与える）↔ punish a child for lying（うそをついた子どもを罰する）のように対で使う。\n\n誤答の意味\n・compensate（動詞）「償う、（損失などを）埋め合わせる」：相手に何かを与えて報いる点で reward と同じ側の意味。\n・publish（動詞）「出版する、公表する」：pu- で始まり -ish で終わる綴りが punish と似ているだけ。\n・perish（動詞）「（事故・災害で）死ぬ、滅びる」：-ish で終わる綴りが punish と似ているだけ。\n・review（動詞）「見直す、批評する」：re- で始まり綴りが reward と似ているだけ。",
+    "tips": "reward は名詞でも「ほうび、報酬」の意味で使い、名詞の反意語は punishment（罰）。動詞・名詞のどちらで出ても「ほうび ↔ 罰」の対で考える。"
+  },
+  {
+    "id": "en-hanigo-078",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　willingly",
+    "choices": [
+      "gladly",
+      "relatively",
+      "reluctantly",
+      "wildly",
+      "readily"
+    ],
+    "answer": 2,
+    "explanation": "willingly（副詞）は will（意志）から来た語で「進んで、快く、自分から喜んで」という意味である。反対の意味を持つのは reluctantly（副詞）「しぶしぶ、いやいやながら」である。She willingly helped us.（彼女は快く手伝ってくれた）↔ She reluctantly helped us.（彼女はしぶしぶ手伝ってくれた）のように使う。\n\n誤答の意味\n・gladly（副詞）「喜んで」：willingly と同じ側の意味（同意語）。\n・relatively（副詞）「比較的、相対的に」：rel- で始まり -ly で終わる綴りが reluctantly と似ているだけ。\n・wildly（副詞）「乱暴に、激しく」：wi- で始まり -ly で終わる綴りが willingly と似ているだけ。\n・readily（副詞）「快く、すぐに、たやすく」：「快く」の意味で willingly と同じ側の語。",
+    "tips": "形容詞の対 willing（進んで〜する）↔ reluctant（気が進まない）で覚えておくと、-ly を付けた副詞もそのまま対になる。be willing to do ↔ be reluctant to do の形でよく出る。"
+  },
+  {
+    "id": "en-hanigo-079",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　hostile",
+    "choices": [
+      "unfriendly",
+      "futile",
+      "hostel",
+      "friendly",
+      "aggressive"
+    ],
+    "answer": 3,
+    "explanation": "hostile（形容詞）は「敵意のある、敵対的な」という意味で、反対の意味を持つのは friendly（形容詞）「友好的な、好意的な」である。a hostile attitude（敵意のある態度）↔ a friendly attitude（友好的な態度）のように使う。\n\n誤答の意味\n・unfriendly（形容詞）「不親切な、よそよそしい」：friendly に否定の un- が付いた語で、hostile と同じ側の意味。\n・futile（形容詞）「無駄な、むなしい」：-tile で終わる綴りが hostile と似ているだけ。\n・hostel（名詞）「（安い）宿泊所、ユースホステル」：host- の綴りが同じだけで、品詞も違う。\n・aggressive（形容詞）「攻撃的な」：相手に敵意を向ける点で hostile と同じ側の意味。",
+    "tips": "friendly は -ly で終わるが副詞ではなく形容詞。un- を付けた unfriendly は意味が反転して hostile の側になるので、選択肢に元の語と un- 付きの語が並んだら、どちらが見出し語の反対側かを確かめる。"
+  },
+  {
+    "id": "en-hanigo-080",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　attach",
+    "choices": [
+      "fasten",
+      "detach",
+      "attack",
+      "detect",
+      "attain"
+    ],
+    "answer": 1,
+    "explanation": "attach（動詞）は「（〜に）取り付ける、添付する」という意味で、反対の意味を持つのは、語頭の at- を「離す」の意味の de- に入れ替えた detach（動詞）「取り外す、切り離す」である。attach a file to an e-mail（メールにファイルを添付する）、detach the cover from the machine（機械からカバーを取り外す）のように使う。\n\n誤答の意味\n・fasten（動詞）「留める、固定する」：物をくっつける点で attach と同じ側の意味。\n・attack（動詞）「攻撃する」：attach と1文字違いの綴りで、意味は関係がない。\n・detect（動詞）「見つける、探知する」：de- で始まり綴りが detach と似ているだけ。\n・attain（動詞）「達成する、到達する」：at- で始まり綴りが attach と似ているだけ。",
+    "tips": "名詞では attachment（取り付け、添付ファイル）↔ detachment（取り外し、分離）。de- には「離す・取り去る・下へ」の意味があり、de- を付けると反対の動作になる語が多い（例：activate〈作動させる〉↔ deactivate〈停止させる〉）。"
+  },
+  {
+    "id": "en-hanigo-081",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nThis curry is too ［hot］ for me because it has a lot of chili peppers in it.",
+    "choices": [
+      "cold",
+      "spicy",
+      "warm",
+      "cool",
+      "mild"
+    ],
+    "answer": 4,
+    "explanation": "hot には「熱い、暑い」のほかに「（味が）辛い」の意味がある。この文は「このカレーはトウガラシがたくさん入っているので、私には［ ］すぎる」という意味で、hot は辛さを表しているので、反対の意味を持つのは mild（形容詞）「（味が）辛くない、まろやかな、甘口の」である。\n\n誤答の意味\n・cold（形容詞）「冷たい、寒い」：温度の意味の hot の反意語。文脈を考えずに選ぶと間違える。\n・spicy（形容詞）「香辛料のきいた、辛い」：辛さの意味の hot と同じ側の語（同意語）。\n・warm（形容詞）「暖かい、温かい」：温度の意味で hot に近い側の語。\n・cool（形容詞）「涼しい、冷たい」：温度の意味で hot の反対側にある語で、cold と同じく辛さとは関係がない。",
+    "tips": "多義語の反意語は、文中の手がかり（ここでは chili peppers〈トウガラシ〉）から意味を決める。hot water（熱い湯）なら cold、hot curry（辛いカレー）なら mild が反意語になる。mild は mild weather（穏やかな天気）のように「穏やかな」の意味でも使う。"
+  },
+  {
+    "id": "en-hanigo-082",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　deteriorate",
+    "choices": [
+      "improve",
+      "worsen",
+      "decorate",
+      "determine",
+      "approve"
+    ],
+    "answer": 0,
+    "explanation": "deteriorate（動詞）は「（質・状態が）悪化する、低下する」という意味で、反対の意味を持つのは improve（動詞）「良くなる、改善する」である。His health deteriorated.（彼の健康状態は悪化した）↔ His health improved.（彼の健康状態は良くなった）のように使う。\n\n誤答の意味\n・worsen（動詞）「悪化する、悪くする」：deteriorate と同じ側の意味（同意語）。\n・decorate（動詞）「飾る」：de- で始まり -rate で終わる綴りが deteriorate と似ているだけ。\n・determine（動詞）「決定する、決心する」：det- の綴りが共通するだけ。\n・approve（動詞）「承認する、賛成する」：-prove の綴りが improve と同じで紛らわしいが、「良くなる」の意味はない。",
+    "tips": "deteriorate はラテン語の deterior（より悪い）から来た語で、名詞は deterioration（悪化）、反意語の名詞は improvement（改善）。approve と improve のように綴りの後半が同じ語は、前半で区別する。"
+  },
+  {
+    "id": "en-hanigo-083",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　speak ill of (others)",
+    "choices": [
+      "speak well of",
+      "speak badly of",
+      "speak up",
+      "think little of",
+      "make fun of"
+    ],
+    "answer": 0,
+    "explanation": "speak ill of 〜 は、副詞の ill（悪く）を使って「〜の悪口を言う、〜をけなす」という意味で、反対の意味を持つのは speak well of 〜「〜のことを良く言う、〜をほめる」である。Don't speak ill of others.（他人の悪口を言うな）↔ Everyone speaks well of her.（みんなが彼女のことを良く言う）のように使う。\n\n誤答の意味\n・speak badly of 〜「〜の悪口を言う」：ill を badly（悪く）に言いかえただけで、同じ意味。\n・speak up「大きな声で話す、はっきり意見を言う」：speak を使った別の熟語で、ほめる・けなすとは関係がない。\n・think little of 〜「〜を軽く見る、軽視する」：相手を低く見る点で speak ill of と同じ側の意味。\n・make fun of 〜「〜をからかう、ばかにする」：相手を悪く扱う点で speak ill of と同じ側の意味。",
+    "tips": "ill は形容詞なら「病気の」だが、副詞では「悪く」の意味になり well（良く）と対になる。speak ill of ↔ speak well of、think ill of ↔ think well of のように、ill と well を入れ替えるだけで反対の意味になる。"
+  },
+  {
+    "id": "en-hanigo-084",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "obvious ― evident",
+      "rapid ― swift",
+      "transparent ― opaque",
+      "fragile ― delicate",
+      "diligent ― industrious"
+    ],
+    "answer": 2,
+    "explanation": "各組の意味を確かめる。\n・obvious「明らかな」― evident「明白な」：同じ意味の組（同意語）。\n・rapid「速い、急速な」― swift「速い、迅速な」：同じ意味の組（同意語）。\n・transparent「透明な、透き通った」― opaque「不透明な、光を通さない」：反対の意味の組。\n・fragile「壊れやすい、もろい」― delicate「壊れやすい、繊細な」：同じ意味の組（同意語）。\n・diligent「勤勉な」― industrious「勤勉な、よく働く」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっているのは transparent ― opaque である。",
+    "tips": "opaque（発音は「オウペイク」）を知らなくても、ほかの4組が同意語だとわかれば消去法で選べる。industrious（勤勉な）と industrial（産業の、工業の）は綴りが似ているので、意味の違いを確かめておく。"
+  },
+  {
+    "id": "en-hanigo-085",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　buy",
+    "choices": [
+      "purchase",
+      "sale",
+      "cell",
+      "sell",
+      "pay"
+    ],
+    "answer": 3,
+    "explanation": "buy（動詞）は「買う」という意味で、反対の意味を持つのは sell（動詞）「売る」である。buy a used car（中古車を買う）↔ sell a used car（中古車を売る）のように対で使う。\n\n誤答の意味\n・purchase（動詞）「購入する」：buy と同じ側の意味（同意語）。\n・sale（名詞）「販売、特売」：sell に関係のある名詞で、品詞が違う。\n・cell（名詞）「細胞、小部屋」：sell と発音が同じ語（同音異義語）で、取り違えやすい。\n・pay（動詞）「（お金を）払う」：買うときにする動作で、buy と同じ側の語。",
+    "tips": "見出し語と品詞をそろえて選ぶ。buy は動詞なので、名詞の sale ではなく動詞の sell が答え。過去形は buy → bought、sell → sold。"
+  },
+  {
+    "id": "en-hanigo-086",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　early",
+    "choices": [
+      "soon",
+      "late",
+      "lately",
+      "fast",
+      "yearly"
+    ],
+    "answer": 1,
+    "explanation": "early（副詞・形容詞）は「（時刻・時期が）早く、早い」という意味で、反対の意味を持つのは late（副詞・形容詞）「遅く、遅い」である。get up early（早く起きる）↔ get up late（遅く起きる）のように対で使う。\n\n誤答の意味\n・soon（副詞）「まもなく、すぐに」：時間をおかないことを表す点で early と同じ側の語。\n・lately（副詞）「最近、近ごろ」：late に -ly が付いた語だが「遅く」の意味はない。\n・fast（副詞・形容詞）「速く、速い」：スピードが速いことを表す語で、時刻が早い early とは別の語。\n・yearly（副詞・形容詞）「年に1度、毎年の」：early の綴りがそのまま含まれるだけ。",
+    "tips": "「時刻・時期がはやい」は early ↔ late、「スピードがはやい」は fast ↔ slow と、日本語では同じ「はやい」でも反意語が変わる。late に -ly を付けた lately は「最近」の意味になるので注意。"
+  },
+  {
+    "id": "en-hanigo-087",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　polite",
+    "choices": [
+      "courteous",
+      "politics",
+      "rule",
+      "rude",
+      "honest"
+    ],
+    "answer": 3,
+    "explanation": "polite（形容詞）は「礼儀正しい、丁寧な」という意味で、反対の意味を持つのは rude（形容詞）「失礼な、無作法な」である。a polite answer（丁寧な返事）↔ a rude answer（失礼な返事）のように使う。\n\n誤答の意味\n・courteous（形容詞）「礼儀正しい、丁重な」：polite と同じ側の意味（同意語）。\n・politics（名詞）「政治」：poli- の綴りが polite と共通するだけで、品詞も違う。\n・rule（名詞）「規則、ルール」：ru- で始まり綴りが rude と似ているだけ。\n・honest（形容詞）「正直な」：人の良い性質を表す語だが、polite の反対の意味ではない。",
+    "tips": "polite に否定の im- を付けた impolite（失礼な）も polite の反意語になる。It is rude to 〜（〜するのは失礼だ）の形もよく出る。"
+  },
+  {
+    "id": "en-hanigo-088",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nThe supermarket near my house is ［open］ until ten at night.",
+    "choices": [
+      "close",
+      "closed",
+      "opened",
+      "crowded",
+      "public"
+    ],
+    "answer": 1,
+    "explanation": "形容詞の open には「開いている」のほか「（店が）営業している」「（人が）率直な」などの意味がある。この文は「家の近くのスーパーは夜10時まで［ ］」という意味で、open は店が「営業している、開いている」ことを表しているので、反対の意味を持つのは closed（形容詞）「閉まっている、休業している」である。\n\n誤答の意味\n・close（形容詞・動詞）：形容詞の close は「近い、親しい」の意味。動詞の close（閉める）は動作を表す語で、店が閉まっている状態を表すのは closed のほう。\n・opened（動詞 open の過去形・過去分詞）「開けた、開けられた」：開ける動作を表す形で、open と同じ側。\n・crowded（形容詞）「混雑した」：店の様子を表す語だが、開いている・閉まっているの対ではない。\n・public（形容詞）「公共の、一般に公開された」：誰でも入れることを表す点で open に近い側の語。",
+    "tips": "店の入口の札 OPEN ↔ CLOSED と同じ対。状態を表すときは The store is open. ↔ The store is closed. のように、形容詞の open と closed を使う。"
+  },
+  {
+    "id": "en-hanigo-089",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　retreat",
+    "choices": [
+      "withdraw",
+      "retire",
+      "advance",
+      "treat",
+      "advise"
+    ],
+    "answer": 2,
+    "explanation": "retreat（動詞）は「後退する、退却する、引き下がる」という意味で、反対の意味を持つのは advance（動詞）「前進する、進む」である。The army retreated.（軍は退却した）↔ The army advanced.（軍は前進した）のように使う。\n\n誤答の意味\n・withdraw（動詞）「引き下がる、撤退する、（預金を）引き出す」：引き下がる点で retreat と同じ側の意味（同意語）。\n・retire（動詞）「引退する、退職する」：「身を引く」点で retreat に近い側の語で、前に進む意味はない。\n・treat（動詞）「扱う、もてなす」：retreat から re- を取った綴りだが、意味は関係がない。\n・advise（動詞）「忠告する、助言する」：adv- で始まり綴りが advance と似ているだけ。",
+    "tips": "re- は「後ろへ・元へ」の意味を表す接頭辞で、retreat は「後ろへ下がる」と覚える。名詞でも a retreat（退却）↔ an advance（前進）の対になる。"
+  },
+  {
+    "id": "en-hanigo-090",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　publicly",
+    "choices": [
+      "openly",
+      "privately",
+      "primarily",
+      "officially",
+      "probably"
+    ],
+    "answer": 1,
+    "explanation": "publicly（副詞）は「公然と、人前で、公に」という意味で、反対の意味を持つのは privately（副詞）「内々に、人目のないところで、個人的に」である。She thanked him publicly.（彼女は人前で彼に礼を言った）↔ She thanked him privately.（彼女は人のいないところで彼に礼を言った）のように使う。\n\n誤答の意味\n・openly（副詞）「公然と、隠さずに」：隠さずに行う点で publicly と同じ側の意味（同意語）。\n・primarily（副詞）「主に、第一に」：pri- で始まり -ly で終わる綴りが privately と似ているだけ。\n・officially（副詞）「公式に、正式に」：公の立場で行う点で publicly に近い側の語。\n・probably（副詞）「たぶん、おそらく」：p- で始まり -ly で終わる副詞というだけで、意味は関係がない。",
+    "tips": "形容詞の対 public（公の）↔ private（私的な）に -ly を付けた形。public の副詞は publicly と綴り、-ally にはならない（publically とは書かない）点にも注意。"
+  },
+  {
+    "id": "en-hanigo-091",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　cause",
+    "choices": [
+      "effect",
+      "reason",
+      "affect",
+      "case",
+      "source"
+    ],
+    "answer": 0,
+    "explanation": "cause（名詞）は「原因」という意味で、反対の意味を持つのは effect（名詞）「結果、影響」である。cause and effect（原因と結果、因果関係）のように対で使われる。\n\n誤答の意味\n・reason（名詞）「理由、根拠」：物事のもとになる点で cause と同じ側の意味。\n・affect（動詞）「影響を及ぼす」：effect と綴りも発音も似ているが動詞で、品詞が違う。\n・case（名詞）「場合、事例、事件」：ca- で始まり綴りが cause と似ているだけ。\n・source（名詞）「源、出どころ」：物事が生まれるもとを表す点で cause と同じ側の意味。",
+    "tips": "「原因 ↔ 結果」は cause ↔ effect のほか cause ↔ result の組でも出る。effect（名詞：結果、影響）と affect（動詞：影響する）は品詞で見分ける。"
+  },
+  {
+    "id": "en-hanigo-092",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の組合せのうち、2語が反対の意味になっていないものを選びなさい。",
+    "choices": [
+      "maximum ― minimum",
+      "artificial ― natural",
+      "guest ― host",
+      "huge ― enormous",
+      "rich ― poor"
+    ],
+    "answer": 3,
+    "explanation": "各組の意味を確かめる。\n・maximum「最大（の）」― minimum「最小（の）」：反対の意味の組。\n・artificial「人工の、人造の」― natural「自然の、天然の」：反対の意味の組。\n・guest「（招かれた）客」― host「（客をもてなす）主人、主催者」：反対の立場を表す組。\n・huge「巨大な」― enormous「巨大な、莫大な」：同じ意味の組（同意語）。\n・rich「金持ちの、豊かな」― poor「貧しい」：反対の意味の組。\n\nよって、2語が反対の意味になっていないのは huge ― enormous である。",
+    "tips": "「反対の意味になっていないもの」を選ぶ問題は、反意語の組を消していき、最後に残った組を選ぶ。guest ↔ host のように「もてなされる側 ↔ もてなす側」という立場の対も反意語として扱う。"
+  },
+  {
+    "id": "en-hanigo-093",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　be similar to (the original)",
+    "choices": [
+      "be familiar with",
+      "be likely to",
+      "be related to",
+      "be equal to",
+      "be different from"
+    ],
+    "answer": 4,
+    "explanation": "be similar to 〜 は「〜に似ている」という意味で、反対の意味を持つのは be different from 〜「〜と異なる、〜と違う」である。This copy is similar to the original.（この複製は原本に似ている）↔ This copy is different from the original.（この複製は原本と違う）のように使う。\n\n誤答の意味\n・be familiar with 〜「〜をよく知っている、〜に詳しい」：-ar で終わる形容詞 ＋ 前置詞の形が similar to と似ているだけ。\n・be likely to do「〜しそうである」：like の綴りを含むが「似ている」の意味ではなく、後ろには動詞の原形が来る。\n・be related to 〜「〜と関係がある」：つながりがあることを表す語句で、似ている・違うの対ではない。\n・be equal to 〜「〜に等しい」：同じであることを表す点で be similar to と同じ側の語句。",
+    "tips": "be similar to ↔ be different from は前置詞までセットで覚える（similar は to、different は主に from と組む）。形の似た be familiar with（〜に詳しい）と取り違えないようにする。"
+  },
+  {
+    "id": "en-hanigo-094",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　abolish",
+    "choices": [
+      "eliminate",
+      "accomplish",
+      "polish",
+      "abandon",
+      "establish"
+    ],
+    "answer": 4,
+    "explanation": "abolish（動詞）は「（制度・法律・習慣などを）廃止する」という意味で、反対の意味を持つのは establish（動詞）「（制度・組織などを）設立する、設ける」である。abolish the system（その制度を廃止する）↔ establish the system（その制度を設ける）のように使う。\n\n誤答の意味\n・eliminate（動詞）「取り除く、排除する」：なくしてしまう点で abolish と同じ側の意味。\n・accomplish（動詞）「成し遂げる、達成する」：-lish で終わる綴りが abolish と似ているだけ。\n・polish（動詞）「磨く」：-olish の綴りが abolish と共通するだけ。\n・abandon（動詞）「捨てる、（計画などを）断念する」：ab- で始まり、やめてしまう点で abolish と同じ側の意味。",
+    "tips": "名詞では abolition（廃止）↔ establishment（設立、制定）。abolish・accomplish・establish・polish はどれも -ish で終わる動詞なので、綴りではなく意味で選ぶ。"
+  },
+  {
+    "id": "en-hanigo-095",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　accelerate",
+    "choices": [
+      "decelerate",
+      "hasten",
+      "accumulate",
+      "celebrate",
+      "dedicate"
+    ],
+    "answer": 0,
+    "explanation": "accelerate（動詞）は「加速する、（速度・進行を）速める」という意味で、反対の意味を持つのは、語頭の ac- を「下へ・減らす」の意味の de- に入れ替えた decelerate（動詞）「減速する、速度を落とす」である。The car accelerated.（車は加速した）↔ The car decelerated.（車は減速した）のように使う。\n\n誤答の意味\n・hasten（動詞）「急がせる、早める」：速くする点で accelerate と同じ側の意味。\n・accumulate（動詞）「蓄積する、ためる」：ac- で始まり -ate で終わる綴りが accelerate と似ているだけ。\n・celebrate（動詞）「祝う」：cele- の綴りが共通するだけで、意味は関係がない。\n・dedicate（動詞）「捧げる」：de- で始まり -ate で終わる綴りが decelerate と似ているだけ。",
+    "tips": "accelerate と decelerate は、語根の celer-（速い）が共通で、ac-（〜へ）と de-（下へ）だけが入れ替わる。車のアクセル（accelerator）と結びつけて覚えるとよい。"
+  },
+  {
+    "id": "en-hanigo-096",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nThis steak is so ［tough］ that I can hardly chew it.",
+    "choices": [
+      "weak",
+      "easy",
+      "tender",
+      "chewy",
+      "thorough"
+    ],
+    "answer": 2,
+    "explanation": "tough には「（人が）たくましい、頑丈な」「（仕事などが）困難な」「（肉が）かたい」などの意味がある。この文は「このステーキはとても［ ］ので、ほとんどかめない」という意味で、tough は肉が「かたくてかみ切りにくい」ことを表しているので、反対の意味を持つのは tender（形容詞）「（肉などが）柔らかい」である。\n\n誤答の意味\n・weak（形容詞）「弱い」：「たくましい」の意味の tough の反意語。文脈を考えずに選ぶと間違える。\n・easy（形容詞）「簡単な、楽な」：「困難な」の意味の tough の反意語で、肉のかたさとは関係がない。\n・chewy（形容詞）「かみごたえのある、なかなかかみ切れない」：肉がかたい側の語で、tough と同じ側。\n・thorough（形容詞）「徹底的な、完全な」：-ough で終わる綴りが tough と似ているだけ。",
+    "tips": "肉のかたさは tough ↔ tender、物のかたさは hard ↔ soft で表すことが多い。tender は a tender heart（優しい心）のように「優しい」の意味でも使う。"
+  },
+  {
+    "id": "en-hanigo-097",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　float",
+    "choices": [
+      "drift",
+      "flow",
+      "sink",
+      "swim",
+      "think"
+    ],
+    "answer": 2,
+    "explanation": "float（動詞）は「（水面や空中に）浮かぶ、浮く」という意味で、反対の意味を持つのは sink（動詞）「沈む」である。Wood floats on water.（木は水に浮く）↔ A stone sinks in water.（石は水に沈む）のように対で使う。\n\n誤答の意味\n・drift（動詞）「漂う、流される」：水面などに浮いたまま動く点で float と同じ側の意味。\n・flow（動詞）「流れる」：fl- で始まり綴りが float と似ているだけ。\n・swim（動詞）「泳ぐ」：水の中での動作だが、浮く・沈むの対ではない。\n・think（動詞）「考える」：-ink で終わる綴りが sink と似ているだけ。",
+    "tips": "sink の過去形は sank、過去分詞は sunk。名詞の sink（台所の流し）と綴りが同じなので、文中では品詞で見分ける。"
+  },
+  {
+    "id": "en-hanigo-098",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　loudly",
+    "choices": [
+      "noisily",
+      "quite",
+      "aloud",
+      "quickly",
+      "quietly"
+    ],
+    "answer": 4,
+    "explanation": "loudly（副詞）は「大きな声で、騒々しく」という意味で、反対の意味を持つのは quietly（副詞）「静かに、小声で」である。talk loudly（大声で話す）↔ talk quietly（静かに話す）のように対で使う。\n\n誤答の意味\n・noisily（副詞）「騒がしく、やかましく」：loudly と同じ側の意味（同意語）。\n・quite（副詞）「かなり、まったく」：quiet と最後の2文字の順が入れかわっただけの別の語で、意味は関係がない。\n・aloud（副詞）「声に出して」：声を出す点で loudly と同じ側の語。\n・quickly（副詞）「速く、すぐに」：qu- で始まり -ly で終わる綴りが quietly と似ているだけ。",
+    "tips": "quiet（静かな）と quite（かなり）は最後の2文字の順が入れかわっただけの別の語。形容詞の対 loud ↔ quiet に -ly を付けると、副詞の loudly ↔ quietly になる。"
+  },
+  {
+    "id": "en-hanigo-099",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　smooth",
+    "choices": [
+      "rough",
+      "flat",
+      "round",
+      "smart",
+      "shiny"
+    ],
+    "answer": 0,
+    "explanation": "smooth（形容詞）は「（表面が）なめらかな、すべすべした」という意味で、反対の意味を持つのは rough（形容詞）「（表面が）ざらざらした、でこぼこの」である。smooth skin（すべすべした肌）↔ rough skin（荒れた肌）のように使う。\n\n誤答の意味\n・flat（形容詞）「平らな」：でこぼこがない点で smooth と同じ側の語。\n・round（形容詞）「丸い」：形を表す語で、手ざわりの対ではない。\n・smart（形容詞）「賢い、しゃれた」：sm- で始まり綴りが smooth と似ているだけ。\n・shiny（形容詞）「光っている、つやのある」：表面がつるつるして光る様子を表し、smooth と同じ側の語。",
+    "tips": "rough は a rough sea（荒れた海）、a rough estimate（おおまかな見積もり）のように「荒れた」「おおよその」の意味でも使う。手ざわりの意味では smooth ↔ rough の対で覚える。"
+  },
+  {
+    "id": "en-hanigo-100",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　legal",
+    "choices": [
+      "lawful",
+      "legend",
+      "illogical",
+      "illegal",
+      "legally"
+    ],
+    "answer": 3,
+    "explanation": "legal（形容詞）は「合法の、法律で認められた」という意味で、反対の意味を持つのは、否定の il- を付けた illegal（形容詞）「違法の、不法な」である。It is legal to 〜（〜するのは合法だ）↔ It is illegal to 〜（〜するのは違法だ）のように使う。\n\n誤答の意味\n・lawful（形容詞）「合法の、法にかなった」：legal と同じ側の意味（同意語）。\n・legend（名詞）「伝説」：leg- の綴りが共通するだけで、品詞も違う。\n・illogical（形容詞）「筋の通らない、非論理的な」：il- が付いた否定の語だが、logical（論理的な）の反意語で、legal とは関係がない。\n・legally（副詞）「合法的に」：legal に -ly が付いた副詞で、意味は legal と同じ側。品詞も違う。",
+    "tips": "否定の接頭辞 in- は、l で始まる語の前では il-（illegal）、m・p で始まる語の前では im-（impossible）、r で始まる語の前では ir-（irregular）に形が変わる。"
+  },
+  {
+    "id": "en-hanigo-101",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　uphill",
+    "choices": [
+      "upward",
+      "downhill",
+      "downtown",
+      "upstairs",
+      "overhead"
+    ],
+    "answer": 1,
+    "explanation": "uphill（副詞）は「坂の上へ、上り坂を」という意味で、反対の意味を持つのは downhill（副詞）「坂の下へ、下り坂を」である。walk uphill（坂を上る）↔ walk downhill（坂を下る）のように使う。\n\n誤答の意味\n・upward（副詞）「上の方へ」：上へ向かう点で uphill と同じ側の語。\n・downtown（副詞）「繁華街へ、町の中心部へ」：down- で始まり綴りが downhill と似ているが、坂の上り下りとは関係がない。\n・upstairs（副詞）「上の階へ、2階へ」：up- で始まるが、坂ではなく建物の上の階を表す。\n・overhead（副詞）「頭上に、上空に」：上の方を表す語で、坂の上り下りとは関係がない。",
+    "tips": "uphill / downhill は形容詞としても使い、an uphill battle（苦しい戦い）、go downhill（〈状態が〉悪くなる）のように比ゆ的な意味でも出る。up- と down- を入れかえると反意語になる組（upstairs ↔ downstairs、upward ↔ downward）とまとめて覚える。"
+  },
+  {
+    "id": "en-hanigo-102",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　theory",
+    "choices": [
+      "hypothesis",
+      "therapy",
+      "principle",
+      "practical",
+      "practice"
+    ],
+    "answer": 4,
+    "explanation": "theory（名詞）は「理論、学説」という意味で、反対の意味を持つのは practice（名詞）「実践、実際」である。in theory（理論上は）↔ in practice（実際には）のように対で使われる。\n\n誤答の意味\n・hypothesis（名詞）「仮説」：頭の中で組み立てた考えを表す点で theory と同じ側の語。\n・therapy（名詞）「治療、療法」：the- で始まり綴りが theory と似ているだけ。\n・principle（名詞）「原理、原則」：理論の土台となる考えを表し、theory と同じ側の語。\n・practical（形容詞）「実際的な、実用的な」：意味は practice の側だが形容詞で、名詞の theory とは品詞がそろわない。",
+    "tips": "practice は「練習」の意味が有名だが、theory と対になるときは「実践、実際」の意味になる。形容詞の対は theoretical（理論的な）↔ practical（実際的な）。"
+  },
+  {
+    "id": "en-hanigo-103",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　passive",
+    "choices": [
+      "active",
+      "inactive",
+      "attractive",
+      "massive",
+      "patient"
+    ],
+    "answer": 0,
+    "explanation": "passive（形容詞）は「受け身の、消極的な」という意味で、反対の意味を持つのは active（形容詞）「積極的な、活動的な」である。play a passive role（受け身の役割を果たす）↔ play an active role（積極的な役割を果たす）のように使う。\n\n誤答の意味\n・inactive（形容詞）「活動していない、不活発な」：active に否定の in- が付いた語で、passive と同じ側の意味。\n・attractive（形容詞）「魅力的な」：-active の綴りがそのまま含まれるが、意味は関係がない。\n・massive（形容詞）「巨大な、大量の」：-assive の綴りが passive と共通するだけ。\n・patient（形容詞）「我慢強い、辛抱強い」：pa- で始まり綴りが passive と似ているだけ。",
+    "tips": "文法用語の passive voice（受動態）↔ active voice（能動態）も同じ対。in- が付いた inactive は active の反意語なので、passive と同じ側になる。"
+  },
+  {
+    "id": "en-hanigo-104",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nI bought some ［fresh］ bread at the bakery this morning.",
+    "choices": [
+      "new",
+      "tired",
+      "stable",
+      "stale",
+      "salty"
+    ],
+    "answer": 3,
+    "explanation": "fresh には「新鮮な、できたての」「元気な、さわやかな」「（水が）塩分を含まない」などの意味がある。この文は「今朝、パン屋で［ ］パンを買った」という意味で、fresh はパンが「焼きたての、新しい」ことを表しているので、反対の意味を持つのは stale（形容詞）「（パンなどが）古くなった、新鮮でない」である。\n\n誤答の意味\n・new（形容詞）「新しい」：できたてであることを表す点で fresh と同じ側の語。\n・tired（形容詞）「疲れた」：「元気な」の意味の fresh の反対側の語で、パンの状態とは関係がない。\n・stable（形容詞）「安定した」：st- で始まり綴りが stale と似ているだけ。\n・salty（形容詞）「塩辛い」：fresh water（淡水）の fresh は「塩分を含まない」の意味で、その反対側の語。パンの新しさとは関係がない。",
+    "tips": "パンや菓子が古くなってかたくなったり湿気たりした状態は stale で表す。果物や魚が「腐った」なら rotten を使うので、文中の名詞（ここでは bread）から意味を決める。"
+  },
+  {
+    "id": "en-hanigo-105",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "error ― mistake",
+      "entrance ― exit",
+      "anxiety ― worry",
+      "border ― boundary",
+      "duty ― obligation"
+    ],
+    "answer": 1,
+    "explanation": "各組の意味を確かめる。\n・error「誤り」― mistake「間違い」：同じ意味の組（同意語）。\n・entrance「入口」― exit「出口」：反対の意味の組。\n・anxiety「不安、心配」― worry「心配」：同じ意味の組（同意語）。\n・border「境界、国境」― boundary「境界、境界線」：同じ意味の組（同意語）。\n・duty「義務、務め」― obligation「義務」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっているのは entrance ― exit である。",
+    "tips": "名詞の組合せ問題も、意味がわかる組から「同」「反」と印を付けて消去する。entrance ↔ exit は建物の表示にも使う定番の反意語で、動詞では enter（入る）↔ exit（出る）となる。"
+  },
+  {
+    "id": "en-hanigo-106",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　abroad",
+    "choices": [
+      "overseas",
+      "aboard",
+      "domestically",
+      "broadly",
+      "offshore"
+    ],
+    "answer": 2,
+    "explanation": "abroad（副詞）は「外国へ、外国で、海外に」という意味で、反対の意味を持つのは domestically（副詞）「国内で」である。travel abroad（海外を旅行する）↔ travel domestically（国内を旅行する）のように使う。\n\n誤答の意味\n・overseas（副詞）「海外へ、海外で」：abroad と同じ側の意味（同意語）。\n・aboard（副詞）「（船・飛行機・列車に）乗って」：abroad と r の位置が違うだけの別の語で、意味は関係がない。\n・broadly（副詞）「広く、おおまかに」：broad の綴りが共通するだけ。\n・offshore（副詞）「沖合で、海外で」：陸から離れた方を表す語で、abroad と同じ側の語。",
+    "tips": "abroad は副詞なので、go abroad（海外へ行く）のように前置詞を付けずに使う（go to abroad とは言わない）。aboard（乗って）とは綴りが似ているので、All aboard!（皆さんご乗車ください）の形で区別しておく。"
+  },
+  {
+    "id": "en-hanigo-107",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　selfish",
+    "choices": [
+      "egoistic",
+      "artistic",
+      "self-confident",
+      "realistic",
+      "altruistic"
+    ],
+    "answer": 4,
+    "explanation": "selfish（形容詞）は「自分勝手な、利己的な」という意味で、反対の意味を持つのは altruistic（形容詞）「利他的な、他人のためを思う」である。a selfish act（自分勝手な行い）↔ an altruistic act（利他的な行い）のように使う。\n\n誤答の意味\n・egoistic（形容詞）「利己的な、自己中心的な」：selfish と同じ側の意味（同意語）。\n・artistic（形容詞）「芸術的な」：-istic で終わる綴りが altruistic と似ているだけ。\n・self-confident（形容詞）「自信のある」：self-（自分）が付いているが、利己的・利他的の対ではない。\n・realistic（形容詞）「現実的な」：-istic で終わる綴りが altruistic と似ているだけ。",
+    "tips": "altruistic はラテン語の alter（他の）につながる語で、「他人のための」と覚える。selfish の反意語には unselfish・selfless（自分のことを考えない）も使われる。"
+  },
+  {
+    "id": "en-hanigo-108",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の組合せのうち、2語が反対の意味になっていないものを選びなさい。",
+    "choices": [
+      "repair ― mend",
+      "forbid ― allow",
+      "hire ― dismiss",
+      "construct ― demolish",
+      "multiply ― divide"
+    ],
+    "answer": 0,
+    "explanation": "各組の意味を確かめる。\n・repair「修理する」― mend「直す、修繕する」：同じ意味の組（同意語）。\n・forbid「禁じる」― allow「許す、許可する」：反対の意味の組。\n・hire「雇う」― dismiss「解雇する」：反対の意味の組。\n・construct「建設する、組み立てる」― demolish「（建物を）取り壊す」：反対の意味の組。\n・multiply「掛ける、増やす」― divide「割る、分ける」：反対の意味の組（掛け算 ↔ 割り算）。\n\nよって、2語が反対の意味になっていないのは repair ― mend である。",
+    "tips": "動詞の組合せ問題は、目的語を付けて比べる。forbid smoking ↔ allow smoking、construct a building ↔ demolish a building のように行為が逆になれば反意語、repair a bike ／ mend a bike のように言いかえられれば同意語。"
+  },
+  {
+    "id": "en-hanigo-109",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　sunrise",
+    "choices": [
+      "dawn",
+      "sunshine",
+      "sunset",
+      "sunflower",
+      "noon"
+    ],
+    "answer": 2,
+    "explanation": "sunrise（名詞）は「日の出」という意味で、反対の意味を持つのは sunset（名詞）「日の入り、日没」である。from sunrise to sunset（日の出から日の入りまで）のように対で使われる。\n\n誤答の意味\n・dawn（名詞）「夜明け」：日がのぼるころを表し、sunrise と同じ側の語。\n・sunshine（名詞）「日光、日なた」：sun- で始まる語だが、日の出・日の入りの対ではない。\n・sunflower（名詞）「ヒマワリ」：sun- で始まる語というだけで、意味は関係がない。\n・noon（名詞）「正午」：1日の時刻を表す語だが、対になるのは midnight（真夜中）で、sunrise の反対ではない。",
+    "tips": "rise（のぼる）↔ set（沈む）の組で覚える。The sun rises in the east and sets in the west.（太陽は東からのぼり、西に沈む）の rise と set が、そのまま名詞の中に入っている。"
+  },
+  {
+    "id": "en-hanigo-110",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　lazy",
+    "choices": [
+      "idle",
+      "crazy",
+      "hardly",
+      "sleepy",
+      "hardworking"
+    ],
+    "answer": 4,
+    "explanation": "lazy（形容詞）は「怠惰な、なまけ者の」という意味で、反対の意味を持つのは hardworking（形容詞）「勤勉な、よく働く」である。a lazy student（なまけ者の学生）↔ a hardworking student（勤勉な学生）のように使う。\n\n誤答の意味\n・idle（形容詞）「怠けている、何もしていない」：lazy と同じ側の意味（同意語）。\n・crazy（形容詞）「正気でない、夢中な」：-azy で終わる綴りが lazy と似ているだけ。\n・hardly（副詞）「ほとんど〜ない」：hard の綴りを含むが「熱心に」の意味はなく、品詞も違う。\n・sleepy（形容詞）「眠い」：だるそうな様子が lazy と似て見えるが、性格を表す語ではなく、反対の意味でもない。",
+    "tips": "hard は副詞で「熱心に」（work hard）の意味だが、-ly を付けた hardly は「ほとんど〜ない」になる。hardworking は work hard（熱心に働く）から来た形容詞と考えるとわかりやすい。"
+  },
+  {
+    "id": "en-hanigo-111",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　check in (at a hotel)",
+    "choices": [
+      "sign in",
+      "check out",
+      "check up",
+      "drop in",
+      "check off"
+    ],
+    "answer": 1,
+    "explanation": "check in は「（ホテルで）宿泊の手続きをする、（空港で）搭乗の手続きをする」という意味で、反対の意味を持つのは check out「（ホテルで）料金を払って出る、チェックアウトする」である。check in at 3 p.m.（午後3時にチェックインする）↔ check out at 10 a.m.（午前10時にチェックアウトする）のように使う。\n\n誤答の意味\n・sign in「（名簿に名前を書いて）到着を記録する、ログインする」：手続きをして入る点で check in と同じ側の語句。\n・check up「調べる、点検する」：check を使った別の熟語で、入る・出るの対ではない。\n・drop in「ちょっと立ち寄る」：in で終わるが、手続きの意味はない。\n・check off「（リストの項目に）チェックの印を付ける」：check を使った別の熟語で、入る・出るの対ではない。",
+    "tips": "in（中へ）↔ out（外へ）を入れかえると反対の意味になる熟語は多い（check in ↔ check out、log in ↔ log out など）。check out には「（図書館で本を）借り出す」「よく調べる」の意味もある。"
+  },
+  {
+    "id": "en-hanigo-112",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　at least",
+    "choices": [
+      "at last",
+      "at first",
+      "at once",
+      "at most",
+      "at the latest"
+    ],
+    "answer": 3,
+    "explanation": "at least は「少なくとも、最低でも」という意味で、反対の意味を持つのは at most「多くても、せいぜい」である。It takes at least an hour.（少なくとも1時間はかかる）↔ It takes at most an hour.（かかってもせいぜい1時間だ）のように、数量の下限と上限を表す対になる。\n\n誤答の意味\n・at last「ついに、やっと」：least と綴りが似た last を使った別の熟語。\n・at first「最初は、初めのうちは」：時の順序を表す熟語で、数量の上限・下限とは関係がない。\n・at once「すぐに、ただちに」：時を表す熟語で、数量とは関係がない。\n・at the latest「遅くとも」：期限を表す熟語で、対になるのは at the earliest（早くても）。at least の反対ではない。",
+    "tips": "least は little の最上級（最も少ない）、most は much / many の最上級（最も多い）なので、at least ↔ at most は「最も少なく見ても ↔ 最も多く見ても」と考えるとよい。"
+  },
+  {
+    "id": "en-hanigo-113",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　load",
+    "choices": [
+      "unload",
+      "reload",
+      "overload",
+      "pack",
+      "download"
+    ],
+    "answer": 0,
+    "explanation": "load（動詞）は「（車・船などに荷物を）積む、載せる」という意味で、反対の意味を持つのは、「反対の動作をする」意味の接頭辞 un- を付けた unload（動詞）「（荷物を）降ろす」である。load boxes onto a truck（トラックに箱を積む）↔ unload boxes from a truck（トラックから箱を降ろす）のように使う。\n\n誤答の意味\n・reload（動詞）「再び積む、（弾・データを）入れ直す」：re-（再び）が付いた語で、積む動作をもう一度すること。load と同じ側の意味。\n・overload（動詞）「積みすぎる、負担をかけすぎる」：over-（〜しすぎる）が付いた語で、積む量が多すぎることを表し、load と同じ側の意味。\n・pack（動詞）「（箱・かばんに）詰める、荷造りする」：物を入れる点で load と同じ側の語。\n・download（動詞）「（データを）ダウンロードする」：-load の綴りを含むが、対になるのは upload（アップロードする）で、load の反対ではない。",
+    "tips": "un- は形容詞に付くと「〜でない」（unhappy〈不幸な〉）、動詞に付くと「元に戻す・反対の動作をする」（unlock〈鍵を開ける〉、untie〈ほどく〉）の意味になる。load に付く接頭辞のうち反対の動作を表すのは un- だけで、re-（再び）・over-（〜しすぎる）を付けても積む側のままである。"
+  },
+  {
+    "id": "en-hanigo-114",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　prewar",
+    "choices": [
+      "antiwar",
+      "wartime",
+      "postwar",
+      "postal",
+      "warfare"
+    ],
+    "answer": 2,
+    "explanation": "prewar（形容詞）は pre-（前の）＋ war（戦争）で「戦前の」という意味で、反対の意味を持つのは、pre- を post-（後の）に入れかえた postwar（形容詞）「戦後の」である。the prewar period（戦前の時期）↔ the postwar period（戦後の時期）のように使う。\n\n誤答の意味\n・antiwar（形容詞）「反戦の、戦争に反対する」：anti-（反対の）が付いた語で、「前・後」の対ではない。\n・wartime（形容詞・名詞）「戦時（の）」：戦争の最中を表す語で、戦前・戦後の対ではない。\n・postal（形容詞）「郵便の」：post- の綴りが共通するだけで、「後の」の意味はない。\n・warfare（名詞）「戦争、戦闘」：war の綴りを含む語で、品詞も違う。",
+    "tips": "pre-（前）↔ post-（後）の組は、prewar ↔ postwar のほか、prenatal（出産前の）↔ postnatal（出産後の）などにも使われる。「反〜」の anti- と「後」の post- を取り違えないようにする。"
+  },
+  {
+    "id": "en-hanigo-115",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　in general",
+    "choices": [
+      "on the whole",
+      "in short",
+      "in common",
+      "in fact",
+      "in particular"
+    ],
+    "answer": 4,
+    "explanation": "in general は「一般に、概して、全体として」という意味で、反対の意味を持つのは in particular「特に、とりわけ」である。I like sports in general, and soccer in particular.（私はスポーツ全般が好きで、特にサッカーが好きだ）のように、「全体」と「特定のもの」を対にして使う。\n\n誤答の意味\n・on the whole「概して、全体として」：in general と同じ側の意味（同意）。\n・in short「要するに、手短に言えば」：話をまとめる熟語で、一般・特定の対ではない。\n・in common「共通して」：have 〜 in common（〜を共通に持つ）の形で使う熟語で、in general の反対ではない。\n・in fact「実際は、実は」：事実を述べる熟語で、一般・特定の対ではない。",
+    "tips": "形容詞の対 general（一般的な）↔ particular（特定の）がもとになっている。in particular は特に取り上げたいものを言うときの決まり文句で、especially（特に）と言いかえられる。"
+  },
+  {
+    "id": "en-hanigo-116",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　vertical",
+    "choices": [
+      "upright",
+      "diagonal",
+      "horizon",
+      "horizontal",
+      "vertex"
+    ],
+    "answer": 3,
+    "explanation": "vertical（形容詞）は「垂直の、縦の」という意味で、反対の意味を持つのは horizontal（形容詞）「水平の、横の」である。a vertical line（縦線、垂直線）↔ a horizontal line（横線、水平線）のように使う。\n\n誤答の意味\n・upright（形容詞）「まっすぐ立った、直立した」：縦にまっすぐな点で vertical と同じ側の意味。\n・diagonal（形容詞）「斜めの、対角線の」：縦でも横でもない向きを表す語で、vertical の反対（横）ではない。\n・horizon（名詞）「地平線、水平線」：horizontal のもとになった名詞で、品詞が違う。\n・vertex（名詞）「頂点」：vert- の綴りが vertical と共通するだけ。",
+    "tips": "horizontal は horizon（地平線）に -al が付いた形容詞で、「地平線のように横に伸びる」と覚える。グラフの説明の the vertical axis（縦軸）↔ the horizontal axis（横軸）でもよく出る。"
+  },
+  {
+    "id": "en-hanigo-117",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　luxury",
+    "choices": [
+      "splendor",
+      "necessity",
+      "luxurious",
+      "necessary",
+      "loyalty"
+    ],
+    "answer": 1,
+    "explanation": "luxury（名詞）は「ぜいたく、ぜいたく品」という意味で、反対の意味を持つのは necessity（名詞）「必需品、必要なもの」である。A car is a luxury for some people, but a necessity for others.（車はある人にとってはぜいたく品だが、別の人にとっては必需品だ）のように対で使われる。\n\n誤答の意味\n・splendor（名詞）「豪華さ、壮麗さ」：豪華であることを表す点で luxury と同じ側の語。\n・luxurious（形容詞）「ぜいたくな、豪華な」：luxury の形容詞で、意味は同じ側。品詞も違う。\n・necessary（形容詞）「必要な」：意味は necessity の側だが形容詞で、名詞の luxury とは品詞がそろわない。\n・loyalty（名詞）「忠誠、忠実」：l- で始まり -y で終わる綴りが luxury と似ているだけ。",
+    "tips": "necessity（名詞）と necessary（形容詞）のように、同じ語から作られた語が並んだら品詞で選ぶ。luxury（ぜいたく品）↔ necessity（必需品）は「なくてもよい物 ↔ なくてはならない物」の対と考える。"
+  },
+  {
+    "id": "en-hanigo-118",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　chronic",
+    "choices": [
+      "acute",
+      "persistent",
+      "chronological",
+      "cute",
+      "accurate"
+    ],
+    "answer": 0,
+    "explanation": "chronic（形容詞）は「（病気が）慢性の、長く続く」という意味で、反対の意味を持つのは acute（形容詞）「（病気が）急性の」である。chronic pain（慢性の痛み）↔ acute pain（急性の痛み）のように使う。\n\n誤答の意味\n・persistent（形容詞）「しつこく続く、持続する」：長く続く点で chronic と同じ側の意味。\n・chronological（形容詞）「年代順の、時間順の」：chron-（時）の綴りが chronic と共通するだけで、病気の慢性・急性とは関係がない。\n・cute（形容詞）「かわいい」：acute から a を取った綴りだが、意味は関係がない。\n・accurate（形容詞）「正確な」：ac- で始まり綴りが acute と似ているだけ。",
+    "tips": "acute には「（痛みが）鋭い」「（感覚が）鋭敏な」「鋭角の（an acute angle）」の意味もある。病気の説明では chronic（慢性の）↔ acute（急性の）の対で使われる。"
+  },
+  {
+    "id": "en-hanigo-119",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nThe beach was covered with ［fine］ white sand.",
+    "choices": [
+      "rainy",
+      "course",
+      "coarse",
+      "thin",
+      "sick"
+    ],
+    "answer": 2,
+    "explanation": "fine には「晴れた」「元気な」「すばらしい」のほかに「（粒が）細かい」の意味がある。この文は「その浜辺は［ ］白い砂でおおわれていた」という意味で、fine は砂の粒が「細かい」ことを表しているので、反対の意味を持つのは coarse（形容詞）「（粒が）粗い、ざらざらした」である。\n\n誤答の意味\n・rainy（形容詞）「雨の、雨降りの」：「晴れた」の意味の fine の反意語。文脈を考えずに選ぶと間違える。\n・course（名詞）「進路、講座、（料理の）一品」：coarse と発音が同じ語（同音異義語）で、品詞も違う。\n・thin（形容詞）「細い、薄い」：fine thread（細い糸）のように細いものを表す点で fine と同じ側の語。\n・sick（形容詞）「病気の」：「元気な」の意味の fine の反意語で、砂の粒の細かさとは関係がない。",
+    "tips": "多義語の fine は、修飾する名詞で意味が変わる。fine weather（晴天）なら rainy、fine sand（細かい砂）なら coarse が反意語になる。coarse と course は発音が同じなので綴りで区別する。"
+  },
+  {
+    "id": "en-hanigo-120",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の組合せのうち、2語が反対の意味になっていないものを選びなさい。",
+    "choices": [
+      "lenient ― strict",
+      "conservative ― progressive",
+      "mortal ― immortal",
+      "masculine ― feminine",
+      "obstinate ― stubborn"
+    ],
+    "answer": 4,
+    "explanation": "各組の意味を確かめる。\n・lenient「（罰や規則の運用が）甘い、寛大な」― strict「厳しい、厳格な」：反対の意味の組。\n・conservative「保守的な」― progressive「進歩的な、革新的な」：反対の意味の組。\n・mortal「（いつかは）死ぬ運命にある」― immortal「不死の、不滅の」：反対の意味の組（否定の im- が付いた語）。\n・masculine「男性的な、男らしい」― feminine「女性的な、女らしい」：反対の意味の組。\n・obstinate「頑固な、強情な」― stubborn「頑固な」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっていないのは obstinate ― stubborn である。",
+    "tips": "否定の接頭辞が付いた組（mortal ― immortal）はまず反意語とみてよいが、inflammable（燃えやすい）のように例外もあるので、意味を確かめてから消去する。わかる組を消していけば、難語の obstinate を知らなくても答えが残る。"
+  },
+  {
+    "id": "en-hanigo-121",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　true",
+    "choices": [
+      "real",
+      "truth",
+      "sure",
+      "fall",
+      "false"
+    ],
+    "answer": 4,
+    "explanation": "true（形容詞）は「本当の、真実の、正しい」という意味で、反対の意味を持つのは false（形容詞）「うその、誤った、正しくない」である。a true story（実話）↔ a false story（作り話）のように対で使う。\n\n誤答の意味\n・real（形容詞）「現実の、本物の」：本当であることを表す点で true と同じ側の語。\n・truth（名詞）「真実」：true の名詞形で、意味は true と同じ側。品詞も違う。\n・sure（形容詞）「確かな、確信している」：「間違いない」ことを表す点で true と同じ側の語。\n・fall（動詞）「落ちる」：fal- の綴りが false と似ているだけ。",
+    "tips": "true ↔ false は、○×問題の見出し「True or False（正しいか誤りか）」でおなじみの対。名詞で対にするときは truth（真実）↔ lie（うそ）になる。"
+  },
+  {
+    "id": "en-hanigo-122",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　teach",
+    "choices": [
+      "tell",
+      "train",
+      "learn",
+      "touch",
+      "lead"
+    ],
+    "answer": 2,
+    "explanation": "teach（動詞）は「教える」という意味で、反対の意味を持つのは learn（動詞）「学ぶ、習う」である。Ms. Sato teaches us music.（佐藤先生は私たちに音楽を教える）↔ We learn music from Ms. Sato.（私たちは佐藤先生から音楽を習う）のように、同じ出来事を教える側と習う側から言いかえる対になる。\n\n誤答の意味\n・tell（動詞）「話す、伝える」：相手に情報を伝える点で teach と同じ側の語。\n・train（動詞）「訓練する、鍛える」：人に技能を身につけさせる点で teach と同じ側の語。\n・touch（動詞）「触れる」：-ch で終わる綴りが teach と似ているだけ。\n・lead（動詞）「導く、案内する」：人を導く側の語で、学ぶ側の意味はない。le- の綴りが learn と共通するだけ。",
+    "tips": "教える ↔ 習う のように、1つの出来事を立場を入れかえて言う語も反意語になる。lend（貸す）↔ borrow（借りる）、sell（売る）↔ buy（買う）と同じ考え方で探す。"
+  },
+  {
+    "id": "en-hanigo-123",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nI visited my grandmother in Osaka ［last］ month.",
+    "choices": [
+      "next",
+      "first",
+      "past",
+      "previous",
+      "least"
+    ],
+    "answer": 0,
+    "explanation": "last には「最後の」「この前の、先〜」「最新の」などの意味がある。この文は「私は［ ］月、大阪の祖母を訪ねた」という意味で、last month は「先月」を表すので、反対の意味を持つのは next（形容詞）「次の、来〜」である。last month（先月）↔ next month（来月）、last week（先週）↔ next week（来週）のように対で使う。\n\n誤答の意味\n・first（形容詞）「最初の」：「最後の」の意味の last の反意語。文脈を考えずに選ぶと間違える。\n・past（形容詞）「過ぎ去った、過去の」：the past month（この1か月）のように、過ぎた時を表す点で last と同じ側の語。\n・previous（形容詞）「前の、以前の」：the previous month（その前の月）のように、過ぎた時を表す点で last と同じ側の語。\n・least（形容詞）「最も少ない」：little の最上級で、last と綴りが似ているだけ。",
+    "tips": "last month・last year のように時を表す語の前に置いた last は「先〜」の意味で next と対になり、the last page（最後のページ）のように順番を表す last は first と対になる。後ろの語から意味を決める。"
+  },
+  {
+    "id": "en-hanigo-124",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　question",
+    "choices": [
+      "problem",
+      "doubt",
+      "quest",
+      "answer",
+      "station"
+    ],
+    "answer": 3,
+    "explanation": "question（名詞）は「質問、問い」という意味で、反対の意味を持つのは answer（名詞）「答え、返事」である。ask a question（質問をする）↔ give an answer（答えを言う）のように、尋ねる側と答える側の対になる。\n\n誤答の意味\n・problem（名詞）「問題、困りごと」：解決すべき事柄を表す語で、対になるのは solution（解決策）。「問い」の側の語で、question の反対ではない。\n・doubt（名詞）「疑い、疑問」：わからないことを表す点で question と同じ側の語。\n・quest（名詞）「探求、追求」：quest- の綴りが question と共通するだけ。\n・station（名詞）「駅」：-tion で終わる綴りが question と同じなだけ。",
+    "tips": "question ↔ answer は「Q&A（questions and answers）」の Q と A の対。動詞でも question（質問する）↔ answer（答える）と対になる。"
+  },
+  {
+    "id": "en-hanigo-125",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　outgoing",
+    "choices": [
+      "sociable",
+      "shy",
+      "ongoing",
+      "outstanding",
+      "sly"
+    ],
+    "answer": 1,
+    "explanation": "outgoing（形容詞）は「（性格が）外向的な、社交的な」という意味で、反対の意味を持つのは shy（形容詞）「内気な、恥ずかしがりの」である。She is outgoing and makes friends easily.（彼女は社交的で、すぐに友達ができる）↔ He is shy and rarely talks to strangers.（彼は内気で、知らない人とはめったに話さない）のように、人の性格を表す対になる。\n\n誤答の意味\n・sociable（形容詞）「社交的な、人づきあいのよい」：outgoing と同じ意味（同意語）。\n・ongoing（形容詞）「進行中の」：-going の綴りが outgoing と共通するだけ。\n・outstanding（形容詞）「目立った、傑出した」：out- で始まる綴りが似ているだけで、性格の外向・内向とは関係がない。\n・sly（形容詞）「ずる賢い」：shy と1文字違いの別の語。",
+    "tips": "outgoing には「出ていく、退任する」（the outgoing mayor〈退任する市長〉）の意味もあり、その場合の反意語は incoming（新しく就任する）になる。人の性格について言うときは shy が反意語。"
+  },
+  {
+    "id": "en-hanigo-126",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　upgrade",
+    "choices": [
+      "update",
+      "graduate",
+      "enhance",
+      "upset",
+      "downgrade"
+    ],
+    "answer": 4,
+    "explanation": "upgrade（動詞）は up-（上へ）＋ grade（等級）で「（等級・性能を）上げる、格上げする」という意味で、反対の意味を持つのは、up- を down-（下へ）に入れかえた downgrade（動詞）「（等級を）下げる、格下げする」である。The airline upgraded my seat to business class.（航空会社が私の席をビジネスクラスに格上げした）↔ The airline downgraded my seat to economy class.（航空会社が私の席をエコノミークラスに格下げした）のように使う。\n\n誤答の意味\n・update（動詞）「最新のものにする、更新する」：up- の綴りが共通するだけで、等級の上げ下げを表す語ではない。\n・graduate（動詞）「卒業する」：grad- の綴りが grade と似ているだけ。\n・enhance（動詞）「（価値・性能を）高める」：よくする方向を表す点で upgrade と同じ側の語。\n・upset（動詞）「動揺させる、ひっくり返す」：up- で始まるだけで、等級とは関係がない。",
+    "tips": "up- ↔ down- の入れかえで反意語になる語は、upgrade ↔ downgrade のほか、upstream（上流へ）↔ downstream（下流へ）、upturn（好転）↔ downturn（悪化）などがある。"
+  },
+  {
+    "id": "en-hanigo-127",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　be good at",
+    "choices": [
+      "be poor at",
+      "be good for",
+      "be bad for",
+      "be fond of",
+      "be famous for"
+    ],
+    "answer": 0,
+    "explanation": "be good at は「〜が得意だ、〜が上手だ」という意味で、反対の意味を持つのは be poor at「〜が苦手だ、〜が下手だ」である。My sister is good at drawing.（妹は絵を描くのが得意だ）↔ I am poor at drawing.（私は絵を描くのが苦手だ）のように、at のあとに得意・不得意の対象を置く。be bad at も同じ意味で使う。\n\n誤答の意味\n・be good for「〜のためになる、〜によい」：前置詞が for に変わると「（体などに）よい」という意味になり、得意・不得意を表す熟語ではない。\n・be bad for「〜に悪い、〜に害がある」：be good for（〜によい）の反意語で、be good at の反対ではない。\n・be fond of「〜が好きだ」：好みを表す熟語で、得意・不得意の対ではない（好きでも上手とは限らない）。\n・be famous for「〜で有名だ」：評判を表す熟語で、得意・不得意の対ではない。",
+    "tips": "熟語の反意語は前置詞まで含めて比べる。good at（得意だ）↔ poor at / bad at（苦手だ）、good for（ためになる）↔ bad for（害になる）のように、前置詞が違えば意味も対になる相手も変わる。"
+  },
+  {
+    "id": "en-hanigo-128",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　everywhere",
+    "choices": [
+      "elsewhere",
+      "somewhere",
+      "nowhere",
+      "throughout",
+      "nowadays"
+    ],
+    "answer": 2,
+    "explanation": "everywhere（副詞）は「どこでも、至る所に」という意味で、反対の意味を持つのは nowhere（副詞）「どこにも〜ない」である。There were cats everywhere in the village.（その村には至る所に猫がいた）↔ Cats were nowhere to be seen.（猫はどこにも見当たらなかった）のように、「すべての場所」と「どの場所にも〜ない」の対になる。\n\n誤答の意味\n・elsewhere（副詞）「どこかほかの所で」：「ほかの場所」を表す語で、「すべての場所」の反対ではない。\n・somewhere（副詞）「どこかで」：場所を1つに決めずに言う語で、「すべて」と「ゼロ」の中間にあたり、everywhere の反対ではない。\n・throughout（前置詞・副詞）「至る所に、すみずみまで」：throughout the country（国中で）のように、すべての場所を表す点で everywhere と同じ側の語。\n・nowadays（副詞）「このごろは」：now- の綴りが nowhere と似ているだけで、時を表す語。",
+    "tips": "every-（すべて）↔ no-（ゼロ）の組は、everything ↔ nothing、everybody ↔ nobody、everywhere ↔ nowhere と同じ形でそろう。some-（ある一部）はどちらの反対でもない。"
+  },
+  {
+    "id": "en-hanigo-129",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "danger ― peril",
+      "ability ― capability",
+      "speed ― velocity",
+      "hope ― despair",
+      "region ― area"
+    ],
+    "answer": 3,
+    "explanation": "各組の意味を確かめる。\n・danger「危険」― peril「（差し迫った）危険」：同じ意味の組（同意語）。\n・ability「能力」― capability「能力、才能」：同じ意味の組（同意語）。\n・speed「速さ」― velocity「速度、速さ」：同じ意味の組（同意語）。\n・hope「希望」― despair「絶望」：反対の意味の組。\n・region「地域、地方」― area「地域、区域」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっているのは hope ― despair である。",
+    "tips": "despair は「希望をすっかり失うこと」で、hope（希望）↔ despair（絶望）の対。in despair（絶望して）の形でもよく使う。難しい語（peril、velocity）を含む組も、相手の語（danger、speed）の意味から同意語と判断できる。"
+  },
+  {
+    "id": "en-hanigo-130",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　rigid",
+    "choices": [
+      "stiff",
+      "flexible",
+      "frigid",
+      "feasible",
+      "fluent"
+    ],
+    "answer": 1,
+    "explanation": "rigid（形容詞）は「（物が）硬くて曲がらない」「（規則・考えが）厳格な、融通がきかない」という意味で、反対の意味を持つのは flexible（形容詞）「曲げやすい、柔軟な、融通がきく」である。a rigid schedule（変更のきかない予定）↔ a flexible schedule（融通のきく予定）、rigid plastic（硬いプラスチック）↔ flexible plastic（曲げられるプラスチック）のように、物にも考え方にも使える対になる。\n\n誤答の意味\n・stiff（形容詞）「硬い、こわばった」：曲がりにくいことを表す点で rigid と同じ側の語。\n・frigid（形容詞）「極寒の、（態度が）冷淡な」：-igid の綴りが rigid と共通するだけ。\n・feasible（形容詞）「実行可能な」：-ible で終わる綴りが flexible と同じなだけ。\n・fluent（形容詞）「流ちょうな」：fl- で始まる綴りが flexible と似ているだけで、話し方について使う語。",
+    "tips": "名詞にしても flexibility（柔軟性）↔ rigidity（硬直性）と対になる。勤務時間を自分で決められる「フレックスタイム（flextime）」の flex は flexible と同じ語源なので、意味を思い出す手がかりになる。"
+  },
+  {
+    "id": "en-hanigo-131",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nThe little girl has ［fair］ hair and blue eyes.",
+    "choices": [
+      "dark",
+      "unfair",
+      "cloudy",
+      "blond",
+      "fare"
+    ],
+    "answer": 0,
+    "explanation": "fair には「公平な」「晴れた」「かなりの」のほかに「（髪・肌の色が）明るい、金髪の、色白の」の意味がある。この文は「その小さな女の子は［ ］髪と青い目をしている」という意味で、fair は髪の色が「明るい（金髪の）」ことを表しているので、反対の意味を持つのは dark（形容詞）「（髪・肌の色が）黒っぽい、濃い」である。fair hair（金髪）↔ dark hair（黒っぽい髪）、fair skin（色白の肌）↔ dark skin（浅黒い肌）のように使う。\n\n誤答の意味\n・unfair（形容詞）「不公平な」：「公平な」の意味の fair の反意語。文脈を考えずに選ぶと間違える。\n・cloudy（形容詞）「曇った」：fair weather（晴天）の fair（晴れた）と対になる語で、髪の色とは関係がない。\n・blond（形容詞）「金髪の」：髪の色が明るいことを表す点で fair と同じ側の語。\n・fare（名詞）「運賃」：fair と発音が同じ語（同音異義語）で、品詞も違う。",
+    "tips": "多義語の fair は修飾する名詞で意味を決める。a fair judge（公平な審判）なら unfair、fair weather（晴天）なら cloudy、fair hair（金髪）なら dark が反意語になる。"
+  },
+  {
+    "id": "en-hanigo-132",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　subjective",
+    "choices": [
+      "personal",
+      "subject",
+      "objective",
+      "objection",
+      "effective"
+    ],
+    "answer": 2,
+    "explanation": "subjective（形容詞）は「主観的な（自分の感じ方にもとづく）」という意味で、反対の意味を持つのは、前の部分 sub- を ob- に入れかえた objective（形容詞）「客観的な（事実にもとづく）」である。a subjective judgment（主観的な判断）↔ an objective judgment（客観的な判断）のように使う。\n\n誤答の意味\n・personal（形容詞）「個人的な」：自分の立場から見ることを表す点で subjective と同じ側の語。\n・subject（名詞）「主題、科目、主語」：subjective のもとになった語で、品詞も違う。\n・objection（名詞）「反対、異議」：object（反対する）の名詞形で、obj- の綴りが objective と共通するだけ。\n・effective（形容詞）「効果的な」：-ective で終わる綴りが共通するだけ。",
+    "tips": "後半の -jective が同じで、前の sub- と ob- だけが違う対。名詞の subject は「主観、主体」、object は「客観、客体」の意味でも使うので、subject ↔ object の対と結びつけて覚えるとよい。"
+  },
+  {
+    "id": "en-hanigo-133",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　clever",
+    "choices": [
+      "smart",
+      "clean",
+      "studious",
+      "stupid",
+      "serious"
+    ],
+    "answer": 3,
+    "explanation": "clever（形容詞）は「賢い、利口な」という意味で、反対の意味を持つのは stupid（形容詞）「愚かな、ばかな」である。a clever idea（賢い考え）↔ a stupid idea（ばかげた考え）のように使う。\n\n誤答の意味\n・smart（形容詞）「頭のよい、賢い」：clever と同じ意味（同意語）。\n・clean（形容詞）「清潔な、きれいな」：cle- で始まる綴りが clever と似ているだけ。\n・studious（形容詞）「勉強熱心な」：stu- で始まる綴りが stupid と似ているだけで、clever の反対ではない。\n・serious（形容詞）「まじめな、深刻な」：人の態度を表す語だが、賢い・愚かの対ではない。",
+    "tips": "賢さを表す語（clever・smart・wise）と愚かさを表す語（stupid・foolish・silly）をそれぞれまとめて覚えておくと、同じ側の語と反対側の語をすばやく分けられる。"
+  },
+  {
+    "id": "en-hanigo-134",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　stand up",
+    "choices": [
+      "stand out",
+      "sit down",
+      "sit up",
+      "stand by",
+      "give up"
+    ],
+    "answer": 1,
+    "explanation": "stand up は「立ち上がる」という意味で、反対の意味を持つのは sit down「座る、腰を下ろす」である。Please stand up.（起立してください）↔ Please sit down.（着席してください）のように、教室などでの号令にも使う対になる。\n\n誤答の意味\n・stand out「目立つ」：stand を使うが、up が out に変わると意味が変わり、立つ・座るの対ではない。\n・sit up「（寝た姿勢から）体を起こす、背筋を伸ばす」：sit を使うが、down ではなく up が付くので「腰を下ろす」の意味にはならない。\n・stand by「待機する、そばにいる」：stand を使う別の句動詞で、立つ・座るの対ではない。\n・give up「あきらめる」：up が共通するだけ。",
+    "tips": "句動詞の反意語は、動詞と副詞の両方が入れかわることが多い。stand（立つ）↔ sit（座る）、up（上へ）↔ down（下へ）がそろって入れかわった sit down を選ぶ。"
+  },
+  {
+    "id": "en-hanigo-135",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　above",
+    "choices": [
+      "over",
+      "about",
+      "beyond",
+      "across",
+      "below"
+    ],
+    "answer": 4,
+    "explanation": "above（前置詞・副詞）は「〜より上に、上に」という意味で、反対の意味を持つのは below（前置詞・副詞）「〜より下に、下に」である。The sun rose above the hills.（太陽が丘の上に昇った）↔ The sun sank below the horizon.（太陽が地平線の下に沈んだ）、above zero（0度より上）↔ below zero（0度より下、氷点下）のように、高さや数値の上下を表す対になる。\n\n誤答の意味\n・over（前置詞・副詞）「〜の上に、〜を越えて」：上の位置を表す点で above と同じ側の語。\n・about（前置詞・副詞）「〜について、およそ」：ab- で始まる綴りが above と似ているだけ。\n・beyond（前置詞・副詞）「〜の向こうに、〜を越えて」：遠くの位置を表す語で、上下の対ではない。\n・across（前置詞・副詞）「〜を横切って、向こう側に」：横の動きを表す語で、上下の対ではない。",
+    "tips": "上下の対は above ↔ below（〜より上 ↔ 〜より下）と over ↔ under（〜の真上に ↔ 〜の真下に）の2組をセットで覚える。over は above と同じ側の語なので、選択肢にあっても選ばない。"
+  },
+  {
+    "id": "en-hanigo-136",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "come ― go",
+      "big ― large",
+      "road ― street",
+      "shout ― yell",
+      "photo ― picture"
+    ],
+    "answer": 0,
+    "explanation": "各組の意味を確かめる。\n・come「来る」― go「行く」：反対の意味の組。\n・big「大きい」― large「大きい、広い」：同じ意味の組（同意語）。\n・road「道路」― street「通り、街路」：同じ意味の組（同意語）。\n・shout「叫ぶ」― yell「大声で叫ぶ、どなる」：同じ意味の組（同意語）。\n・photo「写真」― picture「写真、絵」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっているのは come ― go である。",
+    "tips": "come ↔ go は「話し手の方へ近づく ↔ 話し手から離れる」と、動きの向きが逆になる対。組合せ形式は1組ずつ「同」「反」と印を付け、同意語の組を4つ消して答えを残す。"
+  },
+  {
+    "id": "en-hanigo-137",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　simplify",
+    "choices": [
+      "clarify",
+      "complete",
+      "complicate",
+      "compliment",
+      "simulate"
+    ],
+    "answer": 2,
+    "explanation": "simplify（動詞）は simple（簡単な）の動詞形で「簡単にする、単純化する」という意味で、反対の意味を持つのは complicate（動詞）「複雑にする、ややこしくする」である。simplify the rules（規則を簡単にする）↔ complicate the rules（規則を複雑にする）のように使う。\n\n誤答の意味\n・clarify（動詞）「明らかにする、はっきりさせる」：わかりやすくする方向の語で、simplify と同じ側。\n・complete（動詞）「完成させる、仕上げる」：comp- の綴りが complicate と似ているだけ。\n・compliment（動詞・名詞）「ほめる、ほめ言葉」：compli- の綴りが complicate と共通するだけ。\n・simulate（動詞）「まねる、模擬実験をする」：sim- で始まる綴りが simplify と似ているだけ。",
+    "tips": "動詞の反意語は形容詞に戻して考えるとわかりやすい。simplify は simple（簡単な）、complicate は complicated（複雑な）と結びつけると、simple ↔ complicated の対から答えが出る。"
+  },
+  {
+    "id": "en-hanigo-138",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　income",
+    "choices": [
+      "salary",
+      "expenditure",
+      "outcome",
+      "revenue",
+      "budget"
+    ],
+    "answer": 1,
+    "explanation": "income（名詞）は「収入、所得」という意味で、反対の意味を持つのは expenditure（名詞）「支出、出費」である。income and expenditure（収入と支出、収支）のように、入ってくるお金と出ていくお金の対で使う。\n\n誤答の意味\n・salary（名詞）「給料」：入ってくるお金の一種で、income と同じ側の語。\n・outcome（名詞）「結果、成果」：in- を out- に変えた形に見えるが、「出ていくお金」の意味はなく、「結果」を表す別の語。\n・revenue（名詞）「（国・会社の）収入、歳入」：入ってくるお金を表す点で income と同じ側の語。\n・budget（名詞）「予算」：使う予定のお金の計画を表す語で、収入の反対ではない。",
+    "tips": "in ↔ out の入れかえに見える outcome は「結果」の意味なので、income の反意語にはならない。expenditure は動詞 expend（〈お金・時間を〉費やす）の名詞形で、「出ていく」側の語と覚える。"
+  },
+  {
+    "id": "en-hanigo-139",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nYou should ［save］ a little money every month for the future.",
+    "choices": [
+      "keep",
+      "rescue",
+      "delete",
+      "spend",
+      "send"
+    ],
+    "answer": 3,
+    "explanation": "save には「救う」「（お金を）ためる、貯金する」「節約する」「（データを）保存する」などの意味がある。この文は「将来のために毎月少しずつお金を［ ］ほうがよい」という意味で、save はお金を「ためる」ことを表しているので、反対の意味を持つのは spend（動詞）「（お金を）使う、費やす」である。save money（お金をためる）↔ spend money（お金を使う）のように対で使う。\n\n誤答の意味\n・keep（動詞）「保つ、取っておく」：お金を手元に残す点で save と同じ側の語。\n・rescue（動詞）「救う、救助する」：save a life（命を救う）の save と同じ意味の語で、反対の意味ではない。\n・delete（動詞）「（データを）消す、削除する」：「保存する」の意味の save と逆の操作を表す語で、お金の文脈には合わない。\n・send（動詞）「送る」：spend と綴りが似ているだけ（p の有無）。",
+    "tips": "多義語の save は後ろの目的語で意味を決める。save money（お金をためる）なら spend（使う）、save time（時間を節約する）なら waste（むだにする）が反意語になる。"
+  },
+  {
+    "id": "en-hanigo-140",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　inner",
+    "choices": [
+      "outer",
+      "internal",
+      "upper",
+      "utter",
+      "central"
+    ],
+    "answer": 0,
+    "explanation": "inner（形容詞）は「内側の、内部の」という意味で、反対の意味を持つのは outer（形容詞）「外側の、外部の」である。the inner wall（内側の壁）↔ the outer wall（外側の壁）のように、名詞の前に置いて使う対になる。\n\n誤答の意味\n・internal（形容詞）「内部の、国内の」：内側を表す点で inner と同じ側の語。\n・upper（形容詞）「上の、上部の」：-er で終わる形が inner・outer と同じだが、対になるのは lower（下の）。\n・utter（形容詞・動詞）「まったくの、（声を）発する」：outer と発音・綴りが似ているだけ。\n・central（形容詞）「中心の、中央の」：中心の位置を表す語で、inner と同じく内側寄りの意味。外側を表す語ではない。",
+    "tips": "inner ↔ outer、upper ↔ lower は、ふつう名詞の前に置いて使う形容詞の対。outer space（宇宙空間）のような決まった言い方で覚えておくとよい。"
+  },
+  {
+    "id": "en-hanigo-141",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の組合せのうち、2語が反対の意味になっていないものを選びなさい。",
+    "choices": [
+      "awake ― asleep",
+      "wealth ― poverty",
+      "rise ― fall",
+      "pass ― fail",
+      "quarrel ― argument"
+    ],
+    "answer": 4,
+    "explanation": "各組の意味を確かめる。\n・awake「目が覚めている」― asleep「眠っている」：反対の意味の組。\n・wealth「富、裕福」― poverty「貧困」：反対の意味の組。\n・rise「上がる、昇る」― fall「下がる、落ちる」：反対の意味の組。\n・pass「（試験に）合格する」― fail「（試験に）落ちる」：反対の意味の組。\n・quarrel「口論、けんか」― argument「口論、言い争い」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっていないのは quarrel ― argument である。",
+    "tips": "argument は「主張、論拠」の意味もある多義語だが、have an argument（口げんかをする）の意味では quarrel と同じになる。設問の「ない」に印を付け、反対の意味の組を4つ消して残った組を選ぶ。"
+  },
+  {
+    "id": "en-hanigo-142",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　put together",
+    "choices": [
+      "take after",
+      "put aside",
+      "take apart",
+      "take over",
+      "put away"
+    ],
+    "answer": 2,
+    "explanation": "put together は「組み立てる、まとめる」という意味で、反対の意味を持つのは take apart「分解する、ばらばらにする」である。He put the bookshelf together by himself.（彼は1人で本棚を組み立てた）↔ He took the bookshelf apart to move it.（彼は運ぶために本棚を分解した）のように、目的語を間にはさんで使うこともできる。\n\n誤答の意味\n・take after「（親などに）似ている」：take を使うが、組み立て・分解とは関係がない。\n・put aside「取っておく、わきに置く」：put を使う別の句動詞で、分解の意味はない。\n・take over「引き継ぐ、乗っ取る」：take を使う別の句動詞で、組み立てるの反対ではない。\n・put away「片付ける、しまう」：物を元の場所に戻す意味で、分解する意味はない。",
+    "tips": "together（ひとつに、いっしょに）↔ apart（ばらばらに）の対をつかむと、put together（ひとつにまとめる）↔ take apart（ばらばらにする）が選べる。動詞の put・take だけで判断せず、後ろの副詞の意味で決める。"
+  },
+  {
+    "id": "en-hanigo-143",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　consumption",
+    "choices": [
+      "assumption",
+      "construction",
+      "reduction",
+      "production",
+      "consultation"
+    ],
+    "answer": 3,
+    "explanation": "consumption（名詞）は動詞 consume（消費する）の名詞形で「消費」という意味で、反対の意味を持つのは production（名詞）「生産」である。energy consumption（エネルギーの消費）↔ energy production（エネルギーの生産）のように、使ってなくすことと作り出すことの対になる。\n\n誤答の意味\n・assumption（名詞）「仮定、思い込み」：-sumption の綴りが consumption と共通するだけ。\n・construction（名詞）「建設」：con- で始まり -tion で終わる綴りが似ているだけ。対になるのは destruction（破壊）。\n・reduction（名詞）「削減、減少」：-duction の綴りが production と共通するだけで、consumption の反対ではない。\n・consultation（名詞）「相談、診察」：con- で始まる綴りが似ているだけ。",
+    "tips": "経済の基本語は動詞・名詞・人の3つをまとめて覚える。consume ／ consumption ／ consumer（消費）↔ produce ／ production ／ producer（生産）のように、どの形でも対になる。"
+  },
+  {
+    "id": "en-hanigo-144",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "candid ― frank",
+      "ally ― foe",
+      "fatigue ― exhaustion",
+      "remedy ― cure",
+      "obstacle ― barrier"
+    ],
+    "answer": 1,
+    "explanation": "各組の意味を確かめる。\n・candid「率直な」― frank「率直な、ざっくばらんな」：同じ意味の組（同意語）。\n・ally「味方、同盟国」― foe「敵」：反対の意味の組。\n・fatigue「疲労」― exhaustion「極度の疲労、消耗」：同じ意味の組（同意語）。\n・remedy「治療法、救済策」― cure「治療法、治療」：同じ意味の組（同意語）。\n・obstacle「障害、障害物」― barrier「障壁、障害」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっているのは ally ― foe である。",
+    "tips": "foe は enemy（敵）の改まった言い方。ally ↔ foe は friend ↔ enemy と同じ対で、friend or foe（敵か味方か）という言い方もある。"
+  },
+  {
+    "id": "en-hanigo-145",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　low",
+    "choices": [
+      "slow",
+      "law",
+      "high",
+      "short",
+      "down"
+    ],
+    "answer": 2,
+    "explanation": "low（形容詞）は「低い」という意味で、反対の意味を持つのは high（形容詞）「高い」である。a low mountain（低い山）↔ a high mountain（高い山）、a low price（安い値段）↔ a high price（高い値段）のように、高さだけでなく値段・温度・数値の大小にも使う対になる。\n\n誤答の意味\n・slow（形容詞）「遅い」：low に s が付いただけの、綴りの似た語。\n・law（名詞）「法律」：low と発音・綴りが似ているだけで、品詞も違う。\n・short（形容詞）「短い、背が低い」：背が「低い」ことを表す語で、low と同じ側の意味。反意語は long（長い）や tall（背が高い）。\n・down（副詞）「下へ」：下の方向を表す点で low と同じ側の語。",
+    "tips": "人の背の高さは tall ↔ short、山・値段・温度などの高さは high ↔ low で表すことが多い。日本語の「高い・低い」と1対1に対応しないので、名詞とセットで覚える。"
+  },
+  {
+    "id": "en-hanigo-146",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　birth",
+    "choices": [
+      "breath",
+      "birthday",
+      "growth",
+      "depth",
+      "death"
+    ],
+    "answer": 4,
+    "explanation": "birth（名詞）は「誕生、出生」という意味で、反対の意味を持つのは death（名詞）「死、死亡」である。birth and death（生と死）、the date of birth（生年月日）↔ the date of death（死亡した日）のように対で使う。\n\n誤答の意味\n・breath（名詞）「息、呼吸」：b で始まり -th で終わる綴りが birth と似ているだけ。\n・birthday（名詞）「誕生日」：birth を含む語で、意味は birth と同じ側。\n・growth（名詞）「成長」：-th で終わる名詞だが、誕生の反対ではない。\n・depth（名詞）「深さ」：-th で終わる綴りが似ているだけ。",
+    "tips": "動詞で対にすると be born（生まれる）↔ die（死ぬ）になる。death は die の名詞形、dead（死んでいる）は形容詞形なので、品詞をそろえて選ぶ。"
+  },
+  {
+    "id": "en-hanigo-147",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　love",
+    "choices": [
+      "hate",
+      "like",
+      "heat",
+      "hurt",
+      "late"
+    ],
+    "answer": 0,
+    "explanation": "love（動詞）は「愛する、大好きである」という意味で、反対の意味を持つのは hate（動詞）「ひどく嫌う、憎む」である。I love cats.（私は猫が大好きだ）↔ My brother hates cats.（兄は猫が大嫌いだ）のように、好き嫌いの両端を表す対になる。\n\n誤答の意味\n・like（動詞）「好む、好きである」：好意を表す点で love と同じ側の語（love より弱い）。\n・heat（動詞・名詞）「熱する、熱」：hate と同じ文字を並べかえた綴りに見えるだけ。\n・hurt（動詞）「傷つける、痛む」：h で始まり t を含む4文字の動詞で、見た目が hate と似ているだけ。\n・late（形容詞）「遅れた」：-ate で終わる綴りが hate と同じなだけ。",
+    "tips": "好き嫌いの強さは love（大好き）＞ like（好き）＞ dislike（好きではない）＞ hate（大嫌い）の順に並ぶ。love の反対の端にあるのが hate で、like ↔ dislike も対になる。"
+  },
+  {
+    "id": "en-hanigo-148",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　comfortable",
+    "choices": [
+      "comfortably",
+      "pleasant",
+      "unconscious",
+      "uncomfortable",
+      "comfort"
+    ],
+    "answer": 3,
+    "explanation": "comfortable（形容詞）は「快適な、心地よい、くつろげる」という意味で、反対の意味を持つのは、否定の接頭辞 un-（〜でない）を付けた uncomfortable（形容詞）「心地よくない、落ち着かない」である。This sofa is very comfortable.（このソファはとても座り心地がよい）↔ This chair is hard and uncomfortable.（この椅子は硬くて座り心地が悪い）のように使う。\n\n誤答の意味\n・comfortably（副詞）「快適に、楽に」：comfortable の副詞形で、品詞も違い、反対の意味でもない。\n・pleasant（形容詞）「心地よい、楽しい」：気持ちがよいことを表す点で comfortable と同じ側の語。\n・unconscious（形容詞）「意識のない、気づいていない」：un- が付いているが、conscious（意識のある）の否定で、comfortable とは関係がない。\n・comfort（名詞）「快適さ、慰め」：comfortable のもとになった名詞で、意味は comfortable と同じ側。品詞も違う。",
+    "tips": "否定の接頭辞 un- は形容詞の前に付いて「〜でない」の意味をつくる（comfortable → uncomfortable、healthy → unhealthy、usual → unusual）。un- で始まる語でも unconscious のように残りが別の語のものがあるので、un- を取った残りが元の語と同じかを確かめる。"
+  },
+  {
+    "id": "en-hanigo-149",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　amateur",
+    "choices": [
+      "professor",
+      "professional",
+      "beginner",
+      "amazing",
+      "elementary"
+    ],
+    "answer": 1,
+    "explanation": "amateur（形容詞・名詞）は「アマチュアの、素人（の）」という意味で、反対の意味を持つのは professional（形容詞・名詞）「プロの、職業としての、専門家（の）」である。an amateur photographer（アマチュアの写真家）↔ a professional photographer（プロの写真家）のように、それを職業にしているかどうかの対になる。\n\n誤答の意味\n・professor（名詞）「（大学の）教授」：profess- の綴りが professional と共通するだけ。\n・beginner（名詞）「初心者」：経験が浅いことを表す語で、職業にしているかどうかの対ではない（アマチュアにも上級者はいる）。\n・amazing（形容詞）「驚くべき、すばらしい」：am- で始まる綴りが amateur と似ているだけ。\n・elementary（形容詞）「初歩の、基本の」：内容のやさしさを表す語で、職業にしているかどうかの対ではない。",
+    "tips": "amateur ↔ professional は「報酬を得る仕事として行うかどうか」の対で、上手か下手かの対ではない。日本語の「アマ ↔ プロ」と同じ使い方をする。"
+  },
+  {
+    "id": "en-hanigo-150",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　preserve",
+    "choices": [
+      "protect",
+      "reserve",
+      "deserve",
+      "prefer",
+      "destroy"
+    ],
+    "answer": 4,
+    "explanation": "preserve（動詞）は「保存する、（よい状態のまま）守る」という意味で、反対の意味を持つのは destroy（動詞）「破壊する、壊す」である。preserve old buildings（古い建物を保存する）↔ destroy old buildings（古い建物を壊す）、preserve the forest（森を守る）↔ destroy the forest（森を破壊する）のように使う。\n\n誤答の意味\n・protect（動詞）「守る、保護する」：守る側の語で、preserve と同じ側。\n・reserve（動詞）「予約する、取っておく」：-serve の綴りが preserve と共通するだけ。\n・deserve（動詞）「〜に値する」：-serve の綴りが共通するだけ。\n・prefer（動詞）「〜のほうを好む」：pre- で始まる綴りが preserve と同じなだけ。",
+    "tips": "preserve・conserve・protect は「守る」側、destroy・ruin は「壊す」側とまとめて覚える。綴りの似た -serve の語（reserve、deserve、observe）は意味がまったく違うので注意する。"
+  },
+  {
+    "id": "en-hanigo-151",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　on purpose",
+    "choices": [
+      "by accident",
+      "by heart",
+      "on duty",
+      "for sure",
+      "on business"
+    ],
+    "answer": 0,
+    "explanation": "on purpose は「わざと、故意に」という意味で、反対の意味を持つのは by accident「偶然に、うっかり」である。He broke the window on purpose.（彼はわざと窓を割った）↔ He broke the window by accident.（彼はうっかり窓を割ってしまった）のように、意図があるかないかの対になる。\n\n誤答の意味\n・by heart「暗記して」：learn ... by heart（〜を暗記する）の形で使う熟語で、意図の有無とは関係がない。\n・on duty「勤務中で、当番で」：仕事中であることを表す熟語で、on purpose の反対ではない。対になるのは off duty（非番で）。\n・for sure「確かに、確実に」：確かさを表す熟語で、意図の有無の対ではない。\n・on business「仕事で、商用で」：出かける目的が仕事であることを表す熟語で、on purpose の反対ではない。",
+    "tips": "on purpose ↔ by accident は、形容詞の intentional（意図的な）↔ accidental（偶然の）と同じ対。by chance（偶然に）も by accident と同じ意味で使える。"
+  },
+  {
+    "id": "en-hanigo-152",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　clockwise",
+    "choices": [
+      "likewise",
+      "otherwise",
+      "sideways",
+      "counterclockwise",
+      "wisely"
+    ],
+    "answer": 3,
+    "explanation": "clockwise（副詞）は clock（時計）＋ -wise（〜の向きに）で「時計回りに、右回りに」という意味で、反対の意味を持つのは counterclockwise（副詞）「反時計回りに、左回りに」である。Turn the knob clockwise.（つまみを時計回りに回しなさい）↔ Turn the knob counterclockwise.（つまみを反時計回りに回しなさい）のように、回る向きを表す対になる。\n\n誤答の意味\n・likewise（副詞）「同様に」：-wise で終わる綴りが共通するだけで、回る向きとは関係がない。\n・otherwise（副詞）「さもなければ、別のやり方で」：-wise で終わる綴りが共通するだけ。\n・sideways（副詞）「横に、横向きに」：向きを表す語だが、回る向きの対ではない。\n・wisely（副詞）「賢く、賢明に」：wise を含む綴りが似ているだけ。",
+    "tips": "counter- は「反対の、逆の」という意味の接頭辞で、counterattack（反撃）などにも使われる。イギリス英語では counterclockwise の代わりに anticlockwise と言う。"
+  },
+  {
+    "id": "en-hanigo-153",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　advantage",
+    "choices": [
+      "benefit",
+      "advance",
+      "disadvantage",
+      "disaster",
+      "adventure"
+    ],
+    "answer": 2,
+    "explanation": "advantage（名詞）は「有利な点、利点、強み」という意味で、反対の意味を持つのは、反対の意味をつくる接頭辞 dis- を付けた disadvantage（名詞）「不利な点、欠点、弱み」である。Being able to speak English is an advantage in this job.（英語を話せることはこの仕事で有利な点だ）↔ Not having a car is a disadvantage in this town.（車を持っていないことはこの町では不利な点だ）のように使い、the advantages and disadvantages of living in a big city（大都市に住むことの長所と短所）のように対で並べることも多い。\n\n誤答の意味\n・benefit（名詞）「利益、恩恵」：よい点を表す点で advantage と同じ側の語。\n・advance（名詞）「前進、進歩」：adva- の綴りが advantage と共通するだけ。\n・disaster（名詞）「災害、大惨事」：dis- で始まるだけで、advantage に dis- を付けた語ではない。\n・adventure（名詞）「冒険」：adv- で始まる綴りが advantage と似ているだけ。",
+    "tips": "dis- は語の前に付いて反対の意味をつくる接頭辞で、advantage ↔ disadvantage のほか、honor（名誉）↔ dishonor（不名誉）、order（秩序）↔ disorder（混乱）などがある。dis- で始まる語でも disaster のように dis- を取った残りが元の語にならないものは対にならない。"
+  },
+  {
+    "id": "en-hanigo-154",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　superficial",
+    "choices": [
+      "trivial",
+      "beneficial",
+      "proficient",
+      "superior",
+      "profound"
+    ],
+    "answer": 4,
+    "explanation": "superficial（形容詞）は「表面的な、うわべだけの、（知識・考えが）浅い」という意味で、反対の意味を持つのは profound（形容詞）「（知識・考えが）深い、深遠な」である。a superficial understanding（表面的な理解）↔ a profound understanding（深い理解）のように使う。\n\n誤答の意味\n・trivial（形容詞）「ささいな、つまらない」：重みがないことを表す点で superficial と同じ側の語。\n・beneficial（形容詞）「有益な、ためになる」：-ficial で終わる綴りが superficial と共通するだけ。\n・proficient（形容詞）「熟達した、上手な」：技能の高さを表す語で、pro- で始まり f を含む綴りが profound と似ているだけ。\n・superior（形容詞）「すぐれた、上位の」：super- の綴りが superficial と共通するだけ。",
+    "tips": "浅い ↔ 深い の対は、物の深さなら shallow ↔ deep、知識や考えの深さなら superficial ↔ profound で表す。profound は deep の改まった言い方と覚えるとよい。"
+  },
+  {
+    "id": "en-hanigo-155",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nShe usually wears ［plain］ dresses with no patterns or decorations.",
+    "choices": [
+      "fancy",
+      "simple",
+      "obscure",
+      "plane",
+      "flat"
+    ],
+    "answer": 0,
+    "explanation": "plain には「明白な、わかりやすい」「平らな」「（飾りがなく）質素な、無地の」などの意味がある。この文は「彼女はふだん、柄も飾りもない［ ］ワンピースを着ている」という意味で、plain は服に「飾りがない」ことを表しているので、反対の意味を持つのは fancy（形容詞）「装飾的な、凝った、派手な」である。a plain cake（飾りのないケーキ）↔ a fancy cake（飾りの多い凝ったケーキ）のように使う。\n\n誤答の意味\n・simple（形容詞）「簡素な、単純な」：飾りがないことを表す点で plain と同じ側の語。\n・obscure（形容詞）「はっきりしない、わかりにくい」：「明白な」の意味の plain の反意語。文脈を考えずに選ぶと間違える。\n・plane（名詞）「飛行機、平面」：plain と発音が同じ語（同音異義語）で、品詞も違う。\n・flat（形容詞）「平らな」：「平らな」の意味の plain と同じ側の語で、反対の意味ではない。",
+    "tips": "多義語の plain は、修飾する名詞や文脈で意味を決める。plain English（わかりやすい英語）なら obscure（わかりにくい）、a plain design（飾りのないデザイン）なら fancy（凝った）が反意語になる。"
+  },
+  {
+    "id": "en-hanigo-156",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　obedient",
+    "choices": [
+      "loyal",
+      "rebellious",
+      "religious",
+      "envious",
+      "obligatory"
+    ],
+    "answer": 1,
+    "explanation": "obedient（形容詞）は「従順な、（言いつけを）よく守る」という意味で、反対の意味を持つのは rebellious（形容詞）「反抗的な、言うことを聞かない」である。an obedient child（言うことをよく聞く子ども）↔ a rebellious child（反抗的な子ども）のように使う。\n\n誤答の意味\n・loyal（形容詞）「忠実な、誠実な」：相手に背かない点で obedient と同じ側の語。\n・religious（形容詞）「宗教の、信心深い」：re- で始まり -ious で終わる綴りが rebellious と似ているだけ。\n・envious（形容詞）「うらやましがる」：-ious で終わる綴りが rebellious と共通するだけ。\n・obligatory（形容詞）「義務的な、必須の」：ob- で始まる綴りが obedient と似ているだけ。",
+    "tips": "obedient は動詞 obey（従う）の形容詞形、rebellious は名詞 rebel（反逆者）・rebellion（反乱）の形容詞形。dis- を付けた disobedient（従わない）も obedient の反意語になる。"
+  },
+  {
+    "id": "en-hanigo-157",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nI am ［busy］ this afternoon, so I can't go shopping with you.",
+    "choices": [
+      "quiet",
+      "free",
+      "full",
+      "fee",
+      "noisy"
+    ],
+    "answer": 1,
+    "explanation": "busy には「忙しい、手がふさがっている」「（場所が）にぎやかな、混雑した」「（電話が）話し中の」などの意味がある。この文は「今日の午後は［ ］ので、あなたと買い物に行けない」という意味で、busy は人が「忙しい、用事がある」ことを表しているので、反対の意味を持つのは free（形容詞）「暇な、手が空いている」である。I am busy this afternoon.（今日の午後は忙しい）↔ I am free this afternoon.（今日の午後は暇だ）のように対で使う。\n\n誤答の意味\n・quiet（形容詞）「静かな」：a busy street（にぎやかな通り）↔ a quiet street（静かな通り）のように、「にぎやかな」の意味の busy の反意語。人の予定を表すこの文には合わない。\n・full（形容詞）「いっぱいの、満腹の」：My schedule is full.（予定がいっぱいだ）のように、ふさがっていることを表す点で busy と同じ側の語。\n・fee（名詞）「料金、手数料」：free と綴りが似ているだけ（r の有無）。\n・noisy（形容詞）「騒がしい」：にぎやかな場所を表す点で、「にぎやかな」の意味の busy と同じ側の語。",
+    "tips": "多義語の busy は、主語が人なら「忙しい」の意味で反意語は free、主語が通りや店なら「にぎやかな」の意味で反意語は quiet になる。free には「無料の」の意味もあるので、文脈で確かめる。"
+  },
+  {
+    "id": "en-hanigo-158",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　nervous",
+    "choices": [
+      "worried",
+      "neutral",
+      "afraid",
+      "relaxed",
+      "related"
+    ],
+    "answer": 3,
+    "explanation": "nervous（形容詞）は「緊張した、不安な」という意味で、反対の意味を持つのは relaxed（形容詞）「くつろいだ、緊張していない」である。I was nervous before the speech.（スピーチの前は緊張していた）↔ I felt relaxed after the speech.（スピーチのあとはくつろいだ気分だった）のように、気持ちが張りつめているかどうかの対になる。\n\n誤答の意味\n・worried（形容詞）「心配した」：不安な気持ちを表す点で nervous と同じ側の語。\n・neutral（形容詞）「中立の」：ne- で始まる綴りが nervous と似ているだけ。\n・afraid（形容詞）「こわがって、恐れて」：不安・恐れを表す点で nervous と同じ側の語。\n・related（形容詞）「関係のある」：rela- で始まる綴りが relaxed と共通するだけ。",
+    "tips": "動詞 relax（くつろぐ）からできた relaxed は「（人が）くつろいだ」、relaxing は「（物事が人を）くつろがせる」の意味。人の気持ちを表す nervous の反意語には relaxed を選ぶ。"
+  },
+  {
+    "id": "en-hanigo-159",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　in front of",
+    "choices": [
+      "beside",
+      "in spite of",
+      "behind",
+      "ahead of",
+      "in place of"
+    ],
+    "answer": 2,
+    "explanation": "in front of は「〜の前に」という意味で、反対の意味を持つのは behind（前置詞）「〜の後ろに」である。There is a bus stop in front of the hospital.（病院の前にバス停がある）↔ There is a parking lot behind the hospital.（病院の後ろに駐車場がある）のように、場所の前後を表す対になる。\n\n誤答の意味\n・beside（前置詞）「〜のそばに、〜の横に」：横の位置を表す語で、前後の対ではない。\n・in spite of「〜にもかかわらず」：in ... of の形が共通するだけで、場所を表す熟語ではない。\n・ahead of「〜の前方に、〜より先に」：前の位置を表す点で in front of と同じ側の熟語。\n・in place of「〜の代わりに」：in ... of の形が共通するだけで、場所の前後とは関係がない。",
+    "tips": "熟語の反意語が1語の前置詞になることもある。in front of（〜の前に）↔ behind（〜の後ろに）のような 句 ↔ 語 の対も出るので、形がそろっていなくても意味で選ぶ。"
+  },
+  {
+    "id": "en-hanigo-160",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　yesterday",
+    "choices": [
+      "tomorrow",
+      "today",
+      "tonight",
+      "someday",
+      "daily"
+    ],
+    "answer": 0,
+    "explanation": "yesterday（副詞・名詞）は「昨日（は）」という意味で、反対の意味を持つのは tomorrow（副詞・名詞）「明日（は）」である。It rained yesterday.（昨日は雨が降った）↔ It will rain tomorrow.（明日は雨が降るだろう）のように、今日を境に1日前と1日後を表す対になる。\n\n誤答の意味\n・today（副詞・名詞）「今日（は）」：昨日と明日の真ん中にあたる日を表す語で、yesterday の反対ではない。\n・tonight（副詞・名詞）「今夜（は）」：今日の夜を表す語で、yesterday の反対ではない。\n・someday（副詞）「（未来の）いつか」：未来を表すが日を決めずに言う語で、「1日前」の反対の「1日後」にはならない。\n・daily（副詞・形容詞）「毎日、日ごとに」：day を含む語で、くり返しを表す。",
+    "tips": "時を表す語の対は、yesterday ↔ tomorrow のほか、the day before yesterday（おととい）↔ the day after tomorrow（あさって）、ago（〜前に）↔ later（〜後に）をセットで覚える。"
+  },
+  {
+    "id": "en-hanigo-161",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　imitation",
+    "choices": [
+      "copy",
+      "invitation",
+      "limitation",
+      "tradition",
+      "original"
+    ],
+    "answer": 4,
+    "explanation": "imitation（名詞）は「模造品、にせもの、まね」という意味で、反対の意味を持つのは original（名詞）「原物、原作、オリジナル」である。This painting is an imitation, and the original is in a museum in Paris.（この絵は模造品で、元の絵はパリの美術館にある）のように、まねてつくったものと元のものの対になる。\n\n誤答の意味\n・copy（名詞）「写し、複製」：元のものをまねてつくったものを表す点で imitation と同じ側の語。\n・invitation（名詞）「招待」：-itation で終わる綴りが imitation と共通するだけ。\n・limitation（名詞）「制限、限界」：imitation の前に l を付けた綴りに見えるだけ。\n・tradition（名詞）「伝統」：-tion で終わる綴りが共通するだけ。",
+    "tips": "imitation の動詞 imitate は「まねる」。形容詞で対にするときは imitation（模造の）↔ genuine（本物の）となり、imitation leather（合成皮革）↔ genuine leather（本革）のように使う。"
+  },
+  {
+    "id": "en-hanigo-162",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nIn Japan, people often eat ［raw］ fish.",
+    "choices": [
+      "fresh",
+      "cooked",
+      "rare",
+      "row",
+      "crude"
+    ],
+    "answer": 1,
+    "explanation": "raw には「（食べ物が）生の、加熱していない」「（材料が）加工していない、原料のままの」「（経験が）未熟な」などの意味がある。この文は「日本では、人々はよく［ ］魚を食べる」という意味で、raw は魚が「生の、火を通していない」ことを表しているので、反対の意味を持つのは cooked（形容詞）「火を通した、調理した」である。raw vegetables（生野菜）↔ cooked vegetables（加熱した野菜）のように使う。\n\n誤答の意味\n・fresh（形容詞）「新鮮な」：とれたての新しさを表す語で、火を通したかどうかの対ではない（新鮮な魚を焼いて食べることもある）。\n・rare（形容詞）「（ステーキが）生焼けの、レアの」「まれな」：中まで火が通っていない状態を表す点で raw と同じ側の語。\n・row（名詞）「列」：raw と綴りが1文字違うだけ。\n・crude（形容詞）「加工していない、粗い」：crude oil（原油）のように、「原料のままの」の意味の raw と同じ側の語。",
+    "tips": "多義語の raw は修飾する名詞で意味を決める。raw fish（生の魚）なら cooked（火を通した）、raw materials（原料）なら processed（加工された）が反意語になる。"
+  },
+  {
+    "id": "en-hanigo-163",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　vacant",
+    "choices": [
+      "available",
+      "vacation",
+      "occupied",
+      "occasional",
+      "valid"
+    ],
+    "answer": 2,
+    "explanation": "vacant（形容詞）は「（席・部屋・家などが）空いている、使われていない」という意味で、反対の意味を持つのは occupied（形容詞）「（席・部屋などが）ふさがっている、使用中の」である。a vacant seat（空席）↔ an occupied seat（ふさがっている席）、a vacant house（空き家）↔ an occupied house（人が住んでいる家）のように使う。\n\n誤答の意味\n・available（形容詞）「利用できる、空いている」：空いていて使えることを表す点で vacant と同じ側の語。\n・vacation（名詞）「休暇」：vaca- の綴りが vacant と共通するだけで、品詞も違う。\n・occasional（形容詞）「時々の」：occ- で始まる綴りが occupied と似ているだけ。\n・valid（形容詞）「有効な」：va- で始まる綴りが vacant と似ているだけ。",
+    "tips": "飛行機のトイレの表示で VACANT（空き）↔ OCCUPIED（使用中）として目にする対。occupied は動詞 occupy（占める）の過去分詞で、「占められている」から「ふさがっている」の意味になる。"
+  },
+  {
+    "id": "en-hanigo-164",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　emerge",
+    "choices": [
+      "vanish",
+      "merge",
+      "arise",
+      "varnish",
+      "emigrate"
+    ],
+    "answer": 0,
+    "explanation": "emerge（動詞）は「（隠れていた所から）現れる、出てくる」という意味で、反対の意味を持つのは vanish（動詞）「（急に）消える、見えなくなる」である。The moon emerged from behind the clouds.（月が雲の後ろから現れた）↔ The moon vanished behind the clouds.（月が雲の後ろに消えた）のように、姿が見えるようになることと見えなくなることの対になる。\n\n誤答の意味\n・merge（動詞）「合併する、合流する」：emerge から e を取った綴りに見えるだけ。\n・arise（動詞）「（問題などが）生じる、起こる」：出てくることを表す点で emerge と同じ側の語。\n・varnish（動詞・名詞）「ニスを塗る、ニス」：vanish に r が入った綴りに見えるだけ。\n・emigrate（動詞）「（外国へ）移住する」：em- で始まる綴りが emerge と似ているだけ。",
+    "tips": "「現れる ↔ 消える」の対は、appear ↔ disappear と emerge ↔ vanish の2組で覚える。vanish は disappear とほぼ同じ意味で、「急に、跡形もなく」消える感じが強い。"
+  },
+  {
+    "id": "en-hanigo-165",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　on the increase",
+    "choices": [
+      "on the rise",
+      "on the way",
+      "on the spot",
+      "on the decline",
+      "in the long run"
+    ],
+    "answer": 3,
+    "explanation": "on the increase は「増加中で、増えつつある」という意味で、反対の意味を持つのは on the decline「減少中で、衰えつつある」である。The number of visitors is on the increase.（訪れる人の数は増えている）↔ The number of visitors is on the decline.（訪れる人の数は減っている）のように、数量が増えている途中か減っている途中かの対になる。\n\n誤答の意味\n・on the rise「上昇中で、増加中で」：増えつつあることを表す点で on the increase と同じ意味。\n・on the way「途中で」：on the ... の形が共通するだけで、増減とは関係がない。\n・on the spot「その場で、即座に」：on the ... の形が共通するだけで、増減とは関係がない。\n・in the long run「長い目で見れば、結局は」：先の見通しを表す熟語で、増減の対ではない。",
+    "tips": "on the ＋ 名詞 で「〜しつつある、〜の最中で」を表す熟語は、名詞の意味で対をつくる。increase（増加）↔ decrease（減少）、rise（上昇）↔ decline（下落）と結びつけ、on the increase / on the rise ↔ on the decrease / on the decline と覚える。"
+  },
+  {
+    "id": "en-hanigo-166",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　symmetrical",
+    "choices": [
+      "balanced",
+      "asymmetrical",
+      "sympathetic",
+      "systematic",
+      "geometrical"
+    ],
+    "answer": 1,
+    "explanation": "symmetrical（形容詞）は「（左右）対称の、つり合いのとれた」という意味で、反対の意味を持つのは、否定の接頭辞 a-（〜でない）を付けた asymmetrical（形容詞）「非対称の、左右がそろっていない」である。a symmetrical design（左右対称のデザイン）↔ an asymmetrical design（左右非対称のデザイン）のように使う。\n\n誤答の意味\n・balanced（形容詞）「つり合いのとれた」：つり合っていることを表す点で symmetrical と同じ側の語。\n・sympathetic（形容詞）「同情的な、思いやりのある」：sym- で始まる綴りが symmetrical と同じなだけ。\n・systematic（形容詞）「組織的な、体系的な」：sy- で始まる綴りが symmetrical と似ているだけ。\n・geometrical（形容詞）「幾何学の、幾何学的な」：-metrical で終わる綴りが symmetrical と共通するだけ。",
+    "tips": "否定の接頭辞 a- は「〜でない」の意味で、typical（典型的な）↔ atypical（典型的でない）、political（政治的な）↔ apolitical（政治に関心がない）のようにも使う。un- や in- ではなく a- が付く語としてまとめて覚える。"
+  },
+  {
+    "id": "en-hanigo-167",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の組合せのうち、2語が反対の意味になっていないものを選びなさい。",
+    "choices": [
+      "fact ― fiction",
+      "innate ― acquired",
+      "tame ― wild",
+      "concave ― convex",
+      "ample ― sufficient"
+    ],
+    "answer": 4,
+    "explanation": "各組の意味を確かめる。\n・fact「事実」― fiction「作り話、小説」：反対の意味の組。\n・innate「生まれつきの」― acquired「（生まれたあとに）身につけた、後天的な」：反対の意味の組。\n・tame「（動物が）飼いならされた、おとなしい」― wild「野生の」：反対の意味の組。\n・concave「（表面が）へこんだ、凹面の」― convex「（表面が）盛り上がった、凸面の」：反対の意味の組。\n・ample「十分な、たっぷりある」― sufficient「十分な」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっていないのは ample ― sufficient である。",
+    "tips": "concave lens（凹レンズ）↔ convex lens（凸レンズ）のように、決まった言い方で覚えると判断しやすい。ample は enough・sufficient と同じ「十分な」側の語なので、反対の意味の組を4つ消せば残る。"
+  },
+  {
+    "id": "en-hanigo-168",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　formally",
+    "choices": [
+      "formerly",
+      "normally",
+      "casually",
+      "officially",
+      "certainly"
+    ],
+    "answer": 2,
+    "explanation": "formally（副詞）は「正式に、改まって、（服装が）フォーマルに」という意味で、反対の意味を持つのは casually（副詞）「くだけて、気軽に、（服装が）カジュアルに」である。He dressed formally for the ceremony.（彼は式典のために正装した）↔ He dressed casually for the picnic.（彼はピクニックのためにくだけた服装をした）のように使う。\n\n誤答の意味\n・formerly（副詞）「以前は、かつて」：former（前の）の副詞形で、formally と発音・綴りがよく似ている別の語。\n・normally（副詞）「ふつうは、通常は」：-rmally の綴りが formally と似ているだけ。\n・officially（副詞）「公式に、正式に」：正式であることを表す点で formally と同じ側の語。\n・certainly（副詞）「確かに、もちろん」：-ly で終わる副詞だが、改まっているかどうかの対ではない。",
+    "tips": "formally（form〈形式〉からできた語）と formerly（former〈前の〉からできた語）は発音がほぼ同じで間違えやすいので、綴りの -al- と -er- を見分ける。formally の反意語には informally（略式に）もある。"
+  },
+  {
+    "id": "en-hanigo-169",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　adult",
+    "choices": [
+      "grown-up",
+      "result",
+      "senior",
+      "child",
+      "adulthood"
+    ],
+    "answer": 3,
+    "explanation": "adult（名詞）は「大人、成人」という意味で、反対の意味を持つのは child（名詞）「子ども」である。Tickets are 1,000 yen for adults and 500 yen for children.（入場券は大人1,000円、子ども500円だ）のように、料金や対象を分けるときに対で使う。\n\n誤答の意味\n・grown-up（名詞）「大人」：adult のくだけた言い方で、同じ意味の語（同意語）。\n・result（名詞）「結果」：-ult で終わる綴りが adult と共通するだけ。\n・senior（名詞）「年上の人、上級生、高齢者」：年齢が上の側を表す点で adult と同じ側の語で、子どもを表す語ではない。\n・adulthood（名詞）「成人期、大人であること」：adult に -hood（状態・時期）を付けた語で、意味は adult と同じ側。",
+    "tips": "adult ↔ child は、-hood（時期）を付けた adulthood（成人期）↔ childhood（子ども時代）でも対になる。料金表の adults ／ children のように並べて書く使い方で覚えるとよい。"
+  },
+  {
+    "id": "en-hanigo-170",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　happy",
+    "choices": [
+      "glad",
+      "sad",
+      "lucky",
+      "healthy",
+      "happily"
+    ],
+    "answer": 1,
+    "explanation": "happy（形容詞）は「幸せな、うれしい、楽しい」という意味で、反対の意味を持つのは sad（形容詞）「悲しい」である。I was happy to hear the news.（その知らせを聞いてうれしかった）↔ I was sad to hear the news.（その知らせを聞いて悲しかった）のように、気持ちの明るさの対で使う。\n\n誤答の意味\n・glad（形容詞）「うれしい」：うれしい気持ちを表す点で happy と同じ意味の語（同意語）。\n・lucky（形容詞）「運のよい、幸運な」：よいことが起きた状態を表す点で happy と同じ側の語。\n・healthy（形容詞）「健康な」：h で始まり -y で終わる綴りが happy と似ているだけ。\n・happily（副詞）「幸せに、楽しく」：happy の副詞形で、品詞も違い、意味も同じ側。",
+    "tips": "happy の反意語には、否定の接頭辞 un- を付けた unhappy（不幸な、うれしくない）もある。glad・lucky のような「よい気分」側の語と、形が似ているだけの語を先に消すと速い。"
+  },
+  {
+    "id": "en-hanigo-171",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　visible",
+    "choices": [
+      "vision",
+      "obvious",
+      "visit",
+      "invincible",
+      "invisible"
+    ],
+    "answer": 4,
+    "explanation": "visible（形容詞）は「目に見える」という意味で、反対の意味を持つのは、否定の接頭辞 in-（〜でない）を付けた invisible（形容詞）「目に見えない」である。The island is visible from the hill.（その島は丘から見える）↔ Air is invisible.（空気は目に見えない）のように使う。\n\n誤答の意味\n・vision（名詞）「視力、見通し」：vis-（見る）の部分が共通するだけで、品詞も違う。\n・obvious（形容詞）「明らかな、すぐわかる」：はっきりわかる点で visible と同じ側の語。\n・visit（動詞）「訪れる」：vis- で始まる綴りが似ているだけ。\n・invincible（形容詞）「無敵の、打ち負かせない」：in- で始まり -ible で終わるが、in- を取った残りは vincible で、visible に in- を付けた語ではない。",
+    "tips": "-ible で終わる形容詞は、in- を付けて反意語をつくるものが多い（visible ↔ invisible、audible〈聞こえる〉↔ inaudible〈聞こえない〉）。in- で始まる語は、in- を取った残りが元の語と同じかを確かめると、invincible のような綴りのわなを見分けられる。"
+  },
+  {
+    "id": "en-hanigo-172",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　thick",
+    "choices": [
+      "thin",
+      "think",
+      "dense",
+      "quick",
+      "thickness"
+    ],
+    "answer": 0,
+    "explanation": "thick（形容詞）は「厚い、太い、（霧・液体などが）濃い」という意味で、反対の意味を持つのは thin（形容詞）「薄い、細い」である。a thick book（厚い本）↔ a thin book（薄い本）、a thick line（太い線）↔ a thin line（細い線）のように、厚さや太さの対で使う。\n\n誤答の意味\n・think（動詞）「考える」：thin と1文字違いの綴りで、意味は関係がない。\n・dense（形容詞）「濃い、密集した」：thick fog（濃い霧）を dense fog とも言うように、「濃い」の意味の thick と同じ側の語。\n・quick（形容詞）「速い」：-ick で終わる綴りが thick と共通するだけ。\n・thickness（名詞）「厚さ、太さ」：thick の名詞形で、品詞も違い、意味も同じ側。",
+    "tips": "thin は「（人が）やせた」の意味でも使い、そのときの反意語は fat（太った）になる。thick ↔ thin は、本・板・線・霧などの「厚さ・太さ・濃さ」の対として覚える。"
+  },
+  {
+    "id": "en-hanigo-173",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　gather",
+    "choices": [
+      "collect",
+      "together",
+      "scatter",
+      "shatter",
+      "father"
+    ],
+    "answer": 2,
+    "explanation": "gather（動詞）は「集める、集まる」という意味で、反対の意味を持つのは scatter（動詞）「まき散らす、散らばる、散り散りになる」である。People gathered in the square.（人々が広場に集まった）↔ The crowd scattered when it began to rain.（雨が降り出すと人々は散り散りになった）のように使う。\n\n誤答の意味\n・collect（動詞）「集める」：集める点で gather と同じ意味の語（同意語）。\n・together（副詞）「一緒に」：-gether の綴りと発音が gather と似ているだけで、品詞も違う。\n・shatter（動詞）「粉々に砕く、粉々に割れる」：-atter で終わる綴りが scatter と似ているが、物を砕く意味で、集めるの反対ではない。\n・father（名詞）「父」：-ather で終わる綴りが gather と共通するだけ。",
+    "tips": "「集まる ↔ 散らばる」の対には gather ↔ scatter のほか、assemble（集まる）↔ disperse（散る）がある。scatter と shatter は1文字違い（c と h）なので、「散らばる」か「砕ける」かを意味で確かめる。"
+  },
+  {
+    "id": "en-hanigo-174",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nHurry up, or you will ［miss］ the last train.",
+    "choices": [
+      "hit",
+      "attend",
+      "skip",
+      "mist",
+      "catch"
+    ],
+    "answer": 4,
+    "explanation": "miss には「（乗り物に）乗り遅れる」「（的を）外す」「（授業・会議などを）欠席する」「〜がいなくて寂しく思う」などの意味がある。この文は「急がないと終電に［ ］よ」という意味で、miss は電車に「乗り遅れる」ことを表しているので、反対の意味を持つのは catch（動詞）「（乗り物に）間に合う、乗る」である。miss the bus（バスに乗り遅れる）↔ catch the bus（バスに間に合う）のように使う。\n\n誤答の意味\n・hit（動詞）「当てる、命中させる」：miss the target（的を外す）↔ hit the target（的に当てる）のように、「外す」の意味の miss の反意語。電車の文には合わない。\n・attend（動詞）「出席する」：miss a class（授業を欠席する）↔ attend a class（授業に出席する）のように、「欠席する」の意味の miss の反意語。この文には合わない。\n・skip（動詞）「（授業などを）休む、抜かす」：出ないで済ませる点で、「欠席する」の意味の miss と同じ側の語。\n・mist（名詞）「霧、もや」：miss と綴りが1文字違うだけ。",
+    "tips": "多義語の miss は目的語で意味を決める。乗り物（train・bus）なら catch、的（target）なら hit、授業・会議なら attend が反意語になる。"
+  },
+  {
+    "id": "en-hanigo-175",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　up to date",
+    "choices": [
+      "up to now",
+      "out of date",
+      "out of order",
+      "to date",
+      "in fashion"
+    ],
+    "answer": 1,
+    "explanation": "up to date は「最新の、最新の情報を取り入れた」という意味で、反対の意味を持つのは out of date「古くなった、時代遅れの」である。This guidebook is up to date.（このガイドブックは最新の情報が載っている）↔ This guidebook is out of date.（このガイドブックは情報が古くなっている）のように使う。名詞の前に置くときは an up-to-date guidebook ↔ an out-of-date guidebook のようにハイフンでつなぐ。\n\n誤答の意味\n・up to now「今までのところ」：up to が共通するだけで、新しい・古いの対ではない。\n・out of order「故障して」：out of の形が out of date と共通するだけで、新しさとは関係がない。\n・to date「今までのところ、現在まで」：date を含むが、「今まで」という期間を表す熟語で、新しい・古いの意味はない。\n・in fashion「流行して」：今の時代に合っている点で up to date と同じ側の語句。",
+    "tips": "up to date ↔ out of date は、up to と out of が入れかわって対になる。date（日付）に「追いついている（up to）」か「外れている（out of）」かと考えると覚えやすい。"
+  },
+  {
+    "id": "en-hanigo-176",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "reply ― respond",
+      "occur ― happen",
+      "baggage ― luggage",
+      "plural ― singular",
+      "persuade ― convince"
+    ],
+    "answer": 3,
+    "explanation": "各組の意味を確かめる。\n・reply「返事をする、答える」― respond「答える、応じる」：同じ意味の組（同意語）。\n・occur「起こる、生じる」― happen「起こる」：同じ意味の組（同意語）。\n・baggage「手荷物」― luggage「手荷物」：同じ意味の組（同意語）。\n・plural「複数（の）」― singular「単数（の）」：反対の意味の組。\n・persuade「説得する」― convince「説得する、納得させる」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっているのは plural ― singular である。",
+    "tips": "plural ↔ singular は文法用語の対で、the plural form（複数形）↔ the singular form（単数形）のように使う。baggage はアメリカ英語で、luggage はイギリス英語でよく使われるという違いはあるが、意味は同じ。"
+  },
+  {
+    "id": "en-hanigo-177",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　jokingly",
+    "choices": [
+      "seriously",
+      "jointly",
+      "playfully",
+      "jealously",
+      "kindly"
+    ],
+    "answer": 0,
+    "explanation": "jokingly（副詞）は「冗談で、ふざけて」という意味で、反対の意味を持つのは seriously（副詞）「本気で、まじめに」である。He said it jokingly.（彼はそれを冗談で言った）↔ He said it seriously.（彼はそれを本気で言った）のように、言い方や態度が冗談か本気かの対で使う。\n\n誤答の意味\n・jointly（副詞）「共同で」：jo- で始まり -ly で終わる綴りが jokingly と似ているだけ。\n・playfully（副詞）「ふざけて、おどけて」：ふざける点で jokingly と同じ側の語。\n・jealously（副詞）「ねたんで」：j で始まる -ly の副詞だが、冗談か本気かの対ではない。\n・kindly（副詞）「親切に」：-ly で終わる副詞だが、冗談か本気かの対ではない。",
+    "tips": "jokingly は joke（冗談）、seriously は serious（まじめな、本気の）からできた副詞で、「冗談 ↔ 本気」の対になる。take ... seriously（〜を真に受ける）↔ take ... as a joke（〜を冗談と受け取る）も一緒に覚えておく。"
+  },
+  {
+    "id": "en-hanigo-178",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　predator",
+    "choices": [
+      "predecessor",
+      "hunter",
+      "prey",
+      "pray",
+      "carnivore"
+    ],
+    "answer": 2,
+    "explanation": "predator（名詞）は「捕食者（ほかの動物を捕らえて食べる動物）」という意味で、反対の意味を持つのは prey（名詞）「獲物、えじき」である。The lion is a predator, and the zebra is its prey.（ライオンは捕食者で、シマウマはその獲物だ）のように、食べる側と食べられる側の対で使う。\n\n誤答の意味\n・predecessor（名詞）「前任者」：pred- で始まる綴りが predator と似ているだけ。\n・hunter（名詞）「狩りをする人・動物」：獲物を追う側を表す点で predator と同じ側の語。\n・pray（動詞）「祈る」：prey と発音が同じ（同音異義語）で、品詞も意味も違う。\n・carnivore（名詞）「肉食動物」：ほかの動物を食べる側を表す点で predator と同じ側の語。",
+    "tips": "prey は fall prey to ...（〜のえじきになる）の形でも使う。同じ発音の pray（祈る）とは、綴りの e と a で見分ける。"
+  },
+  {
+    "id": "en-hanigo-179",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　talkative",
+    "choices": [
+      "chatty",
+      "talented",
+      "recent",
+      "eloquent",
+      "reticent"
+    ],
+    "answer": 4,
+    "explanation": "talkative（形容詞）は「話し好きな、おしゃべりな」という意味で、反対の意味を持つのは reticent（形容詞）「無口な、口数の少ない、（自分のことを）あまり話さない」である。She is talkative, but her husband is reticent.（彼女はおしゃべりだが、夫は無口だ）のように、人の話しぶりの対で使う。\n\n誤答の意味\n・chatty（形容詞）「おしゃべりな、打ち解けた」：話し好きな点で talkative と同じ意味の語（同意語）。\n・talented（形容詞）「才能のある」：tal- で始まる綴りが talkative と似ているだけ。\n・recent（形容詞）「最近の」：re- で始まり -cent で終わる綴りが reticent と似ているだけ。\n・eloquent（形容詞）「雄弁な、話のうまい」：言葉を多く上手に使う側を表す点で talkative と同じ側の語。",
+    "tips": "talkative の反意語は、reticent のほか quiet（物静かな）、silent（無口な）、taciturn（寡黙な）もある。難しい語が正解になる問題では、同じ側の語（chatty・eloquent）と綴りが似ているだけの語を先に消して残りを選ぶ。"
+  },
+  {
+    "id": "en-hanigo-180",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　homogeneous",
+    "choices": [
+      "uniform",
+      "heterogeneous",
+      "humorous",
+      "generous",
+      "homemade"
+    ],
+    "answer": 1,
+    "explanation": "homogeneous（形容詞）は「同質の、同じ種類のものからなる」という意味で、反対の意味を持つのは、接頭辞の homo-（同じ）を hetero-（異なる）に入れかえた heterogeneous（形容詞）「異質の、いろいろな種類のものからなる」である。a homogeneous group（同じような人ばかりの集団）↔ a heterogeneous group（いろいろな人がまじった集団）のように使う。\n\n誤答の意味\n・uniform（形容詞）「一様な、そろった」：どれも同じである点で homogeneous と同じ側の語。\n・humorous（形容詞）「ユーモアのある、こっけいな」：h で始まり -ous で終わる綴りが似ているだけ。\n・generous（形容詞）「気前のよい、寛大な」：gene- で始まり -ous で終わる部分が -geneous と似ているだけ。\n・homemade（形容詞）「手作りの、自家製の」：hom- で始まる綴りが似ているだけ（home は「家」で、「同じ」の意味の homo- ではない）。",
+    "tips": "homo-（同じ）↔ hetero-（異なる）は意味が対になる接頭辞で、後ろの -geneous（種類の）はそのままに、homo- と hetero- を入れかえるだけで反意語になる。"
+  },
+  {
+    "id": "en-hanigo-181",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　heaven",
+    "choices": [
+      "hell",
+      "paradise",
+      "haven",
+      "heavy",
+      "hall"
+    ],
+    "answer": 0,
+    "explanation": "heaven（名詞）は「天国」という意味で、反対の意味を持つのは hell（名詞）「地獄」である。In the story, good people go to heaven and bad people go to hell.（その物語では、よい人は天国へ、悪い人は地獄へ行く）のように、死後に行く世界の対で使う。heaven on earth（この世の楽園）↔ hell on earth（この世の地獄）のように、とても楽しい所・つらい所のたとえにも使う。\n\n誤答の意味\n・paradise（名詞）「楽園、天国」：heaven と同じ意味の語（同意語）。\n・haven（名詞）「避難所、安らぎの場所」：heaven から e を1つ取った綴りで、天国の反対ではない。\n・heavy（形容詞）「重い」：heav- で始まる綴りが同じなだけで、品詞も違う。\n・hall（名詞）「会館、玄関ホール」：hell と綴りが1文字違うだけ。",
+    "tips": "heaven ↔ hell は、形容詞の heavenly（天国のような、すばらしい）↔ hellish（地獄のような、ひどい）でも対になる。綴りの似た haven（避難所）・heavy（重い）・hall（会館）にまどわされない。"
+  },
+  {
+    "id": "en-hanigo-182",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　proud",
+    "choices": [
+      "pleased",
+      "proof",
+      "arrogant",
+      "ashamed",
+      "loud"
+    ],
+    "answer": 3,
+    "explanation": "proud（形容詞）は「誇りに思う、自慢に思う」という意味で、反対の意味を持つのは ashamed（形容詞）「恥ずかしく思う、恥じて」である。She was proud of her test score.（彼女はテストの点を誇りに思った）↔ He was ashamed of his test score.（彼はテストの点を恥ずかしく思った）のように、be proud of ↔ be ashamed of の形で対になる。\n\n誤答の意味\n・pleased（形容詞）「喜んで、満足して」：よい気持ちを表す点で proud と同じ側の語。\n・proof（名詞）「証拠、証明」：pro- で始まる綴りが proud と似ているだけで、品詞も違う。\n・arrogant（形容詞）「傲慢な、横柄な」：proud の「高慢な、うぬぼれた」の意味と同じ側の語。\n・loud（形容詞）「（声・音が）大きい」：-oud で終わる綴りが proud と共通するだけ。",
+    "tips": "proud には「高慢な、うぬぼれた」の意味もあり、その意味の反意語は humble（謙虚な）になる。be proud of 〜 ↔ be ashamed of 〜 のように、前置詞の of までセットで覚える。"
+  },
+  {
+    "id": "en-hanigo-183",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　dependent",
+    "choices": [
+      "reliant",
+      "independent",
+      "defendant",
+      "indifferent",
+      "dependence"
+    ],
+    "answer": 1,
+    "explanation": "dependent（形容詞）は「頼っている、依存している」という意味で、反対の意味を持つのは、否定の接頭辞 in-（〜でない）を付けた independent（形容詞）「独立した、自立した、人に頼らない」である。He is still dependent on his parents.（彼はまだ親に頼っている）↔ She is independent of her parents.（彼女は親から自立している）のように使う。\n\n誤答の意味\n・reliant（形容詞）「頼っている」：reliant on 〜（〜に頼っている）の形で使い、dependent と同じ意味の語（同意語）。\n・defendant（名詞）「被告」：-endant で終わる綴りが dependent と似ているだけで、品詞も違う。\n・indifferent（形容詞）「無関心な」：in- で始まるが、in- を取った残りは different で、dependent とは関係がない。\n・dependence（名詞）「依存、頼ること」：dependent の名詞形で、品詞も違い、意味も同じ側。",
+    "tips": "dependent ↔ independent は後ろの前置詞も変わり、dependent on 〜（〜に頼っている）↔ independent of 〜（〜から独立している）となる。名詞でも dependence（依存）↔ independence（独立）の対になる。"
+  },
+  {
+    "id": "en-hanigo-184",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　tidy",
+    "choices": [
+      "neat",
+      "tiny",
+      "orderly",
+      "tide",
+      "messy"
+    ],
+    "answer": 4,
+    "explanation": "tidy（形容詞）は「きちんと片付いた、整頓された」という意味で、反対の意味を持つのは messy（形容詞）「散らかった、乱雑な」である。Her desk is always tidy.（彼女の机はいつも片付いている）↔ His desk is always messy.（彼の机はいつも散らかっている）のように、部屋や机の状態の対で使う。\n\n誤答の意味\n・neat（形容詞）「きちんとした、こぎれいな」：整っている点で tidy と同じ意味の語（同意語）。\n・tiny（形容詞）「とても小さい」：ti- で始まり -y で終わる綴りが tidy と似ているだけ。\n・orderly（形容詞）「整然とした、秩序のある」：整っている点で tidy と同じ側の語。\n・tide（名詞）「潮、潮の満ち引き」：tid- の綴りが tidy と共通するだけで、品詞も違う。",
+    "tips": "tidy は動詞で「片付ける」の意味でも使う（tidy up your room〈部屋を片付けなさい〉）。片付いている側（tidy・neat・orderly）と散らかっている側（messy・untidy）に分けて覚える。"
+  },
+  {
+    "id": "en-hanigo-185",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　laugh",
+    "choices": [
+      "smile",
+      "laughter",
+      "cry",
+      "giggle",
+      "cough"
+    ],
+    "answer": 2,
+    "explanation": "laugh（動詞）は「（声を出して）笑う」という意味で、反対の意味を持つのは cry（動詞）「泣く」である。The movie made me laugh.（その映画を見て笑った）↔ The movie made me cry.（その映画を見て泣いた）のように使う。\n\n誤答の意味\n・smile（動詞）「ほほえむ」：笑う側の語で、laugh と同じ側の意味。\n・laughter（名詞）「笑い、笑い声」：laugh の名詞形で、品詞も違い、意味も同じ側。\n・giggle（動詞）「くすくす笑う」：笑う側の語で、laugh と同じ側の意味。\n・cough（動詞）「せきをする」：-ough の綴りが laugh と共通するだけ（どちらも gh を f と発音する）。",
+    "tips": "cry は「叫ぶ」の意味でも使うが、laugh の反意語としては「泣く」の意味。笑う側の語（smile・giggle）と泣く側の語（cry・weep〈涙を流して泣く〉）に分けて覚える。"
+  },
+  {
+    "id": "en-hanigo-186",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nThis white wine is ［dry］, so it goes well with fish.",
+    "choices": [
+      "sweet",
+      "wet",
+      "humid",
+      "spicy",
+      "dull"
+    ],
+    "answer": 0,
+    "explanation": "dry には「乾いた、ぬれていない」「（気候・空気が）乾燥した」「（ワインが）辛口の、甘くない」「（話などが）退屈な」などの意味がある。この文は「この白ワインは［ ］なので、魚料理によく合う」という意味で、dry はワインが「辛口の、甘くない」ことを表しているので、反対の意味を持つのは sweet（形容詞）「甘口の、甘い」である。dry wine（辛口のワイン）↔ sweet wine（甘口のワイン）のように使う。\n\n誤答の意味\n・wet（形容詞）「ぬれた」：a dry towel（乾いたタオル）↔ a wet towel（ぬれたタオル）のように、「乾いた」の意味の dry の反意語。ワインの文には合わない。\n・humid（形容詞）「湿気の多い、蒸し暑い」：dry air（乾燥した空気）↔ humid air（湿気の多い空気）のように、「乾燥した」の意味の dry の反意語。この文には合わない。\n・spicy（形容詞）「（香辛料がきいて）辛い」：日本語の「辛口」から連想しやすいが、ワインの dry は「甘くない」という意味で、spicy とは別の意味の語。反対の意味でもない。\n・dull（形容詞）「退屈な」：a dry lecture（退屈な講義）のように、「退屈な」の意味の dry と同じ側の語。",
+    "tips": "多義語の dry は修飾する名詞で意味を決める。towel・clothes なら wet、air・climate なら humid、wine なら sweet が反意語になる。"
+  },
+  {
+    "id": "en-hanigo-187",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　put away (the toys)",
+    "choices": [
+      "put off",
+      "clean up",
+      "take off",
+      "take out",
+      "throw away"
+    ],
+    "answer": 3,
+    "explanation": "put away は「（使ったものを）片付ける、しまう」という意味で、反対の意味を持つのは take out「取り出す、出す」である。Put away your toys.（おもちゃを片付けなさい）↔ Take out your toys.（おもちゃを出しなさい）のように、しまう・出すの対で使う。教室でも Take out your textbooks.（教科書を出しなさい）↔ Put away your textbooks.（教科書をしまいなさい）のようによく使う。\n\n誤答の意味\n・put off「延期する」：put が共通するだけで、片付けるの意味はない。\n・clean up「きれいに片付ける、掃除する」：片付ける点で put away と同じ側の語句。\n・take off「脱ぐ、離陸する」：take が共通するだけで、取り出すの意味はない。\n・throw away「捨てる」：away が共通するが、いらないものを捨てる意味で、しまったものを出す意味ではない。",
+    "tips": "put away（しまう）↔ take out（取り出す）は、動詞（put ↔ take）と副詞（away ↔ out）が両方入れかわって対になる。動詞だけ・副詞だけが同じ選択肢（put off・take off・throw away）にまどわされない。"
+  },
+  {
+    "id": "en-hanigo-188",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の組合せのうち、2語が反対の意味になっていないものを選びなさい。",
+    "choices": [
+      "creditor ― debtor",
+      "eager ― keen",
+      "oral ― written",
+      "solid ― hollow",
+      "mental ― physical"
+    ],
+    "answer": 1,
+    "explanation": "各組の意味を確かめる。\n・creditor「債権者（お金を貸している人）」― debtor「債務者（お金を借りている人）」：反対の意味の組。\n・eager「熱心な、しきりに〜したがる」― keen「熱心な、〜したがる」：同じ意味の組（同意語）。\n・oral「口頭の、口で言う」― written「書かれた、筆記の」：反対の意味の組（an oral exam〈口頭試験〉↔ a written exam〈筆記試験〉）。\n・solid「中身の詰まった」― hollow「中が空洞の」：反対の意味の組（a solid ball〈中まで詰まった球〉↔ a hollow ball〈中が空の球〉）。\n・mental「精神の、心の」― physical「身体の、肉体の」：反対の意味の組（mental health〈心の健康〉↔ physical health〈体の健康〉）。\n\nよって、2語が反対の意味になっていないのは eager ― keen である。",
+    "tips": "solid は「固体の」の意味なら liquid（液体の）、「中身の詰まった」の意味なら hollow（空洞の）が反意語になる。反意語を1つしか知らないと反対の組だと気づきにくいので、名詞（ball・exam・health）を付けて意味を確かめる。"
+  },
+  {
+    "id": "en-hanigo-189",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　skillfully",
+    "choices": [
+      "clumsily",
+      "cleverly",
+      "skillful",
+      "cleanly",
+      "neatly"
+    ],
+    "answer": 0,
+    "explanation": "skillfully（副詞）は「上手に、巧みに」という意味で、反対の意味を持つのは clumsily（副詞）「不器用に、ぎこちなく」である。She folded the paper skillfully.（彼女は紙を上手に折った）↔ He folded the paper clumsily.（彼は紙を不器用に折った）のように、手先の使い方や動作のうまさの対で使う。\n\n誤答の意味\n・cleverly（副詞）「賢く、うまく」：うまく行う点で skillfully と同じ側の語。\n・skillful（形容詞）「上手な、熟練した」：skillfully の形容詞形で、品詞も違い、意味も同じ側。\n・cleanly（副詞）「きれいに、すっきりと」：cl- で始まり -ly で終わる綴りが clumsily と似ているだけ。\n・neatly（副詞）「きちんと、手際よく」：きちんと仕上げる点で skillfully と同じ側の語。",
+    "tips": "副詞の対は形容詞に戻して考える。skillful（上手な）↔ clumsy（不器用な）に -ly を付けたのが skillfully ↔ clumsily（y で終わる clumsy は y を i に変えて -ly）。なお、イギリス英語では skillful を skilful と綴る。"
+  },
+  {
+    "id": "en-hanigo-190",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　hero",
+    "choices": [
+      "heron",
+      "champion",
+      "villain",
+      "village",
+      "heroic"
+    ],
+    "answer": 2,
+    "explanation": "hero（名詞）は「英雄、（物語の）主人公、ヒーロー」という意味で、反対の意味を持つのは villain（名詞）「悪役、悪党」である。In the movie, the hero saves the town from the villain.（その映画では、主人公が悪役から町を救う）のように、物語の正義の側と悪の側の対で使う。\n\n誤答の意味\n・heron（名詞）「サギ（鳥）」：hero の後ろに n を付けた綴りなだけで、意味は関係がない。\n・champion（名詞）「優勝者、チャンピオン」：人からたたえられる側を表す点で hero と同じ側の語。\n・village（名詞）「村」：vill- で始まる綴りが villain と似ているだけ。\n・heroic（形容詞）「英雄的な、勇ましい」：hero の形容詞形で、品詞も違い、意味も同じ側。",
+    "tips": "hero ↔ villain は「正義の味方 ↔ 悪役」の対。villain（悪役）と village（村）は綴りが似ているので、語尾の -ain と -age で見分ける。"
+  },
+  {
+    "id": "en-hanigo-191",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　naive",
+    "choices": [
+      "native",
+      "innocent",
+      "gullible",
+      "sophisticated",
+      "nasty"
+    ],
+    "answer": 3,
+    "explanation": "naive（形容詞）は「世間知らずの、うぶな、考えが甘い」という意味で、反対の意味を持つのは sophisticated（形容詞）「世慣れた、洗練された（経験を積んで物事がよくわかっている）」である。a naive young traveler（世間知らずの若い旅行者）↔ a sophisticated traveler（旅慣れて世事にたけた旅行者）のように、世の中の経験や知識の多い少ないの対で使う。\n\n誤答の意味\n・native（形容詞）「生まれた土地の、母国の」：na- で始まり -ve で終わる綴りが naive と似ているだけ。\n・innocent（形容詞）「無邪気な、うぶな」：世の中の悪いことを知らない点で naive と同じ側の語。\n・gullible（形容詞）「だまされやすい」：人を疑わない点で naive と同じ側の語。\n・nasty（形容詞）「意地の悪い、不快な」：na- で始まる綴りが似ているだけで、世間知らずかどうかの対ではない。",
+    "tips": "英語の naive は、日本語の「ナイーブ（繊細な）」とは意味が違い、「世間知らずの、考えが甘い」というよくない意味で使うことが多い。sophisticated は「（機械などが）高度な」の意味でも使うが、人について使うときは「世慣れた、洗練された」で naive と対になる。"
+  },
+  {
+    "id": "en-hanigo-192",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　mature",
+    "choices": [
+      "nature",
+      "ripe",
+      "immune",
+      "maturity",
+      "immature"
+    ],
+    "answer": 4,
+    "explanation": "mature（形容詞）は「成熟した、大人びた、（果物などが）熟した」という意味で、反対の意味を持つのは、否定の接頭辞 im-（〜でない）を付けた immature（形容詞）「未熟な、子どもっぽい」である。She is mature for her age.（彼女は年の割に大人びている）↔ He is immature for his age.（彼は年の割に子どもっぽい）のように使う。\n\n誤答の意味\n・nature（名詞）「自然、性質」：mature と綴りが1文字違うだけで、品詞も違う。\n・ripe（形容詞）「（果物などが）熟した」：熟している点で mature と同じ側の語。\n・immune（形容詞）「免疫のある」：im- で始まるが、im- を取った残り（mune）は語にならず、mature とは関係がない。\n・maturity（名詞）「成熟」：mature の名詞形で、品詞も違い、意味も同じ側。",
+    "tips": "否定の接頭辞 in- は、m・p・b で始まる語の前では im- になる（mature → immature、perfect → imperfect）。im- で始まる語は、im- を取った残りが元の語と同じかを確かめる。"
+  },
+  {
+    "id": "en-hanigo-193",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　safe",
+    "choices": [
+      "secure",
+      "save",
+      "dangerous",
+      "safety",
+      "harmless"
+    ],
+    "answer": 2,
+    "explanation": "safe（形容詞）は「安全な、危険のない」という意味で、反対の意味を持つのは dangerous（形容詞）「危険な、危ない」である。This road is safe at night.（この道は夜でも安全だ）↔ That road is dangerous at night.（あの道は夜は危険だ）のように使う。\n\n誤答の意味\n・secure（形容詞）「安全な、しっかり守られた」：危険がない点で safe と同じ意味の語（同意語）。\n・save（動詞）「救う、ためる」：safe と綴りが1文字違うだけで、品詞も違う。\n・safety（名詞）「安全」：safe の名詞形で、品詞も違い、意味も同じ側。\n・harmless（形容詞）「害のない」：危険がない点で safe と同じ側の語。",
+    "tips": "名詞にすると safety（安全）↔ danger（危険）の対になる。選択肢に safe・secure・harmless のような「危険がない」側の語が多く並ぶので、まずそれらを消して反対側の語を選ぶ。"
+  },
+  {
+    "id": "en-hanigo-194",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　send",
+    "choices": [
+      "mail",
+      "spend",
+      "lend",
+      "deliver",
+      "receive"
+    ],
+    "answer": 4,
+    "explanation": "send（動詞）は「送る」という意味で、反対の意味を持つのは receive（動詞）「受け取る」である。I sent a letter to my friend.（私は友人に手紙を送った）↔ I received a letter from my friend.（私は友人から手紙を受け取った）のように、送る側と受け取る側の対で使う。前置詞も send ... to 〜（〜へ送る）↔ receive ... from 〜（〜から受け取る）と入れかわる。\n\n誤答の意味\n・mail（動詞）「郵送する」：手紙などを送る点で send と同じ側の語。\n・spend（動詞）「（お金・時間を）使う、過ごす」：-end で終わる綴りが send と共通するだけ。\n・lend（動詞）「貸す」：send と綴りが1文字違うだけで、送る・受け取るの対ではない。\n・deliver（動詞）「配達する、届ける」：相手に届ける点で send と同じ側の語。",
+    "tips": "send ↔ receive のように、物のやりとりの「出す側 ↔ 受ける側」は対で覚える（give〈与える〉↔ receive〈受け取る〉も同じ形）。to と from の入れかわりも手がかりになる。"
+  },
+  {
+    "id": "en-hanigo-195",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nMy grandfather is ［old］, but he walks five kilometers every morning.",
+    "choices": [
+      "young",
+      "new",
+      "elderly",
+      "cold",
+      "older"
+    ],
+    "answer": 0,
+    "explanation": "old には「（人・動物が）年をとった」「（物が）古い」「昔からの」などの意味がある。この文は「祖父は［ ］が、毎朝5キロメートル歩く」という意味で、old は人が「年をとった」ことを表しているので、反対の意味を持つのは young（形容詞）「若い」である。an old man（老人）↔ a young man（若者）のように使う。\n\n誤答の意味\n・new（形容詞）「新しい」：an old car（古い車）↔ a new car（新しい車）のように、「古い」の意味の old の反意語。人の年齢を表すこの文には合わない。\n・elderly（形容詞）「年配の、高齢の」：年をとっている点で、この文の old と同じ側の語（old のていねいな言い方）。\n・cold（形容詞）「冷たい、寒い」：old の前に c を付けた綴りなだけで、意味は関係がない。\n・older（形容詞）「より年上の、より古い」：old の比較級で、意味は old と同じ側。",
+    "tips": "多義語の old は、人や動物について使えば「年をとった」で反意語は young、物について使えば「古い」で反意語は new になる。主語や後ろの名詞が人か物かで意味を決める。"
+  },
+  {
+    "id": "en-hanigo-196",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　warm up (before exercise)",
+    "choices": [
+      "heat up",
+      "work out",
+      "break down",
+      "cool down",
+      "wake up"
+    ],
+    "answer": 3,
+    "explanation": "warm up は「（運動の前に）準備運動をする、体を温める」という意味で、反対の意味を持つのは cool down「（運動のあとに）整理運動をする、体を落ち着かせる」である。Warm up before you run.（走る前に準備運動をしなさい）↔ Cool down after you run.（走ったあとに整理運動をしなさい）のように、運動の前と後の対で使う。\n\n誤答の意味\n・heat up「（料理などを）温める、熱くなる」：温める点で warm up と同じ側の語句で、運動の前後の対ではない。\n・work out「運動する、トレーニングをする」：運動そのものを表す語句で、準備運動の反対ではない。\n・break down「故障する」：down が共通するだけで、意味は関係がない。\n・wake up「目を覚ます」：up が共通するだけで、意味は関係がない。",
+    "tips": "warm up（ウォーミングアップ）↔ cool down（クールダウン）は、日本語のカタカナ語と同じ対。warm ↔ cool、up ↔ down がそれぞれ入れかわっていると見ると覚えやすい。"
+  },
+  {
+    "id": "en-hanigo-197",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の組合せのうち、2語が反対の意味になっていないものを選びなさい。",
+    "choices": [
+      "floor ― ceiling",
+      "grief ― sorrow",
+      "master ― servant",
+      "ugly ― beautiful",
+      "noise ― silence"
+    ],
+    "answer": 1,
+    "explanation": "各組の意味を確かめる。\n・floor「床」― ceiling「天井」：部屋の下の面と上の面の対で、反対の意味の組。\n・grief「深い悲しみ」― sorrow「悲しみ」：同じ意味の組（同意語）。\n・master「主人」― servant「召し使い」：仕えられる側と仕える側の対で、反対の意味の組。\n・ugly「醜い」― beautiful「美しい」：反対の意味の組。\n・noise「騒音、物音」― silence「静けさ、沈黙」：反対の意味の組。\n\nよって、2語が反対の意味になっていないのは grief ― sorrow である。",
+    "tips": "grief と sorrow はどちらも「悲しみ」を表し、反意語はどちらも joy（喜び）になる。反意語が共通する2語は同意語と判断できる。"
+  },
+  {
+    "id": "en-hanigo-198",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　approximately",
+    "choices": [
+      "appropriately",
+      "roughly",
+      "apparently",
+      "nearly",
+      "exactly"
+    ],
+    "answer": 4,
+    "explanation": "approximately（副詞）は「おおよそ、約」という意味で、反対の意味を持つのは exactly（副詞）「正確に、ちょうど」である。The trip takes approximately three hours.（その旅は約3時間かかる）↔ The trip takes exactly three hours.（その旅はちょうど3時間かかる）のように、数量がおおよそか正確かの対で使う。\n\n誤答の意味\n・appropriately（副詞）「適切に、ふさわしく」：appro- で始まり -ately で終わる綴りが approximately とよく似ているだけ。\n・roughly（副詞）「おおよそ、ざっと」：数量がおおよそである点で approximately と同じ意味の語（同意語）。\n・apparently（副詞）「見たところ、どうやら」：app- で始まり -ly で終わる綴りが似ているだけ。\n・nearly（副詞）「ほとんど、もう少しで」：ある数量に近いことを表す点で approximately と同じ側の語。",
+    "tips": "approximately は about・around・roughly と同じ「約〜」の意味で、数字の前に置く。綴りがよく似た appropriately（適切に）とは、真ん中の -xim- と -pri- の部分で見分ける。"
+  },
+  {
+    "id": "en-hanigo-199",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　comedy",
+    "choices": [
+      "comedian",
+      "strategy",
+      "tragedy",
+      "humor",
+      "remedy"
+    ],
+    "answer": 2,
+    "explanation": "comedy（名詞）は「喜劇、コメディー」という意味で、反対の意味を持つのは tragedy（名詞）「悲劇」である。Shakespeare wrote both comedies and tragedies.（シェイクスピアは喜劇も悲劇も書いた）のように、劇の種類の対で使う。tragedy は「悲惨な出来事」の意味でも使う。\n\n誤答の意味\n・comedian（名詞）「喜劇役者、お笑い芸人」：喜劇を演じる人を表す語で、comedy と同じ側の語。\n・strategy（名詞）「戦略、作戦」：tra- や -gy を含む綴りの印象が tragedy と似ているだけ。\n・humor（名詞）「ユーモア、おかしさ」：笑いを表す点で comedy と同じ側の語。\n・remedy（名詞）「治療法、解決策」：-edy で終わる綴りが comedy と共通するだけ。",
+    "tips": "comedy ↔ tragedy は、形容詞でも comic（喜劇の、こっけいな）↔ tragic（悲劇の、悲惨な）の対になる。"
+  },
+  {
+    "id": "en-hanigo-200",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　considerate",
+    "choices": [
+      "thoughtless",
+      "considerable",
+      "thoughtful",
+      "consistent",
+      "attentive"
+    ],
+    "answer": 0,
+    "explanation": "considerate（形容詞）は「思いやりのある、（人の気持ちに）よく気を配る」という意味で、反対の意味を持つのは thoughtless（形容詞）「思いやりのない、軽率な」である。It was considerate of you to call me.（電話をくれるなんて思いやりがあるね）↔ It was thoughtless of him to say that.（そんなことを言うなんて彼は思いやりがない）のように使う。\n\n誤答の意味\n・considerable（形容詞）「かなりの、相当な」：consider（よく考える）からできた語で綴りが considerate と似ているが、「量・程度がかなりの」という意味で、思いやりとは関係がない。\n・thoughtful（形容詞）「思いやりのある、考え深い」：思いやりがある点で considerate と同じ意味の語（同意語）。\n・consistent（形容詞）「一貫した、矛盾のない」：consi- で始まる綴りが considerate と似ているだけ。\n・attentive（形容詞）「よく気を配る、注意深い」：気配りをする点で considerate と同じ側の語。",
+    "tips": "considerate（思いやりのある）と considerable（かなりの）はどちらも consider からできた語だが、意味がまったく違う。thoughtful ↔ thoughtless のように、-ful（〜に満ちた）と -less（〜のない）が対になる語も一緒に覚えておく。"
+  },
+  {
+    "id": "en-hanigo-201",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　convenient",
+    "choices": [
+      "convenience",
+      "useful",
+      "convention",
+      "inconvenient",
+      "insufficient"
+    ],
+    "answer": 3,
+    "explanation": "convenient（形容詞）は「便利な、都合のよい」という意味で、反対の意味を持つのは、否定の接頭辞 in-（〜でない）を付けた inconvenient（形容詞）「不便な、都合の悪い」である。This apartment is convenient for shopping.（このアパートは買い物に便利だ）↔ That apartment is inconvenient for shopping.（あのアパートは買い物に不便だ）のように使う。Is Monday convenient for you?（月曜日はご都合がよいですか）のように、時間の都合にも使う。\n\n誤答の意味\n・convenience（名詞）「便利さ、好都合」：convenient の名詞形で、品詞も違い、意味も同じ側。\n・useful（形容詞）「役に立つ」：役に立つ点で convenient と同じ側の語。\n・convention（名詞）「大会、慣習」：conven- で始まる綴りが似ているだけで、品詞も違う。\n・insufficient（形容詞）「不十分な」：in- で始まるが、in- を取った残りは sufficient（十分な）で、convenient とは関係がない。",
+    "tips": "日本語の「コンビニ（convenience store）」は、convenient の名詞形 convenience から来ている。形容詞の convenient に in- を付けると inconvenient（不便な）になる。"
+  },
+  {
+    "id": "en-hanigo-202",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　positive",
+    "choices": [
+      "position",
+      "optimistic",
+      "positively",
+      "possible",
+      "negative"
+    ],
+    "answer": 4,
+    "explanation": "positive（形容詞）は「肯定的な、前向きな、（検査結果が）陽性の、（数が）正の」という意味で、反対の意味を持つのは negative（形容詞）「否定的な、後ろ向きな、（検査結果が）陰性の、（数が）負の」である。a positive answer（肯定の返事）↔ a negative answer（否定の返事）、The test result was positive.（検査結果は陽性だった）↔ The test result was negative.（検査結果は陰性だった）のように、どの意味でも対になる。\n\n誤答の意味\n・position（名詞）「位置、立場」：posit- の綴りが positive と共通するだけで、品詞も違う。\n・optimistic（形容詞）「楽観的な」：前向きな点で、「前向きな」の意味の positive と同じ側の語。\n・positively（副詞）「肯定的に、前向きに」：positive の副詞形で、品詞も違い、意味も同じ側。\n・possible（形容詞）「可能な」：pos- で始まる綴りが positive と似ているだけ。",
+    "tips": "positive ↔ negative は、意見（肯定 ↔ 否定）・考え方（前向き ↔ 後ろ向き）・検査結果（陽性 ↔ 陰性）・数（正 ↔ 負）など、どの意味でも対になる。"
+  },
+  {
+    "id": "en-hanigo-203",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　attract",
+    "choices": [
+      "attach",
+      "repel",
+      "repeat",
+      "draw",
+      "extract"
+    ],
+    "answer": 1,
+    "explanation": "attract（動詞）は「引きつける、（人・興味を）引き寄せる」という意味で、反対の意味を持つのは repel（動詞）「はね返す、追い払う、寄せつけない」である。Opposite poles of magnets attract each other, and like poles repel each other.（磁石の異なる極どうしは引き合い、同じ極どうしは反発し合う）のように使う。\n\n誤答の意味\n・attach（動詞）「取り付ける、貼り付ける」：att- で始まる綴りが attract と似ているだけ。\n・repeat（動詞）「くり返す」：rep- で始まる綴りが repel と似ているだけ。\n・draw（動詞）「引く、引きつける」：draw a crowd（人を引きつける）のように、引き寄せる点で attract と同じ側の語。\n・extract（動詞）「抜き出す、取り出す」：-tract（引く）の部分が attract と共通するだけで、引きつけるの反対ではない。",
+    "tips": "attract は at-（〜の方へ）＋ -tract（引く）で「引き寄せる」、repel は re-（元へ）＋ -pel（押す、追う）で「はね返す」。語のつくりの意味から対をつかむと覚えやすい。"
+  },
+  {
+    "id": "en-hanigo-204",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nOnly ［close］ relatives were invited to the small wedding.",
+    "choices": [
+      "open",
+      "near",
+      "distant",
+      "shut",
+      "closet"
+    ],
+    "answer": 2,
+    "explanation": "close には、動詞の「閉める、閉じる」と、形容詞の「近い」「（関係が）親しい、近い」などの意味がある（動詞と形容詞では発音も違い、動詞は語尾が濁る）。この文は「小さな結婚式には［ ］親類だけが招かれた」という意味で、close は親類の関係が「近い」ことを表しているので、反対の意味を持つのは distant（形容詞）「（関係が）遠い」である。a close relative（近い親類）↔ a distant relative（遠い親類）のように使う。\n\n誤答の意味\n・open（動詞・形容詞）「開ける、開いている」：close the door（ドアを閉める）↔ open the door（ドアを開ける）のように、「閉める」の意味の close の反意語。この文には合わない。\n・near（形容詞）「近い」：a near relative（近い親類）とも言うように、この文の close と同じ側の語。\n・shut（動詞）「閉める」：「閉める」の意味の close と同じ意味の語で、この文には合わない。\n・closet（名詞）「押し入れ、クローゼット」：close の後ろに t を付けた綴りなだけで、意味は関係がない。",
+    "tips": "多義語の close は品詞と後ろの語で意味を決める。close the door（動詞）なら open、a close relative（形容詞）なら distant、close to 〜（〜に近い）なら far from 〜（〜から遠い）が反対の意味になる。"
+  },
+  {
+    "id": "en-hanigo-205",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　go out (for dinner)",
+    "choices": [
+      "eat out",
+      "stay home",
+      "go away",
+      "come out",
+      "stay up"
+    ],
+    "answer": 1,
+    "explanation": "go out は「外出する、（食事・遊びに）出かける」という意味で、反対の意味を持つのは stay home「家にいる、外出しない」である。Let's go out for dinner tonight.（今夜は夕食を食べに出かけよう）↔ Let's stay home tonight.（今夜は家にいよう）のように、出かけるか家にいるかの対で使う。\n\n誤答の意味\n・eat out「外食する」：外で食事をする点で、go out for dinner と同じ側の語句。\n・go away「立ち去る、（休暇などで）出かける」：その場を離れる点で go out と同じ側の語句。\n・come out「出てくる、（本などが）出る」：out が共通するだけで、出かけるか家にいるかの対ではない。\n・stay up「（寝ないで）起きている、夜更かしする」：stay が共通するだけで、外出しないの意味はない。",
+    "tips": "go out ↔ stay home（stay at home とも言う）は、出かけるか家にいるかの対。食事なら eat out（外食する）↔ eat at home（家で食べる）も同じ形の対になる。"
+  },
+  {
+    "id": "en-hanigo-206",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "autumn ― fall",
+      "maybe ― perhaps",
+      "shop ― store",
+      "lose ― find",
+      "kid ― child"
+    ],
+    "answer": 3,
+    "explanation": "各組の意味を確かめる。\n・autumn「秋」― fall「秋」：同じ意味の組（autumn は主にイギリス英語、fall は主にアメリカ英語）。\n・maybe「たぶん、もしかすると」― perhaps「たぶん、もしかすると」：同じ意味の組（同意語）。\n・shop「店」― store「店」：同じ意味の組（同意語）。\n・lose「なくす」― find「見つける」：反対の意味の組。\n・kid「子ども」― child「子ども」：同じ意味の組（kid は child のくだけた言い方）。\n\nよって、2語が反対の意味になっているのは lose ― find である。",
+    "tips": "lose は「なくす」の意味なら find（見つける）、「負ける」の意味なら win（勝つ）が反意語になる。I lost my key.（鍵をなくした）↔ I found my key.（鍵を見つけた）のように文にして確かめると速い。"
+  },
+  {
+    "id": "en-hanigo-207",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　far",
+    "choices": [
+      "near",
+      "away",
+      "fair",
+      "fast",
+      "remote"
+    ],
+    "answer": 0,
+    "explanation": "far（副詞・形容詞）は「遠くに、遠い」という意味で、反対の意味を持つのは near（副詞・形容詞）「近くに、近い」である。My school is far from my house.（学校は家から遠い）↔ My school is near my house.（学校は家の近くにある）のように、距離の遠い近いの対で使う。far は far from 〜（〜から遠い）の形で、near はそのまま near 〜（〜の近くに）の形で使う。\n\n誤答の意味\n・away（副詞）「離れて、遠くへ」：far away（遠く離れて）のように、離れていることを表す点で far と同じ側の語。\n・fair（形容詞）「公平な」：far に i を入れた綴りなだけで、意味は関係がない。\n・fast（副詞・形容詞）「速く、速い」：fa- で始まる綴りが似ているだけ。\n・remote（形容詞）「遠く離れた、へんぴな」：遠いことを表す点で far と同じ側の語。",
+    "tips": "far from 〜（〜から遠い）↔ near 〜 ／ close to 〜（〜の近くに）のように、後ろに続く形もセットで覚える。How far is it?（どのくらい遠いですか）のように、距離をたずねるときにも far を使う。"
+  },
+  {
+    "id": "en-hanigo-208",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　landlord",
+    "choices": [
+      "landmark",
+      "owner",
+      "lender",
+      "tension",
+      "tenant"
+    ],
+    "answer": 4,
+    "explanation": "landlord（名詞）は「（貸家・アパートの）家主、大家」という意味で、反対の意味を持つのは tenant（名詞）「借家人、（部屋・建物の）借り手、テナント」である。The landlord raised the rent, so the tenants complained.（家主が家賃を上げたので、借り手たちは不満を言った）のように、貸す側と借りる側の対で使う。\n\n誤答の意味\n・landmark（名詞）「目印、名所」：land- で始まる綴りが landlord と同じなだけ。\n・owner（名詞）「持ち主、所有者」：建物を持っていて貸す側を表す点で landlord と同じ側の語。\n・lender（名詞）「貸し手、貸す人」：お金や物を貸す側を表す点で landlord と同じ側の語（借りる側は borrower）。\n・tension（名詞）「緊張」：ten- で始まる綴りが tenant と似ているだけ。",
+    "tips": "日本語の「テナント（ビルの部屋を借りて入る店や会社）」は tenant から来ている。landlord と同じ側の語（owner・lender）を先に消すと、借りる側の tenant が残る。"
+  },
+  {
+    "id": "en-hanigo-209",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　open-minded",
+    "choices": [
+      "broad-minded",
+      "absent-minded",
+      "narrow-minded",
+      "single-minded",
+      "tolerant"
+    ],
+    "answer": 2,
+    "explanation": "open-minded（形容詞）は「偏見のない、心の広い、新しい考えを受け入れる」という意味で、反対の意味を持つのは narrow-minded（形容詞）「心の狭い、偏見のある、考えの狭い」である。an open-minded person（偏見のない人）↔ a narrow-minded person（心の狭い人）のように使う。\n\n誤答の意味\n・broad-minded（形容詞）「心の広い、寛大な」：考えが広い点で open-minded と同じ意味の語（同意語）。\n・absent-minded（形容詞）「ぼんやりした、うっかりした」：-minded が共通するだけで、心の広さとは関係がない。\n・single-minded（形容詞）「ひたむきな、一つのことに打ち込む」：-minded が共通するだけで、心の広さの対ではない。\n・tolerant（形容詞）「寛容な」：人の考えを受け入れる点で open-minded と同じ側の語。",
+    "tips": "〜-minded は「〜な心を持った」という意味で、前の語の意味で対を考える。open（開いた）・broad（広い）↔ narrow（狭い）なので、open-minded・broad-minded ↔ narrow-minded の対になる。"
+  },
+  {
+    "id": "en-hanigo-210",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　meaningful",
+    "choices": [
+      "meaning",
+      "meaningless",
+      "significant",
+      "mean",
+      "needless"
+    ],
+    "answer": 1,
+    "explanation": "meaningful（形容詞）は「意味のある、意義のある」という意味で、反対の意味を持つのは、接尾辞の -ful（〜に満ちた）を -less（〜のない）に入れかえた meaningless（形容詞）「意味のない、無意味な」である。a meaningful discussion（意義のある話し合い）↔ a meaningless discussion（無意味な話し合い）のように使う。\n\n誤答の意味\n・meaning（名詞）「意味」：meaningful のもとになった名詞で、品詞も違い、反対の意味でもない。\n・significant（形容詞）「重要な、意義のある」：意義がある点で meaningful と同じ側の語。\n・mean（動詞・形容詞）「意味する、意地の悪い」：mean- の綴りが共通するだけ。\n・needless（形容詞）「不必要な」：-less で終わるが、need（必要）に -less が付いた語で、meaningful の反対ではない。",
+    "tips": "-ful（〜に満ちた）↔ -less（〜のない）を入れかえて反意語になる語は多い（meaningful ↔ meaningless、fruitful〈実りの多い〉↔ fruitless〈実りのない〉）。-less で終わる語でも、-less の前が元の語と同じかを確かめる。"
+  },
+  {
+    "id": "en-hanigo-211",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　dynamic",
+    "choices": [
+      "dramatic",
+      "energetic",
+      "statistic",
+      "static",
+      "dynasty"
+    ],
+    "answer": 3,
+    "explanation": "dynamic（形容詞）は「動的な、活発な、変化に富んだ」という意味で、反対の意味を持つのは static（形容詞）「静的な、動きのない、変化のない」である。a dynamic market（活発に動く市場）↔ a static market（動きのない市場）のように、動きや変化があるかないかの対で使う。\n\n誤答の意味\n・dramatic（形容詞）「劇的な、めざましい」：d で始まり -ic で終わる綴りが dynamic と似ているだけ。\n・energetic（形容詞）「精力的な、活動的な」：活発な点で dynamic と同じ側の語。\n・statistic（名詞）「統計の数値」：stati- で始まる綴りが static と似ているだけで、品詞も違う。\n・dynasty（名詞）「王朝」：dyna- で始まる綴りが dynamic と同じなだけ。",
+    "tips": "static は static electricity（静電気）のように「静止した」の意味でも使う。dynamic ↔ static は「動 ↔ 静」の対として覚える。"
+  },
+  {
+    "id": "en-hanigo-212",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　lead",
+    "choices": [
+      "follow",
+      "guide",
+      "load",
+      "fellow",
+      "head"
+    ],
+    "answer": 0,
+    "explanation": "lead（動詞）は「先に立って導く、案内する、率いる」という意味で、反対の意味を持つのは follow（動詞）「あとについて行く、従う」である。The guide led the group, and the tourists followed her.（ガイドが一行を先導し、観光客は彼女のあとについて行った）のように、先に立つ側とあとに続く側の対で使う。\n\n誤答の意味\n・guide（動詞）「案内する、導く」：先に立って導く点で lead と同じ意味の語（同意語）。\n・load（動詞）「（荷物を）積む」：lead と綴りが1文字違うだけ。\n・fellow（名詞）「仲間」：follow と綴りが1文字違うだけで、品詞も違う。\n・head（動詞）「（集団を）率いる、〜に向かう」：head a team（チームを率いる）のように、上に立つ点で lead と同じ側の語。",
+    "tips": "名詞にすると leader（指導者、先導する人）↔ follower（ついて行く人、信奉者）の対になる。lead の過去形・過去分詞は led で、led the group のように使う。"
+  },
+  {
+    "id": "en-hanigo-213",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 1,
+    "stem": "次の英文の［ ］内の語と反対の意味を持つ語を選びなさい。\nI ate too much at lunch, so I'm still ［full］.",
+    "choices": [
+      "empty",
+      "thirsty",
+      "hungry",
+      "fool",
+      "satisfied"
+    ],
+    "answer": 2,
+    "explanation": "full には「（容器・場所が）いっぱいの」「満腹の、おなかがいっぱいの」「（予定などが）詰まった」などの意味がある。この文は「昼食を食べすぎたので、まだ［ ］」という意味で、full は人が「満腹の」状態であることを表しているので、反対の意味を持つのは hungry（形容詞）「空腹の、おなかがすいた」である。I'm full.（おなかがいっぱいだ）↔ I'm hungry.（おなかがすいた）のように使う。\n\n誤答の意味\n・empty（形容詞）「空の、からっぽの」：a full bottle（いっぱいの瓶）↔ an empty bottle（空の瓶）のように、「（容器が）いっぱいの」の意味の full の反意語。人の満腹を表すこの文には合わない。\n・thirsty（形容詞）「のどが渇いた」：空腹ではなく水分が欲しい状態を表す語で、満腹の反対ではない。\n・fool（名詞）「ばか者」：full と発音・綴りが似ているだけ。\n・satisfied（形容詞）「満足した」：満ち足りた状態を表す点で、この文の full と同じ側の語。",
+    "tips": "多義語の full は、主語が人で食事の話なら「満腹の」で反意語は hungry、主語が瓶・箱・部屋なら「いっぱいの」で反意語は empty になる。"
+  },
+  {
+    "id": "en-hanigo-214",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の語句と反対の意味を持つ語句を選びなさい。　bring forward (the meeting)",
+    "choices": [
+      "bring up",
+      "carry out",
+      "set up",
+      "call off",
+      "put off"
+    ],
+    "answer": 4,
+    "explanation": "bring forward は「（予定・会議などを）早める、前倒しにする」という意味で、反対の意味を持つのは put off「（予定・会議などを）延期する、遅らせる」である。We brought the meeting forward to Monday.（会議を月曜日に早めた）↔ We put the meeting off until Friday.（会議を金曜日に延期した）のように、予定の日時を前にずらすか後ろにずらすかの対で使う。\n\n誤答の意味\n・bring up「（話題を）持ち出す、育てる」：bring が共通するだけで、予定の日時を動かす意味はない。\n・carry out「実行する」：予定どおり行うことを表す語句で、早める・遅らせるの対ではない。\n・set up「（会議などを）設ける、準備する」：予定を決めることを表す語句で、早めるの反対ではない。\n・call off「中止する、取りやめる」：予定そのものを取り消すことを表し、日時を後ろにずらす put off とは意味が違う。",
+    "tips": "bring forward（早める）↔ put off（延期する）は日時を前後に動かす対で、put off は postpone と同じ意味。call off（中止する）は「やめる」ことで、日時をずらすのではない点に注意する。"
+  },
+  {
+    "id": "en-hanigo-215",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 3,
+    "stem": "次の組合せのうち、2語が反対の意味になっているものを選びなさい。",
+    "choices": [
+      "dwell ― reside",
+      "asset ― liability",
+      "inevitable ― unavoidable",
+      "ponder ― consider",
+      "tranquil ― calm"
+    ],
+    "answer": 1,
+    "explanation": "各組の意味を確かめる。\n・dwell「住む」― reside「住む、居住する」：同じ意味の組（どちらも live の改まった言い方）。\n・asset「資産、財産」― liability「負債、債務」：反対の意味の組（会計で、持っている財産 ↔ 返さなければならない借金）。\n・inevitable「避けられない、必然の」― unavoidable「避けられない」：同じ意味の組（同意語）。\n・ponder「よく考える、熟考する」― consider「よく考える」：同じ意味の組（同意語）。\n・tranquil「静かな、穏やかな」― calm「穏やかな、静かな」：同じ意味の組（同意語）。\n\nよって、2語が反対の意味になっているのは asset ― liability である。",
+    "tips": "asset は「役に立つ人・もの、強み」、liability は「足手まとい、お荷物」の意味でも使い、He is an asset to the team.（彼はチームの財産だ）↔ He is a liability to the team.（彼はチームのお荷物だ）のように対になる。"
+  },
+  {
+    "id": "en-hanigo-216",
+    "field": "english",
+    "category": "hanigo",
+    "difficulty": 2,
+    "stem": "次の語と反対の意味を持つ語を選びなさい。　warmly",
+    "choices": [
+      "kindly",
+      "hotly",
+      "warmth",
+      "coldly",
+      "worldly"
+    ],
+    "answer": 3,
+    "explanation": "warmly（副詞）は「温かく、心をこめて」という意味で、反対の意味を持つのは coldly（副詞）「冷たく、冷淡に、よそよそしく」である。They welcomed us warmly.（彼らは私たちを温かく迎えてくれた）↔ They greeted us coldly.（彼らは私たちに冷たくあいさつした）のように、人への接し方の温かさ・冷たさの対で使う。\n\n誤答の意味\n・kindly（副詞）「親切に」：人に優しく接する点で warmly と同じ側の語。\n・hotly（副詞）「激しく、熱心に」：hot（熱い）からできた副詞だが、hotly debated（激しく議論された）のように議論や争いの激しさを表す語で、冷たく接するの意味はない。\n・warmth（名詞）「暖かさ、温かみ」：warm の名詞形で、品詞も違い、意味も同じ側。\n・worldly（形容詞）「世俗的な、この世の」：w で始まり -ly で終わる綴りが warmly と似ているだけで、品詞も違う。",
+    "tips": "副詞の対は形容詞に戻して考える。a warm reception（温かい出迎え）↔ a cold reception（冷たい出迎え）の warm ↔ cold に -ly を付けたのが warmly ↔ coldly。"
   }
 ]

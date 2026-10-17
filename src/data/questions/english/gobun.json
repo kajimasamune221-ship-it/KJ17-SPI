@@ -1150,5 +1150,2309 @@
     "answer": 1,
     "explanation": "文法事項：否定・限定の語句が文頭にきたときの倒置（Only after 〜）\n\n正しくは ② I realized → did I realize。\n\n手順1：Only after 〜（〜して初めて）のように、only を含む副詞のまとまりが文頭にきて強調されると、その後ろの主節は疑問文と同じ語順（倒置）になる。\n手順2：主節の動詞 realized は一般動詞の過去形なので、did を主語の前に出し、動詞を原形にして did I realize とする。Only after I got home の部分は副詞節なので倒置しない。倒置する場所を取り違えたり、ふつうの語順のままにしたりするのが典型的なミスである。\n\n訳：家に帰って初めて、ラーメン店に手袋を忘れてきたことに気づいた。\n\n①got home は副詞節の中の過去形で、倒置しないので正しい（home は副詞なので to は付けない）。③had left は、気づいた時点（過去）よりさらに前に忘れてきたことを表す過去完了で正しい。④at the ramen shop は手袋を置き忘れた場所を表し正しい。",
     "tips": "文頭が Only ＋ 副詞句／副詞節、Never、Hardly、Little などなら、主節が「助動詞（do・did・have など）＋ 主語 ＋ 動詞」の語順になっているかを確かめる。"
+  },
+  {
+    "id": "en-gobun-073",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【Reading】 comic books ②【before bed】 ③【are】 one of my favorite ④【ways to relax】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：動名詞のまとまりが主語の文（主語と動詞の一致）\n\n正しくは ③ are → is。\n\n手順1：文頭の Reading comic books before bed（寝る前に漫画を読むこと）は、動名詞 Reading で始まるひとまとまりで、文全体の主語になっている。\n手順2：動名詞のまとまりは「〜すること」という1つの事がらを表すので、単数として扱う。したがって be 動詞は is にする。主語の途中にある複数形の comic books につられて are にするのが典型的なミスである。\n\n訳：寝る前に漫画を読むことは、私のお気に入りのリラックス方法の1つだ。\n\n①Reading は「読むこと」を表す動名詞で、主語になれるので正しい。②before bed（寝る前に）は bed に冠詞を付けない決まった言い方で正しい。④ways to relax は one of my favorite の後ろなので複数形 ways になり、to relax（リラックスするための）が ways を後ろから修飾していて正しい。",
+    "tips": "文頭が -ing や To 〜 で始まり、動詞までが長いときは、主語は「〜すること」という1つのまとまり。途中の複数名詞に惑わされず、動詞は単数の形（is・was・三単現の -s）にする。"
+  },
+  {
+    "id": "en-gobun-074",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nPlease ①【wait me】 ②【at the north exit】 of the station. I'll ③【be there】 ④【in ten minutes】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：自動詞 wait（前置詞 for が必要な動詞）\n\n正しくは ① wait me → wait for me。\n\n手順1：wait（待つ）は自動詞で、後ろに直接目的語をとれない。「人・物を待つ」と言うときは wait for 〜 の形にする。\n手順2：wait の直後に me がきているので誤りで、wait for me とする。日本語の「私を待つ」につられて、前置詞 for を落とすのが典型的なミスである。\n\n訳：駅の北口で待っていてください。10分後にそこに着きます。\n\n②at the north exit of the station は待つ場所を表し、出口のような一地点には at を使うので正しい。③be there は「そこに着く・そこにいる」を表し、I'll be there で正しい。④in ten minutes は「（今から）10分後に」を表し正しい（「10分以内に」なら within ten minutes）。",
+    "tips": "日本語で「〜を」と訳せても前置詞が要る自動詞がある（wait for・listen to・look at・arrive at など）。動詞の直後に目的語がきていたら、前置詞が抜けていないか確かめる。"
+  },
+  {
+    "id": "en-gobun-075",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy uncle ①【is】 a taxi driver ②【in our town】. He is always ③【kind to】 his passengers, and he ④【drives never】 too fast.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：頻度を表す副詞（always・never など）の位置\n\n正しくは ④ drives never → never drives。\n\n手順1：always（いつも）・usually（ふだん）・often（よく）・sometimes（ときどき）・never（決して〜ない）のように「どのくらいの回数か」を表す副詞を、頻度の副詞という。頻度の副詞は、一般動詞の前、be 動詞・助動詞の後ろに置く。\n手順2：drives は一般動詞なので、never をその前に置いて he never drives too fast とする。前の文の He is always kind は be 動詞 is の後ろに always を置いた正しい語順で、それにつられて一般動詞の後ろに never を置くのが典型的なミスである。\n\n訳：おじは私たちの町のタクシー運転手だ。いつも乗客に親切で、決してスピードを出しすぎない。\n\n①is は主語 My uncle（三人称単数）に合わせた be 動詞で正しい。②in our town（私たちの町の）は a taxi driver を後ろから修飾していて正しい。③kind to は be kind to 人（人に親切だ）の形で正しい。",
+    "tips": "頻度の副詞は「be 動詞・助動詞の後ろ、一般動詞の前」。is always・can never・always gets・never drives のように、組む動詞が be 動詞か一般動詞かで位置を決める。"
+  },
+  {
+    "id": "en-gobun-076",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy cold ①【got】 ②【badder】 ③【during】 the night, so I ④【stayed】 in bed all day.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：不規則に変化する比較級（bad → worse）\n\n正しくは ② badder → worse。\n\n手順1：bad（悪い）の比較級は -er を付けて作るのではなく、bad － worse － worst と不規則に変化する。\n手順2：「夜の間に風邪が（前より）悪くなった」なので、比較級 worse を使って My cold got worse とする。get ＋ 比較級で「（前より）〜になる」を表す。\n\n訳：夜の間に風邪が悪化したので、一日中寝ていた。\n\n①got は「〜になった」を表し、後ろに形容詞（ここでは比較級）がくる形で正しい。③during the night は「夜の間に」を表し、後ろに名詞がくるので前置詞 during で正しい。④stayed in bed は「寝床にいた・寝ていた」を表す過去形で正しい。",
+    "tips": "good・well（better・best）、bad・ill（worse・worst）、many・much（more・most）、little（less・least）は不規則変化。badder・gooder という形はない。"
+  },
+  {
+    "id": "en-gobun-077",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWe ①【are waiting】 ②【for】 the shuttle bus ③【for】 forty minutes, but it ④【hasn't come】 yet.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：現在完了進行形（過去から今まで続いている動作）\n\n正しくは ① are waiting → have been waiting。\n\n手順1：for forty minutes（40分間）と but it hasn't come yet（まだ来ない）から、待つという動作が40分前に始まり、今も続いていることがわかる。\n手順2：過去から今まで続いている動作を「（ずっと）〜している」と表すときは、現在完了進行形 have been ＋ -ing を使う。現在進行形 are waiting は「今待っている」ことだけを表し、for ＋ 期間とは合わない。したがって We have been waiting for the shuttle bus for forty minutes とする。\n\n訳：私たちはシャトルバスを40分待っているが、まだ来ない。\n\n②for は wait for 〜（〜を待つ）の for で正しい。③for は「〜の間」を表し、期間 forty minutes の前に置いて正しい。④hasn't come yet は現在完了の否定で「まだ来ていない」を表し正しい。",
+    "tips": "「for ＋ 期間」「since ＋ 起点」があり、その動作が今も続いているなら、現在形・現在進行形ではなく現在完了（進行形）にする。wait・study・rain のような動作の動詞は have been -ing の形がよく使われる。"
+  },
+  {
+    "id": "en-gobun-078",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【saw】 an old man ②【to cross】 the street ③【slowly】 ④【with a cane】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：知覚動詞 ＋ 目的語 ＋ 動詞の原形（または -ing）\n\n正しくは ② to cross → cross（または crossing）。\n\n手順1：see・watch・hear・feel などの知覚動詞は、「see ＋ 人 ＋ 動詞の原形」の形で「人が〜するのを見る」を表す。動作の途中を見たことを表すときは「see ＋ 人 ＋ -ing」にもできる。\n手順2：saw an old man の後ろに to cross がきているので誤りで、cross（または crossing）とする。to が付くのは、受動態で An old man was seen to cross the street. とするときである。\n\n訳：私はお年寄りの男性が杖をついてゆっくりと通りを渡るのを見た。\n\n①saw は see の過去形で正しい。③slowly（ゆっくりと）は cross を修飾する副詞で正しい。④with a cane は「杖をついて（杖を使って）」を表す前置詞句で正しい。",
+    "tips": "知覚動詞（see・watch・hear・feel）と使役動詞（make・let・have）は、目的語の後ろに to の無い原形をとる。受動態にしたときだけ to が出てくる。"
+  },
+  {
+    "id": "en-gobun-079",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWe ①【have to】 ②【use】 the stairs ③【until this evening】 because the elevator in our building ④【is repairing】 now.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：進行形の受動態（be 動詞 ＋ being ＋ 過去分詞）\n\n正しくは ④ is repairing → is being repaired。\n\n手順1：the elevator（エレベーター）は自分で修理をするのではなく、修理「される」側なので、受動態にする必要がある。\n手順2：now（今）があり「今、修理されている最中だ」を表すので、進行形の受動態「is being ＋ 過去分詞」を使い、is being repaired とする。is repairing のままだと「エレベーターが（何かを）修理している」という意味になってしまう。\n\n訳：建物のエレベーターが今修理中なので、私たちは今日の夕方まで階段を使わなければならない。\n\n①have to（〜しなければならない）は主語 We に合わせた形で正しい。②use は have to の後ろの動詞の原形で正しい。③until this evening は「今日の夕方まで（ずっと）」を表し、階段を使う状態が夕方まで続くので until で正しい。",
+    "tips": "主語が「される側」の物なのに動詞が -ing になっていたら受動態を疑う。「〜されている最中」は be being ＋ 過去分詞、「〜されてしまった」は have been ＋ 過去分詞。"
+  },
+  {
+    "id": "en-gobun-080",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nYesterday my sister ①【ran into】 ②【a friend of her】 ③【from high school】 ④【at the airport】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：a friend of hers（冠詞 ＋ 名詞 ＋ of ＋ 所有代名詞）\n\n正しくは ② a friend of her → a friend of hers。\n\n手順1：「彼女の友人の1人」は a friend of hers と言う。a と her を並べて a her friend とは言えないので、of の後ろに所有代名詞 hers（彼女のもの）を置く形にする。\n手順2：of の後ろが目的格の her になっているので誤り。この形の of の後ろは mine・yours・his・hers・ours・theirs のような所有代名詞にする。her は所有格と目的格が同じつづりなので、所有代名詞 hers の -s を落としやすい。\n\n訳：昨日、姉は空港で高校時代の友人にばったり会った。\n\n①ran into は run into 〜（〜に偶然出会う）の過去形で、Yesterday に合っていて正しい。③from high school は「高校時代の」を表し、a friend of hers を後ろから修飾していて正しい。④at the airport は会った場所を表し正しい。",
+    "tips": "a・this・that・some などと所有格（my・her）は並べられない。「a friend of hers」「this bag of mine」のように of ＋ 所有代名詞の形にする。"
+  },
+  {
+    "id": "en-gobun-081",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nUnless you ①【don't hurry】, you ②【will miss】 the last train ③【to】 Kanazawa, ④【which】 leaves at 9:40 p.m.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：接続詞 unless（〜しない限り）と否定語の重複\n\n正しくは ① don't hurry → hurry。\n\n手順1：unless は「〜しない限り・もし〜しなければ」という意味で、それ自体に否定（not）の意味が含まれている。\n手順2：Unless you don't hurry とすると否定が重なり、「急がないのでない限り（＝急げば）乗り遅れる」という逆の意味になってしまう。「急がないと最終列車に乗り遅れる」と言いたいので Unless you hurry とする（If you don't hurry と同じ意味）。\n\n訳：急がないと、午後9時40分に出る金沢行きの最終列車に乗り遅れるよ。\n\n②will miss は、条件を表す副詞節（Unless 〜）の外にある主節なので、未来のことを will で表して正しい（副詞節の中は現在形 hurry にする）。③to Kanazawa は「金沢行きの」を表し正しい。④which はコンマの後ろで the last train to Kanazawa に説明を加える関係代名詞で正しい。",
+    "tips": "unless ＝ if 〜 not。unless の節の中に not・don't・never が入っていたら、否定が重なっていないかを疑う。"
+  },
+  {
+    "id": "en-gobun-082",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy aunt ①【has worked】 at the city library ②【since】 she graduated from university, and by the end of ③【next March】 she ④【will work】 there for twenty-five years.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：未来完了（未来のある時点までの継続）\n\n正しくは ④ will work → will have worked。\n\n手順1：by the end of next March（来年の3月末までに）は未来のある時点を表し、for twenty-five years（25年間）はその時点までに続いた期間を表している。\n手順2：「未来のある時点までに、〜し続けたことになる」は未来完了 will have ＋ 過去分詞で表す。したがって she will have worked there for twenty-five years とする。will work のままだと「（これから）25年間働く」という意味になり、大学卒業からすでに働いている年数を数えている文と合わない。\n\n訳：おばは大学を卒業してからずっと市立図書館で働いていて、来年の3月末で勤続25年になる。\n\n①has worked は since とともに「卒業してから今までずっと働いている」という継続を表す現在完了で正しい。②since は後ろに過去の出来事（she graduated from university）を置いて「〜して以来」を表し正しい。③next March は前に in や the を付けずに使う語句で、by the end of next March で正しい。",
+    "tips": "「by ＋ 未来の時点」と「for ＋ 期間」がそろっていたら、未来完了（will have ＋ 過去分詞）を使う。現在完了の「今まで」を「未来のその時点まで」にずらした形と考える。"
+  },
+  {
+    "id": "en-gobun-083",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThis high school, ①【which】 ②【has】 about 600 students now, ③【was found】 ④【in 1925】 by a local doctor.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：形の似た動詞 find（見つける）と found（設立する）\n\n正しくは ③ was found → was founded。\n\n手順1：found は find（見つける）の過去形・過去分詞でもあるが、それとは別に「設立する・創立する」という意味の動詞 found（found － founded － founded）がある。\n手順2：「この高校は1925年に地元の医師によって創立された」という文なので、found（設立する）の受動態 was founded を使う。was found だと find の受動態で「見つけられた」という意味になり、学校が医師に発見されたことになってしまう。\n\n訳：現在約600人の生徒が通うこの高校は、1925年に地元の医師によって創立された。\n\n①which はコンマの後ろで This high school に説明を加える関係代名詞で正しい（コンマの後ろでは that は使えない）。②has は先行詞 This high school（単数）に合わせた形で正しい。④in 1925 は年を表すときの前置詞 in で正しい。",
+    "tips": "find（見つける：find － found － found）と found（設立する：found － founded － founded）のように、ある動詞の過去形と同じつづりの別の動詞がある。意味から、どちらの動詞のどの形かを決める。"
+  },
+  {
+    "id": "en-gobun-084",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIf I ①【had taken】 the medicine ②【before going to bed】 last night, I ③【would have felt】 much better now, but I ④【forgot】 to.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：if 節と主節で時がずれる仮定法（過去の仮定と現在の結果）\n\n正しくは ③ would have felt → would feel。\n\n手順1：if 節は last night（昨夜）のことで、「（実際には飲まなかったが）もし飲んでいたら」と過去の事実と反対の仮定をしているので、仮定法過去完了 had taken で正しい。\n手順2：主節には now（今）があり、「今ごろはずっと楽になっているだろうに」と現在の事実と反対の結果を述べている。現在のことなので、主節は仮定法過去の would ＋ 動詞の原形にして I would feel much better now とする。would have felt は過去の結果を表す形なので now と合わない。\n\n訳：昨夜寝る前に薬を飲んでいたら今ごろはずっと楽になっているだろうに、飲み忘れてしまった。\n\n②before going to bed は前置詞 before の後ろに動名詞 going を置いた形で正しい。④forgot to は forgot to take it の take it を省いた形で、「（薬を飲むのを）忘れた」という実際の過去の出来事を表すので過去形で正しい。",
+    "tips": "仮定法では if 節と主節の時をそれぞれ確かめる。if 節に過去の語（last night・yesterday）、主節に now・today があれば、if 節は had ＋ 過去分詞、主節は would ＋ 原形になる。"
+  },
+  {
+    "id": "en-gobun-085",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nPlease ①【speak quietly】. The baby ②【sleeps】 ③【in the next room】 ④【right now】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：現在進行形（今まさに行っている動作）\n\n正しくは ② sleeps → is sleeping。\n\n手順1：right now（ちょうど今）があり、前の文で「静かに話して」と頼んでいるので、「赤ちゃんが今まさに眠っている最中だ」という場面である。\n手順2：今まさに続いている動作は、現在進行形（be 動詞 ＋ -ing）で表す。主語 The baby は単数なので is sleeping とする。現在形 sleeps は「（ふだん）眠る」という習慣を表すので、right now と合わない。\n\n訳：静かに話してください。赤ちゃんが今、隣の部屋で寝ています。\n\n①speak quietly は、動詞 speak を副詞 quietly（静かに）が修飾する形で正しい（命令文なので動詞は原形）。③in the next room（隣の部屋で）は場所を表し正しい。④right now（ちょうど今）は現在進行形とともに使う語句で正しい。",
+    "tips": "now・right now・Look!・Listen! があれば現在進行形を考える。現在形は「いつもそうする」という習慣や事実を表す。"
+  },
+  {
+    "id": "en-gobun-086",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nOur school ①【lends】 a tablet ②【to】 ③【every students】 ④【so that】 they can take online lessons at home.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：every ＋ 単数名詞\n\n正しくは ③ every students → every student。\n\n手順1：every は「どの〜もみな」という意味だが、1人1人（1つ1つ）をとり上げて言う語なので、後ろの名詞は単数形にする。\n手順2：every の後ろが複数形 students になっているので誤りで、every student とする。「全員」という意味から複数形にしたくなるのが典型的なミスである。なお、後ろの they は every student を受ける代名詞で、男女を決めずに人を受けるときに使われる。\n\n訳：私たちの学校は、家でオンライン授業を受けられるように、生徒全員にタブレットを貸し出している。\n\n①lends は主語 Our school（三人称単数）に合わせた三単現の形で正しい。②to は lend A to B（A を B に貸す）の to で正しい。④so that は「〜できるように」と目的を表し、so that they can 〜 の形で正しい。",
+    "tips": "every・each の後ろは単数名詞、all の後ろは複数名詞（all the students）。every students・each students はどちらも誤り。"
+  },
+  {
+    "id": "en-gobun-087",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWe ①【couldn't】 ②【play】 baseball ③【in the park】 ④【because of】 it was raining hard.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：because（接続詞）と because of（前置詞）\n\n正しくは ④ because of → because。\n\n手順1：because は接続詞で、後ろに「主語 ＋ 動詞」の節を置く。because of は前置詞のはたらきをし、後ろに名詞（句）を置く。\n手順2：後ろが it was raining hard（主語 it ＋ 動詞 was raining）という節なので、because を使う。because of を残すなら、because of the heavy rain のように後ろを名詞にする。\n\n訳：雨が激しく降っていたので、私たちは公園で野球ができなかった。\n\n①couldn't は can't の過去形で「〜できなかった」を表し正しい。②play は couldn't の後ろの動詞の原形で正しい（スポーツの名前 baseball には the を付けない）。③in the park は場所を表し正しい。",
+    "tips": "後ろに「主語 ＋ 動詞」があれば because・while・although（接続詞）、名詞だけなら because of・during・despite（前置詞）。後ろの形で見分ける。"
+  },
+  {
+    "id": "en-gobun-088",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【How a】 ②【beautiful】 sunset! I've ③【never】 ④【seen】 anything like it.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：感嘆文（What と How の使い分け）\n\n正しくは ① How a → What a。\n\n手順1：感嘆文は、名詞を含めて「なんて〜な…だろう」と言うときは「What a ＋ 形容詞 ＋ 名詞！」、形容詞や副詞だけを強めるときは「How ＋ 形容詞（副詞）＋ 主語 ＋ 動詞！」の形にする。\n手順2：後ろに a beautiful sunset（形容詞 ＋ 名詞）が続いているので、What a beautiful sunset! とする。How を使うなら How beautiful the sunset is! となる。How a 〜 という形は無い。\n\n訳：なんて美しい夕日だろう！こんな夕日は今まで見たことがない。\n\n②beautiful は名詞 sunset を修飾する形容詞で正しい。③never と④seen は、現在完了 I've never seen 〜（今まで一度も〜を見たことがない）の形で正しい。",
+    "tips": "感嘆文は What・How の直後を見る。「a ＋ 形容詞 ＋ 名詞」なら What、「形容詞・副詞だけ」なら How。"
+  },
+  {
+    "id": "en-gobun-089",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【have】 a friend ②【who】 ③【live】 next to the zoo, and she often ④【sends】 me pictures of the baby giraffe.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：関係代名詞の節の動詞と先行詞の一致\n\n正しくは ③ live → lives。\n\n手順1：who live next to the zoo は、前の a friend を説明する関係代名詞の節で、who は a friend を指している。\n手順2：関係代名詞の節の中の動詞は、先行詞（ここでは a friend：三人称単数）に合わせる。現在の文なので、三単現の -s を付けて who lives とする。文の主語 I につられて live にするのが典型的なミスである。\n\n訳：私には動物園の隣に住んでいる友達がいて、彼女はよく赤ちゃんキリンの写真を送ってくれる。\n\n①have は主語 I に合わせた形で正しい。②who は人（a friend）を先行詞とする主格の関係代名詞で正しい。④sends は主語 she（三人称単数）に合わせた形で正しく、send ＋ 人 ＋ 物（人に物を送る）の形になっている。",
+    "tips": "「名詞 ＋ who／which／that ＋ 動詞」では、動詞の形を直前の名詞（先行詞）に合わせる。先行詞が単数で現在の文なら、動詞に -s が付く。"
+  },
+  {
+    "id": "en-gobun-090",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIf you ①【have】 time ②【during】 your stay, the botanical garden ③【near】 the harbor is ④【worth to visit】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：be worth 〜ing（〜する価値がある）\n\n正しくは ④ worth to visit → worth visiting。\n\n手順1：worth は「〜の価値がある」という意味で、後ろに名詞か動名詞（-ing）を置く。to 不定詞は置けない。\n手順2：「植物園は訪れる価値がある」なので、the botanical garden is worth visiting とする（worth a visit とも言える）。主語 the botanical garden が visit の目的語に当たるので、visiting の後ろに it は付けない。\n\n訳：滞在中に時間があれば、港の近くの植物園は訪れる価値がある。\n\n①have は if 節の中の動詞で、条件を表す副詞節では未来のことも現在形で表すので正しい。②during は後ろに名詞 your stay を置く前置詞で正しい。③near は「〜の近くの」を表す前置詞で、near the harbor が the botanical garden を後ろから修飾しており正しい。",
+    "tips": "be worth の後ろは -ing（または名詞）。worth to do は誤り。主語が -ing の動詞の目的語に当たるときは、-ing の後ろに it を付けない。"
+  },
+  {
+    "id": "en-gobun-091",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nPlease ①【keep】 the back door ②【locking】 ③【at all times】 ④【for safety reasons】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：keep ＋ 目的語 ＋ 過去分詞（〜された状態にしておく）\n\n正しくは ② locking → locked。\n\n手順1：「keep ＋ 目的語 ＋ 分詞」で「目的語を〜の状態にしておく」を表す。目的語が自分でする動作なら現在分詞（-ing）、目的語が「される」側なら過去分詞にする。\n手順2：the back door（裏口のドア）は自分でかぎをかけるのではなく、かぎを「かけられる」側なので、過去分詞 locked にして keep the back door locked とする。\n\n訳：安全のため、裏口のドアは常にかぎをかけておいてください。\n\n①keep は命令文（Please ＋ 動詞の原形）の動詞で正しい。③at all times（常に）は決まった言い方で正しい。④for safety reasons（安全上の理由で）も正しい。",
+    "tips": "keep・leave・have・get ＋ 目的語 ＋ 分詞では、「目的語がする」なら -ing、「目的語がされる」なら過去分詞。ドアや窓は「される」側なので locked・closed になる。"
+  },
+  {
+    "id": "en-gobun-092",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nSomeone ①【robbed】 my wallet ②【while】 I ③【was sleeping】 ④【on the night bus】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：紛らわしい動詞 rob と steal\n\n正しくは ① robbed → stole。\n\n手順1：steal（盗む）は「steal ＋ 物」の形で、盗まれた物を目的語にとる。rob（奪う）は「rob ＋ 人・場所 ＋ of ＋ 物」の形で、被害にあった人や場所を目的語にとる。\n手順2：robbed の目的語が my wallet（物）になっているので誤りで、Someone stole my wallet とする（rob を使うなら Someone robbed me of my wallet）。\n\n訳：夜行バスで寝ている間に、誰かに財布を盗まれた。\n\n②while は「〜している間に」を表す接続詞で、後ろに I was sleeping（主語 ＋ 動詞）が続き正しい。③was sleeping は「眠っていた最中」を表す過去進行形で正しい。④on the night bus は乗り物の中を表し、バス・電車には on を使うので正しい。",
+    "tips": "steal の目的語は「物」、rob の目的語は「人・銀行・店」。「rob 人 of 物」は「人から物を奪う」で、of の後ろに物がくる。"
+  },
+  {
+    "id": "en-gobun-093",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe pond in this park is ①【very deeper】 ②【than】 it looks, so children ③【are not allowed】 ④【to swim】 in it.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：比較級を強める語（very ではなく much）\n\n正しくは ① very deeper → much deeper。\n\n手順1：very は原級（deep）を強める語で、比較級（deeper）を強めることはできない。\n手順2：「見た目よりずっと深い」と比較級を強めるときは much・far・a lot などを使い、much deeper とする。\n\n訳：この公園の池は見た目よりずっと深いので、子どもはそこで泳いではいけないことになっている。\n\n②than は比較級 deeper と組み合わせて「〜より」を表し、than it looks で「見た目より」となり正しい。③are not allowed は allow（許す）の受動態の否定で、主語 children（複数）に合わせて are を使い正しい。④to swim は be allowed to 〜（〜することを許されている）の形で正しい。",
+    "tips": "比較級の前に very があれば誤り。比較級を強めるのは much・far・a lot・even・still。"
+  },
+  {
+    "id": "en-gobun-094",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nAbout half of the apples ①【that】 we picked ②【at the orchard】 ③【was】 ④【too small】 to sell.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：部分を表す語（half of 〜）が主語のときの主語と動詞の一致\n\n正しくは ③ was → were。\n\n手順1：half of 〜・most of 〜・some of 〜・all of 〜 のような「部分 ＋ of ＋ 名詞」が主語のときは、動詞の形を of の後ろの名詞に合わせる。\n手順2：of の後ろは the apples（複数）なので、動詞は were にする。half を1つのまとまりと考えて was にするのが典型的なミスである（of の後ろが the cake のような単数の名詞なら、Half of the cake was 〜 と単数になる）。\n\n訳：果樹園で摘んだりんごのおよそ半分は、小さすぎて売れなかった。\n\n①that は the apples を先行詞とする目的格の関係代名詞で、that we picked at the orchard が the apples を後ろから修飾しており正しい。②at the orchard（果樹園で）は場所を表し正しい。④too small は too 〜 to …（あまりに〜なので…できない）の形で正しく、sell の目的語は主語の the apples と同じなので、to sell の後ろに them を付けない。",
+    "tips": "「half・most・some・all・the rest ＋ of ＋ 名詞」が主語なら、of の後ろの名詞が単数か複数かで動詞の形を決める。"
+  },
+  {
+    "id": "en-gobun-095",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIt was ①【careless】 ②【for】 you ③【to leave】 your laptop ④【unattended】 in the café.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：It is ＋ 形容詞 ＋ of 人 ＋ to 〜（人の性質を表す形容詞）\n\n正しくは ② for → of。\n\n手順1：「It is ＋ 形容詞 ＋ for 人 ＋ to 〜」は「人にとって〜することは…だ」という意味で、することの難しさ・大切さなどを述べる形である（difficult・easy・important など）。\n手順2：careless（不注意な）・kind（親切な）・foolish（ばかな）など、その人の性質や態度をほめたり責めたりする形容詞のときは、for ではなく of を使い It was careless of you to 〜 とする。You were careless to 〜 と、人を主語にして言いかえられるのが of を使う目印である。\n\n訳：カフェでノートパソコンを置きっぱなしにするなんて、君は不注意だったね。\n\n①careless は「不注意な」を表す形容詞で正しい。③to leave は It の内容（〜すること）を表す不定詞で正しい。④unattended は「（そばに）誰もいない・放置された」を表し、leave ＋ 目的語 ＋ 形容詞（過去分詞）で「〜を…の状態のままにする」の形になって正しい。",
+    "tips": "「人 ＋ be ＋ 形容詞」（You were careless.）と言いかえても同じ意味になれば of。It is important for you to 〜 を You are important. にすると意味が変わるので for。kind・nice・careless・clever・rude・foolish は of。"
+  },
+  {
+    "id": "en-gobun-096",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy little brother ①【got】 ②【very】 excited ③【when he saw】 ④【an alive octopus】 at the fish market.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：名詞の前に置けない形容詞（alive）\n\n正しくは ④ an alive octopus → a live octopus（または a living octopus）。\n\n手順1：alive（生きている）は、The octopus was still alive. のように be 動詞などの後ろ（補語の位置）で使う形容詞で、名詞の前に置いて名詞を修飾することはできない。\n手順2：名詞の前で「生きている〜」と言うときは、live（発音は「ライブ」）か living を使い、a live octopus とする。live は子音で始まるので、冠詞も an ではなく a にする。\n\n訳：弟は魚市場で生きたタコを見て、とても興奮した。\n\n①got は get ＋ 形容詞（excited）で「興奮した・わくわくした」を表し正しい。②very は形容詞 excited を強める副詞で正しい。③when he saw は「〜を見たとき」を表し、主節の過去形 got に合わせた過去形で正しい。",
+    "tips": "alive・asleep・afraid・awake のような a- で始まる形容詞は、名詞の前に置かない。名詞の前では live・sleeping・frightened などを使う。"
+  },
+  {
+    "id": "en-gobun-097",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy mother ①【told】 me ②【clean】 my room ③【before】 my grandparents ④【arrived】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：tell ＋ 人 ＋ to 〜（人に〜するように言う）\n\n正しくは ② clean → to clean。\n\n手順1：tell は「tell ＋ 人 ＋ to ＋ 動詞の原形」の形で「人に〜するように言う（指示する）」を表す。ask（頼む）・want（〜してほしい）・advise（すすめる）も同じ形をとる。\n手順2：told me の後ろが動詞の原形 clean になっているので誤りで、told me to clean とする。make・let のような使役動詞と同じように原形にしてしまうのが典型的なミスである。\n\n訳：祖父母が着く前に部屋を掃除するよう、母は私に言った。\n\n①told は tell の過去形で、人（me）を直接目的語にとれるので正しい。③before は後ろに「主語 ＋ 動詞」（my grandparents arrived）を置く接続詞で正しい。④arrived は、母が言った過去の場面の中の出来事なので、過去形にそろえて正しい。",
+    "tips": "tell・ask・want・advise・allow ＋ 人 ＋ to 〜。to の無い原形をとるのは、使役動詞（make・let・have）や知覚動詞（see・hear）など限られた動詞である。"
+  },
+  {
+    "id": "en-gobun-098",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy cousin ①【born】 in Kobe ②【in 2004】 and ③【moved】 to Hiroshima ④【when he was six】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：be born（生まれる）は受動態の形\n\n正しくは ① born → was born。\n\n手順1：「生まれる」は英語では be born と受動態の形で表す。born は bear（産む）の過去分詞なので、それだけでは文の動詞になれない。\n手順2：過去のこと（2004年）なので My cousin was born in Kobe とする。これで and の後ろの moved と並ぶ、文の動詞がそろう。\n\n訳：いとこは2004年に神戸で生まれ、6歳のときに広島へ引っ越した。\n\n②in 2004 は年を表す in で正しい。③moved は was born と and で並ぶ過去形の動詞で正しい。④when he was six は「6歳のときに」を表し、過去形 was で正しい。",
+    "tips": "「生まれる」は be born。I born・He borned は誤り。生まれた年・場所には in、日付には on（on May 5）を使う。"
+  },
+  {
+    "id": "en-gobun-099",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nOn the farm, we ①【saw】 ②【a lot of】 ③【sheeps】 and ④【a few】 horses.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：単数と複数が同じ形の名詞（sheep）\n\n正しくは ③ sheeps → sheep。\n\n手順1：sheep（羊）は、1匹でも2匹以上でも sheep のままで、-s を付けない名詞である。deer（シカ）・salmon（サケ）も同じ。\n手順2：a lot of の後ろで複数の羊を表すときも sheep とする。\n\n訳：牧場で、私たちはたくさんの羊と数頭の馬を見た。\n\n①saw は see の過去形で正しい。②a lot of（たくさんの）は数えられる名詞にも数えられない名詞にも使え、正しい。④a few（少しの・数頭の）は数えられる名詞の複数形 horses に付き正しい。",
+    "tips": "sheep・deer・salmon は単数と複数が同じ形。child → children、foot → feet のように不規則に変わる複数形もまとめて覚える。"
+  },
+  {
+    "id": "en-gobun-100",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nRina is ①【the youngest】 ②【in】 the four members of the band, but she ③【writes】 ④【most of】 their songs.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：最上級の範囲を表す of と in\n\n正しくは ② in → of。\n\n手順1：最上級の「〜の中で」は、後ろが場所や集団を表す単数の名詞（in the band・in Japan）なら in、同じ仲間の数や複数の名詞（of the four・of all the songs）なら of を使う。\n手順2：後ろが the four members（4人のメンバー）という複数の人なので、of the four members とする。the band だけなら the youngest in the band と言える。\n\n訳：リナはバンドの4人のメンバーの中でいちばん年下だが、バンドの曲のほとんどを書いている。\n\n①the youngest は young の最上級で、the を付けて正しい。③writes は主語 she（三人称単数）に合わせた形で正しい。④most of their songs（曲のほとんど）は「most of ＋ 限定された名詞」の形で正しい。",
+    "tips": "最上級の後ろは「of ＋ 複数（of the three・of all）」「in ＋ 場所・集団（in my class・in the world）」。数字や all が見えたら of。"
+  },
+  {
+    "id": "en-gobun-101",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nTwo people ①【saw】 the man ②【who】 broke into the jewelry store ③【last Friday】, but the police ④【is】 still looking for him.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：the police は複数扱い（主語と動詞の一致）\n\n正しくは ④ is → are。\n\n手順1：the police（警察）は、警察官の集まりを表す名詞で、つねに複数として扱う。\n手順2：したがって be 動詞は are にして、the police are still looking for him とする。語尾に -s が無いので単数と考えて is にするのが典型的なミスである。\n\n訳：先週の金曜日に宝石店に押し入った男を2人が目撃したが、警察はまだその男を探している。\n\n①saw は主語 Two people に合わせた過去形で正しい（people は複数扱い）。②who は人（the man）を先行詞とする主格の関係代名詞で正しい。③last Friday は過去の時を表し、過去形 broke と合っていて正しい。",
+    "tips": "the police・people・cattle は -s が無くても複数扱い。逆に news・mathematics は -s があっても単数扱い。"
+  },
+  {
+    "id": "en-gobun-102",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWhen ①【have you returned】 from Australia? I ②【didn't know】 that you ③【were】 ④【back in Japan】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：疑問詞 when と現在完了\n\n正しくは ① have you returned → did you return。\n\n手順1：when（いつ）は、過去のある1点の時を尋ねる疑問詞である。現在完了は「過去から今までのつながり」を表す形で、はっきりした過去の時を表す語句とはいっしょに使えない。\n手順2：When で帰ってきた過去の時を尋ねているので、過去形にして When did you return from Australia? とする。\n\n訳：いつオーストラリアから帰ってきたの？日本に戻っていたなんて知らなかった。\n\n②didn't know は「（さっきまで）知らなかった」を表す過去形で正しい。③were は、主節の過去形 didn't know に合わせた時制の一致で正しい。④back in Japan は「日本に戻って」を表し正しい。",
+    "tips": "When で始まる現在完了の疑問文は誤り。yesterday・last week・〜 ago・When 〜? があれば過去形を使う。"
+  },
+  {
+    "id": "en-gobun-103",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIt ①【was】 ②【so a】 warm day ③【that】 we ④【had】 lunch on the balcony.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：such と so の語順（such a ＋ 形容詞 ＋ 名詞）\n\n正しくは ② so a → such a。\n\n手順1：「とても〜なので…」は so 〜 that … や such 〜 that … で表す。so は形容詞・副詞だけを強め（so warm）、such は「a ＋ 形容詞 ＋ 名詞」をまとめて強める（such a warm day）。\n手順2：後ろが a warm day（a ＋ 形容詞 ＋ 名詞）なので、such a warm day that 〜 とする。so a warm day という語順は無い（so を使うなら so warm a day という形になる）。\n\n訳：とても暖かい日だったので、私たちはベランダで昼食を食べた。\n\n①was は主語 It（天候・日を表す it）に合わせた過去形で正しい。③that は so／such 〜 that …（とても〜なので…）の that で正しい。④had は have lunch（昼食を食べる）の過去形で正しい。",
+    "tips": "「such ＋ a ＋ 形容詞 ＋ 名詞」「so ＋ 形容詞 ＋ a ＋ 名詞」。so a 〜 の語順は誤り。"
+  },
+  {
+    "id": "en-gobun-104",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nCould you ①【explain me】 ②【how】 this coffee machine ③【works】? I ④【have never used】 one like this.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：explain の語法（explain to 人）\n\n正しくは ① explain me → explain to me。\n\n手順1：explain（説明する）は、tell や show と違って「explain ＋ 人 ＋ 物」の形をとれない。説明する相手は to を付けて「explain ＋ 物 ＋ to 人」または「explain to 人 ＋ 物」で表す。\n手順2：explain の直後に me がきているので誤りで、explain to me how this coffee machine works とする。説明する内容（how 〜 works）が長いので、to me を先に置く。\n\n訳：このコーヒーマシンの使い方を説明してもらえますか。こういうのは一度も使ったことがないのです。\n\n②how は「どのように〜するか」を表し、how this coffee machine works が explain の目的語になっていて正しい。③works は、文の中に疑問詞の節を入れるとき（間接疑問）は「疑問詞 ＋ 主語 ＋ 動詞」の語順になるので、how this coffee machine works で正しい（work は「（機械が）動く」）。④have never used は現在完了の経験「一度も使ったことがない」を表し正しい（one は a coffee machine の代わり）。",
+    "tips": "explain・suggest・say・describe は「動詞 ＋ 人 ＋ 物」の形をとれない。人を入れるときは to 人 を使う。"
+  },
+  {
+    "id": "en-gobun-105",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy sister ①【doesn't eat】 ②【raw fish】 ③【at all】, and ④【so does】 my brother.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：否定の文に続く「〜もそうだ」（neither ＋ 助動詞 ＋ 主語）\n\n正しくは ④ so does → neither does。\n\n手順1：前の文に続けて「〜もそうだ」と言うとき、前の文が肯定なら「so ＋ 助動詞（be 動詞）＋ 主語」、否定なら「neither ＋ 助動詞（be 動詞）＋ 主語」の語順にする。\n手順2：前の文 My sister doesn't eat raw fish at all は否定文なので、「兄も食べない」は neither does my brother とする（my brother doesn't, either とも言える）。so does my brother だと「兄も食べる」という意味になり、前の文と合わない。\n\n訳：姉は生魚をまったく食べないし、兄も食べない。\n\n①doesn't eat は主語 My sister（三人称単数）に合わせた否定の形で正しい。②raw fish（生魚）は fish を数えられない名詞として使い正しい。③at all は否定文で「まったく〜ない」を表し正しい。",
+    "tips": "肯定の文には So do I.、否定の文には Neither do I.。助動詞は前の文の動詞（does・did・can など）と、後ろの主語に合わせる。"
+  },
+  {
+    "id": "en-gobun-106",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nBecause of the shortage of workers, nobody ①【knows】 ②【if】 the new stadium ③【is completed】 ④【by】 next autumn.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：if（〜かどうか）の名詞節の中の未来\n\n正しくは ③ is completed → will be completed。\n\n手順1：時・条件を表す副詞節（If it rains, 〜 の if）の中では、未来のことも現在形で表す。しかし、動詞の目的語になる「〜かどうか」の if（＝ whether）の節は名詞節で、この決まりはあてはまらない。\n手順2：if the new stadium 〜 は「新しいスタジアムが来年の秋までに完成するかどうか」を表し、knows の目的語（名詞節）である。完成するのは未来のことなので will を使い、will be completed とする。副詞節の決まりにつられて現在形にするのが典型的なミスである。\n\n訳：人手不足のため、新しいスタジアムが来年の秋までに完成するかどうかは誰にもわからない。\n\n①knows は主語 nobody（単数扱い）に合わせた三単現の形で正しい。②if は「〜かどうか」を表す接続詞で、whether と同じ意味で正しい。④by は「〜までに」という期限を表す前置詞で、完成の期限 next autumn に合っていて正しい。",
+    "tips": "if・when の節が動詞の目的語（〜かどうか・いつ〜か）なら名詞節で、未来は will を使う。「もし〜なら」「〜するとき」の副詞節なら現在形。"
+  },
+  {
+    "id": "en-gobun-107",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【lost】 my phone charger ②【somewhere】 in the hotel, so I ③【bought it】 at a convenience store ④【nearby】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：代名詞 one と it の使い分け\n\n正しくは ③ bought it → bought one。\n\n手順1：it は前に出た「その物そのもの」を指し、one は前に出た名詞と「同じ種類の物（どれと決まっていない1つ）」を指す。\n手順2：コンビニで買ったのは、なくした充電器そのものではなく、別の新しい充電器である。したがって決まっていない1つを表す one を使い、bought one とする。bought it だと、なくした充電器そのものを買ったことになってしまう。\n\n訳：ホテルのどこかでスマートフォンの充電器をなくしたので、近くのコンビニで新しいものを1つ買った。\n\n①lost は lose（なくす）の過去形で正しい。②somewhere（どこかで）は場所を表す副詞で、somewhere in the hotel で正しい。④nearby（近くの）は a convenience store を後ろから修飾しており正しい。",
+    "tips": "なくした・持っていない物と「同じ種類の別の物」は one、「前に出たその物」は it。複数なら ones と them。"
+  },
+  {
+    "id": "en-gobun-108",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nAfter the big fire, the villagers ①【worked】 together ②【for】 three years, and this video ③【shows】 ④【the way how】 they rebuilt the temple.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：the way と how は並べない（関係副詞 how）\n\n正しくは ④ the way how → the way（または how）。\n\n手順1：「〜する方法・どのように〜するか」は、the way 〜 または how 〜 のどちらか一方で表す。関係副詞 how は、先行詞 the way と並べて使わない。\n手順2：したがって this video shows the way they rebuilt the temple、または this video shows how they rebuilt the temple とする。\n\n訳：大火事のあと、村人たちは3年間協力し合った。この動画は、彼らがどのようにして寺を建て直したかを見せている。\n\n①worked は過去の出来事を表す過去形で正しい（work together は「協力する」）。②for は期間 three years の前に置いて「〜の間」を表し正しい。③shows は主語 this video（三人称単数）に合わせた形で正しい。",
+    "tips": "the place where・the time when・the reason why は並べて使えるが、the way how だけは使えない。the way か how の一方にする。"
+  },
+  {
+    "id": "en-gobun-109",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI usually ①【make】 my homework ②【right after】 dinner, and then I ③【watch】 TV ④【for an hour】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：do と make の使い分け（do one's homework）\n\n正しくは ① make → do。\n\n手順1：「宿題をする」は do one's homework と言い、make は使わない。do は「（仕事・作業を）する」、make は「（物を）作る」が基本の意味である。\n手順2：したがって I usually do my homework とする。make a mistake（まちがいをする）・make a decision（決定をする）のように「〜をする」と訳す make の言い方もあるため、混同しやすい。\n\n訳：私はふだん夕食のすぐ後に宿題をして、それから1時間テレビを見る。\n\n②right after（〜のすぐ後に）は after を right が強めた形で正しい。③watch TV（テレビを見る）は TV に冠詞を付けない決まった言い方で正しい。④for an hour は「1時間」を表し、hour は母音の音で始まるので an を付けて正しい。",
+    "tips": "do homework・do the dishes・do one's best、make a mistake・make a decision・make a reservation。「〜をする」と訳す語句は、do か make かをセットで覚える。"
+  },
+  {
+    "id": "en-gobun-110",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【By the train】, it ②【takes】 only fifteen minutes ③【to get】 to the community center ④【from】 my grandmother's house.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：交通手段を表す by ＋ 冠詞の無い名詞\n\n正しくは ① By the train → By train。\n\n手順1：「電車で・バスで」のように交通手段を表すときは、by の後ろの名詞に冠詞（a・the）を付けず、by train・by bus・by car とする。\n手順2：したがって By train, it takes only fifteen minutes 〜 とする。the を付けるのは on the train（その電車に乗って）や take the train（電車に乗る）のように、by 以外の言い方のときである。\n\n訳：電車なら、祖母の家から公民館までたった15分で行ける。\n\n②takes は It takes ＋ 時間 ＋ to 〜（〜するのに時間がかかる）の形で正しい。③to get to は「〜に着く」を表し、It takes 〜 の後ろの不定詞として正しい。④from は出発点（祖母の家から）を表し正しい。",
+    "tips": "by の後ろの交通手段は冠詞を付けない（by train・by bus・by bike）。徒歩は on foot。by the train・by my car は誤り。"
+  },
+  {
+    "id": "en-gobun-111",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIt ①【was】 already dark, so we ②【stopped】 ③【playing】 soccer and ④【went to home】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：副詞 home（「家へ」に to を付けない）\n\n正しくは ④ went to home → went home。\n\n手順1：home には名詞（家）のほかに、「家へ・家に」という副詞の使い方がある。go home・come home・get home の home は副詞で、それだけで「家へ」の意味を含む。\n手順2：副詞の前には前置詞 to を付けないので、went home とする。go to school・go to the park にならって to を付けるのが典型的なミスである。\n\n訳：もう暗くなっていたので、私たちはサッカーをやめて家に帰った。\n\n①was は明るさ・天候を表す It に合わせた過去形で正しい。②stopped と③playing は stop 〜ing（〜するのをやめる）の形で正しい（stop to play だと「遊ぶために立ち止まる」という別の意味になる）。",
+    "tips": "home・here・there・abroad・downtown は副詞なので、go・come の後ろに to を付けない。go to abroad・come to here も誤り。"
+  },
+  {
+    "id": "en-gobun-112",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【Both】 my father ②【or】 my mother ③【are】 good at ④【cooking】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：相関接続詞 both A and B\n\n正しくは ② or → and。\n\n手順1：both は and と組んで both A and B（A も B も両方とも）の形で使う。or と組むのは either A or B（A か B のどちらか）である。\n手順2：Both があり、動詞が are（複数）で「父も母も料理が得意だ」という意味なので、or を and にして Both my father and my mother とする。①を Either にすると、動詞を or の後ろの my mother に合わせて is にしなければならないので、①だけを直しても正しい文にはならない。\n\n訳：父も母も料理が得意だ。\n\n①Both は and と組む語で正しい。③are は both A and B（2人）を主語として複数で受け、正しい。④cooking は前置詞 at の後ろなので動名詞にした形で正しい（be good at 〜ing：〜するのが得意だ）。",
+    "tips": "both A and B・either A or B・neither A nor B・not only A but also B は組み合わせが決まっている。both と or、either と and の組み合わせは誤り。"
+  },
+  {
+    "id": "en-gobun-113",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWe ①【learned】 yesterday ②【that】 our science teacher ③【would retire】 in March, and the news ④【were】 a big surprise to everyone.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：news は単数扱い（主語と動詞の一致）\n\n正しくは ④ were → was。\n\n手順1：news（知らせ・ニュース）は語尾に -s が付いているが、数えられない名詞で、単数として扱う。\n手順2：主語 the news は単数なので、be 動詞の過去形は was にして the news was a big surprise とする。-s があるので複数と考えて were にするのが典型的なミスである。\n\n訳：理科の先生が3月に退職すると昨日知り、その知らせは皆にとって大きな驚きだった。\n\n①learned は learn（知る）の過去形で、yesterday に合っていて正しい。②that は learned の目的語になる節を導く接続詞で正しい。③would retire は、過去形 learned から見た未来を表し、will を時制の一致で過去形 would にした形で正しい。",
+    "tips": "news・mathematics・physics・economics は -s があっても単数扱い。数えるときは a piece of news（1つの知らせ）とする。"
+  },
+  {
+    "id": "en-gobun-114",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【was reading】 a magazine in the waiting room when I ②【heard】 my name ③【calling】, so I ④【went】 to the reception desk.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：知覚動詞 ＋ 目的語 ＋ 過去分詞（〜されるのを聞く）\n\n正しくは ③ calling → called。\n\n手順1：「hear ＋ 目的語 ＋ 分詞」は、目的語が自分でしている動作なら現在分詞（-ing）、目的語が「される」側なら過去分詞にする。\n手順2：my name（私の名前）は自分で呼ぶのではなく、（受付の人に）呼ばれる側なので、過去分詞 called にして I heard my name called とする。\n\n訳：待合室で雑誌を読んでいると自分の名前が呼ばれるのが聞こえたので、受付へ行った。\n\n①was reading は「読んでいる最中だった」を表す過去進行形で、when I heard 〜（〜すると）と組み合わせて正しい。②heard は hear の過去形で正しい。④went は過去の文に合わせた過去形で正しい。",
+    "tips": "「hear・see ＋ 目的語 ＋ 分詞」は、目的語と分詞を「主語と動詞」の関係で読む。「名前が呼ぶ」ではなく「名前が呼ばれる」なので過去分詞 called。"
+  },
+  {
+    "id": "en-gobun-115",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【liked】 the design of this jacket, but it was ②【too much expensive】 for me, so I ③【decided】 ④【not to buy】 it.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：much too ＋ 形容詞（あまりにも〜すぎる）の語順\n\n正しくは ② too much expensive → much too expensive。\n\n手順1：「あまりにも〜すぎる」と too ＋ 形容詞を強めるときは、too の前に much を置き much too expensive とする。\n手順2：too much は「多すぎる（量）」を表すまとまりで、too much money・eat too much のように使い、形容詞 expensive を直接修飾できない。\n\n訳：このジャケットのデザインは気に入ったが、私には高すぎたので、買わないことにした。\n\n①liked は like の過去形で正しい。③decided は decide の過去形で正しく、decide to 〜（〜することに決める）の形をとる。④not to buy は不定詞の否定で、not を to の前に置いた形で正しい。",
+    "tips": "「much too ＋ 形容詞」（あまりに〜すぎる）と「too much ＋ 名詞」（多すぎる〜）を区別する。too much の直後が形容詞なら誤り。"
+  },
+  {
+    "id": "en-gobun-116",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nKasumigaura, ①【which】 ②【is located】 in Ibaraki Prefecture, is ③【the second large】 lake in Japan ④【after】 Lake Biwa.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：「〜番目に…な」（the ＋ 序数 ＋ 最上級）\n\n正しくは ③ the second large → the second largest。\n\n手順1：「2番目に大きい」は、the second（2番目の）の後ろに最上級を置き、the second largest とする。\n手順2：after Lake Biwa（琵琶湖に次いで）とあり、日本の湖を大きさの順に並べて述べているので最上級にする。原級 large のままでは「2番目の、大きい湖」となり、大きさの順位を表せない。\n\n訳：茨城県にある霞ヶ浦は、琵琶湖に次いで日本で2番目に大きい湖だ。\n\n①which はコンマの後ろで Kasumigaura に説明を加える関係代名詞で正しい。②is located は be located in 〜（〜にある・位置する）の形で正しい。④after は「〜に次いで」を表し正しい。",
+    "tips": "「the ＋ second・third ＋ 最上級」で「2番目・3番目に〜な」。the second large・the second larger は誤り。"
+  },
+  {
+    "id": "en-gobun-117",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMs. Kato seems ①【to be】 sick last week; she ②【was absent】 ③【from】 work ④【for three days】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：完了不定詞（to have ＋ 過去分詞）\n\n正しくは ① to be → to have been。\n\n手順1：seems は現在形で「（今思うと）〜のようだ」と推測している。一方、sick（具合が悪い）だったのは last week（先週）なので、推測している今より前のことである。\n手順2：文の動詞（seems）より前のことを不定詞で表すときは、完了不定詞 to have ＋ 過去分詞を使い、Ms. Kato seems to have been sick last week とする。to be のままだと「（今）具合が悪いようだ」となり、last week と合わない。\n\n訳：加藤さんは先週、具合が悪かったようだ。3日間仕事を休んでいたのだから。\n\n②was absent は過去の事実（先週休んでいた）を表す過去形で正しい。③from は be absent from 〜（〜を休む・欠席する）の from で正しい。④for three days（3日間）は期間を表し正しい。",
+    "tips": "seem・appear・be said の後ろの不定詞は、文の動詞と同じ時なら to 〜、それより前のことなら to have ＋ 過去分詞。It seems that she was sick. と言いかえると時のずれがわかる。"
+  },
+  {
+    "id": "en-gobun-118",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWhen I was a junior high school student, I ①【was often made】 ②【run】 around the track ③【as a punishment】 for ④【being late】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：使役動詞 make の受動態（be made to 〜）\n\n正しくは ② run → to run。\n\n手順1：能動態では「make ＋ 人 ＋ 動詞の原形」（人に〜させる）と原形をとるが、受動態「人 ＋ be made」にすると、後ろの動詞には to を付けて be made to 〜（〜させられる）とする。\n手順2：I was often made の後ろなので、to run にして I was often made to run around the track とする。能動態の形につられて原形 run のままにするのが典型的なミスである。\n\n訳：中学生のとき、私は遅刻の罰としてよくグラウンドのトラックを走らされた。\n\n①was often made は受動態で、頻度の副詞 often を be 動詞と過去分詞の間に置いた形で正しい。③as a punishment（罰として）は「as ＋ 名詞（〜として）」の形で正しい。④being late は前置詞 for の後ろなので動名詞にした形で正しい（a punishment for 〜：〜に対する罰）。",
+    "tips": "使役動詞 make・知覚動詞 see・hear の受動態では、原形の前に to が入る（be made to do・be seen to do）。let は受動態にせず、be allowed to 〜 を使う。"
+  },
+  {
+    "id": "en-gobun-119",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe winter climate of Kagoshima is ①【much】 warmer ②【than】 ③【Aomori】, ④【where】 it snows a lot.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：比較の対象をそろえる（that of 〜）\n\n正しくは ③ Aomori → that of Aomori（または Aomori's）。\n\n手順1：比べているのは「鹿児島の冬の気候」と「青森の冬の気候」である。than の後ろは、前の The winter climate と同じ種類のものにそろえなければならない。\n手順2：than Aomori のままだと「鹿児島の気候」と「青森（という土地）」を比べることになってしまう。The winter climate のくり返しを避けて that に置きかえ、than that of Aomori とする。\n\n訳：鹿児島の冬の気候は、雪の多い青森の冬の気候よりずっと暖かい。\n\n①much は比較級 warmer を強める語で正しい。②than は比較級 warmer と組み合わせて正しい。④where は Aomori を先行詞とし、コンマの後ろで「そこでは雪がたくさん降る」と説明を加える関係副詞で正しい。",
+    "tips": "「A の〜は B（の〜）より…」では、than の後ろを that of B（比べる物が複数なら those of B）にする。the climate・the population・the price のような語が主語のときによく出る。"
+  },
+  {
+    "id": "en-gobun-120",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nYou have an exam tomorrow, ①【and】 it's ②【already】 eleven o'clock. It's ③【high time】 you ④【go】 to bed.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：It is (high) time ＋ 仮定法過去（もう〜してよい時間だ）\n\n正しくは ④ go → went。\n\n手順1：「It is time ＋ 主語 ＋ 動詞の過去形」は「もう〜してよい時間だ（なのにまだしていない）」を表す。high を入れると「とっくに〜する時間だ」と強い言い方になる。\n手順2：まだ寝ていない今のことでも、この形では仮定法と同じく動詞を過去形にするので、It's high time you went to bed とする。今のことだからと現在形 go を使うのが典型的なミスである（It's time for you to go to bed. と不定詞で言いかえることもできる）。\n\n訳：明日は試験があるし、もう11時だ。とっくに寝る時間だよ。\n\n①and は2つの節（You have an exam tomorrow と it's already eleven o'clock）を結ぶ接続詞で正しい。②already は肯定文で「もう」を表し正しい。③high time は It's high time 〜 の決まった形で正しい。",
+    "tips": "「It's time ＋ 主語 ＋ 過去形」は今の話なのに過去形になる形。I wish・If only・would rather（＋ 主語）と同じく、仮定法の過去形がくる。"
+  },
+  {
+    "id": "en-gobun-121",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nOne of my friends ①【in the tennis club】 ②【live】 ③【on my street】, so we often ④【walk home】 together.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：one of ＋ 複数名詞 が主語のときの動詞（単数で受ける）\n\n正しくは ② live → lives。\n\n手順1：主語は One of my friends（友人のうちの1人）で、中心の語は One（1人）である。my friends は「どの集まりの中の1人か」を表しているだけなので、主語は三人称単数になる。\n手順2：現在の文で主語が三人称単数なので、動詞に -s を付けて lives とする。主語の中にある複数形 friends につられて live とするのが典型的なミスである。\n\n訳：テニス部の友人の1人が私と同じ通りに住んでいるので、私たちはよくいっしょに歩いて帰る。\n\n①in the tennis club は my friends を後ろから修飾して「テニス部の」を表し正しい。③on my street は「私の家がある通りに」を表し、通りに面して住むときは on を使うので正しい。④walk home の home は「家へ」を表す副詞なので、to を付けない形で正しい。",
+    "tips": "「One of ＋ 複数名詞」が主語なら、動詞は One に合わせて単数（is・was・-s）。of の後ろは複数形、動詞は単数、の2点をセットで確かめる。"
+  },
+  {
+    "id": "en-gobun-122",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWe ①【have had】 ②【our cat Momo】 ③【since】 eight years, and she ④【still enjoys】 playing with paper bags.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：現在完了（継続）とともに使う for と since の区別\n\n正しくは ③ since → for。\n\n手順1：現在完了の継続（今までずっと〜している）で期間を表すときは、for と since を使い分ける。for の後ろには期間の長さ（eight years・three months など）、since の後ろには始まった時点（last spring・I was ten など）を置く。\n手順2：eight years は「8年間」という長さなので、for eight years とする。日本語の「8年前から」の「から」につられて since を選ぶのが典型的なミスである。\n\n訳：私たちはネコのモモを8年間飼っていて、モモは今でも紙袋で遊ぶのを楽しんでいる。\n\n①have had は have（飼っている）の現在完了で、「今までずっと飼っている」を表し正しい。②our cat Momo は「うちのネコのモモ」で、名詞を2つ並べて同じものを表す形で正しい。④still enjoys は、主語 she（三人称単数）に合わせた enjoys で、後ろに動名詞 playing が続く形で正しい。",
+    "tips": "「for ＋ 長さ」「since ＋ 始まりの時点」。since の後ろに years・months のような長さがあれば for に直す。"
+  },
+  {
+    "id": "en-gobun-123",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIt's ①【already】 noon. ②【How about】 ③【to have】 lunch at the new curry restaurant ④【across the street】?",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：How about 〜ing?（〜するのはどうですか）\n\n正しくは ③ to have → having。\n\n手順1：How about 〜? は「〜はどうですか」と提案する言い方で、about は前置詞である。前置詞の後ろに動詞を置くときは、動名詞（-ing の形）にする。\n手順2：したがって How about having lunch 〜? とする。「〜すること」を to 不定詞で表そうとして to have とするのが典型的なミスである（What about having 〜? も同じ形）。\n\n訳：もう正午だ。通りの向かいの新しいカレー店でお昼を食べるのはどう？\n\n①already は肯定文で「もう」を表し正しい。②How about は提案を表す決まった言い方で正しい。④across the street は「通りの向こう側の」を表し、the new curry restaurant を後ろから修飾していて正しい。",
+    "tips": "about・for・of・without など前置詞の後ろの動詞は -ing。How about・What about の後ろに to 不定詞があれば誤り。"
+  },
+  {
+    "id": "en-gobun-124",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nOn this express train, you ①【can】 ②【charge】 your phone ③【at every seat】, but you ④【must not to】 talk on it.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：助動詞の後ろは動詞の原形（must not ＋ 原形）\n\n正しくは ④ must not to → must not。\n\n手順1：must・can・should などの助動詞の後ろには、to を付けずに動詞の原形を置く。must not（〜してはいけない）の後ろも同じで、must not talk とする。\n手順2：have to（〜しなければならない）・be able to（〜できる）のような to を含む言い方と混同して、must not to とするのが典型的なミスである。\n\n訳：この特急列車では、どの座席でも携帯電話を充電できるが、電話で話してはいけない。\n\n①can は「〜できる」を表す助動詞で正しい。②charge は can の後ろの原形で、「充電する」を表し正しい。③at every seat は「どの座席でも」を表し、every の後ろが単数形 seat で正しい。",
+    "tips": "助動詞（can・must・should・will・may）の後ろに to があれば誤り。to が必要なのは have to・ought to・be able to・used to のような決まった言い方だけ。"
+  },
+  {
+    "id": "en-gobun-125",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nYou ①【must not】 ②【get up】 early tomorrow ③【because】 it's a national holiday, so ④【feel free to】 sleep in.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：must not（〜してはいけない）と don't have to（〜しなくてよい）の意味のちがい\n\n正しくは ① must not → don't have to（または don't need to）。\n\n手順1：must not は「〜してはいけない」という禁止を表す。一方、don't have to は「〜する必要はない・〜しなくてよい」を表す。肯定の must（〜しなければならない）と have to はほぼ同じ意味だが、否定にすると意味が大きく分かれる。\n手順2：「明日は祝日なので早起きしなくてよい。遠慮なく朝寝坊してよい」という流れなので、必要がないことを表す don't have to にする。must not のままだと「早起きしてはいけない」という禁止になり、後ろの feel free to sleep in（遠慮なく朝寝坊してよい）と意味がつながらない。\n\n訳：明日は祝日だから早起きしなくていいよ。遠慮なくゆっくり寝ていてね。\n\n②get up は助動詞（must・have to）の後ろに置く原形で、「起きる」を表し正しい。③because は理由を表す接続詞で、後ろに it's a national holiday という主語と動詞のある節が続いて正しい。④feel free to は feel free to 〜（遠慮なく〜してよい）の形で、後ろに原形 sleep が続いて正しい。",
+    "tips": "must not ＝「してはいけない（禁止）」、don't have to・need not ＝「しなくてよい（不要）」。否定の形のときは、文の流れが禁止か不要かで選ぶ。"
+  },
+  {
+    "id": "en-gobun-126",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nNobody ①【was hurt】 when the accident ②【was happened】 at the crossing ③【in front of】 our school ④【this morning】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：自動詞（happen など）は受動態にしない\n\n正しくは ② was happened → happened。\n\n手順1：受動態（be 動詞 ＋ 過去分詞）にできるのは、目的語をとる他動詞だけである。happen（起こる）は目的語をとらない自動詞なので、受動態にはできない。\n手順2：「事故が起きた」は the accident happened とする。主語が「事故」のような出来事のときに、受動態の形にしてしまうのが典型的なミスである（occur（起こる）・disappear（消える）・belong（属する）も受動態にしない自動詞）。\n\n訳：今朝、私たちの学校の前の交差点で事故が起きたが、けがをした人はいなかった。\n\n①was hurt は hurt（けがをさせる）の受動態で「けがをした」を表す。hurt は他動詞なので受動態にでき、過去分詞も hurt なので正しい。③in front of は「〜の前の」を表し正しい。④this morning は過去の文に合う時を表す語句で正しい。",
+    "tips": "受動態にできるのは目的語をとる動詞だけ。happen・occur・appear・disappear・belong に be 動詞 ＋ 過去分詞の形が付いていたら誤り。"
+  },
+  {
+    "id": "en-gobun-127",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【keep】 this photo ②【on my desk】 ③【because】 it ④【reminds me the summer】 I spent with my cousins in Hakone.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：remind ＋ 人 ＋ of 〜（人に〜を思い出させる）\n\n正しくは ④ reminds me the summer → reminds me of the summer。\n\n手順1：remind は「人に思い出させる」という動詞で、remind ＋ 人 ＋ of ＋ 思い出す内容 の形で使う。\n手順2：思い出す内容 the summer の前に of が必要なので、it reminds me of the summer とする。give me the book（私に本をくれる）のように「人 ＋ 物」を直接並べる形にして、of を落とすのが典型的なミスである。\n\n訳：いとこたちと箱根で過ごした夏を思い出させてくれるので、私はこの写真を机の上に置いている。\n\n①keep は keep ＋ 物 ＋ 場所（〜を…に置いておく）の形で、今の習慣を表す現在形で正しい。②on my desk は「机の上に」を表し正しい。③because は理由を表す接続詞で、後ろに it reminds 〜 という主語と動詞のある節が続いて正しい。",
+    "tips": "remind 人 of 〜・inform 人 of 〜 のように、人の後ろに of を置く動詞がある。人 ＋ 物 を直接並べられるのは give・show・tell など限られた動詞だけ。"
+  },
+  {
+    "id": "en-gobun-128",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【would like to】 ②【take】 my children ③【to the planetarium】 on Saturday. Do you know ④【what time does it close】?",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：間接疑問（疑問詞 ＋ 主語 ＋ 動詞 の語順）\n\n正しくは ④ what time does it close → what time it closes。\n\n手順1：What time does it close?（何時に閉まりますか）のような疑問文を Do you know 〜? などの文の中に入れると、「何時に閉まるか」という名詞のまとまり（間接疑問）になる。間接疑問では、疑問詞の後ろを主語 ＋ 動詞のふつうの語順にし、does は使わない。\n手順2：does を取って主語 it を前に出し、三人称単数・現在に合わせて closes とする。Do you know what time it closes? が正しい形である。ふつうの疑問文の語順のまま文の中に入れるのが典型的なミスである。\n\n訳：土曜日に子どもたちをプラネタリウムに連れていきたいのです。何時に閉まるかご存じですか。\n\n①would like to は「〜したい」を丁寧に表し正しい。②take は take ＋ 人 ＋ to ＋ 場所（人を〜へ連れていく）の形で正しい。③to the planetarium は連れていく先を表し正しい。",
+    "tips": "Do you know・I wonder・Tell me の後ろの「疑問詞 〜」は、主語 ＋ 動詞の語順。do・does・did が残っていたら取り除き、動詞の形（-s・過去形）を戻す。"
+  },
+  {
+    "id": "en-gobun-129",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIf you ①【practice】 every day, you ②【will soon】 ③【can play】 this piece ④【without looking at】 the sheet music.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：助動詞を2つ重ねない（will can → will be able to）\n\n正しくは ③ can play → be able to play。\n\n手順1：will・can・must などの助動詞は、2つ続けて並べることができない。will の後ろには動詞の原形がくるので、助動詞の can を置くことはできない。\n手順2：「〜できるようになるだろう」と未来の「できる」を表すときは、can と同じ意味の be able to を使い、will soon be able to play とする。will と can を並べて表そうとするのが典型的なミスである。\n\n訳：毎日練習すれば、すぐに楽譜を見ないでこの曲を弾けるようになるよ。\n\n①practice は条件を表す if 節の中なので、未来のことでも現在形で表し正しい。②will soon は will の後ろに副詞 soon（すぐに）を置いた形で正しい。④without looking at は、前置詞 without の後ろに動名詞 looking を置いた形で正しい。",
+    "tips": "助動詞は1つだけ。will can・will must・may can は誤りで、will be able to・will have to・may be able to のように言いかえる。"
+  },
+  {
+    "id": "en-gobun-130",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWe ①【have been standing】 on the cold platform ②【for almost an hour】 when the delayed train ③【finally arrived】, so everyone ④【was relieved】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：過去完了進行形（過去のある時点まで続いていた動作）\n\n正しくは ① have been standing → had been standing。\n\n手順1：when the delayed train finally arrived（遅れていた電車がやっと着いたとき）は過去の時点である。「その時点まで1時間近くずっと立っていた」のように、過去のある時点まで続いていた動作は、過去完了進行形 had been 〜ing で表す。\n手順2：現在完了進行形 have been 〜ing は「今まで続いている」を表すので、arrived という過去の時点と組み合わせられない。基準の時が今ではなく過去なので、have を had に直す。\n\n訳：遅れていた電車がやっと着いたとき、私たちは寒いホームで1時間近く立ち続けていたので、みんなほっとした。\n\n②for almost an hour は続いた長さを表し、hour は母音の音で始まるので an が付いていて正しい。③finally arrived は過去の時点を表す過去形で正しい。④was relieved は「ほっとした」を表す感情の過去分詞で、主語 everyone（単数扱い）に合わせて was を使い正しい。",
+    "tips": "基準の時が「今」なら have been 〜ing、「過去のある時点」なら had been 〜ing。文の中の when 節・by the time 節の時制で基準の時を決める。"
+  },
+  {
+    "id": "en-gobun-131",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMs. Ogawa, ①【that】 ②【taught】 me the piano ③【when I was little】, ④【is going to】 give a concert in our town next month.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：コンマの後ろで説明を加える関係代名詞（非制限用法）に that は使わない\n\n正しくは ① that → who。\n\n手順1：Ms. Ogawa のように、だれのことかがすでに決まっている人に、コンマを付けて説明を加える形を関係代名詞の非制限用法という。この形では who（人）・which（物）を使い、that は使えない。\n手順2：先行詞 Ms. Ogawa は人なので、that を who に直して Ms. Ogawa, who taught me the piano when I was little, とする。コンマが無い文（the teacher that taught me）なら that も使えるので、コンマの有無を見落とすのが典型的なミスである。\n\n訳：私が小さいころピアノを教えてくれた小川さんが、来月私たちの町でコンサートを開く。\n\n②taught は teach の過去形で、teach ＋ 人 ＋ 物（人に〜を教える）の形で正しい。③when I was little は「小さいころ」という過去の時を表し、taught と時制が合っていて正しい。④is going to は来月の予定を表し、主語 Ms. Ogawa（三人称単数）に合わせて is を使い正しい。",
+    "tips": "「名詞 ＋ コンマ ＋ that」は誤り。コンマの後ろの関係代名詞は who・whom・which・whose を使う。前置詞の直後（in that 〜）にも関係代名詞の that は使えない。"
+  },
+  {
+    "id": "en-gobun-132",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【did】 badly on the math test. I ②【should study】 harder last week instead of ③【playing】 video games ④【every night】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：should have ＋ 過去分詞（〜すべきだったのに［しなかった］）\n\n正しくは ② should study → should have studied。\n\n手順1：should ＋ 動詞の原形は「（今・これから）〜すべきだ」を表す。過去のことについて「〜すべきだったのに、しなかった」と後悔を表すときは、should have ＋ 過去分詞 にする。\n手順2：last week（先週）という過去のことで、テストの出来が悪かったことを悔やんでいるので、I should have studied harder last week とする。should の後ろを原形のままにして、過去を表す語句と組み合わせるのが典型的なミスである。\n\n訳：数学のテストはひどい出来だった。先週、毎晩テレビゲームをするのではなく、もっと勉強すべきだった。\n\n①did は do badly on 〜（〜で悪い成績をとる）の過去形で正しい。③playing は instead of（〜の代わりに）の of が前置詞なので、動名詞で正しい。④every night は「毎晩」を表し、前置詞を付けない形で正しい。",
+    "tips": "過去のことを助動詞で言うときは「助動詞 ＋ have ＋ 過去分詞」。should have 〜（すべきだったのに）・must have 〜（したにちがいない）・can't have 〜（したはずがない）。"
+  },
+  {
+    "id": "en-gobun-133",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nTickets for the fireworks festival ①【can buy】 ②【at】 any convenience store ③【in the city】 ④【from next Monday】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：助動詞を使った受動態（助動詞 ＋ be ＋ 過去分詞）\n\n正しくは ① can buy → can be bought。\n\n手順1：主語は Tickets（チケット）で、チケットは「買う」側ではなく「買われる」側である。そのため受動態にする。\n手順2：助動詞 can の後ろに受動態を続けるときは、be 動詞を原形の be にして can be ＋ 過去分詞 とする。buy の過去分詞は bought なので can be bought となる。日本語の「チケットは〜で買える」につられて、能動態の can buy のままにするのが典型的なミスである。\n\n訳：花火大会のチケットは、来週の月曜日から市内のどのコンビニでも買える。\n\n②at は「〜で」と店などの地点を表し正しい。③in the city は any convenience store を後ろから修飾して「市内の」を表し正しい。④from next Monday は「来週の月曜日から」を表し正しい。",
+    "tips": "主語が「〜される」側なら受動態。助動詞があるときは can be done・will be done・must be done の形にする。"
+  },
+  {
+    "id": "en-gobun-134",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThese days my father ①【listens to】 jazz ②【every night】 because he ③【very likes】 ④【the sound of the saxophone】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：very は動詞を修飾しない（really like・like 〜 very much）\n\n正しくは ③ very likes → really likes（または likes the sound of the saxophone very much）。\n\n手順1：very は形容詞（very good）や副詞（very fast）を強める語で、like のような動詞を直接修飾することはできない。\n手順2：「とても好きだ」は really likes とするか、very much を文の終わりに置いて likes the sound of the saxophone very much とする。日本語の「とても好き」をそのままの語順で英語にして very likes とするのが典型的なミスである。\n\n訳：父はサックスの音がとても好きなので、このごろは毎晩ジャズを聞いている。\n\n①listens to は「〜を聞く」を表し、listen は自動詞なので to が必要で正しい。主語 my father に合わせて -s も付いている。②every night は「毎晩」を表し、前置詞を付けない形で正しい。④the sound of the saxophone は likes の目的語で「サックスの音」を表し正しい。",
+    "tips": "動詞を強めるのは really（動詞の前）か very much（文の終わり）。「very ＋ 動詞」の形があれば誤り。"
+  },
+  {
+    "id": "en-gobun-135",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nOur photography club ①【meets】 ②【in】 Wednesday afternoons ③【in】 the art room ④【on the third floor】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：時を表す前置詞（曜日・日付には on）\n\n正しくは ② in → on。\n\n手順1：曜日・日付の前には on を使う（on Wednesday・on May 5）。「水曜日の午後」のように曜日が付いた朝・午後・夜も、特定の日の一部なので on を使い、on Wednesday afternoons とする。\n手順2：in the afternoon（午後に）は in を使うので、afternoons につられて in を選ぶのが典型的なミスである。曜日が付いたら on になる。\n\n訳：私たちの写真部は、毎週水曜日の午後に3階の美術室で活動している。\n\n①meets は meet（集まる）の三人称単数現在形で、主語 Our photography club（1つの部）に合わせて正しい。③in は「部屋の中で」を表し、部屋のような囲まれた場所には in を使うので正しい。④on the third floor は「3階の」を表し、階には on を使うので正しい。",
+    "tips": "in the morning・in the afternoon でも、曜日や日付が付けば on（on Sunday morning・on the morning of May 1）。"
+  },
+  {
+    "id": "en-gobun-136",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy brother ①【studies】 computer science ②【at a university】 in Fukuoka because he ③【wants to】 be ④【engineer】 in the future.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：数えられる名詞の単数には冠詞が必要（職業を表す名詞・a と an）\n\n正しくは ④ engineer → an engineer。\n\n手順1：engineer（技術者）は数えられる名詞である。数えられる名詞を単数で使うときは、前に a・an・the・my などを付ける。「〜になりたい」と職業を言うときも、be a doctor・be an engineer のように冠詞を付ける。\n手順2：engineer は母音の音（エ）で始まるので、a ではなく an を付けて an engineer とする。日本語の「技術者になりたい」には冠詞にあたる語が無いので、何も付けないままにするのが典型的なミスである。\n\n訳：兄は将来、技術者になりたいので、福岡の大学でコンピューター科学を学んでいる。\n\n①studies は study の三人称単数現在形で、y を i に変えて -es を付けた形で正しい。②at a university の university は「ユ」の音（子音）で始まるので、a を付けて正しい。③wants to は want to 〜（〜したい）の形で、主語 he に合わせて -s が付いていて正しい。",
+    "tips": "「be ＋ 職業」でも、数えられる名詞の単数なら a／an が必要。an は母音の「音」の前（an engineer・an hour）、a は子音の音の前（a university）。"
+  },
+  {
+    "id": "en-gobun-137",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy new glasses ①【is】 ②【much lighter】 than my old ones, so I ③【don't get】 headaches ④【anymore】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：2つの部分が組になった物（glasses・scissors・pants）は複数扱い\n\n正しくは ① is → are。\n\n手順1：glasses（めがね）は、レンズが2つ組になった物なので、1つでも複数形で表し、複数として扱う。scissors（はさみ）・pants（ズボン）も同じである。\n手順2：主語 My new glasses は複数扱いなので、be 動詞は are にする。後ろの my old ones（前のめがね）が複数の ones になっていることからも、複数として扱っていることがわかる。「新しいめがね（1つ）」という日本語につられて is にするのが典型的なミスである。\n\n訳：新しいめがねは前のめがねよりずっと軽いので、もう頭痛がしなくなった。\n\n②much lighter は比較級 lighter を much が強めた形で「ずっと軽い」を表し正しい。③don't get は「（頭痛が）起こらない」を表す現在形の否定で、主語 I に合わせて正しい。④anymore は否定文で「もう〜ない」を表し正しい。",
+    "tips": "glasses・scissors・pants・jeans は1つでも複数扱い（数えるときは a pair of glasses）。a pair of 〜 が主語なら pair に合わせて単数。"
+  },
+  {
+    "id": "en-gobun-138",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThis is ①【the first time】 I ②【ride】 a horse, so I'm ③【a little】 nervous, but the guide says this horse is ④【very gentle】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：This is the first time ＋ 現在完了（〜するのはこれが初めてだ）\n\n正しくは ② ride → have ridden。\n\n手順1：「〜するのはこれが初めてだ」は This is the first time (that) 〜 と言い、that 以下には「今までに〜したことがある」という経験を表す現在完了を使う。\n手順2：「今まで一度も乗ったことがなく、今回が1回目」という意味なので、I have ridden a horse とする（ride の過去分詞は ridden）。日本語の「乗るのは」につられて現在形 ride にするのが典型的なミスである。\n\n訳：馬に乗るのはこれが初めてなので少し緊張しているが、ガイドさんはこの馬はとてもおとなしいと言っている。\n\n①the first time は「初めて（の回）」を表し、This is the first time の形で正しい。③a little は形容詞 nervous を修飾して「少し」を表し正しい。④very gentle は形容詞 gentle（おとなしい）を very が強めた形で正しい。",
+    "tips": "「This is the first time ＋ 主語 ＋ have ＋ 過去分詞」。過去の話なら That was the first time ＋ 主語 ＋ had ＋ 過去分詞 になる。"
+  },
+  {
+    "id": "en-gobun-139",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWhen I ①【got home】, my mother ②【was】 ③【busy to prepare】 food for the party, so I ④【helped】 her set the table.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：be busy 〜ing（〜するのに忙しい）\n\n正しくは ③ busy to prepare → busy preparing。\n\n手順1：「〜するのに忙しい」は be busy 〜ing と言い、busy の後ろには to 不定詞ではなく -ing の形を置く。\n手順2：したがって my mother was busy preparing food とする。「〜するのに」を目的の to 不定詞で表そうとして busy to prepare とするのが典型的なミスである。\n\n訳：私が帰宅したとき、母はパーティーの料理の準備で忙しかったので、私はテーブルの用意を手伝った。\n\n①got home は「家に着いた」を表し、home は副詞なので to を付けない形で正しい。②was は過去の状態を表し、主語 my mother に合わせて正しい。④helped は help ＋ 人 ＋ 動詞の原形（人が〜するのを手伝う）の形で、後ろの set が原形で正しい。",
+    "tips": "be busy 〜ing・spend 時間 〜ing・have trouble 〜ing は、どれも後ろが -ing の形。to 不定詞にしない。"
+  },
+  {
+    "id": "en-gobun-140",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【If you are convenient】, let's ②【meet】 at the café ③【by the river】 tomorrow. I'll ④【be free】 after three.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：人を主語にしない形容詞 convenient（都合がよい）\n\n正しくは ① If you are convenient → If it is convenient for you。\n\n手順1：convenient は「（物事・時間が）都合がよい」を表す形容詞で、人を主語にして使えない。「あなたの都合がよければ」は、it を主語にして If it is convenient for you とする。\n手順2：日本語の「あなたが都合がよければ」につられて you を主語にするのが典型的なミスである（「あなたが暇なら」の If you are free は、free が人を主語にできる形容詞なので正しい）。\n\n訳：もし都合がよければ、明日、川沿いのカフェで会おう。私は3時以降なら空いているよ。\n\n②meet は Let's の後ろの原形で正しい。③by the river は「川のそばの」を表し、the café を後ろから修飾していて正しい。④be free は will の後ろの原形 be ＋ 形容詞 free（暇な）で、「空いている」を表し正しい。",
+    "tips": "convenient（都合がよい）・possible（可能な）は人を主語にしない。「It is convenient (possible) for 人」の形にする。free・busy・able は人を主語にできる。"
+  },
+  {
+    "id": "en-gobun-141",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【bought】 a new bag ②【last week】, but it is the same color ③【with】 yours, so ④【let's】 be careful not to mix them up.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：the same 〜 as …（…と同じ〜）\n\n正しくは ③ with → as。\n\n手順1：「…と同じ〜」は the same 〜 as … の形で表す。same と組み合わせるのは as であり、with ではない。\n手順2：したがって it is the same color as yours とする。日本語の「〜と同じ」の「と」を with（〜といっしょに）で表そうとするのが典型的なミスである。\n\n訳：先週新しいかばんを買ったが、あなたのかばんと同じ色なので、取り違えないように気をつけよう。\n\n①bought は buy の過去形で、last week に合っていて正しい。②last week は過去の時を表す語句で、前置詞を付けない形で正しい。④let's は後ろに原形 be を置いて「〜しよう」を表し正しい。",
+    "tips": "「the same 〜 as」「similar to」「different from」。same の後ろに with・to があれば as に直す。"
+  },
+  {
+    "id": "en-gobun-142",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nSince my older brother ①【is】 ②【good at】 ③【repairing】 things, I ④【got him fix】 my bike.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：get ＋ 人 ＋ to 不定詞（人に〜してもらう）\n\n正しくは ④ got him fix → got him to fix。\n\n手順1：「人に〜してもらう・させる」は get ＋ 人 ＋ to 不定詞 で表す。同じ意味の have ＋ 人 ＋ 動詞の原形（had him fix）とちがい、get の後ろは to が必要である。\n手順2：したがって I got him to fix my bike とする。have や make（使役動詞）と同じように原形を続けてしまうのが典型的なミスである（物を目的語にするなら I got my bike fixed（自転車を直してもらった）とも言える）。\n\n訳：兄は物を直すのが得意なので、私は兄に自転車を直してもらった。\n\n①is は主語 my older brother に合わせた be 動詞で、兄が今も得意だという現在の状態を表して正しい。②good at は be good at 〜（〜が得意だ）の形で正しい。③repairing は前置詞 at の後ろなので動名詞で正しい。",
+    "tips": "「人に〜してもらう」は have 人 do・get 人 to do。get のときだけ to が入る。"
+  },
+  {
+    "id": "en-gobun-143",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nLast winter, the heavy snow ①【continued】 ②【for days】 and ③【prevented】 the delivery trucks ④【to reach】 our village.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：prevent ＋ 目的語 ＋ from 〜ing（〜が…するのをさまたげる）\n\n正しくは ④ to reach → from reaching。\n\n手順1：prevent（さまたげる）は prevent ＋ 目的語 ＋ from 〜ing の形で「（目的語）が〜するのをさまたげる・〜できなくする」を表す。from は前置詞なので、後ろの動詞は動名詞 reaching にする。\n手順2：したがって prevented the delivery trucks from reaching our village とする。want 人 to 〜・ask 人 to 〜 と同じように to 不定詞を続けるのが典型的なミスである（keep ＋ 目的語 ＋ from 〜ing・stop ＋ 目的語 ＋ from 〜ing も同じ形）。\n\n訳：昨年の冬は大雪が何日も続き、配達のトラックが私たちの村に来られなかった。\n\n①continued は「続いた」を表す過去形で、Last winter に合っていて正しい。②for days は「何日も」と続いた長さを表し正しい。③prevented は prevent の過去形で、①と同じく過去のことを表し正しい。",
+    "tips": "「さまたげる・やめさせる」の prevent・keep・stop は「目的語 ＋ from 〜ing」。後ろに to 不定詞があれば誤り。"
+  },
+  {
+    "id": "en-gobun-144",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIt ①【was】 not my mother but my grandmother ②【which】 ③【taught】 me ④【how to】 knit.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：強調構文 It is 〜 that（who）…（…なのは〜だ）\n\n正しくは ② which → who（または that）。\n\n手順1：It was 〜 that … は、〜の部分を強める強調構文で「…したのは〜だった」を表す。強める語が人のときは、that のほかに who も使える。\n手順2：ここで強めているのは not my mother but my grandmother（母ではなく祖母）で、人である。which は物を表す語なので人を強める文では使えず、who（または that）に直す。強調構文の that を関係代名詞と同じように考え、which に置きかえてしまうのが典型的なミスである。\n\n訳：私に編み物を教えてくれたのは、母ではなく祖母だった。\n\n①was は It was 〜 の形で、過去のことを強めるので過去形で正しい。③taught は teach の過去形で、teach ＋ 人 ＋ how to 〜 の形で正しい。④how to は「〜のしかた」を表し正しい。",
+    "tips": "強調構文は「It is（was）＋ 強める語 ＋ that ＋ 残り」。強める語が人なら who も使えるが、which は物のときだけ（that ならどちらでもよい）。"
+  },
+  {
+    "id": "en-gobun-145",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nOur new puppy ①【runs】 ②【very fastly】, so it is ③【hard】 to catch him ④【when】 he gets out of the yard.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：形容詞と副詞が同じ形の語（fast）\n\n正しくは ② very fastly → very fast。\n\n手順1：fast は「速い」（形容詞）と「速く」（副詞）が同じ形の語で、-ly を付けた fastly という語は無い。\n手順2：runs（走る）を修飾する副詞として fast をそのまま使い、runs very fast とする。「形容詞に -ly を付けると副詞になる」（quick → quickly）という決まりをそのまま当てはめて fastly とするのが典型的なミスである。\n\n訳：うちの新しい子犬はとても速く走るので、庭から出てしまうと捕まえるのが大変だ。\n\n①runs は主語 Our new puppy（三人称単数）に合わせた現在形で正しい。③hard は it is hard to 〜（〜するのは難しい）の形で、「難しい」を表す形容詞として正しい。④when は「〜するとき」を表す接続詞で、後ろに he gets out という主語と動詞が続いて正しい。",
+    "tips": "fast・early・late・hard は形容詞と副詞が同じ形。fastly は無い語で、lately・hardly は意味の違う別の語になる。"
+  },
+  {
+    "id": "en-gobun-146",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nPlease ①【write】 your answers ②【on】 this sheet ③【by a pencil】 ④【so that】 you can erase mistakes easily.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：道具を表す前置詞 with（by は交通・通信の手段）\n\n正しくは ③ by a pencil → with a pencil（または in pencil）。\n\n手順1：「〜を使って」と道具を表すときは with を使う（write with a pencil・cut with scissors）。\n手順2：by は by bus・by email のように、交通や通信の手段を冠詞の無い名詞で表すときに使い、by a pencil とは言わない。日本語の「鉛筆で」の「で」をすべて by で表そうとするのが典型的なミスである（「鉛筆書きで」の意味で in pencil とも言う）。\n\n訳：まちがいを簡単に消せるように、この用紙に鉛筆で答えを書いてください。\n\n①write は Please の後ろの原形で正しい。②on は紙などの表面に書くときに使う前置詞で正しい。④so that は so that 主語 can 〜（〜できるように）の形で、目的を表し正しい。",
+    "tips": "道具は with（with a pen・with a knife）、交通・通信の手段は by ＋ 冠詞の無い名詞（by train・by phone）。手段を表す by の後ろに a・the があれば疑う。"
+  },
+  {
+    "id": "en-gobun-147",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy sister is only twelve, but she ①【is】 ②【already】 ③【almost】 ④【as taller as】 my mother.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：原級比較 as 〜 as …（…と同じくらい〜）\n\n正しくは ④ as taller as → as tall as。\n\n手順1：「…と同じくらい〜」は as ＋ 形容詞・副詞の原級（もとの形）＋ as … で表す。as と as の間には比較級ではなく原級を置く。\n手順2：したがって as tall as my mother とする。背の高さを比べているので比較級 taller を使いたくなるが、比較級を使うのは than と組み合わせるときである。\n\n訳：妹はまだ12歳だが、もう母とほとんど同じくらいの背の高さだ。\n\n①is は主語 she に合わせた be 動詞の現在形で正しい。②already は肯定文で「もう」を表し、be 動詞の後ろに置いて正しい。③almost は as tall as を修飾して「ほとんど（同じくらい）」を表し正しい。",
+    "tips": "「as ＋ 原級 ＋ as」「比較級 ＋ than」。as と as の間に -er・more があれば誤り。"
+  },
+  {
+    "id": "en-gobun-148",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy grandfather ①【learned】 me ②【how to】 fish ③【when】 I visited him ④【last summer】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：learn（学ぶ）と teach（教える）の区別\n\n正しくは ① learned → taught。\n\n手順1：learn は「（自分が）学ぶ・習う」という意味で、learn ＋ 人 の形はとらない。「人に〜を教える」は teach ＋ 人 ＋ 物 で表す。\n手順2：教えたのは祖父で、教わったのは me なので、teach の過去形 taught を使い My grandfather taught me how to fish とする。「教える」と「教わる（学ぶ）」の向きを取り違えるのが典型的なミスである（自分を主語にするなら I learned how to fish from my grandfather となる）。\n\n訳：昨年の夏に祖父を訪ねたとき、祖父は私に釣りのしかたを教えてくれた。\n\n②how to は「〜のしかた」を表し、how to fish（釣りのしかた）で正しい。③when は「〜したとき」を表す接続詞で正しい。④last summer は過去の時を表し、前置詞を付けない形で正しい。",
+    "tips": "teach 人 物（人に教える）・learn 物 from 人（人から学ぶ）。learn の直後に me・him などの人があれば誤り。"
+  },
+  {
+    "id": "en-gobun-149",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy father ①【stopped】 ②【to smoke】 five years ago ③【for his health】, and he hasn't ④【had】 a single cigarette since then.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：stop 〜ing（〜するのをやめる）と stop to 〜（〜するために立ち止まる）\n\n正しくは ② to smoke → smoking。\n\n手順1：stop 〜ing は「〜すること（していたこと）をやめる」を表す。一方、stop to 〜 は「〜するために（していたことを）止める・立ち止まる」という意味で、to 〜 は目的を表す。\n手順2：「健康のために5年前にたばこをやめ、それ以来1本も吸っていない」という内容なので、たばこを吸うこと自体をやめたことを表す stopped smoking にする。stopped to smoke では「たばこを吸うために手を止めた」となり、後ろの hasn't had a single cigarette since then（それ以来1本も吸っていない）と合わない。\n\n訳：父は健康のために5年前にたばこをやめ、それ以来1本も吸っていない。\n\n①stopped は five years ago に合う過去形で正しい。③for his health は「健康のために」を表し正しい。④had は have a cigarette（たばこを1本吸う）の have の過去分詞で、現在完了の否定 hasn't had（それ以来ずっと〜していない）の形で正しい。",
+    "tips": "stop 〜ing（やめる）と stop to 〜（〜するために止まる）は意味が違う。文の後半の内容に合うほうを選ぶ。"
+  },
+  {
+    "id": "en-gobun-150",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【hope you to enjoy】 your stay ②【in Japan】. Please ③【let me know】 ④【if】 you need anything.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：hope の語法（hope ＋ 人 ＋ to 不定詞 の形はとらない）\n\n正しくは ① hope you to enjoy → hope (that) you enjoy（または hope you will enjoy）。\n\n手順1：hope（望む）は、hope to 〜（自分が〜したいと思う）や hope (that) 主語 ＋ 動詞（〜であればよいと思う）の形で使い、want 人 to 〜 のような hope ＋ 人 ＋ to 不定詞 の形はとらない。\n手順2：「あなたが日本での滞在を楽しんでくれるといい」は、that 節を使って I hope (that) you enjoy your stay とする（hope の後ろの that 節では、これからのことを現在形でも will でも表せる）。want や ask と同じ形にして hope you to enjoy とするのが典型的なミスである。\n\n訳：日本での滞在を楽しんでもらえるといいな。何か必要なものがあれば知らせてね。\n\n②in Japan は「日本での」を表し、your stay を後ろから修飾して正しい。③let me know は let ＋ 人 ＋ 動詞の原形（人に〜させる）の形で「知らせて」を表し正しい。④if は「もし〜なら」を表す接続詞で、後ろに you need anything が続いて正しい。",
+    "tips": "want・ask・tell・expect は「人 ＋ to 不定詞」がとれるが、hope はとれない。hope は hope to 〜 か hope (that) 〜 の形。"
+  },
+  {
+    "id": "en-gobun-151",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【knocked on】 the door ②【several times】, but ③【there wasn't】 ④【someone】 at home.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：否定文では some ではなく any（someone → anyone）\n\n正しくは ④ someone → anyone。\n\n手順1：someone・something は主に肯定文で使い、否定文では anyone・anything を使う。not 〜 anyone で「だれも〜ない」を表す。\n手順2：there wasn't（〜がいなかった）という否定の文なので、there wasn't anyone at home とする（there was no one at home とも言える）。日本語の「だれか」の感覚で someone をそのまま否定文に使うのが典型的なミスである。\n\n訳：何度かドアをノックしたが、家にはだれもいなかった。\n\n①knocked on は knock on 〜（〜をノックする）の過去形で正しい。②several times は「何度か」を表し正しい。③there wasn't は There is 構文の過去の否定で、後ろにくる anyone（単数扱い）に合わせて was を使い正しい。",
+    "tips": "「だれも〜ない」は not 〜 anyone（＝ no one）。否定文に someone・something があれば anyone・anything に直す。"
+  },
+  {
+    "id": "en-gobun-152",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy cousin from Seattle ①【stayed】 with us ②【during】 three weeks ③【in】 August, and we ④【took】 her to many places.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：for（期間の長さ）と during（特定の期間の間に）の区別\n\n正しくは ② during → for。\n\n手順1：for は「〜の間」と期間の長さ（three weeks・two hours など）を表す。during は「〜の間に」と、the summer vacation・my stay のような特定の期間を表す名詞の前に置く。\n手順2：three weeks は「3週間」という長さなので、for three weeks とする。日本語の「3週間の間」につられて during を使うのが典型的なミスである（during August・during the summer vacation のように、いつの期間かを表す名詞なら during を使う）。\n\n訳：シアトルから来たいとこが8月に3週間私たちの家に泊まり、私たちはいとこをいろいろな場所に連れていった。\n\n①stayed は stay with 人（人の家に泊まる）の過去形で正しい。③in は月の前に置いて「8月に」を表し正しい。④took は take 人 to 場所（人を〜へ連れていく）の過去形で正しい。",
+    "tips": "「for ＋ 数字のついた長さ」「during ＋ 特定の期間（the vacation・my stay）」。during の後ろに three weeks・two hours があれば for に直す。"
+  },
+  {
+    "id": "en-gobun-153",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nPhysics ①【are】 ②【the subject】 I find ③【most difficult】, but I ④【have to】 pass the exam next week.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：-s で終わる学問名（physics・mathematics・economics）は単数扱い\n\n正しくは ① are → is。\n\n手順1：physics（物理学）は最後が -s で終わるが、複数形ではなく1つの学問の名前なので、単数として扱う。mathematics（数学）・economics（経済学）も同じである。\n手順2：主語 Physics が単数なので、be 動詞は is にする。補語が the subject（1つの科目）と単数になっていることからも、主語が単数だとわかる。語尾の -s を複数形の -s と思い込んで are にするのが典型的なミスである。\n\n訳：物理は私がいちばん難しいと感じる科目だが、来週の試験には合格しなければならない。\n\n②the subject は、後ろの I find most difficult（私がいちばん難しいと感じる）で「どの科目か」が決まるので the が付いていて正しい（目的格の関係代名詞 that が省略されている）。③most difficult は find ＋ 目的語 ＋ 形容詞（〜を…だと思う）の形容詞にあたる部分で、difficult の最上級であり正しい（目的語は前の the subject）。④have to は「〜しなければならない」を表し、主語 I に合わせた形で正しい。",
+    "tips": "physics・mathematics・economics・news は -s で終わっても単数扱い。主語が -s で終わる語のときは、本当に複数形かを意味で確かめる。"
+  },
+  {
+    "id": "en-gobun-154",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIn this town, ①【the elderly】 ②【often】 ③【needs】 help with shopping, so high school students ④【volunteer】 to carry their bags.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：the ＋ 形容詞（〜な人々）は複数扱い\n\n正しくは ③ needs → need。\n\n手順1：the ＋ 形容詞 で「〜な人々」を表すことがある。the elderly は「お年寄りの人々（elderly people）」、the young は「若い人々」を表し、複数として扱う。\n手順2：主語 the elderly は複数扱いなので、動詞に -s を付けず need にする。後ろの their bags（その人たちのかばん）が複数を受ける their になっていることからもわかる。the elderly に複数の s が付いていないので、三人称単数と思い込んで needs にするのが典型的なミスである。\n\n訳：この町では、お年寄りが買い物の手助けを必要とすることが多いので、高校生がボランティアで荷物を運んでいる。\n\n①the elderly は「お年寄りの人々」を表す the ＋ 形容詞の形で正しい。②often は頻度を表す副詞で、一般動詞 need の前に置いて正しい。④volunteer は volunteer to 〜（自分から進んで〜する）の形の動詞で、主語 high school students（複数）に合わせて -s が無く正しい。",
+    "tips": "the elderly・the young・the rich・the poor（〜な人々）は複数扱い。the ＋ 形容詞が主語なら動詞に -s を付けない。"
+  },
+  {
+    "id": "en-gobun-155",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWhile I ①【was waiting】 for the bus ②【in London】, I ③【was spoken by】 a friendly man ④【who】 asked me where I was from.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：動詞 ＋ 前置詞のまとまり（speak to など）の受動態\n\n正しくは ③ was spoken by → was spoken to by。\n\n手順1：speak to 人（人に話しかける）のように「動詞 ＋ 前置詞」で1つの他動詞の働きをする言い方を受動態にするときは、前置詞を残して be 動詞 ＋ 過去分詞 ＋ 前置詞 とする。\n手順2：能動態は A friendly man spoke to me. なので、受動態は I was spoken to by a friendly man となる。to と by が並ぶ形が不自然に見えて to を落とすのが典型的なミスである（laugh at → be laughed at、take care of → be taken care of も同じ）。\n\n訳：ロンドンでバスを待っていたとき、気さくな男性に話しかけられ、どこの出身かを聞かれた。\n\n①was waiting は while 節の中で、過去に続いていた動作「〜していた」を表す過去進行形で正しい。②in London は場所を表し正しい。④who は a friendly man（人）を先行詞とする主格の関係代名詞で正しい。",
+    "tips": "speak to・laugh at・take care of の受動態は前置詞を残す。be spoken to by・be laughed at by のように前置詞が2つ並んでよい。"
+  },
+  {
+    "id": "en-gobun-156",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nKenta ①【didn't come】 to the meeting ②【yesterday】, and he ③【usually】 arrives early, so he ④【must forget】 about it.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：must have ＋ 過去分詞（〜したにちがいない）\n\n正しくは ④ must forget → must have forgotten。\n\n手順1：must ＋ 動詞の原形は「〜しなければならない」か、今のことについての「〜にちがいない」を表す。過去のことについて「〜したにちがいない」と推量するときは、must have ＋ 過去分詞 にする。\n手順2：会議に来なかったのは昨日（過去）のことで、ふだんは早く来る人が来なかったことから「忘れていたにちがいない」と推量しているので、he must have forgotten about it とする（forget の過去分詞は forgotten）。must forget のままでは「忘れなければならない」の意味にもとれ、過去の推量を表せない。\n\n訳：健太は昨日の会議に来なかったし、ふだんは早く来るので、会議のことを忘れていたにちがいない。\n\n①didn't come は yesterday に合う過去の否定で正しい。②yesterday は過去の時を表し正しい。③usually は頻度を表す副詞で、一般動詞 arrives の前に置いて正しい。",
+    "tips": "過去の推量は「must have ＋ 過去分詞（〜したにちがいない）」「can't have ＋ 過去分詞（〜したはずがない）」。過去のことなのに must ＋ 原形なら誤り。"
+  },
+  {
+    "id": "en-gobun-157",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nAbout ①【three hundreds】 people ②【came】 ③【to】 the opening ④【of the new shopping mall】 on Sunday.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：数詞 hundred・thousand（前に数があるときは -s を付けない）\n\n正しくは ① three hundreds → three hundred。\n\n手順1：hundred（百）・thousand（千）は、前に two・three などの数があっても -s を付けない。「300人」は three hundred people とする。\n手順2：three（3）という複数を表す数につられて hundreds と -s を付けるのが典型的なミスである。hundreds of 〜（何百もの〜）のように、前に数が無く「たくさん」を表すときだけ -s を付ける。\n\n訳：日曜日の新しいショッピングモールの開店には、約300人が来た。\n\n②came は come の過去形で、この前の日曜日の出来事を表し正しい。③to は come to 〜（〜に来る）の形で行き先を表し正しい。④of the new shopping mall は the opening を後ろから修飾して「新しいショッピングモールの」を表し正しい。",
+    "tips": "「数 ＋ hundred／thousand ＋ 名詞」では hundred・thousand に -s を付けない（five thousand yen）。-s が付くのは hundreds of 〜・thousands of 〜（何百・何千もの）のときだけ。"
+  },
+  {
+    "id": "en-gobun-158",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nEmi and Yui live ①【near】 my house, and they ②【are】 ③【both】 ④【my best friend】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：主語が複数なら補語の名詞も複数形\n\n正しくは ④ my best friend → my best friends。\n\n手順1：they are 〜（彼女たちは〜だ）のように、be 動詞の後ろで主語を説明する名詞（補語）は、主語と同じ人を表すので、主語に合わせて数をそろえる。\n手順2：主語 they（エミとユイの2人）は複数なので、補語も複数形にして my best friends とする。日本語の「親友だ」には単数・複数の区別が無いので、friend のままにするのが典型的なミスである。\n\n訳：エミとユイは私の家の近くに住んでいて、2人とも私の親友だ。\n\n①near は「〜の近くに」を表す前置詞で、後ろに直接 my house を置いて正しい。②are は主語 they（複数）に合わせた be 動詞で正しい。③both は be 動詞の後ろに置いて「2人とも」を表し正しい。",
+    "tips": "「They are ＋ 名詞」「We are ＋ 名詞」の名詞は複数形（They are doctors.）。主語が複数なのに be 動詞の後ろの名詞が単数なら疑う。"
+  },
+  {
+    "id": "en-gobun-159",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nOf all the ①【subjects】 at school, I like music ②【better】, ③【because】 I enjoy ④【singing】 with my classmates.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：3つ以上の中で「いちばん好き」は like 〜 (the) best\n\n正しくは ② better → best（または the best）。\n\n手順1：2つを比べて「〜のほうが好き」は like A better than B、3つ以上の中で「〜がいちばん好き」は like 〜 (the) best で表す。\n手順2：Of all the subjects at school（学校のすべての教科の中で）と、3つ以上の中から選んでいるので、最上級の best を使い I like music best とする。Which do you like better, A or B? の better と混同し、比べる数（2つか、3つ以上か）を確かめないのが典型的なミスである。\n\n訳：学校のすべての教科の中で、私は音楽がいちばん好きだ。クラスメートと歌うのが楽しいからだ。\n\n①subjects は Of all the 〜（すべての〜の中で）の後ろなので複数形で正しい。③because は理由を表す接続詞で、後ろに I enjoy 〜 という主語と動詞のある節が続いて正しい。④singing は enjoy の目的語なので動名詞で正しい。",
+    "tips": "「of all 〜」「of the three」「in my class」のように3つ以上の範囲があれば最上級（best）。2つを比べるなら比較級（better）。"
+  },
+  {
+    "id": "en-gobun-160",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIt's ①【going to】 rain ②【this afternoon】. ③【Take】 an umbrella with you, ④【and】 you'll get wet.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：命令文 ＋ or …（〜しなさい、さもないと…）\n\n正しくは ④ and → or。\n\n手順1：命令文の後ろに and を続けると「〜しなさい、そうすれば…」、or を続けると「〜しなさい、さもないと…」を表す。\n手順2：「かさを持っていきなさい」の後ろが you'll get wet（ぬれてしまうよ）で、かさを持っていかなかった場合の悪い結果を言っているので、or にする。and のままだと「かさを持っていけば、ぬれるよ」となり意味が通らない。\n\n訳：午後は雨が降りそうだ。かさを持っていきなさい、さもないとぬれるよ。\n\n①going to は be going to 〜 で「（今の様子から）〜しそうだ」を表し、It's going to rain の形で正しい。②this afternoon は「今日の午後」を表し、前置詞を付けない形で正しい。③Take は命令文の最初に置く動詞の原形で、take 〜 with you（〜を持っていく）の形で正しい。",
+    "tips": "「命令文, and 〜」はそうすれば（よい結果）、「命令文, or 〜」はさもないと（悪い結果）。後ろの内容がよい結果か悪い結果かで選ぶ。"
+  },
+  {
+    "id": "en-gobun-161",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【Even】 it rains a little tomorrow, we ②【will】 hold the sports day ③【as planned】, ④【so】 please bring a raincoat.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：even if（たとえ〜しても）― even だけでは節をつなげない\n\n正しくは ① Even → Even if。\n\n手順1：even（〜でさえ）は副詞で接続詞ではないので、後ろに主語と動詞のある節（it rains a little tomorrow）を続けて、2つの節をつなぐことはできない。\n手順2：「たとえ明日少し雨が降っても」は、接続詞 if と組み合わせた even if を使い Even if it rains a little tomorrow とする（実際にそうであることを言う「〜だけれども」なら even though）。日本語の「たとえ〜でも」を even 1語で表そうとするのが典型的なミスである。\n\n訳：たとえ明日少し雨が降っても運動会は予定どおり行うので、雨がっぱを持ってきてください。\n\n②will は主節で未来の予定を表し、if 節の中ではないので will を使えて正しい。③as planned は「予定どおりに」を表し正しい。④so は「だから」を表す接続詞で、後ろに please bring 〜 が続いて正しい。",
+    "tips": "「たとえ〜でも」は even if、「〜だけれども（事実）」は even though。even 1語の後ろに主語 ＋ 動詞が続いていたら誤り。"
+  },
+  {
+    "id": "en-gobun-162",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【usually】 ②【prefer】 walking ③【than】 taking the bus ④【when the weather is nice】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：prefer A to B（B より A を好む）\n\n正しくは ③ than → to。\n\n手順1：prefer は「〜のほうを好む」という意味の動詞で、比べる相手は than ではなく to で表し、prefer A to B とする。\n手順2：prefer は意味の中に「〜のほうが」という比較を含むが、比較級ではないので than は使わない。日本語の「〜より」を比較級と同じ than で表そうとするのが典型的なミスである（like A better than B なら than を使う）。\n\n訳：天気のよい日は、私はたいていバスに乗るより歩くほうが好きだ。\n\n①usually は頻度を表す副詞で、一般動詞 prefer の前に置いて正しい。②prefer は「〜のほうを好む」を表し、主語 I に合わせた現在形で正しい。④when the weather is nice は「天気がよいときは」を表す接続詞 when の節で正しい。",
+    "tips": "prefer A to B・superior to・senior to のように、比べる相手に to を使う語がある。than を使うのは比較級（better・more など）のときだけ。"
+  },
+  {
+    "id": "en-gobun-163",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【How】 do you think ②【about】 my idea of ③【holding】 the class reunion ④【in Kamakura】?",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：「どう思うか」は What do you think 〜?\n\n正しくは ① How → What。\n\n手順1：「〜についてどう思いますか」は What do you think about（of）〜? と言う。think の後ろには「考える内容」が入るので、それをたずねる疑問詞は what（何を）になる。\n手順2：日本語の「どう」につられて How を使うのが典型的なミスである。How を使うなら How do you feel about 〜?（〜についてどう感じますか）のように feel と組み合わせる。\n\n訳：同窓会を鎌倉で開くという私の考えについて、どう思いますか。\n\n②about は think about 〜（〜について考える）の形で正しい。③holding は前置詞 of の後ろなので動名詞で、hold（開く・催す）の -ing 形で正しい。④in Kamakura は開く場所を表し正しい。",
+    "tips": "「どう思う？」は What do you think?、「どう感じる？」は How do you feel?。How do you think は誤り。"
+  },
+  {
+    "id": "en-gobun-164",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI couldn't ①【join】 the band practice ②【yesterday】 because I ③【must】 ④【go】 to the dentist after school.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：must には過去形が無い（過去の「〜しなければならなかった」は had to）\n\n正しくは ③ must → had to。\n\n手順1：must（〜しなければならない）には過去形が無いので、過去のことを言うときは同じ意味の have to の過去形 had to を使う。\n手順2：昨日バンドの練習に参加できなかった理由を述べており、歯医者に行かなければならなかったのも昨日（過去）のことなので、because I had to go to the dentist とする。must を過去のことにもそのまま使うのが典型的なミスである。\n\n訳：昨日は放課後に歯医者に行かなければならなかったので、バンドの練習に参加できなかった。\n\n①join は couldn't の後ろの原形で「参加する」を表し正しい。②yesterday は過去の時を表し、couldn't（過去）と合っていて正しい。④go は had to の後ろに置く原形で正しい。",
+    "tips": "must には過去形が無い。過去は had to、未来は will have to で表す。過去の語句があるのに must があれば誤り。"
+  },
+  {
+    "id": "en-gobun-165",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI can't believe it ①【has】 ②【already】 been two years ③【since】 my family ④【has moved】 to Niigata.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：It has been 〜 since …（…してから〜になる）の since の後ろは過去形\n\n正しくは ④ has moved → moved。\n\n手順1：It has been two years since 〜 は「〜してから2年になる」を表す。since の後ろには、その期間が始まった時点の出来事を置き、過去の1回の出来事なので過去形で表す。\n手順2：引っ越したのは2年前の1回の出来事なので、since my family moved to Niigata とする。文の前半が現在完了 has been なので、それにつられて since の後ろも現在完了 has moved にするのが典型的なミスである。\n\n訳：家族で新潟に引っ越してから、もう2年になるなんて信じられない。\n\n①has は it has been（現在完了）の has で、主語 it に合わせて正しい。②already は現在完了の has と過去分詞 been の間に置いて「もう」を表し正しい。③since は「〜して以来」を表す接続詞で正しい。",
+    "tips": "「It has been ＋ 期間 ＋ since ＋ 主語 ＋ 過去形」。since の後ろは始まりの1回の出来事なので、現在完了ではなく過去形にする。"
+  },
+  {
+    "id": "en-gobun-166",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nDuring my trip to Spain, I ①【couldn't】 make myself ②【understand】 ③【in】 English, so I ④【used】 a translation app.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：make oneself understood（自分の言うことを相手にわからせる）\n\n正しくは ② understand → understood。\n\n手順1：make ＋ 目的語 ＋ 過去分詞 は「目的語を〜される状態にする」を表す。make myself understood は「自分を（相手に）理解される状態にする」、つまり「自分の言うことを通じさせる」という決まった言い方である。\n手順2：目的語 myself は「理解する」側ではなく「理解される」側なので、過去分詞 understood にする。make ＋ 目的語 ＋ 動詞の原形（make him wait など）と同じ形にして understand とするのが典型的なミスである。\n\n訳：スペイン旅行の間、英語では話が通じなかったので、翻訳アプリを使った。\n\n①couldn't は「〜できなかった」を表し、過去の旅行の話に合っていて正しい。③in は in English（英語で）のように言語を表すときの前置詞で正しい。④used は use の過去形で、過去の旅行の話に合っていて正しい。",
+    "tips": "make oneself understood（話を通じさせる）・make oneself heard（声を届かせる）は過去分詞。目的語が「〜される」側なら過去分詞にする。"
+  },
+  {
+    "id": "en-gobun-167",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe clerk at the souvenir shop ①【spoke to】 us ②【friendly】 and ③【helped】 us ④【choose】 gifts for our families.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：-ly で終わる形容詞（friendly・lovely）は副詞として使えない\n\n正しくは ② friendly → in a friendly way（または in a friendly manner）。\n\n手順1：friendly（親しみやすい・感じのよい）は -ly で終わるが、副詞ではなく形容詞である（a friendly clerk のように名詞を修飾する）。そのため spoke to us（話しかけた）という動詞を修飾することはできない。\n手順2：「感じよく話しかけた」と動詞を修飾するときは、in a friendly way（親しみのこもった態度で）を使い spoke to us in a friendly way とする。-ly で終わる語はすべて副詞だと考えて、quickly・kindly と同じように使うのが典型的なミスである（lovely・lonely・lively も同じく形容詞）。\n\n訳：土産物店の店員は私たちに感じよく話しかけ、家族へのお土産を選ぶのを手伝ってくれた。\n\n①spoke to は speak to 人（人に話しかける）の過去形で正しい。③helped は help ＋ 人 ＋ 動詞の原形（人が〜するのを手伝う）の過去形で正しい。④choose は helped us の後ろに置く動詞の原形で正しい。",
+    "tips": "friendly・lovely・lonely・lively は -ly で終わるが形容詞（friendly・lovely・lively は名詞に -ly が付いた語）。動詞を修飾するときは in a friendly way のように言いかえる。"
+  },
+  {
+    "id": "en-gobun-168",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy brother and I ①【both】 ②【play】 the guitar, but he is ③【better guitarist】 of the two, so he ④【usually】 plays the solo parts.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：the ＋ 比較級 ＋ of the two（2つ［2人］のうちで〜なほう）\n\n正しくは ③ better guitarist → the better guitarist。\n\n手順1：2つ（2人）を比べて「2人のうちで〜なほう」と言うときは、比較級の前に the を付けて the ＋ 比較級 ＋ of the two とする。2人のうちのどちらか一方に決まるので、特定のものを表す the が必要になる。\n手順2：he is the better guitarist of the two とする。than が無いので比較級には何も付けなくてよいと考えるのが典型的なミスである。また、guitarist は数えられる名詞の単数なので、冠詞の無い better guitarist の形のままでは使えない。\n\n訳：兄と私はどちらもギターを弾くが、2人のうちでは兄のほうが上手なので、ふだんは兄がソロの部分を弾く。\n\n①both は主語 My brother and I の後ろ、一般動詞 play の前に置いて「2人とも」を表し正しい。②play は主語 My brother and I（複数）に合わせた現在形で、play the guitar（ギターを弾く）の形で正しい。④usually は頻度を表す副詞で、一般動詞 plays の前に置いて正しい。",
+    "tips": "than が無く of the two（2人のうちで）が続く比較級には the を付ける。「the taller of the two」「the better of the two」の形で覚える。"
+  },
+  {
+    "id": "en-gobun-169",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMr. Kimura and his wife ①【runs】 a small soba restaurant ②【near】 the river, and their handmade noodles ③【are】 ④【popular with】 tourists.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：A and B が主語のときは複数扱い（主語と動詞の一致）\n\n正しくは ① runs → run。\n\n手順1：主語は Mr. Kimura and his wife（木村さんと奥さん）で、and で2人を結んでいるので複数である。複数の主語に続く現在形の動詞には三単現の s を付けない。\n手順2：run a restaurant（店を営む）の run をそのまま使い、Mr. Kimura and his wife run a small soba restaurant とする。動詞の直前にある his wife（単数）だけを見て s を付けるのが典型的なミスである。\n\n訳：木村さん夫妻は川の近くで小さなそば店を営んでいて、手打ちのそばは観光客に人気がある。\n\n②near は「〜の近くに」を表す前置詞で、near the river の形で正しい。③are は主語 their handmade noodles（複数）に合わせた be 動詞で正しい。④popular with は be popular with 人（人に人気がある）の形で正しい。",
+    "tips": "主語に and があれば複数扱い。動詞のすぐ前の名詞（his wife）ではなく、主語全体を見て s の有無を決める。"
+  },
+  {
+    "id": "en-gobun-170",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy cousin ①【who works】 at a bank in Toyama ②【married with】 a doctor ③【from】 Nagasaki ④【last spring】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：他動詞 marry（〜と結婚する）\n\n正しくは ② married with → married（または got married to）。\n\n手順1：marry は「〜と結婚する」という意味の他動詞で、結婚する相手を前置詞なしで直後に置く（marry 人）。\n手順2：日本語の「〜と」につられて with を付けるのが典型的なミスである。get married to 人 の形にするなら前置詞は to を使う。\n\n訳：富山の銀行で働いているいとこは、去年の春、長崎出身の医師と結婚した。\n\n①who works は先行詞 My cousin（人・単数）を受ける主格の関係代名詞と三単現の動詞で正しい。③from は a doctor from Nagasaki（長崎出身の医師）のように出身を表して正しい。④last spring は過去を表す語句で、過去形 married と合っていて正しい。",
+    "tips": "marry・discuss・enter・resemble は日本語で「〜と」「〜について」「〜に」と訳すが、前置詞なしで目的語を置く他動詞。"
+  },
+  {
+    "id": "en-gobun-171",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【borrowed】 two novels ②【from】 the city library last week, but I haven't read ③【it】 ④【yet】 because I have been busy.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：代名詞の数（前に出た名詞が複数なら them で受ける）\n\n正しくは ③ it → them。\n\n手順1：③ が指しているのは前に出た two novels（2冊の小説）で、複数の名詞である。\n手順2：複数の名詞を目的語の代名詞で受けるときは them を使う。it は単数の物を受ける代名詞なので、2冊の本を指すことはできない。日本語では「それ」と「それら」をあまり区別しないため、つい it にしてしまうのが典型的なミスである。\n\n訳：先週、市立図書館で小説を2冊借りたが、忙しかったのでまだ読んでいない。\n\n①borrowed は borrow（借りる）の過去形で、last week と合っていて正しい。②from は borrow 物 from 場所（〜から借りる）の形で正しい。④yet は否定文の現在完了で「まだ（〜していない）」を表して正しい。",
+    "tips": "代名詞を見たら、指している名詞までさかのぼって単数か複数かを確かめる。複数の物なら they／them。"
+  },
+  {
+    "id": "en-gobun-172",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy friends and I ①【are going to】 play tennis ②【in the park】 ③【after school】. ④【Do you can】 join us?",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：助動詞の疑問文（助動詞を主語の前に出し、do は使わない）\n\n正しくは ④ Do you can → Can you。\n\n手順1：can・will・must などの助動詞がある文を疑問文にするときは、助動詞を主語の前に出す（You can join us. → Can you join us?）。\n手順2：一般動詞の疑問文と同じように Do を付けて Do you can 〜? とするのが典型的なミスである。助動詞と do を一緒に使うことはない。\n\n訳：友達と私は放課後に公園でテニスをする予定です。あなたも参加できますか。\n\n①are going to は「〜する予定だ」を表し、主語 My friends and I（複数）に合わせて are を使っていて正しい。②in the park は場所を表して正しい。③after school は「放課後に」を表す決まった言い方で正しい。",
+    "tips": "文に can・will などの助動詞があれば、疑問文は助動詞を前に出すだけ。Do を付けるのは助動詞の無い一般動詞の文。"
+  },
+  {
+    "id": "en-gobun-173",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【After】 the concert, either my parents or my older sister ②【are】 going to ③【pick me up】 ④【at the hall】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：either A or B が主語のときの動詞（B に合わせる）\n\n正しくは ② are → is。\n\n手順1：either A or B（A か B のどちらか）が主語のとき、動詞は動詞に近いほうの B に合わせる。\n手順2：この文の B は my older sister（姉・単数）なので、be going to の be 動詞は is にする。前にある my parents（複数）につられて are にするのが典型的なミスである。neither A nor B も同じく B に合わせる。\n\n訳：コンサートの後は、両親か姉のどちらかが会場まで私を迎えに来てくれることになっている。\n\n①After は「〜の後で」を表す前置詞で、After the concert の形で正しい。③pick me up は pick up 人（人を〈車などで〉迎えに行く）で、目的語が代名詞のときは pick と up の間に置くので正しい。④at the hall は迎えに来る場所を表して正しい。",
+    "tips": "either A or B・neither A nor B・not only A but also B は、動詞に近い B に合わせる。both A and B だけはいつも複数。"
+  },
+  {
+    "id": "en-gobun-174",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI'm sorry I ①【didn't answer】 when you ②【called】 last night. I ③【took】 a bath, so I ④【couldn't hear】 the phone ring.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：過去進行形（過去のある時点にちょうどしている途中だった動作）\n\n正しくは ③ took → was taking。\n\n手順1：電話がかかってきた「その時点」に、入浴の「途中」だったことを言いたいので、過去進行形 was taking（〜している最中だった）を使う。\n手順2：過去形 took は「お風呂に入った」という出来事を1つ述べるだけで、電話が鳴ったその時点で入浴の最中だったことを表せない。そのため「だから電話が鳴るのが聞こえなかった」という理由につながらない。日本語の「入っていた」をそのまま過去形にしてしまうのが典型的なミスである。\n\n訳：昨夜電話をくれたときに出なくてごめんなさい。お風呂に入っていたので、電話が鳴るのが聞こえなかったのです。\n\n①didn't answer は過去の出来事の否定で正しい。②called は last night の出来事を表す過去形で正しい。④couldn't hear は「聞こえなかった」を表し、hear ＋ 目的語 ＋ 動詞の原形（the phone ring）の形をとって正しい。",
+    "tips": "「〜したとき、…している最中だった」は When 〜（過去形）, 主語 was／were 〜ing。途中だったほうの動作を過去進行形にする。"
+  },
+  {
+    "id": "en-gobun-175",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe comedian's story ①【was】 ②【so funny】 that even our strict principal, ③【who】 rarely smiles, ④【couldn't help to laugh】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：cannot help 〜ing（〜せずにはいられない）\n\n正しくは ④ couldn't help to laugh → couldn't help laughing。\n\n手順1：can't help 〜ing は「〜せずにはいられない・思わず〜してしまう」という決まった言い方で、help の後ろは動名詞（〜ing）にする。この help は「避ける」という意味で、avoid と同じように動名詞を目的語にとる。\n手順2：help ＋ to 不定詞（〜するのを手伝う・〜するのに役立つ）と混ぜて to laugh にするのが典型的なミスである。couldn't help but laugh という言い方もある。\n\n訳：その芸人の話はとてもおもしろかったので、めったに笑わない厳しい校長先生でさえ思わず笑ってしまった。\n\n①was は主語 The comedian's story（単数）に合わせた過去形で正しい。②so funny は so 〜 that …（とても〜なので…）の so で正しい。③who は先行詞 our strict principal（人）について説明を加える関係代名詞で、コンマの後ろでも使えて正しい。",
+    "tips": "cannot help 〜ing・feel like 〜ing・be worth 〜ing は 〜ing で覚える決まった形。help の直後が to 〜 なら「手伝う」の意味になる。"
+  },
+  {
+    "id": "en-gobun-176",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【Late】, I have been ②【too busy】 with my part-time job ③【to cook】, so I often ④【eat】 instant noodles for dinner.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：形の似た副詞 late（遅く）と lately（最近）\n\n正しくは ① Late → Lately。\n\n手順1：「最近（このところ）ずっと忙しい」と言いたいので、現在完了とともによく使う副詞 lately（最近）を使う。recently も使える。\n手順2：late は形容詞「遅い」・副詞「遅く」（stay up late＝夜遅くまで起きている）の意味で、「最近」の意味は無い。-ly の付かない形でも同じ意味だと考えるのが典型的なミスである（hard と hardly なども意味が違う）。\n\n訳：最近はアルバイトが忙しすぎて料理ができないので、夕食にインスタントラーメンを食べることが多い。\n\n②too busy は too 〜 to …（あまりに〜で…できない）の too で正しい。③to cook は too 〜 to … の to 不定詞で正しい。④eat は often（よく）とともに今の習慣を表す現在形で正しい。",
+    "tips": "lately（最近）は現在完了と相性がよい。late（遅く）・hard（熱心に）とは -ly の有無で意味が変わる。"
+  },
+  {
+    "id": "en-gobun-177",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe rain ①【stopped】 just before the game, so we ②【hadn't to】 change the schedule, and the players ③【were able to】 ④【warm up】 outside.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：have to の否定（don't have to・didn't have to）\n\n正しくは ② hadn't to → didn't have to。\n\n手順1：have to（〜しなければならない）の have は助動詞ではなく一般動詞として扱うので、否定文は do／does／did を使って don't have to・didn't have to とする。didn't have to は「〜しなくてよかった・〜する必要がなかった」の意味になる。\n手順2：have を助動詞のように考えて hadn't to とするのが典型的なミスである。過去の文なので did を使い、have は原形にもどす。\n\n訳：試合の直前に雨がやんだので、予定を変える必要はなく、選手たちは外でウォーミングアップをすることができた。\n\n①stopped は過去の出来事を表す過去形で正しい。③were able to は「〜することができた」を表し、主語 the players（複数）に合わせて were を使っていて正しい。④warm up は were able to の後ろに置く動詞の原形で正しい。",
+    "tips": "have to の否定・疑問は一般動詞と同じく do／did を使う（didn't have to／Did you have to 〜?）。"
+  },
+  {
+    "id": "en-gobun-178",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe doctor ①【looked at】 my X-ray carefully and ②【said】 that my knee was fine, but she ③【suggested me to】 ④【avoid】 running for a while.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：suggest の語法（suggest ＋ 人 ＋ to 不定詞 の形はとらない）\n\n正しくは ③ suggested me to → suggested (that) I（または suggested that I should）。\n\n手順1：suggest（提案する・勧める）は、「人に〜するよう勧める」の意味でも suggest ＋ 人 ＋ to 〜 の形をとらない。suggest (that) ＋ 主語 ＋ (should) ＋ 動詞の原形 とするか、suggest 〜ing（〜することを提案する）を使う。\n手順2：この文は she suggested (that) I avoid running for a while とする。that 節の中の動詞は原形（または should ＋ 原形）にする。advise 人 to 〜・tell 人 to 〜 と同じ形だと考えて suggest me to 〜 とするのが典型的なミスである。\n\n訳：医師は私のレントゲン写真を注意深く見て、ひざは問題ないと言ったが、しばらく走るのを控えるように勧めた。\n\n①looked at は look at（〜を見る）の過去形で正しい。②said は that 節を目的語にとって「〜と言った」を表し、時制をそろえた was とも合っていて正しい。④avoid は avoid 〜ing（〜するのを避ける）の形で running を目的語にとり、that 節の中の動詞の原形として正しい。",
+    "tips": "suggest・propose は「人 ＋ to 〜」をとらない。「suggest (that) 主語 (should) 原形」か「suggest 〜ing」の2つの形で覚える。"
+  },
+  {
+    "id": "en-gobun-179",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【Knowing not】 what to say, I ②【just】 smiled and nodded ③【when】 the old man at the station ④【spoke to】 me in a dialect I had never heard.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：分詞構文の否定（not は分詞の前に置く）\n\n正しくは ① Knowing not → Not knowing。\n\n手順1：Not knowing what to say, 〜 は「何と言えばよいかわからなかったので、〜」という分詞構文で、Because I didn't know what to say, 〜 と同じ意味になる。\n手順2：分詞構文を否定するときは、not（never）を分詞の直前に置いて Not knowing とする。動詞の後ろに not を置くと考えて knowing not とするのが典型的なミスである（不定詞の否定 not to 〜 と同じく、not は前に置く）。\n\n訳：何と言えばよいかわからなかったので、駅にいたおじいさんに聞いたことのない方言で話しかけられたとき、私はただほほえんでうなずいた。\n\n②just は「ただ〜するだけ」を表す副詞で、一般動詞 smiled の前に置いて正しい。③when は「〜するとき」を表す接続詞で正しい。④spoke to は speak to 人（人に話しかける）の過去形で正しい。",
+    "tips": "分詞構文の否定は Not ＋ 〜ing。「Not knowing 〜（〜がわからなかったので）」の形で覚える。"
+  },
+  {
+    "id": "en-gobun-180",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nOur town ①【has changed】 a lot ②【in】 the past twenty years. Now a large supermarket ③【stands】 where there ④【would be】 rice fields.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：過去の状態を表す used to（would は状態には使えない）\n\n正しくは ④ would be → used to be。\n\n手順1：「以前は田んぼがあった（今は無い）」という過去の状態を言うときは used to ＋ 動詞の原形 を使い、where there used to be rice fields とする。\n手順2：would にも「（よく）〜したものだ」という過去の習慣の意味があるが、これは動作（go・play など）のくり返しにしか使えず、be・have・live などの状態には使えない。習慣の would と同じだと考えて would be とするのが典型的なミスである。\n\n訳：私たちの町はこの20年でずいぶん変わった。今は、以前田んぼがあった場所に大きなスーパーマーケットが建っている。\n\n①has changed は「（過去から今までに）変わった」を表す現在完了で、in the past twenty years と合っていて正しい。②in は in the past 〜 years（この〜年間で）の形で正しい。③stands は stand（建っている）の三単現で、主語 a large supermarket（単数）に合わせて正しい。",
+    "tips": "過去の「状態」（〜があった・〜に住んでいた）は used to だけ。would は「よく〜したものだ」という動作のくり返しにだけ使う。"
+  },
+  {
+    "id": "en-gobun-181",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy grandparents ①【live】 in Matsue, and we ②【have already bought】 plane tickets, so we ③【visited】 them next month ④【to celebrate】 their fiftieth wedding anniversary.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：未来を表す語句（next month）と動詞の時制\n\n正しくは ③ visited → will visit（または are going to visit・are visiting）。\n\n手順1：next month（来月）は未来を表す語句なので、動詞も未来を表す形にする。すでに航空券を買ってある予定なので、be going to や現在進行形 are visiting も使える。\n手順2：have already bought（もう買った）という完了の形につられて、これからの動作まで過去形 visited にしてしまうのが典型的なミスである。動詞の時制は、その動作がいつのことかを表す語句（next month）で決める。\n\n訳：祖父母は松江に住んでいて、私たちはもう航空券を買ってあるので、来月、祖父母の金婚式（結婚50周年）を祝いに会いに行く。\n\n①live は今の状態を表す現在形で、主語 My grandparents（複数）に合わせて正しい。②have already bought は「もう買ってある」を表す現在完了で正しい。④to celebrate は「〜を祝うために」という目的を表す to 不定詞で正しい。",
+    "tips": "時を表す語句（yesterday・next month など）を先に見つけ、動詞の時制がそれに合っているかを確かめる。"
+  },
+  {
+    "id": "en-gobun-182",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【Without say】 a word, my brother ②【went】 into his room and ③【closed】 the door ④【behind him】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：前置詞の後ろは動名詞（without 〜ing）\n\n正しくは ① Without say → Without saying。\n\n手順1：without（〜しないで）は前置詞なので、後ろに動詞を置くときは動名詞（〜ing）にする。without saying a word で「ひとことも言わずに」の意味になる。\n手順2：前置詞の後ろに動詞の原形をそのまま置くのが典型的なミスである。before・after・by・instead of などの前置詞の後ろも同じく 〜ing にする。\n\n訳：弟はひとことも言わずに自分の部屋に入って、ドアを閉めた。\n\n②went は過去の出来事を表す過去形で、went into 〜（〜に入った）の形で正しい。③closed は went と and で並べた過去形で、時制がそろっていて正しい。④behind him は「（入った）自分の後ろで」を表し、close the door behind 人 の形で正しい。",
+    "tips": "前置詞（without・before・by・instead of など）の後ろの動詞は必ず 〜ing。"
+  },
+  {
+    "id": "en-gobun-183",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【don't】 watch horror movies ②【because】 they scare me, and my roommate ③【doesn't enjoy】 them, ④【too】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：否定文の「〜もまた」は either（too は肯定文）\n\n正しくは ④ too → either。\n\n手順1：「ルームメイトもまた楽しまない」のように、否定文に「〜も」を付けるときは文の終わりに either を置く（doesn't enjoy them, either）。\n手順2：too（〜も）は肯定文で使う。日本語ではどちらも「〜も」なので、否定文にも too を使うのが典型的なミスである。\n\n訳：私はこわいのでホラー映画を見ないし、ルームメイトもホラー映画は好きではない。\n\n①don't は一般動詞 watch の否定文を作る do の否定で正しい。②because は理由を表す接続詞で、後ろに主語 they と動詞 scare が続いて正しい。③doesn't enjoy は主語 my roommate（単数）に合わせた三単現の否定で正しい。",
+    "tips": "「〜も」は肯定文なら too、否定文なら either。"
+  },
+  {
+    "id": "en-gobun-184",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【have】 two free days next week, so I ②【would like go】 to the new art museum ③【that】 ④【opened】 in Kumamoto last month.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：would like to ＋ 動詞の原形（〜したい）\n\n正しくは ② would like go → would like to go。\n\n手順1：would like（〜がほしい）の後ろに動詞を続けて「〜したい」と言うときは、to 不定詞を使って would like to ＋ 動詞の原形 とする。\n手順2：would が助動詞なので後ろはすぐ動詞の原形でよいと考えて、to を落とすのが典型的なミスである。would の後ろの原形は like で、go は like の目的語なので to go にする（want to go と同じ形）。\n\n訳：来週2日間あいているので、先月熊本にオープンした新しい美術館に行きたい。\n\n①have は「（予定のない日が）ある」を表す現在形で正しい。③that は先行詞 the new art museum（物）を受ける主格の関係代名詞で正しい。④opened は last month の出来事を表す過去形で正しい。",
+    "tips": "would like の後ろは「名詞」か「to ＋ 原形」。would like to go＝want to go と置きかえて確かめる。"
+  },
+  {
+    "id": "en-gobun-185",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【lost】 the last bus ②【by】 just one minute, so I ③【had to】 take a taxi ④【back to】 my apartment.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：紛らわしい動詞 miss（乗りそこなう）と lose（なくす）\n\n正しくは ① lost → missed。\n\n手順1：電車・バスに「乗り遅れる・乗りそこなう」は miss を使う（miss the last bus）。miss the bus by one minute で「1分の差でバスに乗り遅れる」の意味になる。\n手順2：lose は「（物を）なくす」「（試合に）負ける」の意味で、乗り物を逃す意味では使わない。日本語の「バスを逃す（失う）」から lose を選ぶのが典型的なミスである。\n\n訳：1分の差で終バスに乗り遅れたので、アパートまでタクシーで帰らなければならなかった。\n\n②by は差を表す前置詞で、by just one minute（たった1分の差で）の形で正しい。③had to は「〜しなければならなかった」を表す have to の過去形で正しい。④back to は take a taxi back to 〜（タクシーで〜へ戻る）の形で正しい。",
+    "tips": "乗り物・機会を逃すは miss、物をなくす・試合に負けるは lose。"
+  },
+  {
+    "id": "en-gobun-186",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWe ①【ate】 so much at the barbecue that there ②【was】 almost no meat ③【leaving】 for the guests ④【who arrived】 late.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：There is 〜 left（〜が残っている）の過去分詞\n\n正しくは ③ leaving → left。\n\n手順1：「肉が残っていた」は、肉が「残された」状態にあるので、名詞の後ろに過去分詞 left を置いて there was almost no meat left とする。left は leave（残す）の過去分詞で、「残された → 残っている」の意味になる。\n手順2：「残っている」という日本語から現在分詞 leaving にするのが典型的なミスである。leaving は「去っていく・出発する」の意味になってしまう。\n\n訳：私たちがバーベキューでたくさん食べすぎたので、遅れて来た客の分の肉がほとんど残っていなかった。\n\n①ate は eat の過去形で、so 〜 that …（とても〜なので…）の文で過去の出来事を表して正しい。②was は主語 almost no meat（数えられない名詞・単数扱い）に合わせた be 動詞で正しい。④who arrived は先行詞 the guests（人）を説明する主格の関係代名詞と過去形で正しい。",
+    "tips": "「〜が残っている」は There is 〜 left. 名詞が「残される」側なので過去分詞。How much time is left?（残り時間は？）も同じ形。"
+  },
+  {
+    "id": "en-gobun-187",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWhen my sister ①【moved】 to Matsuyama, she bought ②【three furnitures】 ③【at】 a secondhand shop ④【to save】 money.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：数えられない名詞 furniture（家具）の数え方\n\n正しくは ② three furnitures → three pieces of furniture。\n\n手順1：furniture（家具）は家具全体をまとめて指す数えられない名詞で、a や複数の s を付けられない。\n手順2：数えるときは piece（1点）を使い、a piece of furniture・three pieces of furniture とする。日本語では「家具を3つ」と数えられるので、chairs や desks と同じように -s を付けるのが典型的なミスである（baggage・equipment も同じ）。\n\n訳：姉は松山に引っ越したとき、お金を節約するために中古品の店で家具を3点買った。\n\n①moved は move to 〜（〜に引っ越す）の過去形で正しい。③at は at a secondhand shop（中古品の店で）のように店の場所を表して正しい。④to save は「〜するために」という目的を表す to 不定詞で正しい。",
+    "tips": "furniture・baggage・equipment は数えられない名詞。数えるときは a piece of 〜 を使う。"
+  },
+  {
+    "id": "en-gobun-188",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMany people think my cousin Naoki is ①【younger】 than me ②【because】 he ③【looks】 like a high school student, but he is actually two years ④【elder than】 me.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：elder と older（than と一緒に使えるのは older）\n\n正しくは ④ elder than → older than。\n\n手順1：「〜より年上だ」と than を使って比べるときは、old の比較級 older を使う（two years older than me＝私より2歳年上）。\n手順2：elder は my elder sister（姉）のように主に名詞の前に置いて兄弟姉妹などの年の上下を表す語で、後ろに than を続けない。「年上」＝ elder と覚えて than の前に置くのが典型的なミスである。\n\n訳：いとこの直樹は高校生のように見えるので私より年下だと思う人が多いが、実際には私より2歳年上だ。\n\n①younger は young の比較級で、than me と一緒に使って正しい。②because は理由を表す接続詞で正しい。③looks は look like ＋ 名詞（〜のように見える）の三単現で、主語 he に合わせて正しい。",
+    "tips": "than を続けて「〜より年上」と言うときは older。elder は my elder sister のように名詞の前で使う。"
+  },
+  {
+    "id": "en-gobun-189",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nYou ①【need not to】 bring your own towels; the hotel ②【provides】 them, and you can ③【borrow】 a hair dryer ④【at the front desk】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：助動詞 need（need not ＋ 動詞の原形）\n\n正しくは ① need not to → need not（または don't need to）。\n\n手順1：need not（〜する必要はない）の need は助動詞として使われているので、後ろには to を付けずに動詞の原形を置く（You need not bring 〜）。\n手順2：一般動詞の need なら don't need to ＋ 原形 の形になる。2つの形（助動詞の need not と一般動詞の don't need to）を混ぜて need not to とするのが典型的なミスである。\n\n訳：自分のタオルを持ってくる必要はありません。ホテルに用意してありますし、ドライヤーはフロントで借りられます。\n\n②provides は主語 the hotel（単数）に合わせた三単現で、provide 物（〜を用意する・提供する）の形で正しい。③borrow は can の後ろの動詞の原形で、「借りる」の意味で正しい。④at the front desk は借りる場所を表して正しい。",
+    "tips": "助動詞の need は否定文で need not ＋ 原形（needn't）。to を付けたいなら don't need to ＋ 原形 にする。"
+  },
+  {
+    "id": "en-gobun-190",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【On】 top of the hill ②【stand】 an old lighthouse ③【that】 ④【has guided】 ships for more than a century.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：場所を表す語句が文頭にきた倒置の文の主語と動詞の一致\n\n正しくは ② stand → stands。\n\n手順1：この文は An old lighthouse stands on top of the hill.（古い灯台が丘の上に建っている）の、場所を表す語句 On top of the hill を文頭に出し、動詞 stand と主語 an old lighthouse の順番を入れかえた倒置の文である。\n手順2：主語は動詞の後ろにある an old lighthouse（単数）なので、現在形の動詞は三単現の stands にする。倒置に気づかず、動詞の後ろにある主語 an old lighthouse を見落として s を付けないのが典型的なミスである。\n\n訳：丘の上には、1世紀を超えて船を導いてきた古い灯台が建っている。\n\n①On は on top of 〜（〜の頂上に）の形で正しい。③that は先行詞 an old lighthouse（物）を受ける主格の関係代名詞で正しい。④has guided は関係代名詞の節の動詞で、先行詞 an old lighthouse（単数）に合わせて has を使った現在完了（継続）で、for more than a century と合っていて正しい。",
+    "tips": "文頭が場所の語句（On the hill・In the box など）で、そのすぐ後ろに動詞が来ていたら倒置。主語は動詞の後ろにある。"
+  },
+  {
+    "id": "en-gobun-191",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe city pool ①【was closed】 when I ②【got there】 last Tuesday. ③【Had I saw】 the notice on its website, I ④【would have gone】 there on another day.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：if を省いた仮定法過去完了の倒置（Had ＋ 主語 ＋ 過去分詞）\n\n正しくは ③ Had I saw → Had I seen。\n\n手順1：「もしウェブサイトのお知らせを見ていたら」は、実際には見なかった過去の事実と反対の仮定なので、仮定法過去完了 If I had seen the notice を使う。if を省くと had を主語の前に出して Had I seen the notice とする。\n手順2：had の後ろは過去分詞なので、see の過去分詞 seen にする（see － saw － seen）。過去の話だからと過去形 saw を置くのが典型的なミスである。\n\n訳：先週の火曜日、市民プールに着いたら休みだった。ウェブサイトのお知らせを見ていたら、別の日に行ったのに。\n\n①was closed は「（プールが）閉まっていた・休みだった」という過去の状態を表し、last Tuesday の出来事として正しい。②got there は get there（そこに着く）の過去形で正しい。④would have gone は仮定法過去完了の主節（〜しただろうに）の形で正しい。",
+    "tips": "文頭の Had ＋ 主語 ＋ 過去分詞 は If ＋ 主語 ＋ had ＋ 過去分詞 の if を省いた形。had の後ろは必ず過去分詞（seen・known・gone）。"
+  },
+  {
+    "id": "en-gobun-192",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe entrance exam ①【was】 much harder than I ②【had expected】, but ③【thanks to】 my teacher's advice, I ④【could pass】 it.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：could と was able to（過去に1回できたことは was able to）\n\n正しくは ④ could pass → was able to pass（または managed to pass・passed）。\n\n手順1：過去の1回の場面で「（努力して）実際に〜できた」と言うときは、肯定文では was able to や managed to を使う（または単に passed とする）。\n手順2：could は「（その気になれば）いつでも〜する能力があった」という過去の能力に使う（I could swim when I was five.）。can の過去形だからと、1回の試験に受かったことに could を使うのが典型的なミスである。なお否定文の couldn't は1回の場面にも使える。\n\n訳：入学試験は思っていたよりずっと難しかったが、先生の助言のおかげで合格することができた。\n\n①was は主語 The entrance exam（単数）に合わせた過去形で正しい。②had expected は試験を受けた時点より前に「予想していた」ことを表す過去完了で正しい。③thanks to は「〜のおかげで」を表して正しい。",
+    "tips": "過去の1回の成功は was able to／managed to。could は過去の能力（いつでもできた）と否定文 couldn't に使う。"
+  },
+  {
+    "id": "en-gobun-193",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nA new indoor court ①【next to】 our school ②【has built】 this year, so the volleyball team ③【no longer】 ④【practices】 outside in the cold.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：現在完了の受動態（have／has ＋ been ＋ 過去分詞）\n\n正しくは ② has built → has been built。\n\n手順1：主語 A new indoor court（新しい屋内コート）は「建てる」側ではなく「建てられる」側なので受動態にする。\n手順2：「（今年）建てられた」を現在完了で言うときは、has ＋ been ＋ 過去分詞 の形で has been built とする。has built は「（何かを）建てた」という能動態で、後ろに目的語が必要になる。been を落とすのが典型的なミスである。\n\n訳：今年、学校の隣に新しい屋内コートが建てられたので、バレーボール部はもう寒い中を外で練習することはない。\n\n①next to は「〜の隣に」を表して正しい。③no longer は「もはや〜ない」を表す副詞で、一般動詞 practices の前に置いて正しい。④practices は主語 the volleyball team（単数）に合わせた三単現で正しい。",
+    "tips": "受け身の現在完了は has been ＋ 過去分詞。主語が「〜される」側で、後ろに目的語が無ければ been が必要。"
+  },
+  {
+    "id": "en-gobun-194",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy little brother ①【joined】 a local youth team ②【last year】, and now he ③【goes】 to practice every weekend because he really loves playing ④【the baseball】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：スポーツの名前には冠詞を付けない（play baseball）\n\n正しくは ④ the baseball → baseball。\n\n手順1：play baseball・play soccer・play tennis のように、スポーツの名前には a も the も付けない。\n手順2：楽器を演奏するときは play the piano・play the guitar のように the を付ける。楽器と同じだと考えてスポーツにも the を付けるのが典型的なミスである。\n\n訳：弟は去年地元の少年チームに入り、野球をするのが大好きなので今は毎週末練習に行っている。\n\n①joined は join（〜に加わる）の過去形で、last year と合っていて正しい。②last year は過去を表す語句で、過去形 joined と合っていて正しい。③goes は主語 he に合わせた三単現で、go to practice（練習に行く）の形で今の習慣を表して正しい。",
+    "tips": "play ＋ スポーツは冠詞なし、play the ＋ 楽器は the を付ける。"
+  },
+  {
+    "id": "en-gobun-195",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe volunteer guide ①【which】 ②【showed】 us around the old temple ③【was】 a retired history teacher ④【who】 knew a lot about the area.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：先行詞が人のときの関係代名詞は who（which は物・動物）\n\n正しくは ① which → who（または that）。\n\n手順1：関係代名詞 which の先行詞は物や動物で、人には使わない。先行詞 The volunteer guide（ボランティアのガイド）は人なので、関係代名詞は who（または that）にする。\n手順2：直後に showed（動詞）が続くので主格の who を使う。「〜する（人）」を何でも which で表すのが典型的なミスである。\n\n訳：古いお寺を案内してくれたボランティアガイドは、その地域にとてもくわしい、元歴史の先生だった。\n\n②showed は show 人 around 場所（人に場所を案内する）の過去形で正しい。③was は主語 The volunteer guide（単数）に合わせた過去形で正しい。④who は先行詞 a retired history teacher（人）を受ける主格の関係代名詞で正しい。",
+    "tips": "先行詞が人なら who、物なら which、どちらにも使えるのは that。"
+  },
+  {
+    "id": "en-gobun-196",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nYour bags ①【look】 ②【heavy】. ③【Will I】 carry one of them ④【for you】?",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：申し出の Shall I 〜?（〜しましょうか）\n\n正しくは ③ Will I → Shall I（または Can I）。\n\n手順1：相手のために「（私が）〜しましょうか」と申し出るときは Shall I 〜? を使う。\n手順2：Will you 〜?（〜してくれませんか）は相手への依頼に使う。Will I 〜? は「私は〜することになるだろうか」という未来についての質問になり、申し出の意味にはならない。依頼の Will you と混ぜて Will I とするのが典型的なミスである。\n\n訳：かばんが重そうですね。1つ持ちましょうか。\n\n①look は look ＋ 形容詞（〜に見える）で、主語 Your bags（複数）に合わせて s を付けない形で正しい。②heavy は look の後ろの補語になる形容詞で正しい。④for you は「あなたのために（代わりに）」を表して正しい。",
+    "tips": "「（私が）〜しましょうか」は Shall I 〜?、「（一緒に）〜しましょうか」は Shall we 〜?、「〜してくれませんか」は Will you 〜?。"
+  },
+  {
+    "id": "en-gobun-197",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThis jacket ①【looks】 warm, ②【but】 I think twenty thousand yen ③【are】 ④【too much】 to pay for it.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：金額・時間・距離をひとまとまりと考えるときは単数扱い\n\n正しくは ③ are → is。\n\n手順1：twenty thousand yen（2万円）は「2万円という1つの金額」を表しているので、単数として扱う。\n手順2：be 動詞は is にする。thousand などの数があるので複数だと考えて are にするのが典型的なミスである。Ten years is a long time.（10年は長い年月だ）・Five kilometers is too far to walk.（5キロは歩くには遠すぎる）も同じ考え方。\n\n訳：このジャケットは暖かそうだが、2万円は払うには高すぎると思う。\n\n①looks は look ＋ 形容詞（〜に見える）の三単現で、主語 This jacket（単数）に合わせて正しい。②but は「しかし」を表し、前後の文をつなぐ接続詞で正しい。④too much は「多すぎる（高すぎる）」を表し、too 〜 to …（…するには〜すぎる）の形で正しい。",
+    "tips": "金額・時間・距離・重さを「ひとまとまりの量」として述べるときは単数扱い（is）。"
+  },
+  {
+    "id": "en-gobun-198",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nAya ①【looked】 worried on Monday morning. She said she ②【has lost】 her train pass the day before, so she ③【had to】 buy a ticket ④【at the station】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：時制の一致（said の内容が「それより前」のことなら過去完了）\n\n正しくは ② has lost → had lost。\n\n手順1：said（言った）は月曜の朝の過去の発言で、定期券をなくしたのはその「前の日」（the day before）、つまり言った時点よりさらに前の出来事である。過去のある時点より前のことは過去完了 had ＋ 過去分詞 で表す。\n手順2：彩の言葉 \"I lost my pass yesterday.\" を said に合わせて書きかえると、時制を1つ前にずらして had lost となる（yesterday は the day before になる）。現在完了 has lost のままにするのが典型的なミスである。現在完了は the day before のような過去の時を表す語句と一緒に使えない。\n\n訳：月曜の朝、彩は心配そうな様子だった。前の日に定期券をなくしたので、切符を買わなければならなかったと言っていた。\n\n①looked は look ＋ 形容詞（〜に見える）の過去形で正しい。③had to は have to の過去形で、said に合わせて過去にそろえていて正しい。④at the station は切符を買った場所を表して正しい。",
+    "tips": "主節が過去（said・told）で、その内容がさらに前のことなら had ＋ 過去分詞。the day before（前の日）は yesterday を言いかえた形。"
+  },
+  {
+    "id": "en-gobun-199",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nBecause our relatives ①【were coming】 ②【for】 New Year's, my mother and I ③【spent】 the whole weekend ④【to clean】 the house.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：spend ＋ 時間 ＋ 〜ing（〜して時間を過ごす）\n\n正しくは ④ to clean → cleaning。\n\n手順1：spend（時間を使う・過ごす）は、spend ＋ 時間 ＋ 〜ing の形で「〜して（時間）を過ごす・〜するのに（時間）を使う」を表す。\n手順2：「家を掃除するために週末を使った」と考えて目的の to 不定詞にするのが典型的なミスである。spend の後ろの動作は 〜ing にする（お金なら spend money on 物 の形になる）。\n\n訳：親せきがお正月に来ることになっていたので、母と私は週末をまるまる使って家を掃除した。\n\n①were coming は「来ることになっていた」という過去から見た予定を表す過去進行形で正しい。②for は for New Year's（お正月に〈合わせて〉）の形で正しい。③spent は spend の過去形で正しい。",
+    "tips": "spend 時間 〜ing・have trouble 〜ing・be busy 〜ing は 〜ing の形をとる決まった言い方。"
+  },
+  {
+    "id": "en-gobun-200",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【Who did eat】 the last piece of cake ②【in the fridge】? I ③【was saving】 it ④【for】 my sister.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：疑問詞が主語の疑問文（Who ＋ 動詞 〜?）\n\n正しくは ① Who did eat → Who ate。\n\n手順1：「だれが食べたのか」とたずねるときは、疑問詞 Who 自体が文の主語になる。主語をたずねる疑問文は、ふつうの文の主語を Who に置きかえるだけで、do／does／did を使わない（Someone ate it. → Who ate it?）。did を強く読んで「いったいだれが」と強める特別な言い方を除き、ふつうの質問では did を入れない。\n手順2：一般動詞の疑問文だからと did を入れて Who did eat 〜? とするのが典型的なミスである。What did you eat? のように主語（you）が別にあるときだけ did を使う。\n\n訳：冷蔵庫に残っていたケーキの最後の1切れを食べたのはだれ？ 妹のためにとっておいたのに。\n\n②in the fridge は場所を表して正しい。③was saving は save（とっておく）の過去進行形で、「（そのときまで）とっておいた」を表して正しい。④for は「〜のために」を表して正しい。",
+    "tips": "Who・What が主語なら「疑問詞 ＋ 動詞」の語順で、did は使わない（Who broke 〜?／What happened?）。"
+  },
+  {
+    "id": "en-gobun-201",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMr. Endo ①【hasn't replied】 to my email ②【yet】. He ③【is traveling】 abroad on business this week, so he ④【might has missed】 it.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：助動詞 ＋ have ＋ 過去分詞 の have は原形（might have ＋ 過去分詞＝〜したかもしれない）\n\n正しくは ④ might has missed → might have missed。\n\n手順1：「（もう届いている）メールを見落としたのかもしれない」は、過去のことについての推量なので、might have ＋ 過去分詞（〜したかもしれない）を使う。\n手順2：助動詞 might の後ろの動詞はいつも原形なので、主語が he（三人称単数）でも has ではなく have にする。主語に合わせて has にするのが典型的なミスである（must have・should have・may have も同じ）。\n\n訳：遠藤さんからメールの返事がまだ来ない。今週は仕事で海外に出張しているので、メールを見落としたのかもしれない。\n\n①hasn't replied は「（今までのところ）返事をしていない」を表す現在完了で、主語 Mr. Endo（単数）に合わせて has を使っていて正しい。②yet は否定文の現在完了で「まだ（〜していない）」を表して正しい。③is traveling は「今週は出張している」という今だけの一時的なことを表す現在進行形で正しい。",
+    "tips": "助動詞の後ろは、主語が何でも動詞の原形。might／may／must ＋ have ＋ 過去分詞 の have は has にならない。"
+  },
+  {
+    "id": "en-gobun-202",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThis time tomorrow, I ①【will fly】 over the Pacific ②【on my way】 to Honolulu, ③【where】 my sister ④【has been working】 since last spring.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：未来進行形（未来のある時点でちょうどしている途中の動作）\n\n正しくは ① will fly → will be flying。\n\n手順1：This time tomorrow（明日の今ごろ）は未来の1つの時点で、その時点に「太平洋の上を飛んでいる最中」であることを言いたいので、未来進行形 will be ＋ 〜ing を使う。\n手順2：will fly は「（これから）飛ぶ」という動作そのものを表し、「その時点で〜している途中」の意味にならない。未来の文だから will ＋ 原形でよいと考えるのが典型的なミスである。\n\n訳：明日の今ごろは、姉が去年の春から働いているホノルルへ向かう途中で、太平洋の上を飛んでいるだろう。\n\n②on my way は on one's way to 〜（〜へ行く途中で）の形で正しい。③where は先行詞 Honolulu（場所）について説明を加える関係副詞で、コンマの後ろでも使えて正しい。④has been working は「去年の春から今までずっと働いている」を表す現在完了進行形で、since last spring と合っていて正しい。",
+    "tips": "「（未来の）〜の時点で…している最中だろう」は will be 〜ing。This time tomorrow・At nine tonight などが目印。"
+  },
+  {
+    "id": "en-gobun-203",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nDr. Mori, ①【who】 is ②【high】 respected by her colleagues, ③【has performed】 more than five hundred heart operations ④【so far】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：形の似た副詞 high（高く）と highly（非常に・高く評価して）\n\n正しくは ② high → highly。\n\n手順1：過去分詞 respected（尊敬されている）を修飾して「非常に・大いに」を表すのは副詞 highly である。be highly respected（とても尊敬されている）の形でよく使う。\n手順2：high は「（位置・高さが）高く」を表す副詞（fly high・jump high）で、程度の「非常に」の意味では使わない。日本語の「高く評価される」から high を選ぶのが典型的なミスである。\n\n訳：同僚からとても尊敬されている森先生は、これまでに500件を超える心臓の手術をしてきた。\n\n①who は先行詞 Dr. Mori（人）について説明を加える関係代名詞で、コンマの後ろでも使えて正しい。③has performed は「これまでに〜してきた」を表す現在完了で、主語 Dr. Mori（単数）に合わせて has を使っていて正しい。④so far は「これまでのところ」を表し、現在完了と一緒に使って正しい。",
+    "tips": "highly（非常に）・deeply（心から）・closely（綿密に）は程度・様子を表し、high・deep・close（位置・距離）とは意味が違う。"
+  },
+  {
+    "id": "en-gobun-204",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nNo other ①【building】 in our city ②【is】 ③【taller as】 the new office tower ④【by】 the station.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：No other ＋ 単数名詞 ＋ 比較級 than 〜／as 原級 as 〜（最上級の意味）\n\n正しくは ③ taller as → taller than（または as tall as）。\n\n手順1：No other building is taller than A.（ほかのどの建物も A より高くない）は、「A がいちばん高い」という最上級の意味を表す。比較級 taller の後ろには than を置く。\n手順2：原級を使うなら No other building is as tall as A. とし、tall の前にも as を置く。比較級 taller と原級の as を混ぜて taller as とするのが典型的なミスである。\n\n訳：私たちの市で、駅のそばの新しいオフィスビルより高い建物はほかにない（駅のそばの新しいオフィスビルが市でいちばん高い）。\n\n①building は No other の後ろに置く単数名詞で正しい。②is は主語 No other building（単数）に合わせた be 動詞で正しい。④by は「〜のそばの」を表す前置詞で、the new office tower by the station の形で正しい。",
+    "tips": "「No other ＋ 単数 ＋ 比較級 than A」と「No other ＋ 単数 ＋ as 原級 as A」はどちらも「A がいちばん〜」。比較級には than、原級には as 〜 as。"
+  },
+  {
+    "id": "en-gobun-205",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe hotel ①【where】 we ②【stayed】 in Kochi ③【is】 famous for ④【it's】 ocean view.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：所有格の its と短縮形 it's（＝ it is）の区別\n\n正しくは ④ it's → its。\n\n手順1：「（そのホテルの）海の眺め」と言いたいので、it の所有格 its（その・それの）を名詞 ocean view の前に置く。\n手順2：it's は it is（または it has）の短縮形で、「それは〜だ」の意味になる。名詞の所有を表す 's（Aya's など）と同じだと考えて it's にするのが典型的なミスである。\n\n訳：私たちが高知で泊まったホテルは、海の眺めのよさで有名だ。\n\n①where は先行詞 The hotel（場所）を受け、後ろに we stayed（主語 ＋ 自動詞）が続く関係副詞で正しい。②stayed は過去の宿泊を表す過去形で正しい。③is は主語 The hotel（単数）に合わせた be 動詞で、ホテルが今も有名であることを表して正しい。",
+    "tips": "its＝「その〜」（所有格）、it's＝it is／it has。it's を it is に戻して意味が通るかで見分ける。"
+  },
+  {
+    "id": "en-gobun-206",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nOur manager ①【asked】 us ②【to send】 her the sales report ③【as soon as possibly】, so I ④【stayed】 late to finish it.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：as 〜 as possible（できるだけ〜）\n\n正しくは ③ as soon as possibly → as soon as possible。\n\n手順1：「できるだけ早く」は as soon as possible とする。possible（可能な）は形容詞で、as 〜 as possible という決まった形で使う。この文では as soon as we could（私たちにできるだけ早く）と言いかえることもできる。\n手順2：soon が副詞なので、つられて possible も副詞の possibly にするのが典型的なミスである。\n\n訳：部長が私たちに売上報告書をできるだけ早く送るように頼んだので、私は遅くまで残って仕上げた。\n\n①asked は ask 人 to 〜（人に〜するように頼む）の過去形で正しい。②to send は ask 人 の後ろの to 不定詞で、send 人 物（人に物を送る）の形で正しい。④stayed は過去の出来事を表す過去形で、stay late（遅くまで残る）の形で正しい。",
+    "tips": "「できるだけ〜」は as 〜 as possible か as 〜 as 主語 can（could）。possible を possibly にしない。"
+  },
+  {
+    "id": "en-gobun-207",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【Don't noisy】 in the hospital. Many patients ②【are】 ③【resting】 ④【in】 their rooms.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：形容詞を使う否定の命令文（Don't be ＋ 形容詞）\n\n正しくは ① Don't noisy → Don't be noisy。\n\n手順1：noisy（うるさい・騒がしい）は形容詞なので、それだけでは動詞の働きをしない。命令文で形容詞を使うときは be 動詞の原形 be を置き、Be quiet.（静かにしなさい）・Don't be noisy.（騒がしくしないで）とする。\n手順2：日本語の「騒がないで」が動詞のように感じられるため、be を落として Don't noisy とするのが典型的なミスである。Don't be late.・Don't be shy. も同じ形。\n\n訳：病院で騒がないでください。多くの患者さんが病室で休んでいます。\n\n②are は主語 Many patients（複数）に合わせた be 動詞で、現在進行形 are resting を作って正しい。③resting は rest（休む）の現在分詞で、今まさに休んでいることを表して正しい。④in は in their rooms（病室で）のように場所を表して正しい。",
+    "tips": "命令文は動詞の原形で始める。形容詞（quiet・late・shy）を使うなら Be 〜／Don't be 〜。"
+  },
+  {
+    "id": "en-gobun-208",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 1,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy uncle ①【runs】 a small farm, and he ②【have to】 feed the cows ③【at】 five ④【every morning】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：have to の主語と動詞の一致（三人称単数は has to）\n\n正しくは ② have to → has to。\n\n手順1：have to（〜しなければならない）の have は助動詞ではなく一般動詞として扱うので、主語が三人称単数（he・she・my uncle など）で現在の文なら has to にする。\n手順2：must や can と同じ助動詞のように考えて、主語に関係なく have to のままにするのが典型的なミスである。must なら he must feed のように形は変わらない。\n\n訳：おじは小さな牧場を営んでいて、毎朝5時に牛にえさをやらなければならない。\n\n①runs は run（経営する）の三単現で、主語 My uncle（三人称単数）に合わせて正しい。③at は at five（5時に）のように時刻を表す前置詞で正しい。④every morning は毎日の習慣を表す語句で、現在形と合っていて正しい。",
+    "tips": "have to は主語と時制で has to・had to と形が変わる。must・can・will は形が変わらない。"
+  },
+  {
+    "id": "en-gobun-209",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nIn the final, our basketball team ①【played】 ②【against】 last year's champions and ③【won】 them ④【in】 overtime.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：紛らわしい動詞 win（勝ち取る）と beat（〜を負かす）\n\n正しくは ③ won → beat（または defeated）。\n\n手順1：「（相手チーム）に勝つ・〜を負かす」は beat ＋ 相手 または defeat ＋ 相手 を使う。beat の過去形は beat（原形と同じ形）。\n手順2：win は「（試合・賞・勝利）を勝ち取る」の意味で、目的語には the game・the final・a prize などの「勝って得るもの」を置き、相手（them）は置かない。日本語の「〜に勝つ」から win them とするのが典型的なミスである。\n\n訳：決勝で、私たちのバスケットボール部は去年の優勝チームと対戦し、延長戦で勝った。\n\n①played は試合をしたことを表す過去形で正しい。②against は play against 相手（〜と対戦する）の形で正しい。④in は in overtime（延長戦で）の形で正しい。",
+    "tips": "win ＋ 試合・賞（win the game）、beat ＋ 相手（beat the team）。目的語が人・チームなら beat。"
+  },
+  {
+    "id": "en-gobun-210",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe huge camphor tree at this shrine ①【says to be】 over eight hundred years old, and many visitors ②【touch】 its trunk ③【for】 good luck ④【before】 they leave.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：be said to 〜（〜だと言われている）の受動態\n\n正しくは ① says to be → is said to be。\n\n手順1：「その木は樹齢800年を超えると言われている」は、木が「言う」のではなく、人々に「言われている」ので受動態にする。It is said that the tree is 〜 の that 節の主語 the tree を文の主語にすると、The tree is said to be 〜 の形になる。\n手順2：受動態の is を落として says to be とするのが典型的なミスである。says だと「木が〜と言う」という意味になってしまう。\n\n訳：この神社の大きなクスノキは樹齢800年を超えると言われていて、多くの参拝客が帰る前に幸運を願って幹にさわっていく。\n\n②touch は主語 many visitors（複数）に合わせた現在形で正しい。③for は for good luck（幸運を願って）の形で正しい。④before は「〜する前に」を表す接続詞で、後ろに主語 they と動詞 leave が続いて正しい。",
+    "tips": "「〜と言われている」は It is said that 〜 か 主語 is said to 〜。主語を前に出したら is said to ＋ 原形。"
+  },
+  {
+    "id": "en-gobun-211",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe used camera ①【that】 I ②【bought】 online ③【works】 perfectly, and it was ④【surprising cheap】.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：形容詞を修飾するのは副詞（surprisingly cheap）\n\n正しくは ④ surprising cheap → surprisingly cheap。\n\n手順1：cheap（安い）は形容詞である。形容詞を「おどろくほど」と修飾するのは副詞なので、surprising（形容詞）に -ly を付けた surprisingly を使う。\n手順2：「おどろくほど安い」の「おどろく」を形容詞 surprising のまま並べるのが典型的なミスである。形容詞は名詞を、副詞は形容詞・動詞・他の副詞を修飾する（really good・extremely hot も同じ）。\n\n訳：ネットで買った中古のカメラは問題なく動くし、おどろくほど安かった。\n\n①that は先行詞 The used camera（物）を受ける目的格の関係代名詞で、後ろに I bought が続いて正しい。②bought は buy の過去形で正しい。③works は work（〈機械が〉動く）の三単現で、主語 The used camera（単数）に合わせて正しい。",
+    "tips": "形容詞の前に置いて「どれくらい〜か」を表すのは副詞（-ly）。surprisingly・extremely・really ＋ 形容詞。"
+  },
+  {
+    "id": "en-gobun-212",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 2,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nWe ①【ordered】 one large pizza and shared it ②【among】 the two of us ③【because】 neither of us ④【was】 very hungry.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：前置詞 between（2つ・2人の間）と among（3つ・3人以上の間）\n\n正しくは ② among → between。\n\n手順1：分けたり比べたりする相手が2つ（2人）のときは between を使い、share it between the two of us（2人で分ける）とする。\n手順2：among は3つ（3人）以上のまとまりの中で使う（among the students）。「〜の間で」をいつも among で表すのが典型的なミスである。\n\n訳：2人ともあまりおなかがすいていなかったので、大きなピザを1枚注文して2人で分けた。\n\n①ordered は order（注文する）の過去形で正しい。③because は理由を表す接続詞で、後ろに主語と動詞が続いて正しい。④was は neither of us（2人のどちらも〜ない）が主語のときの動詞で、neither を1人ずつと考える単数扱いで正しい。",
+    "tips": "2つの間は between A and B・between the two、3つ以上の間は among。"
+  },
+  {
+    "id": "en-gobun-213",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe roof ①【of】 our old house ②【needs to paint】 before the rainy season, so my father ③【has asked】 a painter ④【to come】 next week.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：need 〜ing（〜される必要がある）・need to be ＋ 過去分詞\n\n正しくは ② needs to paint → needs painting（または needs to be painted）。\n\n手順1：主語 The roof（屋根）は「塗る」側ではなく「塗られる」側である。need to paint だと「屋根が（何かを）塗る必要がある」という意味になってしまう。\n手順2：「〜される必要がある」は need to be ＋ 過去分詞（needs to be painted）か need 〜ing（needs painting）で表す。need の後ろの 〜ing は、形は能動でも「〜される」の意味になる。人が主語のときと同じ need to ＋ 原形 を使うのが典型的なミスである。\n\n訳：古い家の屋根は梅雨の前に塗り直さなければならないので、父は来週来てくれるよう塗装業者に頼んである。\n\n①of は the roof of our old house（古い家の屋根）の形で正しい。③has asked は「（すでに）頼んである」を表す現在完了で正しい。④to come は ask 人 to 〜（人に〜するよう頼む）の to 不定詞で正しい。",
+    "tips": "物が主語の「〜する必要がある」は need 〜ing（＝ need to be 過去分詞）。My shoes need cleaning. のように使う。"
+  },
+  {
+    "id": "en-gobun-214",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\n①【If】 we take the mountain route or the coastal route ②【doesn't】 matter much, ③【because】 both ④【take】 about three hours.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：文の主語になる「〜かどうか」は whether（if は使えない）\n\n正しくは ① If → Whether。\n\n手順1：「山の道を通るか海沿いの道を通るか」のまとまりは、動詞 doesn't matter（重要ではない）の主語になっている。\n手順2：「〜かどうか」を表す if は、know・ask などの動詞の目的語になるときに使い、文頭で主語になるまとまりには whether を使う（Whether A or B …）。I don't know if 〜 と同じように文頭でも if を使うのが典型的なミスである。文頭の If は「もし〜なら」の意味に読まれてしまう。\n\n訳：山の道を通るか海沿いの道を通るかはあまり重要ではない。どちらも約3時間かかるからだ。\n\n②doesn't は、主語になるまとまり（Whether 〜 route）を単数として扱い、三単現の否定にしていて正しい。③because は理由を表す接続詞で正しい。④take は主語 both（両方の道・複数）に合わせた現在形で、take ＋ 時間（〜かかる）の形で正しい。",
+    "tips": "「〜かどうか」が文頭（主語）や前置詞の後ろにあるときは whether。if は動詞の目的語のときだけ。"
+  },
+  {
+    "id": "en-gobun-215",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nI ①【had】 a high fever last Saturday, so I ②【couldn't】 go out; ③【otherwise】, I ④【would go】 to the concert with you that night.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：otherwise（そうでなければ）の後ろの仮定法過去完了\n\n正しくは ④ would go → would have gone。\n\n手順1：otherwise は「そうでなければ（＝熱が無かったら）」という意味で、後ろの文は事実と反対の仮定の結果を表す。ここでは If I hadn't had a high fever の代わりに otherwise が使われている。\n手順2：熱があったのもコンサートも先週の土曜日（過去）のことなので、過去の事実と反対の結果を表す仮定法過去完了 would have ＋ 過去分詞 にする。仮定法だからと would ＋ 原形（今の事実と反対の形）にするのが典型的なミスである。\n\n訳：先週の土曜日は高い熱があって外出できなかった。そうでなければ、その夜あなたと一緒にコンサートに行ったのに。\n\n①had は have a fever（熱がある）の過去形で、last Saturday と合っていて正しい。②couldn't は「〜できなかった」という過去の事実を表して正しい。③otherwise は「そうでなければ」を表す副詞で、セミコロンの後ろに置いて正しい。",
+    "tips": "otherwise・without 〜 の文は「もし〜でなかったら」と if 節に戻して考える。過去の話なら would have ＋ 過去分詞。"
+  },
+  {
+    "id": "en-gobun-216",
+    "field": "english",
+    "category": "gobun",
+    "difficulty": 3,
+    "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nRiku ①【worked】 at his family's restaurant ②【from】 morning till night last Sunday, so he ③【must have watched】 the soccer game at the stadium that afternoon, ④【though】 he says he did.",
+    "choices": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：can't have ＋ 過去分詞（〜したはずがない）と must have ＋ 過去分詞（〜したにちがいない）\n\n正しくは ③ must have watched → can't have watched（または couldn't have watched）。\n\n手順1：前半から、陸は先週の日曜日に朝から晩まで家のレストランで働いていたことがわかる。so（だから）の後ろには、そこから考えられる結論が入るので、「その日の午後にスタジアムで試合を見たはずがない」という否定の推量になる。\n手順2：過去のことについて「〜したはずがない」は can't have ＋ 過去分詞、「〜したにちがいない」は must have ＋ 過去分詞 で表す。形は正しくても、前後と意味がつながらない must have を使うのが典型的なミスである。文の終わりの though he says he did（本人は見たと言っているが）も、「見たはずがない」とつながる。\n\n訳：陸は先週の日曜日、朝から晩まで家のレストランで働いていたので、その日の午後にスタジアムでサッカーの試合を見たはずがない。本人は見たと言っているけれど。\n\n①worked は last Sunday の出来事を表す過去形で正しい。②from は from morning till night（朝から晩まで）の形で正しい。④though は「〜だけれども」を表す接続詞で、後ろに主語 he と動詞 says が続いて正しい。",
+    "tips": "過去への推量は「must have 過去分詞＝〜したにちがいない」「can't have 過去分詞＝〜したはずがない」。前後の文の意味から肯定か否定かを決める。"
   }
 ]
