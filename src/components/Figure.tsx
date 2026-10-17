@@ -1,5 +1,5 @@
 import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react'
-import type { BarFigure, Figure, FigureTone, FlowFigure, LineFigure, TreeFigure, TreeNode, VennFigure, VennRegion } from '../lib/types'
+import type { BarFigure, Figure, FigureTone, FlowFigure, LeagueFigure, LineFigure, TableFigure, TreeFigure, TreeNode, VennFigure, VennRegion } from '../lib/types'
 
 /** 解説の図。種類ごとに描き分ける（数値とラベルだけを持ち、画像ファイルは使わない） */
 export default function FigureView({ figure }: { figure: Figure }) {
@@ -9,6 +9,8 @@ export default function FigureView({ figure }: { figure: Figure }) {
         : figure.type === 'bar' ? <Bar figure={figure} />
         : figure.type === 'tree' ? <Tree figure={figure} />
         : figure.type === 'line' ? <NumberLine figure={figure} />
+        : figure.type === 'league' ? <League figure={figure} />
+        : figure.type === 'table' ? <Table figure={figure} />
         : <Flow figure={figure} />}
       {figure.caption && <figcaption className="text-center text-xs text-slate-500 lg:text-sm">{figure.caption}</figcaption>}
     </figure>
@@ -126,6 +128,95 @@ function Bar({ figure: f }: { figure: BarFigure }) {
           </div>
         )
       })}
+    </div>
+  )
+}
+
+// ---- 勝敗表 -------------------------------------------------------------------------------------
+
+/** 1行（1チーム）の勝敗の数。空欄が残る行は決まっていないので「?」 */
+function recordOf(row: string[]) {
+  if (row.some((v) => v === '')) return '?'
+  const count = (mark: string) => row.filter((v) => v === mark).length
+  const d = count('△')
+  return `${count('○')}勝${count('×')}敗${d ? `${d}分` : ''}`
+}
+
+function League({ figure: f }: { figure: LeagueFigure }) {
+  const showTotals = f.totals !== false
+  const hl = new Set(f.highlight ?? [])
+  const accent = new Set((f.accent ?? []).flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]))
+  const label = `勝敗表：${f.teams.map((t, i) => `${t}は${f.teams.map((u, j) => (i === j || !f.results[i][j] ? '' : `${u}に${f.results[i][j] === '○' ? '勝ち' : f.results[i][j] === '×' ? '負け' : '引き分け'}`)).filter(Boolean).join('、') || 'まだ決まらない'}`).join('。')}`
+  const cell = 'h-9 min-w-9 border border-slate-300 px-1 text-center lg:h-10 lg:min-w-11'
+  return (
+    <div role="img" aria-label={label} className="overflow-x-auto">
+      <table className="mx-auto border-collapse text-[13px] lg:text-[15px]">
+        <thead>
+          <tr>
+            <th className={`${cell} bg-slate-100`} />
+            {f.teams.map((t) => <th key={t} className={`${cell} font-bold ${hl.has(t) ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700'}`}>{t}</th>)}
+            {showTotals && <th className={`${cell} bg-slate-100 px-2 font-bold text-slate-700`}>勝敗</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {f.teams.map((t, i) => (
+            <tr key={t}>
+              <th className={`${cell} font-bold ${hl.has(t) ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700'}`}>{t}</th>
+              {f.teams.map((u, j) => {
+                const v = f.results[i][j]
+                const self = i === j
+                return (
+                  <td
+                    key={u}
+                    className={`${cell} font-bold ${
+                      self ? 'bg-slate-200 text-slate-400'
+                        : accent.has(`${t}|${u}`) ? 'bg-amber-200 text-amber-950'
+                        : v === '○' ? 'bg-white text-rose-600' : v === '×' ? 'bg-white text-indigo-700' : 'bg-white text-slate-600'
+                    }`}
+                  >
+                    {self ? '' : v}
+                  </td>
+                )
+              })}
+              {showTotals && (
+                <td className={`${cell} whitespace-nowrap px-2 font-bold tabular-nums ${hl.has(t) ? 'bg-amber-50 text-amber-900' : 'bg-white text-slate-700'}`}>
+                  {recordOf(f.results[i].filter((_, j) => j !== i))}
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-1 text-center text-[11px] text-slate-500 lg:text-xs">○ 勝ち・× 負け{f.results.some((r) => r.includes('△')) ? '・△ 引き分け' : ''}（左の列のチームから見た結果）{f.results.some((r) => r.includes('')) ? '。空欄はまだ決まらない試合' : ''}</p>
+    </div>
+  )
+}
+
+// ---- 表（場合分け・対応表など） --------------------------------------------------------------------
+
+function Table({ figure: f }: { figure: TableFigure }) {
+  const label = `表：${f.columns.join('・')}。${f.rows.map((r) => `${r.cells.join('、')}${r.tone === 'muted' ? '（条件に合わない）' : r.tone === 'accent' ? '（答え）' : ''}`).join('。')}`
+  const cell = 'border border-slate-300 px-1.5 py-1.5 text-center lg:px-3 lg:py-2'
+  return (
+    <div role="img" aria-label={label} className="overflow-x-auto">
+      <table className="mx-auto border-collapse text-[13px] leading-snug lg:text-[15px]">
+        <thead>
+          <tr>{f.columns.map((c, i) => <th key={i} className={`${cell} bg-slate-100 font-bold text-slate-700`}>{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {f.rows.map((r, i) => (
+            <tr
+              key={i}
+              className={r.tone === 'accent' ? 'bg-amber-100 font-bold text-amber-950' : r.tone === 'muted' ? 'bg-slate-50 text-slate-400 line-through decoration-slate-400' : 'bg-white text-slate-800'}
+            >
+              {r.cells.map((v, j) => {
+                const Tag = f.rowHeader && j === 0 ? 'th' : 'td'
+                return <Tag key={j} className={`${cell} ${f.rowHeader && j === 0 ? 'font-bold' : ''}`}>{v}</Tag>
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }

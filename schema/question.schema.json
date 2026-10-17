@@ -460,6 +460,137 @@
                   "minLength": 1
                 }
               }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "teams",
+                "results"
+              ],
+              "properties": {
+                "type": {
+                  "const": "league"
+                },
+                "teams": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 6,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4
+                  }
+                },
+                "results": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 6,
+                    "items": {
+                      "enum": [
+                        "○",
+                        "×",
+                        "△",
+                        "",
+                        "－"
+                      ]
+                    }
+                  }
+                },
+                "totals": {
+                  "type": "boolean"
+                },
+                "highlight": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "accent": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "caption": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "columns",
+                "rows"
+              ],
+              "properties": {
+                "type": {
+                  "const": "table"
+                },
+                "columns": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 8,
+                  "items": {
+                    "type": "string",
+                    "maxLength": 12
+                  }
+                },
+                "rows": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 12,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "cells"
+                    ],
+                    "properties": {
+                      "cells": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 8,
+                        "items": {
+                          "type": "string",
+                          "maxLength": 16
+                        }
+                      },
+                      "tone": {
+                        "enum": [
+                          "accent",
+                          "muted"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "rowHeader": {
+                  "type": "boolean"
+                },
+                "caption": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
             }
           ]
         }

@@ -12,7 +12,7 @@ import Ajv from 'ajv'
 import { readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { CATEGORIES, FIELD_PREFIX } from '../src/data/categories.ts'
-import type { FlowFigure, Figure, LineFigure, Question, TreeFigure, TreeNode, Tutorial, VennRegion } from '../src/lib/types.ts'
+import type { FlowFigure, Figure, LeagueFigure, LineFigure, Question, TableFigure, TreeFigure, TreeNode, Tutorial, VennRegion } from '../src/lib/types.ts'
 import { ROOT, loadAll, loadTutorials, tutorialExamples } from './lib.ts'
 
 const MIN_PER_CATEGORY = 20
@@ -58,6 +58,8 @@ function checkFigure(f: Figure, bad: (msg: string) => void) {
   if (f.type === 'tree') return checkTree(f, bad)
   if (f.type === 'line') return checkLine(f, bad)
   if (f.type === 'flow') return checkFlow(f, bad)
+  if (f.type === 'league') return checkLeague(f, bad)
+  if (f.type === 'table') return checkTable(f, bad)
   if (f.type !== 'venn') return
   const keys = (['a', 'b', 'c'] as const).slice(0, f.sets.length)
   const allowed = new Set<VennRegion>(f.sets.length === 2 ? ['a', 'b', 'ab', 'none'] : ['a', 'b', 'c', 'ab', 'ac', 'bc', 'abc', 'none'])
@@ -137,6 +139,42 @@ function checkFlow(f: FlowFigure, bad: (msg: string) => void) {
     noted.add(n.person)
   }
 }
+/** 勝敗表：n×n・自分どうしは「－」・i から見て ○ なら j から見て ×（△ どうし・空欄どうし）・目立たせるチームと試合が teams にいる */
+function checkLeague(f: LeagueFigure, bad: (msg: string) => void) {
+  const n = f.teams.length
+  if (f.results.length !== n || f.results.some((r) => r.length !== n)) return bad(`results が ${n}×${n} になっていない`)
+  const opposite: Record<string, string> = { '○': '×', '×': '○', '△': '△', '': '' }
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const v = f.results[i][j]
+      if (i === j) {
+        if (v !== '－') bad(`${f.teams[i]}どうしのますは「－」`)
+        continue
+      }
+      if (v === '－') bad(`${f.teams[i]}対${f.teams[j]}に「－」は書けない`)
+      else if (j > i && f.results[j][i] !== opposite[v]) bad(`${f.teams[i]}から見て「${v || '空欄'}」なのに、${f.teams[j]}から見て「${f.results[j][i] || '空欄'}」`)
+    }
+  }
+  const teams = new Set(f.teams)
+  for (const t of f.highlight ?? []) if (!teams.has(t)) bad(`目立たせるチーム「${t}」が teams にいない`)
+  for (const [a, b] of f.accent ?? []) {
+    if (!teams.has(a) || !teams.has(b)) bad(`目立たせる試合 ${a}対${b} のチームが teams にいない`)
+    else if (a === b) bad(`目立たせる試合が ${a}どうしになっている`)
+  }
+}
+
+/** 表：どの行も列と同じ数のますを持つ・ますの文字が短い（スマホの幅に収まるように） */
+function checkTable(f: TableFigure, bad: (msg: string) => void) {
+  for (const [i, r] of f.rows.entries()) {
+    if (r.cells.length !== f.columns.length) bad(`${i + 1}行目のますが ${r.cells.length} 個（列は ${f.columns.length}）`)
+  }
+  // 390px の画面で表の幅（文字 13px・ますの左右の余白 12px）が図の幅（約300px）に収まること
+  const width = (t: string) => [...t].reduce((s, ch) => s + (/[ -~]/.test(ch) ? 0.55 : 1), 0)
+  const widest = (col: number) => Math.max(width(f.columns[col] ?? ''), ...f.rows.map((r) => width(r.cells[col] ?? '')))
+  const px = f.columns.reduce((s, _, c) => s + Math.max(1, widest(c)) * 13 + 12, 0)
+  if (px > 300) bad(`表が横に広すぎる（スマホで幅 約${Math.round(px)}px。300px まで。ますの文字を短くするか列を減らす）`)
+}
+
 const seenIds = new Map<string, string>()
 // 組問は分野内のカテゴリをまたいで出題されうるので、groupId はファイルをまたいで一意にする
 const seenGroups = new Map<string, string>()

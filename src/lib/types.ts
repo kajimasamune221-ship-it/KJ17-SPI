@@ -23,8 +23,10 @@ export interface Question {
  *  - tree：樹形図。場合の数・確率で、場合分けを左から右へ枝分かれさせて書き出す
  *  - line：数直線。推論の発言の範囲・順位・位置を、共通の目盛りの上に行ごとに重ねる
  *  - flow：お金の流れ。代金精算で、誰が誰にいくら払うかを矢印で示す
+ *  - league：勝敗表（総当たり戦の星取表）。○・×・△ を縦横に書き、右端に勝敗の数を出す
+ *  - table：表。推論の場合分けの候補・対応表・席の並び・発言の真偽などを行と列で整理し、消える行・答えの行に印を付ける
  */
-export type Figure = VennFigure | BarFigure | TreeFigure | LineFigure | FlowFigure
+export type Figure = VennFigure | BarFigure | TreeFigure | LineFigure | FlowFigure | LeagueFigure | TableFigure
 
 /** 図の中で目立たせる（accent：答えに関わる部分）・薄くする（muted：除外した場合など） */
 export type FigureTone = 'accent' | 'muted'
@@ -119,6 +121,35 @@ export interface FlowFigure {
   transfers: { from: string; to: string; amount: string; tone?: FigureTone }[]
   /** 人の下に書くメモ（例：「払った\n13,800円\n＋7,800円」）。\n で改行。1行が列の幅（画面幅 ÷ 人数）に収まらないときは、図の下に「名前 メモ」の形でまとめて並べる */
   notes?: { person: string; text: string }[]
+  caption?: string
+}
+
+export interface LeagueFigure {
+  type: 'league'
+  /** チーム・人の名前（3〜6。スマホの幅に収めるため。名前は4文字まで）。上から（左から）この順に並べる */
+  teams: string[]
+  /**
+   * results[i][j] は teams[i] から見た teams[j] との結果：'○' 勝ち・'×' 負け・'△' 引き分け・'' まだ決まらない（空欄）。
+   * 自分どうし（i ＝ j）は '－'。i から見て ○ なら j から見て ×（△ どうし・空欄どうし）になるようにそろえる
+   */
+  results: string[][]
+  /** 右端の勝敗の数（○・×・△ を数えて出す。空欄のある行は「?」）。false で出さない */
+  totals?: boolean
+  /** 目立たせるチーム（答えのチームなど） */
+  highlight?: string[]
+  /** 目立たせる試合（[チーム, 相手]。追加の条件で決まった試合など。両側のますに色を付ける） */
+  accent?: [string, string][]
+  caption?: string
+}
+
+export interface TableFigure {
+  type: 'table'
+  /** 列の見出し（2〜8列） */
+  columns: string[]
+  /** 行（1〜12行）。cells は列と同じ数。tone：accent＝答えの行（色を付ける）・muted＝条件に合わず消える行（薄く・取り消し線） */
+  rows: { cells: string[]; tone?: FigureTone }[]
+  /** 1列目を行の見出しとして太字にする */
+  rowHeader?: boolean
   caption?: string
 }
 
