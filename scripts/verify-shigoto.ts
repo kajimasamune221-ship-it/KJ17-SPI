@@ -949,8 +949,8 @@ function newtonBase(n1: number, t1: number, n2: number, t2: number): [Fr, Fr] {
 { // 174: 点字 AとBで8日、A10日 → B1人
   v.num('hg-shigoto-174', ONE.div(rate(8).sub(rate(10))).value)
 }
-{ // 175: 提灯 A18日、B12日、C36日。AB3日→BC4日 → 残りの割合
-  const a = rate(18), b = rate(12), c = rate(36)
+{ // 175: 提灯 A15日、B12日、C30日。AB3日→BC4日 → 残りの割合
+  const a = rate(15), b = rate(12), c = rate(30)
   const left = ONE.sub(sum(a, b).mul(3)).sub(sum(b, c).mul(4))
   v.frac('hg-shigoto-175', left.n, left.d)
 }
@@ -965,9 +965,9 @@ function newtonBase(n1: number, t1: number, n2: number, t2: number): [Fr, Fr] {
   }
   v.num('hg-shigoto-176', day)
 }
-{ // 177: ベンチ A9日、B18日。Aが1/3を塗ってBと交代 → 全体の日数
-  const share = f(1, 3)
-  v.num('hg-shigoto-177', share.div(rate(9)).add(ONE.sub(share).div(rate(18))).value)
+{ // 177: ベンチ A10日、B15日。Aが2/5を塗ってBと交代 → 全体の日数
+  const share = f(2, 5)
+  v.num('hg-shigoto-177', share.div(rate(10)).add(ONE.sub(share).div(rate(15))).value)
 }
 { // 178: 福袋 レジ4台で40分、6台で20分 → 8台（分）
   const [n1, t1, n2, t2, n3] = [4, 40, 6, 20, 8]
@@ -1026,9 +1026,9 @@ function newtonBase(n1: number, t1: number, n2: number, t2: number): [Fr, Fr] {
   if (sum(b, c).sub(rate(12)).n !== 0) throw new Error('hg-shigoto-186: 条件が合わない')
   v.num('hg-shigoto-186', ONE.div(b).value)
 }
-{ // 187: Aが6日で2/5、残りをAとB（Aの半分）で → あと何日
-  const a = f(2, 5).div(6), b = a.div(2)
-  v.num('hg-shigoto-187', ONE.sub(f(2, 5)).div(sum(a, b)).value)
+{ // 187: Aが3日で1/5、残りをAとB（Aの半分）で → あと何日
+  const done = f(1, 5), a = done.div(3), b = a.div(2)
+  v.num('hg-shigoto-187', ONE.sub(done).div(sum(a, b)).value)
 }
 { // 188: A7日、B21日 → 2人で何日目
   v.num('hg-shigoto-188', finishDay([sum(rate(7), rate(21))]))
@@ -1049,9 +1049,10 @@ function newtonBase(n1: number, t1: number, n2: number, t2: number): [Fr, Fr] {
   if (sols.length !== 1) throw new Error('hg-shigoto-191: 解が1つに決まらない')
   v.num('hg-shigoto-191', sols[0])
 }
-{ // 192: 職人＝新人の2倍。職人2＋新人4が1日6時間で9日 → 新人4人が1日9時間
-  const total = (2 * 2 + 4) * 6 * 9
-  v.num('hg-shigoto-192', total / (4 * 9))
+{ // 192: 職人＝新人の2倍。職人2＋新人2が1日6時間で10日 → 職人1＋新人2が1日5時間
+  const craft = 2 // 新人1人の1時間を1とする
+  const total = (craft * 2 + 2) * 6 * 10
+  v.num('hg-shigoto-192', total / ((craft * 1 + 2) * 5))
 }
 { // 193: 池 A20分、B30分（Cは閉じる） → 2本で（分）
   minutes('hg-shigoto-193', ONE.div(sum(rate(20), rate(30))))
@@ -1186,8 +1187,8 @@ function newtonBase(n1: number, t1: number, n2: number, t2: number): [Fr, Fr] {
   const total = sum(a, b).mul(6).add(b.mul(9))
   v.num('hg-shigoto-215', total.div(b).value)
 }
-{ // 216: 270人、はじめ15分は毎分10人、その後毎分4人加わる、ゲート2つ×毎分12人 → 何分後
-  const initial = 270, gate = 12 * 2, first = 10, later = 4, at = 15
+{ // 216: 270人、はじめ15分は毎分10人、その後毎分4人加わる、ゲート3つ×毎分8人 → 何分後
+  const initial = 270, gate = 8 * 3, first = 10, later = 4, at = 15
   const left = f(initial - (gate - first) * at)
   if (!left.ge(1)) throw new Error('hg-shigoto-216: 加わる人数が変わる前に列がなくなる')
   minutes('hg-shigoto-216', left.div(gate - later).add(at))
