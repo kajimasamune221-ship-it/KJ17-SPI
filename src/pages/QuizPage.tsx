@@ -4,7 +4,8 @@ import { ArrowRight, X } from 'lucide-react'
 import Calculator, { useCalculator } from '../components/Calculator'
 import QuestionView, { Explanation } from '../components/QuestionView'
 import { fieldInfo } from '../data/categories'
-import { addAttempt } from '../lib/history'
+import { levelStars, lastSeenMap, nextLevel, pickFresh, pickUnit, startLevel, type Level } from '../lib/adaptive'
+import { addAttempt, getAttempts } from '../lib/history'
 import { useSessionGuard } from '../lib/sessionGuard'
 import { loadAllQuestions, loadCategories, pickQuestions } from '../lib/questions'
 import { queryToSetup, type AnswerItem, type SessionResult } from '../lib/session'
@@ -14,6 +15,7 @@ import { useHoldReload } from '../pwa'
 /**
  * 練習モード：1問ごとに即時採点し、解説を表示する。
  * ?ids=... のときは指定した問題だけを出す（間違えた問題の復習）。
+ * adapt=1 のときは、1問ずつ正誤に合わせて次の問題の難しさを選ぶ（正解で1段難しく・不正解で1段やさしく）。
  */
 export default function QuizPage() {
   const [params] = useSearchParams()
@@ -22,12 +24,18 @@ export default function QuizPage() {
   const reviewIds = (params.get('ids') ?? '').split(',').filter(Boolean)
   const isReview = reviewIds.length > 0
   const calculator = isReview ? params.get('calc') === '1' : setup?.calculator ?? false
+  const adaptive = !isReview && !!setup?.adaptive
 
   const [questions, setQuestions] = useState<Question[] | null>(null)
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [items, setItems] = useState<AnswerItem[]>([])
   const [loadError, setLoadError] = useState(false)
+  // 適応型：出題のもとになる問題・解いた日時・いまの難しさ・出す問題数
+  const pool = useRef<Question[]>([])
+  const seen = useRef<Map<string, string>>(new Map())
+  const [level, setLevel] = useState<Level>(2)
+  const [target, setTarget] = useState(0)
   // 電卓の計算途中の値は、問題を進めても・画面の幅が変わっても残す
   const calc = useCalculator()
   // 経過時間は端末の時計の変更に影響されない performance.now() で測る
@@ -47,6 +55,7 @@ export default function QuizPage() {
       totalMs: performance.now() - startedAt.current,
       retryUrl: `/quiz?${query}`,
       calculator,
+      adaptive: adaptive && setup ? [{ field: setup.field, path: done.map((it) => it.question.difficulty) }] : undefined,
     }
     navigate('/result', { state: result, replace: true })
   }
@@ -72,8 +81,20 @@ export default function QuizPage() {
           return ids.map((id) => byId.get(id)).filter((q): q is Question => !!q)
         })
       : loadCategories(s!.field, s!.categories).then((all) => {
-          const pool = all.filter((q) => s!.difficulties.includes(q.difficulty))
-          return pickQuestions(pool, s!.count === 0 ? pool.length : s!.count)
+          const candidates = all.filter((q) => s!.difficulties.includes(q.difficulty))
+          const n = s!.count === 0 ? candidates.length : Math.min(s!.count, candidates.length)
+          const attempts = getAttempts()
+          const lastSeen = lastSeenMap(attempts)
+          if (s!.adaptive) {
+            // 最初の1問（組問ならそのまとまり）だけ選び、あとは解くたびに選ぶ
+            const start = startLevel(attempts, s!.field, s!.difficulties)
+            pool.current = candidates
+            seen.current = lastSeen
+            setLevel(start)
+            setTarget(n)
+            return (pickUnit(candidates, start, new Set(), lastSeen) ?? []).slice(0, n)
+          }
+          return s!.fresh ? pickFresh(candidates, n, lastSeen) : pickQuestions(candidates, n)
         })
     load.then((qs) => {
       if (!alive) return
@@ -94,7 +115,10 @@ export default function QuizPage() {
 
   const q = questions[index]
   const revealed = selected !== null
-  const isLast = index + 1 >= questions.length
+  const total = adaptive ? target : questions.length
+  const isLast = index + 1 >= total
+  // 次に新しい問題を選ぶか（組問の続きでなければ、いまの難しさで選ぶ）
+  const choosesNext = adaptive && !isLast && index + 1 >= questions.length
 
   const choose = (i: number) => {
     if (revealed) return
@@ -103,10 +127,17 @@ export default function QuizPage() {
     setSelected(i)
     setItems((cur) => [...cur, { question: q, selected: i, correct, timeMs }])
     addAttempt({ id: q.id, correct, timeMs, mode: isReview ? 'review' : 'practice', selected: i })
+    if (adaptive && setup) setLevel(nextLevel(q.difficulty, correct, setup.difficulties))
   }
 
   const next = () => {
     if (isLast) return finish(items)
+    if (choosesNext) {
+      const unit = pickUnit(pool.current, level, new Set(questions.map((x) => x.id)), seen.current)
+      // 出せる問題が無くなったら、そこで終える
+      if (!unit) return finish(items)
+      setQuestions([...questions, ...unit.slice(0, target - questions.length)])
+    }
     setIndex(index + 1)
     setSelected(null)
     shownAt.current = performance.now()
@@ -126,9 +157,10 @@ export default function QuizPage() {
       <div className="flex items-center gap-3 lg:gap-4">
         <button onClick={quit} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100" aria-label="終了"><X className="h-5 w-5" /></button>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 lg:h-2.5">
-          <div className="h-full bg-indigo-500 transition-all" style={{ width: `${((index + (revealed ? 1 : 0)) / questions.length) * 100}%` }} />
+          <div className="h-full bg-indigo-500 transition-all" style={{ width: `${((index + (revealed ? 1 : 0)) / total) * 100}%` }} />
         </div>
-        <span className="text-sm tabular-nums text-slate-500 lg:text-base">{index + 1}/{questions.length}</span>
+        {adaptive && <span className="text-sm tracking-tight text-amber-500 lg:text-base" title="この問題の難しさ" aria-label={`難しさ ${q.difficulty}`}>{levelStars(q.difficulty)}</span>}
+        <span className="text-sm tabular-nums text-slate-500 lg:text-base">{index + 1}/{total}</span>
         <span className="text-sm tabular-nums text-emerald-600 lg:text-base">○{correctCount}</span>
       </div>
 
@@ -142,18 +174,31 @@ export default function QuizPage() {
         after={revealed && <Explanation question={q} selected={selected} />}
         footer={
           revealed && (
-            <button
-              onClick={next}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700"
-            >
-              {isLast ? '結果を見る' : '次の問題へ'}
-              <ArrowRight className="h-5 w-5" />
-            </button>
+            <div className="space-y-2">
+              {choosesNext && <NextLevelNote from={q.difficulty} to={level} />}
+              <button
+                onClick={next}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700"
+              >
+                {isLast ? '結果を見る' : '次の問題へ'}
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            </div>
           )
         }
       />
 
       {calculator && <Calculator calc={calc} variant="floating" />}
     </div>
+  )
+}
+
+/** 適応型で、次の問題の難しさがどう変わるか */
+export function NextLevelNote({ from, to }: { from: Level; to: Level }) {
+  const text = to > from ? '正解したので、次は少し難しく' : to < from ? '間違えたので、次は少しやさしく' : to === 3 ? '次も難しい問題' : to === 1 ? '次もやさしい問題で確かめましょう' : '次も同じくらいの難しさ'
+  return (
+    <p className="text-center text-xs text-slate-500 lg:text-sm">
+      {text}（次の難しさ <span className="text-amber-500">{levelStars(to)}</span>）
+    </p>
   )
 }

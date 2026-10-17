@@ -112,7 +112,7 @@ export function TutorialPage() {
   const at = order.findIndex((c) => c.field === cat.field && c.id === cat.id)
   const prev = at > 0 ? order[at - 1] : undefined
   const next = at >= 0 && at < order.length - 1 ? order[at + 1] : undefined
-  const tryUrl = `/quiz?${setupToQuery({ field: cat.field, categories: [cat.id], difficulties: [1], count: 5, calculator: false })}`
+  const tryUrl = `/quiz?${setupToQuery({ field: cat.field, categories: [cat.id], difficulties: [1], count: 5, calculator: false, adaptive: false, fresh: true })}`
   let exampleNo = 0
 
   return (

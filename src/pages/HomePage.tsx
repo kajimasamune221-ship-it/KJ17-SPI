@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertTriangle, BarChart3, BookOpen, CheckCircle2, ChevronRight, GraduationCap, Layers, Plane, RotateCcw, Sparkles, Target, Timer } from 'lucide-react'
+import { AlertTriangle, BarChart3, BookOpen, CalendarCheck, CheckCircle2, ChevronRight, Flame, GraduationCap, Layers, Plane, RotateCcw, Sparkles, Target, Timer } from 'lucide-react'
 import { FIELDS, categoriesOf } from '../data/categories'
 import { statsByCategory, wrongQuestionIds } from '../lib/history'
 import { useKnownQuestionIds } from '../lib/useKnownIds'
@@ -8,6 +8,7 @@ import { inAppBrowserName, isIOS, isMacSafari, isStandalone } from '../lib/platf
 import { useOfflineStatus, type OfflineStatus } from '../pwa'
 import { useMediaQuery } from '../lib/useMediaQuery'
 import { useAttempts } from './HistoryPage'
+import { readTodayLog, readTodaySettings, readTodayState, streakDays } from '../lib/today'
 
 const FIELD_COLOR: Record<string, string> = {
   higengo: 'bg-indigo-600',
@@ -72,6 +73,8 @@ export default function HomePage() {
       </section>
 
       {!wide && <OfflineGuide status={offline} />}
+
+      <TodayCard />
 
       {/* はじめての人向けの入門編（章ごとの考え方を例題で説明する）。分野の一覧より先に見せる */}
       <Link
@@ -170,6 +173,38 @@ export default function HomePage() {
         <p>学習記録はこの端末のブラウザにだけ保存され、どこにも送信されません。</p>
       </footer>
     </div>
+  )
+}
+
+/** 今日のテスト（1日1セット）への入口。まだ・途中・済みで文言を変える */
+function TodayCard() {
+  const state = readTodayState()
+  const streak = streakDays(readTodayLog())
+  const count = state?.slots.length ?? readTodaySettings().count
+  const answered = state?.items.length ?? 0
+  const rate = answered ? Math.round((state!.items.filter((it) => it.correct).length / answered) * 100) : 0
+  const sub = state?.done
+    ? `今日は ${answered}問・正答率 ${rate}%。復習すべき単元を見る`
+    : state && answered > 0
+      ? `続きから（${answered}/${count}問）`
+      : `${count}問。苦手な単元を多めに、正誤で難しさを変えながら出題`
+  return (
+    <Link
+      to="/today"
+      className={`group flex items-center gap-3 rounded-2xl border-2 p-4 ${state?.done ? 'border-emerald-200 bg-emerald-50 hover:border-emerald-300' : 'border-amber-200 bg-amber-50 hover:border-amber-300'} ${CARD}`}
+    >
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${state?.done ? 'bg-emerald-500' : 'bg-amber-500'} ${ICON}`}>
+        {state?.done ? <CheckCircle2 className="h-6 w-6" /> : <CalendarCheck className="h-6 w-6" />}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-2 font-bold text-slate-900 sm:text-lg">
+          今日のテスト
+          {streak > 0 && <span className="inline-flex items-center gap-0.5 rounded-full bg-white px-2 py-0.5 text-xs font-bold text-orange-600"><Flame className="h-3.5 w-3.5" />{streak}日連続</span>}
+        </span>
+        <span className="block text-xs text-slate-600 sm:mt-1 sm:text-sm">{sub}</span>
+      </span>
+      <ChevronRight className="h-5 w-5 shrink-0 text-slate-300 transition-transform sm:h-6 sm:w-6 sm:group-hover:translate-x-0.5" />
+    </Link>
   )
 }
 

@@ -14,7 +14,7 @@ export interface AttemptRecord {
   timeMs: number
   /** 解答日時（ISO 8601） */
   at: string
-  mode: 'practice' | 'mock' | 'review'
+  mode: 'practice' | 'mock' | 'review' | 'today'
   /** 選んだ選択肢（時間切れは null） */
   selected: number | null
 }
@@ -135,7 +135,7 @@ function isAttempt(x: unknown): x is AttemptRecord {
     typeof a.correct === 'boolean' &&
     typeof a.timeMs === 'number' && Number.isFinite(a.timeMs) && a.timeMs >= 0 &&
     typeof a.at === 'string' && !Number.isNaN(Date.parse(a.at)) &&
-    (a.mode === 'practice' || a.mode === 'mock' || a.mode === 'review') &&
+    (a.mode === 'practice' || a.mode === 'mock' || a.mode === 'review' || a.mode === 'today') &&
     (a.selected === null || (typeof a.selected === 'number' && Number.isInteger(a.selected)))
   )
 }

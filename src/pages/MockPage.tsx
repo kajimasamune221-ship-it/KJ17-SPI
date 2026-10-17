@@ -3,14 +3,15 @@ import { useNavigate } from 'react-router-dom'
 import { AlertTriangle, ArrowRight, Play, Timer, X } from 'lucide-react'
 import QuestionView, { choiceLabel } from '../components/QuestionView'
 import { fieldInfo } from '../data/categories'
-import { addAttempt } from '../lib/history'
+import { lastSeenMap, nextLevel, pickUnit, startLevel, type Level } from '../lib/adaptive'
+import { addAttempt, getAttempts } from '../lib/history'
 import { useSessionGuard } from '../lib/sessionGuard'
-import { MOCK_COUNTS, MOCK_PRESETS, TIME_SCALES, buildMock, timeLimitOf, type TimeScale } from '../lib/mock'
+import { MOCK_COUNTS, MOCK_PRESETS, TIME_SCALES, buildMock, buildMockPlan, timeLimitOf, type MockPlan, type TimeScale } from '../lib/mock'
 import type { AnswerItem, SessionResult } from '../lib/session'
 import { readJSON, writeJSON } from '../lib/storage'
-import type { Question } from '../lib/types'
+import type { Field, Question } from '../lib/types'
 import { useHoldReload } from '../pwa'
-import { Chip } from './FieldPage'
+import { Chip, Switch } from './FieldPage'
 
 const SETTINGS_KEY = 'spi.mock-settings'
 
@@ -18,10 +19,14 @@ interface MockSettings {
   preset: string
   count: number
   scale: TimeScale
+  /** 正誤に合わせて次の問題の難しさを変える（本番と同じ）。古い設定には無いので既定はオン */
+  adaptive?: boolean
 }
 
 interface Running {
+  /** 適応型では最初の1問（組問ならそのまとまり）だけ。あとは解くたびに plan から選ぶ */
   questions: Question[]
+  plan?: MockPlan
   title: string
   scale: TimeScale
 }
@@ -37,15 +42,25 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
   const [presetId, setPresetId] = useState(saved.preset)
   const [count, setCount] = useState(saved.count)
   const [scale, setScale] = useState<TimeScale>(saved.scale)
+  const [adaptive, setAdaptive] = useState(saved.adaptive ?? true)
   const [loading, setLoading] = useState(false)
   const preset = MOCK_PRESETS.find((p) => p.id === presetId) ?? MOCK_PRESETS[0]
 
   const start = async () => {
     setLoading(true)
-    writeJSON(SETTINGS_KEY, { preset: preset.id, count, scale } satisfies MockSettings)
+    writeJSON(SETTINGS_KEY, { preset: preset.id, count, scale, adaptive } satisfies MockSettings)
     let questions: Question[]
+    let plan: MockPlan | undefined
     try {
-      questions = await buildMock(preset, count)
+      if (adaptive) {
+        plan = await buildMockPlan(preset, count)
+        const field = plan.fields[0]
+        const attempts = getAttempts()
+        questions = (field && pickUnit(plan.pools[field] ?? [], startLevel(attempts, field), new Set(), lastSeenMap(attempts))) || []
+        questions = questions.slice(0, count)
+      } else {
+        questions = await buildMock(preset, count)
+      }
     } catch {
       // 失敗した import() は同じページでは読み直せないので、再読み込みで回復する
       if (window.confirm('問題を読み込めませんでした。通信状態を確認して、ページを再読み込みしますか？')) window.location.reload()
@@ -57,7 +72,7 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
       window.alert('この検査の問題がまだありません。')
       return
     }
-    onStart({ questions, title: `模試：${preset.name}`, scale })
+    onStart({ questions, plan, title: `模試：${preset.name}`, scale })
   }
 
   // FieldPage と同じく、どの幅でも縦1列：検査の種類（横長のバー） → 模試の設定 → 開始ボタン。
@@ -115,7 +130,15 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
           <div className="flex flex-wrap gap-2">
             {TIME_SCALES.map((t) => <Chip key={t.id} active={scale === t.id} onClick={() => setScale(t.id)}>{t.name}</Chip>)}
           </div>
-          <p className="text-xs text-slate-500 lg:leading-relaxed">1問あたりの目安（標準）：非言語 60〜120秒、言語・英語 25〜55秒、構造的把握 90〜150秒。難易度と本文の長さで変わります。</p>
+          <p className="text-xs text-slate-500 lg:leading-relaxed">1問あたりの目安（標準）：非言語 60〜120秒、言語・英語 25〜55秒、構造的把握 90〜150秒。難易度と本文の長さで変わります。本番のペース（非言語 1問約1分・言語 1問約20〜25秒）に近いのは「短め」です。</p>
+        </section>
+
+        <section className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:bg-slate-50 lg:px-4">
+          <div>
+            <p className="text-sm font-bold">正誤で難しさを変える（本番と同じ）</p>
+            <p className="text-xs text-slate-500">正解すると次は難しく、間違えるとやさしい問題が出ます。本番のテストセンターも、答えに合わせて次の問題を選ぶ方式です</p>
+          </div>
+          <Switch checked={adaptive} onChange={setAdaptive} label="正誤で難しさを変える" />
         </section>
 
         <div className="lg:border-t lg:border-slate-100 lg:pt-5">
@@ -133,8 +156,13 @@ function MockSetup({ onStart }: { onStart: (r: Running) => void }) {
   )
 }
 
-function MockRunner({ questions, title, scale }: Running) {
+function MockRunner({ questions: first, plan, title, scale }: Running) {
   const navigate = useNavigate()
+  const [questions, setQuestions] = useState(first)
+  const total = plan ? plan.fields.length : questions.length
+  // 適応型：分野ごとのいまの難しさ（その分野の最近の正答率から始める）と、解いた日時
+  const levels = useRef<Partial<Record<Field, Level>>>({})
+  const seen = useRef<Map<string, string> | null>(null)
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   // 経過時間は端末の時計の変更に影響されない performance.now() で測る
@@ -154,10 +182,18 @@ function MockRunner({ questions, title, scale }: Running) {
 
   const finish = useCallback((suffix = '') => {
     allowLeave()
-    const result: SessionResult = { mode: 'mock', title: `${title}${suffix}`, items: items.current, totalMs: performance.now() - startedAt.current }
+    const done = items.current
+    const fields = [...new Set(done.map((it) => it.question.field))]
+    const result: SessionResult = {
+      mode: 'mock',
+      title: `${title}${suffix}`,
+      items: done,
+      totalMs: performance.now() - startedAt.current,
+      adaptive: plan ? fields.map((field) => ({ field, path: done.filter((it) => it.question.field === field).map((it) => it.question.difficulty) })) : undefined,
+    }
     navigate('/result', { state: result, replace: true })
     // allowLeave（下で宣言）は描画をまたいで同じ関数なので依存に入れなくてよい
-  }, [navigate, title])
+  }, [navigate, plan, title])
 
   // 戻る操作やメニューで離れようとしたら確認し、離れるならそこまでの結果を出す
   const allowLeave = useSessionGuard({
@@ -174,13 +210,26 @@ function MockRunner({ questions, title, scale }: Running) {
     const correct = choice === q.answer
     items.current.push({ question: q, selected: choice, correct, timeMs, timedOut: choice === null })
     addAttempt({ id: q.id, correct, timeMs, mode: 'mock', selected: choice })
-    if (index + 1 >= questions.length) return finish()
+    if (index + 1 >= total) return finish()
+    if (plan) {
+      levels.current[q.field] = nextLevel(q.difficulty, correct)
+      if (index + 1 >= questions.length) {
+        // 組問の続きが無ければ、次の分野・いまの難しさで次の問題を選ぶ
+        const field = plan.fields[index + 1]
+        const attempts = getAttempts()
+        seen.current ??= lastSeenMap(attempts)
+        const level = levels.current[field] ?? (levels.current[field] = startLevel(attempts, field))
+        const unit = pickUnit(plan.pools[field] ?? [], level, new Set(questions.map((x) => x.id)), seen.current)
+        if (!unit) return finish()
+        setQuestions([...questions, ...unit.slice(0, total - questions.length)])
+      }
+    }
     shownAt.current = performance.now()
     setIndex(index + 1)
     setSelected(null)
     setNow(performance.now())
     window.scrollTo({ top: 0 })
-  }, [finish, index, limitMs, q, questions.length])
+  }, [finish, index, limitMs, plan, q, questions, total])
 
   useEffect(() => {
     const t = setInterval(() => setNow(performance.now()), 200)
@@ -208,7 +257,7 @@ function MockRunner({ questions, title, scale }: Running) {
         <div className="flex items-center gap-2 text-sm lg:contents lg:text-base">
           <button onClick={quit} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100" aria-label="中断"><X className="h-5 w-5" /></button>
           <span className="truncate font-medium lg:max-w-xs lg:shrink-0">{title}</span>
-          <span className="ml-auto shrink-0 tabular-nums text-slate-500 lg:order-last lg:ml-0">{index + 1}/{questions.length}</span>
+          <span className="ml-auto shrink-0 tabular-nums text-slate-500 lg:order-last lg:ml-0">{index + 1}/{total}</span>
         </div>
         <div className="flex items-center gap-2 lg:flex-1 lg:gap-3">
           <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200 lg:h-3">
@@ -241,7 +290,7 @@ function MockRunner({ questions, title, scale }: Running) {
               onClick={() => advance(selected)}
               className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700 disabled:bg-slate-300"
             >
-              {index + 1 >= questions.length ? '解答して終了' : '解答して次へ'}<ArrowRight className="h-5 w-5" />
+              {index + 1 >= total ? '解答して終了' : '解答して次へ'}<ArrowRight className="h-5 w-5" />
             </button>
             <p className="hidden text-xs leading-relaxed text-slate-400 lg:block">時間切れになると、選んでいる選択肢を解答として次へ進みます。前の問題には戻れません。</p>
           </div>

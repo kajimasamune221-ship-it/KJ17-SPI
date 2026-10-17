@@ -6,6 +6,7 @@ import QuizPage from './pages/QuizPage'
 import ResultPage from './pages/ResultPage'
 import MockPage from './pages/MockPage'
 import HistoryPage from './pages/HistoryPage'
+import TodayPage from './pages/TodayPage'
 import NotFoundPage from './pages/NotFoundPage'
 import { LearnIndexPage, TutorialPage } from './pages/LearnPage'
 
@@ -26,6 +27,7 @@ export const routes: RouteObject[] = [
       { path: 'field/:field', element: <FieldPage /> },
       { path: 'quiz', element: <QuizPage /> },
       { path: 'result', element: <ResultPage /> },
+      { path: 'today', element: <TodayPage /> },
       { path: 'mock', element: <MockPage /> },
       { path: 'history', element: <HistoryPage /> },
       { path: 'learn', element: <LearnIndexPage /> },

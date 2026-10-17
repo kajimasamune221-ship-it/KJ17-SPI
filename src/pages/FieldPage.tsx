@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Calculator, Check, ChevronRight, GraduationCap, Play } from 'lucide-react'
+import { ArrowLeft, Calculator, Check, ChevronRight, GraduationCap, Play, Sparkles, TrendingUp } from 'lucide-react'
 import { FIELDS, categoriesOf, fieldInfo } from '../data/categories'
 import { loadCategories } from '../lib/questions'
 import { setupToQuery, type PracticeSetup } from '../lib/session'
@@ -61,6 +61,9 @@ function FieldSetup({ field }: { field: Field }) {
   const [count, setCount] = useState(saved?.count ?? 10)
   // 既定は電卓オフ（テストセンター想定）。WEB テスティング対策では電卓オンにする
   const [calculator, setCalculator] = useState(saved?.calculator ?? false)
+  // 本番（テストセンター・WEB）と同じく、正誤に合わせて難しさを上下させる
+  const [adaptive, setAdaptive] = useState(saved?.adaptive ?? false)
+  const [fresh, setFresh] = useState(saved?.fresh ?? false)
 
   useEffect(() => {
     let alive = true
@@ -87,9 +90,9 @@ function FieldSetup({ field }: { field: Field }) {
     setDifficulties((cur) => (cur.includes(d) ? (cur.length > 1 ? cur.filter((x) => x !== d) : cur) : [...cur, d].sort()))
 
   const start = () => {
-    const setup: PracticeSetup = { field, categories: activeCats, difficulties, count, calculator }
+    const setup: PracticeSetup = { field, categories: activeCats, difficulties, count, calculator, adaptive, fresh }
     const all = readJSON<Saved>(SETTINGS_KEY, {})
-    writeJSON(SETTINGS_KEY, { ...all, [field]: { categories: activeCats, difficulties, count, calculator } })
+    writeJSON(SETTINGS_KEY, { ...all, [field]: { categories: activeCats, difficulties, count, calculator, adaptive, fresh } })
     navigate(`/quiz?${setupToQuery(setup)}`)
   }
 
@@ -178,6 +181,28 @@ function FieldSetup({ field }: { field: Field }) {
               <Chip key={n} active={count === n} onClick={() => setCount(n)}>{n === 0 ? '全問' : `${n}問`}</Chip>
             ))}
           </div>
+        </section>
+
+        <section className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:bg-slate-50 lg:px-4">
+          <div className="flex items-center gap-2">
+            <TrendingUp className="h-5 w-5 shrink-0 text-slate-500" />
+            <div>
+              <p className="text-sm font-bold">正誤で難しさを上下する</p>
+              <p className="text-xs text-slate-500">正解すると次は難しく、間違えるとやさしく（選んだ難易度の中で。本番と同じ考え方）</p>
+            </div>
+          </div>
+          <Switch checked={adaptive} onChange={setAdaptive} label="正誤で難しさを上下する" />
+        </section>
+
+        <section className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:bg-slate-50 lg:px-4">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-5 w-5 shrink-0 text-slate-500" />
+            <div>
+              <p className="text-sm font-bold">まだ解いていない問題から出す</p>
+              <p className="text-xs text-slate-500">解いたことのない問題を先に。なくなったら、前に解いたのが古い問題から</p>
+            </div>
+          </div>
+          <Switch checked={fresh} onChange={setFresh} label="まだ解いていない問題から出す" />
         </section>
 
         <section className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:bg-slate-50 lg:px-4">

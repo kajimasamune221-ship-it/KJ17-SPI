@@ -1,11 +1,12 @@
 import { Link, useLocation } from 'react-router-dom'
-import { BarChart3, GraduationCap, Home, RefreshCw, Timer } from 'lucide-react'
+import { BarChart3, CalendarCheck, GraduationCap, Home, RefreshCw, Timer } from 'lucide-react'
 import { useIsSessionActive } from '../lib/sessionGuard'
 import OfflineBadge from './OfflineBadge'
 import { usePendingUpdate } from '../pwa'
 
 const navItems = [
   { path: '/', label: 'ホーム', icon: Home },
+  { path: '/today', label: '今日のテスト', icon: CalendarCheck },
   { path: '/learn', label: '入門編', icon: GraduationCap },
   { path: '/mock', label: '模試', icon: Timer },
   { path: '/history', label: '学習記録', icon: BarChart3 },

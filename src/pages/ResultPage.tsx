@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Check, ChevronDown, ChevronUp, Clock, GraduationCap, Home, RotateCcw, X } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp, Clock, GraduationCap, Home, RotateCcw, TrendingUp, X } from 'lucide-react'
 import QuestionView, { Explanation } from '../components/QuestionView'
 import { CATEGORIES, fieldInfo, findCategory } from '../data/categories'
+import { LEVEL_NAME, levelStars, type Level } from '../lib/adaptive'
 import type { SessionResult } from '../lib/session'
 import { tutorialPathOf } from '../lib/tutorials'
 
@@ -68,6 +69,8 @@ export default function ResultPage() {
           <span>1問平均 {formatDuration(items.length ? answeredMs / items.length : 0)}</span>
         </div>
       </section>
+
+      {result.adaptive && result.adaptive.length > 0 && <LevelPath result={result} />}
 
       <section className="rounded-2xl border border-slate-200 bg-white p-4 lg:p-6">
         <h2 className="mb-3 text-sm font-bold text-slate-600 lg:mb-4">カテゴリ別の成績</h2>
@@ -147,5 +150,43 @@ export default function ResultPage() {
         </ul>
       </section>
     </div>
+  )
+}
+
+const TILE: Record<Level, string> = { 1: 'bg-sky-100 text-sky-800', 2: 'bg-indigo-200 text-indigo-900', 3: 'bg-indigo-600 text-white' }
+
+/** 正誤で難しさを変えたときの、分野ごとの難しさの移り変わり（1問1マス。まちがえた問題は赤い枠） */
+function LevelPath({ result }: { result: SessionResult }) {
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white p-4 lg:p-6">
+      <h2 className="mb-1 flex items-center gap-1.5 text-sm font-bold text-slate-600"><TrendingUp className="h-4 w-4" />難しさの移り変わり</h2>
+      <p className="mb-3 text-xs text-slate-500">正解すると次は難しく、まちがえるとやさしくなります。数字は難易度（1 基本・2 標準・3 応用）、赤い枠はまちがえた問題です</p>
+      <ul className="space-y-3">
+        {result.adaptive!.map(({ field }) => {
+          const its = result.items.filter((it) => it.question.field === field)
+          const last = its.slice(-5)
+          const reached = Math.round(last.reduce((s, it) => s + it.question.difficulty, 0) / Math.max(1, last.length)) as Level
+          return (
+            <li key={field}>
+              <p className="flex items-baseline justify-between gap-2 text-sm">
+                <span className="font-medium">{fieldInfo(field).name}</span>
+                <span className="text-slate-500">最後の{last.length}問の難しさ <span className="text-amber-500">{levelStars(reached)}</span> {LEVEL_NAME[reached]}</span>
+              </p>
+              <ol className="mt-1.5 flex flex-wrap gap-1">
+                {its.map((it, i) => (
+                  <li
+                    key={it.question.id}
+                    aria-label={`${i + 1}問目 難易度${it.question.difficulty} ${it.correct ? '正解' : 'まちがい'}`}
+                    className={`flex h-6 w-6 items-center justify-center rounded text-[11px] font-bold tabular-nums ${TILE[it.question.difficulty]} ${it.correct ? '' : 'ring-2 ring-rose-500 ring-offset-1'}`}
+                  >
+                    {it.question.difficulty}
+                  </li>
+                ))}
+              </ol>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }

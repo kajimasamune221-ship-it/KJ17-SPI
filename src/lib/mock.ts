@@ -49,6 +49,28 @@ export function timeLimitOf(q: Question, firstOfPassage: boolean, scale: TimeSca
   return Math.round((sec * factor) / 5) * 5
 }
 
+/**
+ * 適応型の模試の段取り：何問目にどの分野を出すか（言語→非言語の順）と、分野ごとの問題。
+ * 問題そのものは、解くたびに正誤に合わせて選ぶ（本番のテストセンターと同じ考え方）
+ */
+export interface MockPlan {
+  fields: Field[]
+  pools: Partial<Record<Field, Question[]>>
+}
+
+export async function buildMockPlan(preset: MockPreset, count: number): Promise<MockPlan> {
+  const fields: Field[] = []
+  const pools: MockPlan['pools'] = {}
+  let remaining = count
+  for (const [i, part] of preset.parts.entries()) {
+    const n = i === preset.parts.length - 1 ? remaining : Math.round(count * part.share)
+    remaining -= n
+    pools[part.field] = await loadCategories(part.field, categoriesOf(part.field).map((c) => c.id))
+    fields.push(...Array<Field>(n).fill(part.field))
+  }
+  return { fields, pools }
+}
+
 export async function buildMock(preset: MockPreset, count: number): Promise<Question[]> {
   const out: Question[] = []
   let remaining = count

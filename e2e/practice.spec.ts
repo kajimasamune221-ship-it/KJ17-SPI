@@ -56,7 +56,7 @@ test('電卓：オンにすると電卓が出て 12×3=36 を計算でき、オ�
   const cat = categoriesWithData('higengo')[0]
   await categoryButton(page, cat.name).click()
 
-  const toggle = page.getByRole('switch')
+  const toggle = page.getByRole('switch', { name: '電卓を使う' })
   await expect(toggle).toHaveAttribute('aria-checked', 'false')
   await toggle.click()
   await expect(toggle).toHaveAttribute('aria-checked', 'true')
