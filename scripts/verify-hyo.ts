@@ -1085,15 +1085,11 @@ function comboLabel(truth: boolean[]): string {
   { // hg-hyo-101: 2020年のパート・アルバイトの人数
     v.num('hg-hyo-101', cnt[Y20][PART])
   }
-  { // hg-hyo-102: 正社員の人数の2015→2025年の変化（%）。「◯%増えた／減った」と符号つきで照合
-    const rate = ((cnt[Y25][REG] - cnt[Y15][REG]) / cnt[Y15][REG]) * 100
-    const q = v.get('hg-hyo-102')
-    v.match('hg-hyo-102', (c) => {
-      const n = parseNumber(c)
-      if (n === null) return false
-      const signed = c.includes('減った') ? -n : n
-      return c === q.choices[q.answer] ? Math.abs(signed - rate) <= 0.5 : Math.abs(signed - rate) < 2
-    }, `${rate.toFixed(2)}%`)
+  { // hg-hyo-102: パート・アルバイトの人数の2015→2020年の増加率（%）。正答は四捨五入で一致・誤答は2ポイント以上離れていること
+    mustInclude('hg-hyo-102', 'パート・アルバイトの人数は、2015年から2020年にかけて約何%増えたか')
+    const rise = ((cnt[Y20][PART] - cnt[Y15][PART]) / cnt[Y15][PART]) * 100
+    if (rise <= 0) throw new Error('hg-hyo-102: パート・アルバイトの人数が増えていない')
+    approx('hg-hyo-102', rise, 2)
   }
   { // hg-hyo-103: 増えた従業員のうちパート・アルバイトの増加分が占める割合（%）
     v.num('hg-hyo-103', ((cnt[Y25][PART] - cnt[Y15][PART]) / (total[Y25] - total[Y15])) * 100)
@@ -1244,6 +1240,853 @@ function comboLabel(truth: boolean[]): string {
     const next = visitors.slice()
     next[S1] = visitors[S1] * (1 - 0.15)
     v.num('hg-hyo-120', ((sum(visitors) - sum(next)) / sum(visitors)) * 100)
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-01: タクシーの運賃（円）。初乗り1.5kmまで600円、1.5kmを超えた距離の300mごと（端数も1区切り）に100円、迎車300円、深夜は初乗り＋加算を2割増し
+  checkTable('hg-hyo-121', [
+    ['初乗り運賃', '乗車してから1.5kmまで', 600],
+    ['加算運賃', '1.5kmを超えた距離の300mごと', 100],
+    ['迎車料金', '乗る場所までタクシーを呼んだとき（1回）', 300],
+  ])
+  mustInclude('hg-hyo-121', '300mに満たない端数も300mとして数える', '午後10時から翌日の午前5時までに乗車したときは、初乗り運賃と加算運賃の合計を2割増し', '迎車料金は割増しにしない')
+  const [BASE, BASE_M, STEP, STEP_M, PICKUP] = [600, 1500, 100, 300, 300]
+  /** 走った距離（km）・深夜（割増し）か・呼んだか → 運賃の合計（円） */
+  const fare = (km: number, night: boolean, called: boolean) => {
+    const over = Math.max(0, Math.round(km * 1000) - BASE_M)
+    const meter = BASE + STEP * Math.ceil(over / STEP_M)
+    return (night ? (meter * 12) / 10 : meter) + (called ? PICKUP : 0)
+  }
+  const grid = Array.from({ length: 200 }, (_, i) => (i + 1) / 10) // 0.1km〜20.0km
+
+  { // hg-hyo-121: 昼間・乗り場から 3.9km
+    mustInclude('hg-hyo-121', '午後2時に駅のタクシー乗り場から乗車し、3.9km走って')
+    v.num('hg-hyo-121', fare(3.9, false, false))
+  }
+  { // hg-hyo-122: 深夜（午後11時）・呼んで 5.0km
+    mustInclude('hg-hyo-122', '午後11時に自宅までタクシーを呼んで乗車し、5.0km走って')
+    v.num('hg-hyo-122', fare(5.0, true, true))
+  }
+  { // hg-hyo-123: 昼間・乗り場から乗って 2,000円 → 考えられる距離（選択肢の距離で運賃を計算し直す）
+    mustInclude('hg-hyo-123', '午後3時に駅のタクシー乗り場から乗車したところ、運賃は2,000円')
+    v.match('hg-hyo-123', (c) => fare(parseNumber(c)!, false, false) === 2000, '運賃が2,000円になる距離')
+  }
+  { // hg-hyo-124: 確実にいえるもの
+    judge('hg-hyo-124', {
+      '昼間に乗り場から乗ったとき、1.6km走った運賃と1.8km走った運賃は同じである。':
+        fare(1.6, false, false) === fare(1.8, false, false),
+      '昼間に乗り場から乗ったとき、3.0km走った運賃は、1.5km走った運賃のちょうど2倍である。':
+        fare(3.0, false, false) === 2 * fare(1.5, false, false),
+      'タクシーを呼んで乗ったときの運賃の合計は、深夜に乗ると、同じ距離を昼間に乗ったときのちょうど1.2倍になる。':
+        grid.every((d) => fare(d, true, true) * 10 === fare(d, false, true) * 12),
+      '昼間に乗り場から乗って運賃が1,000円になるのは、走った距離が2.7kmを超え3.0km以下のときである。':
+        grid.every((d) => (fare(d, false, false) === 1000) === (d > 2.7 + 1e-9 && d <= 3.0 + 1e-9)),
+      '深夜に乗り場から乗って2.4km走った運賃は、昼間にタクシーを呼んで乗って2.4km走った運賃の合計より高い。':
+        fare(2.4, true, false) > fare(2.4, false, true),
+    })
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-02: 市民マラソンの部門別の出走者数（人）・完走率（%）・出走者に占める女性の割合（%）
+  const divs = ['フルマラソン', 'ハーフマラソン', '10km', '5km']
+  const runners = [3000, 4000, 2000, 1000]
+  const finishRate = [82, 93, 96, 99]
+  const womenRate = [20, 36, 45, 55]
+  checkTable('hg-hyo-125', divs.map((d, i) => [d, runners[i], finishRate[i], womenRate[i]]))
+  mustInclude('hg-hyo-125', '完走率は、出走者に占める完走者', '1人1部門だけ')
+  const fin = runners.map((r, i) => (r * finishRate[i]) / 100)
+  const dnf = runners.map((r, i) => r - fin[i])
+  const women = runners.map((r, i) => (r * womenRate[i]) / 100)
+  const [FULL, HALF] = [0, 1]
+
+  { // hg-hyo-125: ハーフで完走できなかった人
+    v.num('hg-hyo-125', dnf[HALF])
+  }
+  { // hg-hyo-126: 4部門を合わせた完走率（%）
+    v.num('hg-hyo-126', (sum(fin) / sum(runners)) * 100)
+  }
+  { // hg-hyo-127: 女性の出走者数 ハーフ ÷ フル
+    v.num('hg-hyo-127', women[HALF] / women[FULL])
+  }
+  { // hg-hyo-128: ア・イ・ウ
+    if (fin.filter((x) => x === Math.max(...fin)).length !== 1) throw new Error('hg-hyo-128: 完走者の最大が並んでいる')
+    v.text('hg-hyo-128', comboLabel([
+      argmax(fin) === HALF,
+      sum(women) / sum(runners) > 0.35,
+      dnf[FULL] > sum(dnf) - dnf[FULL],
+    ]))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-03: 漁港の魚種別の水揚げ量（t）と水揚げ金額（百万円）
+  const fish = ['さば', 'いわし', 'かつお', 'ぶり', 'いか']
+  const tons = [1200, 2400, 800, 600, 400]
+  const money = [150, 120, 320, 330, 280]
+  checkTable('hg-hyo-129', fish.map((f, i) => [f, tons[i], money[i]]))
+  mustInclude('hg-hyo-129', '1kgあたりの単価は、水揚げ金額を水揚げ量で割った値', '1t = 1,000kg')
+  /** 1kgあたりの単価（円） */
+  const price = money.map((m, i) => (m * 1e6) / (tons[i] * 1000))
+  const [SABA, , KATSUO, BURI, IKA] = [0, 1, 2, 3, 4]
+
+  { // hg-hyo-129: かつおの1kgあたりの単価
+    v.num('hg-hyo-129', price[KATSUO])
+  }
+  { // hg-hyo-130: 単価が2番目に高い魚種（並びが無いこと）
+    if (new Set(price).size !== price.length) throw new Error('hg-hyo-130: 単価が並んでいる')
+    const order = fish.map((_, i) => i).sort((a, b) => price[b] - price[a])
+    v.text('hg-hyo-130', fish[order[1]])
+  }
+  { // hg-hyo-131: 単価400円以上（400円を含む）の魚種の金額が合計に占める割合（%）
+    mustInclude('hg-hyo-131', '400円以上')
+    const sel = sum(money.filter((_, i) => price[i] >= 400))
+    v.num('hg-hyo-131', (sel / sum(money)) * 100)
+  }
+  { // hg-hyo-132: 確実にいえるもの
+    const ikaNew = tons[IKA] * 1.5 * 1000 * (price[IKA] * 0.8) // 円
+    judge('hg-hyo-132', {
+      '水揚げ量の合計に占めるいわしの割合は、50%を超える。': tons[1] / sum(tons) > 0.5,
+      'かつおといかの水揚げ金額を合わせると、水揚げ金額の合計の半分を超える。': money[KATSUO] + money[IKA] > sum(money) / 2,
+      '5つの魚種を合わせた1kgあたりの単価は、250円より高い。': (sum(money) * 1e6) / (sum(tons) * 1000) > 250,
+      'ぶりの1kgあたりの単価は、さばの1kgあたりの単価の5倍より高い。': price[BURI] > price[SABA] * 5,
+      'いかの水揚げ量が表の1.5倍になり、1kgあたりの単価が表より2割下がると、いかの水揚げ金額は330百万円を超える。':
+        ikaNew > 330 * 1e6,
+    })
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-04: 5つの市の1世帯あたりの年間購入額の指数（全国平均 = 100）。列は コーヒー・緑茶・紅茶
+  const cities = ['A市', 'B市', 'C市', 'D市', 'E市']
+  const idx = [[130, 85, 100], [95, 150, 75], [105, 70, 135], [80, 115, 90], [110, 95, 125]]
+  const national = [6000, 4000, 2000] // 円
+  checkTable('hg-hyo-133', cities.map((c, i) => [c, ...idx[i]]))
+  mustInclude('hg-hyo-133', '全国平均を100とした指数', 'コーヒーが6,000円、緑茶が4,000円、紅茶が2,000円')
+  const yen = idx.map((r) => r.map((x, j) => (national[j] * x) / 100))
+  const [A, B, C, D] = [0, 1, 2, 3]
+  const [COFFEE, , TEA] = [0, 1, 2]
+
+  { // hg-hyo-133: D市のコーヒーの購入額
+    v.num('hg-hyo-133', yen[D][COFFEE])
+  }
+  { // hg-hyo-134: 紅茶の購入額で C市はD市より何%多いか
+    v.num('hg-hyo-134', ((yen[C][TEA] - yen[D][TEA]) / yen[D][TEA]) * 100)
+  }
+  { // hg-hyo-135: A市の3品目の合計は全国平均の合計より何%多いか
+    v.num('hg-hyo-135', ((sum(yen[A]) - sum(national)) / sum(national)) * 100)
+  }
+  { // hg-hyo-136: B市のコーヒー ÷ 紅茶
+    v.num('hg-hyo-136', yen[B][COFFEE] / yen[B][TEA])
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-05: 美術館の入館料（円）。列は 一般・大学生・高校生、行は 個人・団体・年間パスポート
+  const rows = { 個人: [1600, 1000, 600], 団体: [1300, 800, 400], 年間パスポート: [5000, 3500, 2000] }
+  checkTable('hg-hyo-137', Object.entries(rows).map(([k, r]) => [k, ...r]))
+  mustInclude('hg-hyo-137', '中学生以下は無料', '中学生以下を除いた人数が20人以上のときに、その全員に適用する')
+  /** 一般・大学生・高校生・中学生の人数 → 入館料の合計（中学生以下は無料。団体の人数は中学生以下を除いて数える） */
+  const total = (g: number, u: number, h: number, _junior: number) => {
+    const row = g + u + h >= 20 ? rows.団体 : rows.個人
+    return row[0] * g + row[1] * u + row[2] * h
+  }
+
+  { // hg-hyo-137: 一般2・大学生1・高校生2・中学生1
+    mustInclude('hg-hyo-137', '一般2人、大学生1人、高校生2人、中学生1人')
+    v.num('hg-hyo-137', total(2, 1, 2, 1))
+  }
+  { // hg-hyo-138: 一般14・大学生3・高校生2・中学生3
+    mustInclude('hg-hyo-138', '一般14人、大学生3人、高校生2人、中学生3人')
+    v.num('hg-hyo-138', total(14, 3, 2, 3))
+  }
+  { // hg-hyo-139: 一般と大学生だけの20人で23,000円 → 大学生の人数（総当たりで1通りに決まること）
+    mustInclude('hg-hyo-139', '一般と大学生だけの20人', '23,000円')
+    const sols = Array.from({ length: 21 }, (_, u) => u).filter((u) => total(20 - u, u, 0, 0) === 23000)
+    if (sols.length !== 1) throw new Error(`hg-hyo-139: 解が1つでない ${JSON.stringify(sols)}`)
+    v.num('hg-hyo-139', sols[0])
+  }
+  { // hg-hyo-140: 一般の年間パスポートで8回入館 → 1回あたり
+    mustInclude('hg-hyo-140', '一般の人が年間パスポートを買い、1年間に8回入館した', '購入した日から1年間、何回でも入館できる')
+    v.num('hg-hyo-140', rows.年間パスポート[0] / 8)
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-06: 4つのダムの有効貯水容量（万m³）と、6月1日・7月1日の貯水率（%）
+  const dams = ['Aダム', 'Bダム', 'Cダム', 'Dダム']
+  const cap = [2500, 1500, 1000, 5000]
+  const jun = [80, 40, 90, 60]
+  const jul = [68, 70, 85, 75]
+  checkTable('hg-hyo-141', dams.map((d, i) => [d, cap[i], jun[i], jul[i]]))
+  mustInclude('hg-hyo-141', '貯水率は有効貯水容量に対する貯水量')
+  const volJun = cap.map((c, i) => (c * jun[i]) / 100)
+  const volJul = cap.map((c, i) => (c * jul[i]) / 100)
+  const diff = volJul.map((x, i) => x - volJun[i])
+  const [A, B] = [0, 1]
+
+  { // hg-hyo-141: 7月1日のAダムの貯水量
+    v.num('hg-hyo-141', volJul[A])
+  }
+  { // hg-hyo-142: Bダムの貯水量の増加率（%）
+    v.num('hg-hyo-142', ((volJul[B] - volJun[B]) / volJun[B]) * 100)
+  }
+  { // hg-hyo-143: 4つを合わせた貯水率の上がり幅（ポイント）
+    v.num('hg-hyo-143', (sum(volJul) / sum(cap)) * 100 - (sum(volJun) / sum(cap)) * 100)
+  }
+  { // hg-hyo-144: 貯水量が最も多く増えたダム（並びが無いこと）
+    if (diff.filter((x) => x === Math.max(...diff)).length !== 1) throw new Error('hg-hyo-144: 最大が並んでいる')
+    v.text('hg-hyo-144', dams[argmax(diff)])
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-07: 4つの支店の今期の売上目標（百万円）・今期の達成率（%）・前期の売上実績（百万円）
+  const branches = ['青葉支店', '桜台支店', '緑町支店', '港南支店']
+  const target = [400, 250, 600, 400]
+  const rate = [105, 88, 90, 104]
+  const prev = [375, 176, 480, 390]
+  checkTable('hg-hyo-145', branches.map((b, i) => [b, target[i], rate[i], prev[i]]))
+  mustInclude('hg-hyo-145', '達成率は、売上目標に対する売上実績の割合')
+  const actual = target.map((t, i) => (t * rate[i]) / 100)
+  const growth = actual.map((a, i) => (a - prev[i]) / prev[i])
+  const [AOBA, , MIDORI, KONAN] = [0, 1, 2, 3]
+
+  { // hg-hyo-145: 港南支店の今期の売上実績
+    v.num('hg-hyo-145', actual[KONAN])
+  }
+  { // hg-hyo-146: 青葉支店の売上実績の前期からの増加率（%）
+    v.num('hg-hyo-146', growth[AOBA] * 100)
+  }
+  { // hg-hyo-147: 目標は今期と同じ・緑町以外の実績は今期と同じ → 合計の達成率100%に必要な緑町の増加率（%）
+    mustInclude('hg-hyo-147', '売上目標を今期と同じ', '緑町支店以外の3つの支店の売上実績は今期と同じ', 'ちょうど100%')
+    const need = sum(target) - (sum(actual) - actual[MIDORI])
+    v.num('hg-hyo-147', ((need - actual[MIDORI]) / actual[MIDORI]) * 100)
+  }
+  { // hg-hyo-148: 増加率が最も大きい支店（並びが無いこと）
+    if (growth.filter((g) => Math.abs(g - Math.max(...growth)) < 1e-12).length !== 1) throw new Error('hg-hyo-148: 最大が並んでいる')
+    v.text('hg-hyo-148', branches[argmax(growth)])
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-08: 4クラスの数学のテストの受験者数（人）・平均点（点）・80点以上の人数（人）
+  const classes = ['1組', '2組', '3組', '4組']
+  const n = [30, 35, 25, 30]
+  const avg = [68, 64, 76, 70]
+  const high = [9, 7, 10, 8]
+  checkTable('hg-hyo-149', classes.map((c, i) => [c, n[i], avg[i], high[i]]))
+  const total = n.map((x, i) => x * avg[i])
+  const highRate = high.map((h, i) => h / n[i])
+  const [, C2, C3] = [0, 1, 2]
+
+  { // hg-hyo-149: 3組の80点以上の割合（%）
+    v.num('hg-hyo-149', highRate[C3] * 100)
+  }
+  { // hg-hyo-150: 1年生全体の平均点
+    v.num('hg-hyo-150', sum(total) / sum(n))
+  }
+  { // hg-hyo-151: 2組に1人加えて平均64.5点 → その生徒の点数
+    mustInclude('hg-hyo-151', '2組の生徒1人', '2組の平均点は64.5点')
+    v.num('hg-hyo-151', 64.5 * (n[C2] + 1) - total[C2])
+  }
+  { // hg-hyo-152: ア・イ・ウ
+    const second = (xs: number[]) => {
+      const order = xs.map((_, i) => i).sort((a, b) => xs[b] - xs[a])
+      if (xs[order[1]] === xs[order[0]] || xs[order[1]] === xs[order[2]]) throw new Error('hg-hyo-152: 2番目が並んでいる')
+      return order[1]
+    }
+    if (new Set(total).size !== total.length) throw new Error('hg-hyo-152: 合計点が並んでいる')
+    v.text('hg-hyo-152', comboLabel([
+      sum(high) / sum(n) < 0.3,
+      argmax(total) === C3,
+      second(highRate) === second(avg),
+    ]))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-09: 4つの駅の1日平均の乗車人員（人）。列は 2015年の定期・定期外、2025年の定期・定期外
+  const stations = ['中央駅', '東駅', '西駅', '港駅']
+  const t15 = [24000, 9000, 6000, 3000]
+  const f15 = [16000, 3000, 2000, 5000]
+  const t25 = [21000, 9900, 4800, 2400]
+  const f25 = [19000, 4500, 2400, 6000]
+  checkTable('hg-hyo-153', stations.map((s, i) => [s, t15[i], f15[i], t25[i], f25[i]]))
+  const all15 = t15.map((t, i) => t + f15[i])
+  const all25 = t25.map((t, i) => t + f25[i])
+  const [CENTER, EAST, WEST, PORT] = [0, 1, 2, 3]
+
+  { // hg-hyo-153: 東駅の定期外の増加率（%）
+    v.num('hg-hyo-153', ((f25[EAST] - f15[EAST]) / f15[EAST]) * 100)
+  }
+  { // hg-hyo-154: 中央駅の定期外の割合の上がり幅（ポイント）
+    v.num('hg-hyo-154', (f25[CENTER] / all25[CENTER]) * 100 - (f15[CENTER] / all15[CENTER]) * 100)
+  }
+  { // hg-hyo-155: 2025年の港駅 定期外 ÷ 定期
+    v.num('hg-hyo-155', f25[PORT] / t25[PORT])
+  }
+  { // hg-hyo-156: 確実にいえるもの
+    const dec = (a: number, b: number) => (a - b) / a
+    judge('hg-hyo-156', {
+      '4つの駅を合わせた定期外の乗車人員は、2015年から2025年にかけて25%以上増えた。': sum(f25) >= sum(f15) * 1.25,
+      '2025年の東駅の乗車人員（定期と定期外の合計）は、2015年の1.25倍である。': all25[EAST] === all15[EAST] * 1.25,
+      '4つの駅を合わせた乗車人員に占める中央駅の割合は、2015年と2025年で変わらない。':
+        all15[CENTER] / sum(all15) === all25[CENTER] / sum(all25),
+      '定期の乗車人員の減少率は、西駅のほうが中央駅より小さい。': dec(t15[WEST], t25[WEST]) < dec(t15[CENTER], t25[CENTER]),
+      '西駅の乗車人員（定期と定期外の合計）は、2015年から2025年にかけて10%減った。':
+        Math.abs(dec(all15[WEST], all25[WEST]) - 0.1) < 1e-12,
+    })
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-10: 両替の値段（外貨1単位あたりの円）。列は 円を外貨に替えるとき・外貨を円に替えるとき
+  const currencies = ['米ドル', 'ユーロ', '英ポンド', 'スイスフラン', '豪ドル']
+  const buy = [152, 165, 196, 182, 102]
+  const sell = [146, 157, 184, 172, 94]
+  checkTable('hg-hyo-157', currencies.map((c, i) => [c, buy[i], sell[i]]))
+  mustInclude('hg-hyo-157', '外貨1単位を受け取るのに払う円の額', '外貨1単位を渡して受け取る円の額', '手数料は表の値段に含まれていて、ほかにはかからない')
+  const spread = buy.map((b, i) => b - sell[i])
+  const loss = buy.map((b, i) => (b - sell[i]) / b)
+  const [USD, EUR, GBP, CHF, AUD] = [0, 1, 2, 3, 4]
+
+  { // hg-hyo-157: 300米ドルを受け取るのに払う円
+    mustInclude('hg-hyo-157', 'ちょうど300米ドル')
+    v.num('hg-hyo-157', buy[USD] * 300)
+  }
+  { // hg-hyo-158: 19,600円 → 英ポンド → すぐ円に戻す。最初より何%少ないか（約）
+    mustInclude('hg-hyo-158', '19,600円を英ポンドに替え')
+    const pounds = Math.floor(19600 / buy[GBP])
+    if (pounds * buy[GBP] !== 19600) throw new Error('hg-hyo-158: 19,600円がちょうど英ポンドに替わらない')
+    approx('hg-hyo-158', ((19600 - pounds * sell[GBP]) / 19600) * 100, 0.3, 0.05)
+  }
+  { // hg-hyo-159: 替えてすぐ戻したときに減る割合が最も大きい通貨（並びが無いこと）
+    if (loss.filter((x) => Math.abs(x - Math.max(...loss)) < 1e-12).length !== 1) throw new Error('hg-hyo-159: 最大が並んでいる')
+    v.text('hg-hyo-159', currencies[argmax(loss)])
+  }
+  { // hg-hyo-160: 確実にいえるもの
+    if (spread.filter((x) => x === Math.min(...spread)).length !== 1) throw new Error('hg-hyo-160: 差の最小が並んでいる')
+    judge('hg-hyo-160', {
+      '20,000円を豪ドルに替えると、200豪ドル以上を受け取れる。ただし、1豪ドル未満の端数は両替できないものとする。':
+        Math.floor(20000 / buy[AUD]) >= 200,
+      '円を外貨に替えるときの値段と、外貨を円に替えるときの値段の差が最も小さい通貨は、ユーロである。': argmin(spread) === EUR,
+      '米ドルを円に替えるときの値段は、円を米ドルに替えるときの値段より4%以上安い。': (buy[USD] - sell[USD]) / buy[USD] >= 0.04,
+      '100スイスフランを買い、すぐに全額を円に戻すと、手元の円は1,000円より多く減る。': 100 * buy[CHF] - 100 * sell[CHF] > 1000,
+      '英ポンドを円に替えるときの値段は、米ドルを円に替えるときの値段の1.25倍より高い。': sell[GBP] > sell[USD] * 1.25,
+    })
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-11: 県の2025年の観光客数（万人）・1人あたりの観光消費額（円）・観光客数の指数（2019年 = 100）
+  const kinds = ['県内・日帰り', '県内・宿泊', '県外・日帰り', '県外・宿泊']
+  const visitors = [300, 40, 150, 50]
+  const per = [4000, 15000, 6000, 27000]
+  const index = [125, 80, 75, 125]
+  checkTable('hg-hyo-161', kinds.map((k, i) => [k, visitors[i], per[i], index[i]]))
+  mustInclude('hg-hyo-161', '2019年の観光客数を100としたときの2025年の観光客数', '観光消費額は「観光客数 × 1人あたりの観光消費額」')
+  const spend = visitors.map((x, i) => x * 1e4 * per[i]) // 円
+  const v2019 = visitors.map((x, i) => x / (index[i] / 100))
+  const [IN_DAY, IN_STAY, OUT_DAY, OUT_STAY] = [0, 1, 2, 3]
+
+  { // hg-hyo-161: 観光客数の合計に占める県外（日帰り＋宿泊）の割合（約%）
+    approx('hg-hyo-161', ((visitors[OUT_DAY] + visitors[OUT_STAY]) / sum(visitors)) * 100, 3)
+  }
+  { // hg-hyo-162: 全体の1人あたりの観光消費額
+    v.num('hg-hyo-162', sum(spend) / (sum(visitors) * 1e4))
+  }
+  { // hg-hyo-163: 観光消費額 県内・宿泊 ÷ 県内・日帰り
+    v.num('hg-hyo-163', spend[IN_STAY] / spend[IN_DAY])
+  }
+  { // hg-hyo-164: 2019年から2025年への観光客数の合計の増加率（約%）
+    approx('hg-hyo-164', ((sum(visitors) - sum(v2019)) / sum(v2019)) * 100, 0.5, 0.05)
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r4-12: 冷蔵庫4機種の定格内容積（L）・価格（円）・年間消費電力量（kWh）。電気料金は1kWhあたり30円
+  const models = ['冷蔵庫P', '冷蔵庫Q', '冷蔵庫R', '冷蔵庫S']
+  const vol = [400, 450, 500, 600]
+  const price = [128000, 162000, 175000, 228000]
+  const kwh = [300, 270, 320, 360]
+  checkTable('hg-hyo-165', models.map((m, i) => [m, vol[i], price[i], kwh[i]]))
+  mustInclude('hg-hyo-165', '1kWhあたり30円', '「価格 + 1年間の電気代 × 10」')
+  const elec = kwh.map((k) => k * 30)
+  const cost10 = price.map((p, i) => p + elec[i] * 10)
+  const pricePerL = price.map((p, i) => p / vol[i])
+  const cost10PerL = cost10.map((c, i) => c / vol[i])
+  const onlyMin = (xs: number[], name: string) => {
+    if (xs.filter((x) => Math.abs(x - Math.min(...xs)) < 1e-9).length !== 1) throw new Error(`hyo-r4-12: ${name} の最小が並んでいる`)
+    return argmin(xs)
+  }
+  const [P, Q, R, S] = [0, 1, 2, 3]
+
+  { // hg-hyo-165: 冷蔵庫Rの1Lあたりの価格
+    v.num('hg-hyo-165', pricePerL[R])
+  }
+  { // hg-hyo-166: 冷蔵庫Sの10年間の費用の1Lあたり
+    v.num('hg-hyo-166', cost10PerL[S])
+  }
+  { // hg-hyo-167: ア・イ・ウ
+    v.text('hg-hyo-167', comboLabel([
+      onlyMin(pricePerL, '1Lあたりの価格') === P,
+      onlyMin(elec, '電気代') === P,
+      elec[S] - elec[Q] > 2500,
+    ]))
+  }
+  { // hg-hyo-168: ア・イ・ウ
+    v.text('hg-hyo-168', comboLabel([
+      onlyMin(cost10PerL, '10年間の費用の1Lあたり') === P,
+      onlyMin(cost10, '10年間の費用') === P,
+      price[R] * 0.9 + elec[R] * 10 > cost10[Q],
+    ]))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-01: シェアサイクルの料金プラン（円）。延長は30分を超えた分を15分ごとに切り上げて数える
+  checkTable('hg-hyo-169', [
+    ['1回プラン', 'なし', 150, 100],
+    ['1日プラン', 1200, 0, 0],
+    ['月額プラン', 2000, 0, 80],
+  ])
+  mustInclude('hg-hyo-169', '15分に満たない端数も15分として数える', '利用の回数にかかわらず1回だけ払う', '何回、何分利用しても')
+  type Plan = 'once' | 'day' | 'month'
+  const base: Record<Plan, number> = { once: 0, day: 1200, month: 2000 }
+  const ride: Record<Plan, number> = { once: 150, day: 0, month: 0 }
+  const ext: Record<Plan, number> = { once: 100, day: 0, month: 80 }
+  const units = (min: number) => Math.max(0, Math.ceil((min - 30) / 15))
+  /** 1回の利用の料金（基本料金を除く） */
+  const fee = (p: Plan, min: number) => ride[p] + ext[p] * units(min)
+
+  { // hg-hyo-169: 1回プランで50分
+    v.num('hg-hyo-169', fee('once', 50))
+  }
+  { // hg-hyo-170: 1回プランで25分・45分・70分の3回
+    v.num('hg-hyo-170', sum([25, 45, 70].map((m) => fee('once', m))))
+  }
+  { // hg-hyo-171: 1回40分の利用だけのとき、月額プランのほうが安くなる最小の回数
+    let n = 1
+    while (!(base.month + n * fee('month', 40) < n * fee('once', 40))) n++
+    v.num('hg-hyo-171', n)
+  }
+  { // hg-hyo-172: ア・イ・ウ
+    mustInclude('hg-hyo-172', '1回に60分利用', '1回に30分利用した料金の2倍より高い', '1回45分の利用を5回', '1回20分の利用を15回')
+    v.text('hg-hyo-172', comboLabel([
+      fee('once', 60) > 2 * fee('once', 30),
+      base.day < 5 * fee('once', 45),
+      base.month + 15 * fee('month', 20) < 15 * fee('once', 20),
+    ]))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-02: 倉庫の4商品の在庫（箱）。空欄 ア=商品Aの月末の在庫数、イ=商品Bの入庫数
+  const names = ['商品A', '商品B', '商品C', '商品D']
+  const open = [400, 250, 600, 150]
+  const given = {
+    inn: [300, 'イ', 200, 450] as (number | string)[],
+    out: [380, 330, 320, 300],
+    close: ['ア', 160, 480, 300] as (number | string)[],
+  }
+  checkTable('hg-hyo-173', names.map((n, i) => [n, open[i], given.inn[i], given.out[i], given.close[i]]))
+  mustInclude('hg-hyo-173', '「月初の在庫数 ＋ 入庫数 − 出庫数」')
+  // 空欄を「月末 = 月初 + 入庫 − 出庫」から埋める
+  const inn = given.inn.map((x, i) => (typeof x === 'number' ? x : (given.close[i] as number) - open[i] + given.out[i]))
+  const close = given.close.map((x, i) => (typeof x === 'number' ? x : open[i] + inn[i] - given.out[i]))
+  names.forEach((n, i) => {
+    if (open[i] + inn[i] - given.out[i] !== close[i]) throw new Error(`hyo-r5-02: ${n} の在庫の式が合わない`)
+  })
+  const out = given.out
+  const [A, B] = [0, 1]
+
+  { // hg-hyo-173: 商品Aの月末の在庫数の、月初に対する減少率
+    v.num('hg-hyo-173', ((open[A] - close[A]) / open[A]) * 100)
+  }
+  { // hg-hyo-174: 出庫率 = 出庫数 ÷ (月初 + 入庫) が最大の商品
+    const rate = names.map((_, i) => out[i] / (open[i] + inn[i]))
+    if (rate.filter((r) => r === Math.max(...rate)).length !== 1) throw new Error('hg-hyo-174: 最大が並んでいる')
+    v.text('hg-hyo-174', names[argmax(rate)])
+  }
+  { // hg-hyo-175: 4商品合計の在庫の増減率
+    const r = ((sum(close) - sum(open)) * 100) / sum(open)
+    v.text('hg-hyo-175', `${Math.abs(r)}%${r < 0 ? '減った' : '増えた'}`)
+  }
+  { // hg-hyo-176: 翌月の商品Bの入庫数
+    const open2 = close[B]
+    const out2 = (out[B] * 12) / 10
+    const close2 = out2 / 2
+    const inn2 = close2 + out2 - open2
+    if (open2 + inn2 - out2 !== close2) throw new Error('hg-hyo-176: 式が合わない')
+    v.num('hg-hyo-176', inn2)
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-03: 休日の過ごし方（複数回答）。1行目は回答者数、2行目からは選んだ人の割合（%）
+  const n = [200, 300, 500] // 20代・40代・60代
+  const items = ['買い物', '動画・テレビを見る', '運動・スポーツ', '旅行・外出']
+  const pct = [
+    [60, 45, 26],
+    [80, 62, 48],
+    [30, 22, 36],
+    [45, 30, 24],
+  ]
+  checkTable('hg-hyo-177', [['回答者数（人）', ...n], ...items.map((it, i) => [it, ...pct[i]])])
+  mustInclude('hg-hyo-177', 'あてはまる項目をいくつでも選べる（複数回答）')
+  const cnt = pct.map((r) => r.map((p, j) => (n[j] * p) / 100))
+  const [SHOP, VIDEO, SPORT, TRAVEL] = [0, 1, 2, 3]
+  const [Y20, Y40, Y60] = [0, 1, 2]
+
+  { // hg-hyo-177: 40代で「運動・スポーツ」を選ばなかった人
+    v.num('hg-hyo-177', (n[Y40] * (100 - pct[SPORT][Y40])) / 100)
+  }
+  { // hg-hyo-178: 「旅行・外出」を選んだ人のうち60代の割合
+    v.num('hg-hyo-178', (cnt[TRAVEL][Y60] / sum(cnt[TRAVEL])) * 100)
+  }
+  { // hg-hyo-179: 「運動・スポーツ」60代 ÷ 20代
+    v.num('hg-hyo-179', cnt[SPORT][Y60] / cnt[SPORT][Y20])
+  }
+  { // hg-hyo-180: 確実にいえるもの（重なりが表から決まらない記述は「確実にはいえない」= false）
+    // 2つの項目を選んだ割合 a・b から: 少なくとも一方を選んだ割合は max(a, b) 以上 min(100, a + b) 以下、両方を選んだ割合は max(0, a + b − 100) 以上
+    const everyoneEither = (a: number, b: number) => Math.max(a, b) >= 100 // 全員がどちらかを選んだと確実にいえるか
+    const someoneBoth = (a: number, b: number) => a + b - 100 > 0 // 両方を選んだ人がいると確実にいえるか
+    const onlyMax = (xs: number[]) => {
+      if (xs.filter((x) => x === Math.max(...xs)).length !== 1) throw new Error('hg-hyo-180: 最大が並んでいる')
+      return argmax(xs)
+    }
+    judge('hg-hyo-180', {
+      '「運動・スポーツ」を選んだ人数は、40代のほうが20代より多い。': cnt[SPORT][Y40] > cnt[SPORT][Y20],
+      '3つの年代を合わせた回答者のうち、「動画・テレビを見る」を選んだ人の割合は60%以上である。': sum(cnt[VIDEO]) / sum(n) >= 0.6,
+      '20代の回答者は全員、「買い物」と「旅行・外出」の少なくとも一方を選んでいる。': everyoneEither(pct[SHOP][Y20], pct[TRAVEL][Y20]),
+      '60代の回答者の中に、「運動・スポーツ」と「旅行・外出」の両方を選んだ人がいる。': someoneBoth(pct[SPORT][Y60], pct[TRAVEL][Y60]),
+      '「買い物」を選んだ人数が最も多い年代は、20代である。': onlyMax(cnt[SHOP]) === Y20,
+    })
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-04: 5社の売上高の指数（それぞれの年度のA社 = 100）。A社の売上高は2024年度800億円・2025年度900億円
+  const names = ['A社', 'B社', 'C社', 'D社', 'E社']
+  const i24 = [100, 150, 75, 45, 30]
+  const i25 = [100, 140, 88, 56, 32]
+  checkTable('hg-hyo-181', names.map((n, i) => [n, i24[i], i25[i]]))
+  mustInclude('hg-hyo-181', 'それぞれの年度のA社の売上高を100とした指数', '2024年度が800億円、2025年度が900億円')
+  const baseA = [800, 900]
+  const s24 = i24.map((x) => (baseA[0] * x) / 100)
+  const s25 = i25.map((x) => (baseA[1] * x) / 100)
+  const growth = names.map((_, i) => ((s25[i] - s24[i]) * 100) / s24[i]) // %
+  const [B, C] = [1, 2]
+
+  { // hg-hyo-181: 2025年度のC社の売上高
+    v.num('hg-hyo-181', s25[C])
+  }
+  { // hg-hyo-182: B社の売上高の増減
+    const r = growth[B]
+    v.text('hg-hyo-182', `${Math.abs(r)}%${r < 0 ? '減った' : '増えた'}`)
+  }
+  { // hg-hyo-183: 増加率が最大の会社
+    if (growth.filter((g) => g === Math.max(...growth)).length !== 1) throw new Error('hg-hyo-183: 最大が並んでいる')
+    v.text('hg-hyo-183', names[argmax(growth)])
+  }
+  { // hg-hyo-184: 5社合計の売上高の増加率
+    v.num('hg-hyo-184', ((sum(s25) - sum(s24)) * 100) / sum(s24))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-05: 専門学校の卒業生の進路（人）。就職率 = 就職者 ÷ 就職希望者
+  const depts = ['情報処理科', '建築科', '調理科', '医療事務科']
+  const grad = [240, 80, 60, 120]
+  const hope = [200, 50, 50, 100]
+  const job = [170, 48, 47, 95]
+  const adv = [24, 20, 3, 6]
+  checkTable('hg-hyo-185', depts.map((d, i) => [d, grad[i], hope[i], job[i], adv[i]]))
+  mustInclude('hg-hyo-185', '就職率は、就職希望者に占める就職者の割合', '進学者は就職を希望しなかった卒業生のうち')
+  depts.forEach((d, i) => {
+    if (!(job[i] <= hope[i] && adv[i] <= grad[i] - hope[i])) throw new Error(`hyo-r5-05: ${d} の人数が矛盾している`)
+  })
+  const [INFO, ARCH, COOK, MED] = [0, 1, 2, 3]
+  const onlyMax = (xs: number[], name: string) => {
+    if (xs.filter((x) => x === Math.max(...xs)).length !== 1) throw new Error(`hyo-r5-05: ${name} の最大が並んでいる`)
+    return argmax(xs)
+  }
+
+  { // hg-hyo-185: 建築科の卒業生に占める進学者の割合
+    v.num('hg-hyo-185', (adv[ARCH] / grad[ARCH]) * 100)
+  }
+  { // hg-hyo-186: 就職が決まらなかった人数 情報処理科 ÷ 医療事務科
+    v.num('hg-hyo-186', (hope[INFO] - job[INFO]) / (hope[MED] - job[MED]))
+  }
+  { // hg-hyo-187: 4学科を合わせた就職率
+    v.num('hg-hyo-187', (sum(job) / sum(hope)) * 100)
+  }
+  { // hg-hyo-188: ア・イ・ウ
+    mustInclude('hg-hyo-188', '就職を希望しなかった卒業生のうち、進学者は半数に満たない')
+    const rate = depts.map((_, i) => job[i] / hope[i])
+    const jobOfGrad = depts.map((_, i) => job[i] / grad[i])
+    v.text('hg-hyo-188', comboLabel([
+      onlyMax(rate, '就職率') === ARCH,
+      onlyMax(jobOfGrad, '卒業生に占める就職者の割合') === COOK,
+      // ウ: 就職を希望しなかった卒業生（卒業生 − 就職希望者）のうち、進学者は半数に満たない
+      sum(adv) / sum(grad.map((g, i) => g - hope[i])) < 0.5,
+    ]))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-06: 通販サイトの月別の注文件数・注文1件あたりの平均購入額（円）。4月・6月は30日、5月・7月は31日
+  const months = ['4月', '5月', '6月', '7月']
+  const orders = [6000, 6820, 7200, 9300]
+  const avg = [4500, 4000, 5000, 4800]
+  checkTable('hg-hyo-189', months.map((m, i) => [m, orders[i], avg[i]]))
+  mustInclude('hg-hyo-189', '4月と6月は30日間、5月と7月は31日間', '「注文件数 × 注文1件あたりの平均購入額」')
+  const days = [30, 31, 30, 31]
+  const sales = orders.map((o, i) => o * avg[i]) // 円
+  const [APR, , JUN, JUL] = [0, 1, 2, 3]
+
+  { // hg-hyo-189: 4月の売上高（万円）
+    v.num('hg-hyo-189', sales[APR] / 10000)
+  }
+  { // hg-hyo-190: 7月の1日あたりの売上高（万円）
+    v.num('hg-hyo-190', sales[JUL] / days[JUL] / 10000)
+  }
+  { // hg-hyo-191: 6月から7月への売上高の増加率
+    v.num('hg-hyo-191', ((sales[JUL] - sales[JUN]) * 100) / sales[JUN])
+  }
+  { // hg-hyo-192: 8月の平均購入額（件数20%減・売上高4%減）
+    const orders8 = (orders[JUL] * 80) / 100
+    const sales8 = (sales[JUL] * 96) / 100
+    v.num('hg-hyo-192', sales8 / orders8)
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-07: 鉄道の運賃。表1 = A駅からの営業キロ（km）、表2 = 大人の運賃（円）。子どもは半額で10円未満切り上げ
+  const stations = ['A駅', 'B駅', 'C駅', 'D駅', 'E駅', 'F駅']
+  const km10 = [0, 28, 51, 98, 140, 225] // 0.1km 単位（小数の誤差を避ける）
+  const bands = [ // [上限（0.1km 単位、その距離を含む）, 運賃]
+    [30, 150],
+    [70, 210],
+    [120, 290],
+    [180, 370],
+    [250, 450],
+  ]
+  checkTables('hg-hyo-193', [
+    stations.map((s, i) => [s, (km10[i] / 10).toFixed(1)]),
+    [['3kmまで', 150], ['3kmを超え7kmまで', 210], ['7kmを超え12kmまで', 290], ['12kmを超え18kmまで', 370], ['18kmを超え25kmまで', 450]],
+  ])
+  mustInclude('hg-hyo-193', '2つの駅のA駅からの営業キロの差', '半額とし、10円未満の端数は切り上げる', 'その距離ちょうどを含む')
+  const st = (name: string) => stations.indexOf(name)
+  const dist = (a: string, b: string) => Math.abs(km10[st(b)] - km10[st(a)])
+  const adult = (a: string, b: string) => {
+    const d = dist(a, b)
+    const band = bands.find(([up]) => d <= up)
+    if (!band) throw new Error(`hyo-r5-07: ${a}〜${b} が表2の範囲外`)
+    return band[1]
+  }
+  const child = (a: string, b: string) => Math.ceil(adult(a, b) / 2 / 10) * 10
+
+  { // hg-hyo-193: C駅→E駅の大人の運賃
+    v.num('hg-hyo-193', adult('C駅', 'E駅'))
+  }
+  { // hg-hyo-194: A駅→F駅の大人の運賃の1kmあたり
+    v.num('hg-hyo-194', adult('A駅', 'F駅') / (dist('A駅', 'F駅') / 10))
+  }
+  { // hg-hyo-195: 大人2人・子ども3人で B駅→F駅
+    v.num('hg-hyo-195', adult('B駅', 'F駅') * 2 + child('B駅', 'F駅') * 3)
+  }
+  { // hg-hyo-196: 確実にいえるもの
+    judge('hg-hyo-196', {
+      'A駅からD駅までの大人の運賃は、B駅からE駅までの大人の運賃と同じである。': adult('A駅', 'D駅') === adult('B駅', 'E駅'),
+      'B駅からD駅までの大人の運賃は290円である。': adult('B駅', 'D駅') === 290,
+      'A駅からE駅まで乗車するより、途中のC駅でいったん改札を出て、A駅からC駅、C駅からE駅と2回に分けて乗車したほうが、大人の運賃の合計は安い。':
+        adult('A駅', 'C駅') + adult('C駅', 'E駅') < adult('A駅', 'E駅'),
+      'D駅からF駅までの大人の運賃は、D駅からE駅までの大人の運賃の2倍より高い。': adult('D駅', 'F駅') > 2 * adult('D駅', 'E駅'),
+      'C駅からF駅までの子どもの運賃は180円である。': child('C駅', 'F駅') === 180,
+    })
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-08: Y国の電源別の発電量（億kWh）。再生可能エネルギー = 水力・太陽光・風力
+  const src = ['火力', '原子力', '水力', '太陽光', '風力']
+  const y15 = [5500, 1300, 800, 300, 100]
+  const y25 = [6000, 1000, 900, 1200, 900]
+  checkTable('hg-hyo-197', [...src.map((s, i) => [s, y15[i], y25[i]]), ['合計', sum(y15), sum(y25)]])
+  mustInclude('hg-hyo-197', '水力・太陽光・風力をまとめて再生可能エネルギー')
+  const [FIRE, NUKE, , SUN] = [0, 1, 2, 3]
+  const RE = [2, 3, 4]
+  const re15 = sum(RE.map((i) => y15[i]))
+  const re25 = sum(RE.map((i) => y25[i]))
+
+  { // hg-hyo-197: 2025年の合計に占める太陽光の割合
+    v.num('hg-hyo-197', (y25[SUN] * 100) / sum(y25))
+  }
+  { // hg-hyo-198: 再生可能エネルギーの合計の増加率
+    v.num('hg-hyo-198', ((re25 - re15) * 100) / re15)
+  }
+  { // hg-hyo-199: 太陽光の割合 2025年 ÷ 2015年
+    v.num('hg-hyo-199', (y25[SUN] / sum(y25)) / (y15[SUN] / sum(y15)))
+  }
+  { // hg-hyo-200: ア・イ・ウ
+    mustInclude('hg-hyo-200', '発電量の増加率が最も大きいのは、太陽光', '20%以上減った')
+    const rate = src.map((_, i) => (y25[i] - y15[i]) / y15[i])
+    if (rate.filter((x) => x === Math.max(...rate)).length !== 1) throw new Error('hg-hyo-200: 増加率の最大が並んでいる')
+    v.text('hg-hyo-200', comboLabel([
+      argmax(rate) === SUN,
+      y25[FIRE] / sum(y25) > y15[FIRE] / sum(y15),
+      (y15[NUKE] - y25[NUKE]) / y15[NUKE] >= 0.2,
+    ]))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-09: 4つの研修の満足度（5段階）の人数
+  const names = ['表計算ソフト研修', 'ビジネスマナー研修', 'プレゼンテーション研修', '安全衛生研修']
+  const cnt = [ // 評価5, 4, 3, 2, 1
+    [12, 5, 5, 2, 1],
+    [8, 20, 9, 2, 1],
+    [4, 8, 5, 2, 1],
+    [8, 32, 7, 3, 0],
+  ]
+  const n = cnt.map((r) => sum(r))
+  checkTable('hg-hyo-201', names.map((x, i) => [x, ...cnt[i], n[i]]))
+  mustInclude('hg-hyo-201', '答えた段階の数字をそのまま点数として求める', '1つだけ答えてもらった')
+  const points = cnt.map((r) => r[0] * 5 + r[1] * 4 + r[2] * 3 + r[3] * 2 + r[4] * 1)
+  const avg = points.map((p, i) => p / n[i])
+  const onlyArg = (xs: number[], f: 'max' | 'min', name: string) => {
+    const t = f === 'max' ? Math.max(...xs) : Math.min(...xs)
+    if (xs.filter((x) => Math.abs(x - t) < 1e-9).length !== 1) throw new Error(`hyo-r5-09: ${name} が並んでいる`)
+    return xs.findIndex((x) => Math.abs(x - t) < 1e-9)
+  }
+  const [SHEET, MANNER, PRES, SAFE] = [0, 1, 2, 3]
+
+  { // hg-hyo-201: ビジネスマナー研修の評価4以上の割合
+    v.num('hg-hyo-201', ((cnt[MANNER][0] + cnt[MANNER][1]) * 100) / n[MANNER])
+  }
+  { // hg-hyo-202: プレゼンテーション研修の満足度の平均
+    v.num('hg-hyo-202', avg[PRES])
+  }
+  { // hg-hyo-203: 満足度の平均が最も高い研修
+    v.text('hg-hyo-203', names[onlyArg(avg, 'max', '平均の最大')])
+  }
+  { // hg-hyo-204: 確実にいえるもの
+    const five = cnt.map((r) => r[0])
+    const third = cnt.map((r) => r[2])
+    const low = cnt.map((r) => r[3] + r[4])
+    judge('hg-hyo-204', {
+      '4つの研修を合わせると、評価5と答えた人は受講者全体の4分の1以上である。': sum(five) * 4 >= sum(n),
+      '安全衛生研修の満足度の平均は、ビジネスマナー研修の満足度の平均より0.2点以上高い。': avg[SAFE] - avg[MANNER] >= 0.2 - 1e-9,
+      '評価3と答えた人数が最も多い研修は、満足度の平均が最も低い研修でもある。':
+        onlyArg(third, 'max', '評価3の人数') === onlyArg(avg, 'min', '平均の最小'),
+      '評価5と答えた人の割合が最も高い研修は、ビジネスマナー研修である。': onlyArg(five.map((x, i) => x / n[i]), 'max', '評価5の割合') === MANNER,
+      '評価2以下（評価2または評価1）と答えた人の割合が最も高い研修は、プレゼンテーション研修である。':
+        onlyArg(low.map((x, i) => x / n[i]), 'max', '評価2以下の割合') === PRES,
+    })
+    void SHEET
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-10: 4都市の8月の降水量（mm）・降水量の平年比（平年値 = 100）・日照時間（時間）。8月は31日
+  const cities = ['P市', 'Q市', 'R市', 'S市']
+  const rain = [150, 180, 96, 168]
+  const ratio = [75, 120, 60, 140]
+  const sun = [155, 186, 248, 217]
+  checkTable('hg-hyo-205', cities.map((c, i) => [c, rain[i], ratio[i], sun[i]]))
+  mustInclude('hg-hyo-205', '平年値（過去30年間の平均）を100としたときの', '8月は31日間')
+  const days = 31
+  const normal = rain.map((r, i) => (r * 100) / ratio[i])
+  const [P, , R, S] = [0, 1, 2, 3]
+
+  { // hg-hyo-205: S市の1日あたりの日照時間
+    v.num('hg-hyo-205', sun[S] / days)
+  }
+  { // hg-hyo-206: R市の平年値
+    v.num('hg-hyo-206', normal[R])
+  }
+  { // hg-hyo-207: 平年値が最大の都市
+    if (normal.filter((x) => x === Math.max(...normal)).length !== 1) throw new Error('hg-hyo-207: 最大が並んでいる')
+    v.text('hg-hyo-207', cities[argmax(normal)])
+    void P
+  }
+  { // hg-hyo-208: 降水量の合計 ÷ 平年値の合計（約%）
+    approx('hg-hyo-208', (sum(rain) / sum(normal)) * 100, 3)
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-11: 4つの小学校の児童数・学級数・教員数・児童1人あたりの蔵書数（冊）
+  const schools = ['東小学校', '西小学校', '南小学校', '北小学校']
+  const kids = [600, 420, 160, 720]
+  const classes = [20, 12, 8, 24]
+  const teachers = [30, 20, 12, 36]
+  const perKid = [16, 12.5, 15, 20]
+  checkTable('hg-hyo-209', schools.map((s, i) => [s, kids[i], classes[i], teachers[i], perKid[i]]))
+  const books = kids.map((k, i) => k * perKid[i])
+  const onlyArg = (xs: number[], f: 'max' | 'min', name: string) => {
+    const t = f === 'max' ? Math.max(...xs) : Math.min(...xs)
+    if (xs.filter((x) => x === t).length !== 1) throw new Error(`hyo-r5-11: ${name} が並んでいる`)
+    return xs.indexOf(t)
+  }
+  const [, WEST, SOUTH, NORTH] = [0, 1, 2, 3]
+
+  { // hg-hyo-209: 北小学校の教員1人あたりの児童数
+    v.num('hg-hyo-209', kids[NORTH] / teachers[NORTH])
+  }
+  { // hg-hyo-210: 4校の蔵書数の合計
+    v.num('hg-hyo-210', sum(books))
+  }
+  { // hg-hyo-211: 蔵書数 北 ÷ 南
+    v.num('hg-hyo-211', books[NORTH] / books[SOUTH])
+  }
+  { // hg-hyo-212: ア・イ・ウ
+    v.text('hg-hyo-212', comboLabel([
+      onlyArg(kids.map((k, i) => k / classes[i]), 'max', '1学級あたりの児童数の最大') === WEST,
+      onlyArg(books, 'min', '蔵書数の最小') === WEST,
+      sum(books) / sum(kids) > sum(perKid) / perKid.length,
+    ]))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r5-12: 衣料品店の2025年4〜7月の客数・客単価（円）・売上高の前年同月比（2024年の同じ月 = 100）
+  const months = ['4月', '5月', '6月', '7月']
+  const guests = [2500, 2000, 2400, 3000]
+  const unit = [4800, 5000, 4500, 6000]
+  const yoy = [150, 80, 90, 125]
+  checkTable('hg-hyo-213', months.map((m, i) => [m, guests[i], unit[i], yoy[i]]))
+  mustInclude('hg-hyo-213', '2024年の同じ月の売上高を100としたときの', '「客数 × 客単価」')
+  const s25 = guests.map((g, i) => g * unit[i]) // 円
+  const s24 = s25.map((s, i) => (s * 100) / yoy[i])
+  const [, MAY, JUN, JUL] = [0, 1, 2, 3]
+
+  { // hg-hyo-213: 2025年6月の売上高（万円）
+    v.num('hg-hyo-213', s25[JUN] / 10000)
+  }
+  { // hg-hyo-214: 2024年5月の売上高（万円）
+    v.num('hg-hyo-214', s24[MAY] / 10000)
+  }
+  { // hg-hyo-215: 2024年7月の客単価（客数は2025年7月より500人少ない）
+    v.num('hg-hyo-215', s24[JUL] / (guests[JUL] - 500))
+  }
+  { // hg-hyo-216: 確実にいえるもの
+    const fell = months.filter((_, i) => i > 0 && s25[i] < s25[i - 1])
+    const onlyMax = (xs: number[], name: string) => {
+      if (xs.filter((x) => x === Math.max(...xs)).length !== 1) throw new Error(`hg-hyo-216: ${name} の最大が並んでいる`)
+      return argmax(xs)
+    }
+    judge('hg-hyo-216', {
+      '2024年6月の売上高は、2024年5月の売上高より少ない。': s24[JUN] < s24[MAY],
+      '2025年の4か月のうち、売上高が前の月より減ったのは、前年同月比が100を下回った5月と6月である。':
+        JSON.stringify(fell) === JSON.stringify(['5月', '6月']),
+      '2024年の4か月のうち、売上高が最も多いのは5月である。': onlyMax(s24, '2024年の売上高') === MAY,
+      '客数が最も多い月は、売上高の前年同月比も最も高い。': onlyMax(guests, '客数') === onlyMax(yoy, '前年同月比'),
+      '2024年4月から7月までの売上高の合計は、2025年の同じ4か月の売上高の合計より多い。': sum(s24) > sum(s25),
+    })
   }
 }
 

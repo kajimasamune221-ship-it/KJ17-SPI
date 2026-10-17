@@ -446,8 +446,8 @@ const r3Rest = r3AfterContract.sub(r3Done)
 // ---- 073〜120（追加分 第3回） ----
 /** a＞b（Fr どうし） */
 const gt = (a: Fr, b: Fr) => !b.ge(a)
-// 073〜075（組問 bunkatsu-r3-2）: 契約時1/10・着工時1/5（総額基準）、完成時に残額の3/7、残りを12回（手数料なし）
-const RA = { contract: f(1, 10), start: f(1, 5), doneRate: f(3, 7), n: 12 }
+// 073〜075（組問 bunkatsu-r3-2）: 契約時1/10・着工時3/10（総額基準）、完成時に残額の1/3、残りを12回（手数料なし）
+const RA = { contract: f(1, 10), start: f(3, 10), doneRate: f(1, 3), n: 12 }
 const raDone = ONE.sub(RA.contract).sub(RA.start).mul(RA.doneRate)
 const raRest = ONE.sub(RA.contract).sub(RA.start).sub(raDone)
 const raPer = raRest.div(RA.n)
@@ -460,8 +460,8 @@ const raPer = raRest.div(RA.n)
   for (let k = 1; k <= RA.n; k++) if (target.ge(raRest.sub(raPer.mul(k)))) { ans = k; break }
   v.num('hg-bunkatsu-074', ans)
 }
-{ // 075: 完成時の支払額が1回分より760,000円多い → 総額
-  v.num('hg-bunkatsu-075', f(760000).div(raDone.sub(raPer)).value)
+{ // 075: 完成時の支払額が1回分より630,000円多い → 総額
+  v.num('hg-bunkatsu-075', f(630000).div(raDone.sub(raPer)).value)
 }
 { // 076: 頭金3/10、残りを14回
   frac('hg-bunkatsu-076', ONE.sub(f(3, 10)).div(14))
@@ -480,9 +480,9 @@ const raPer = raRest.div(RA.n)
   const matPer = mat.sub(mat.mul(f(1, 3))).div(10)
   frac('hg-bunkatsu-079', framePer.add(matPer))
 }
-{ // 080: 頭金1/5、手数料は残額の1/8、1回分3/40 → 回数
-  const total = ONE.sub(f(1, 5)).mul(ONE.add(f(1, 8)))
-  const n = total.div(f(3, 40))
+{ // 080: 頭金1/3、手数料は残額の1/5、1回分1/10 → 回数
+  const total = ONE.sub(f(1, 3)).mul(ONE.add(f(1, 5)))
+  const n = total.div(f(1, 10))
   if (n.d !== 1) throw new Error('hg-bunkatsu-080: 回数が整数にならない')
   v.num('hg-bunkatsu-080', n.value)
 }
@@ -540,10 +540,10 @@ const raPer = raRest.div(RA.n)
   const total = ONE.sub(f(1, 3)).mul(ONE.add(f(1, 8))), n = 9, paid = 6
   frac('hg-bunkatsu-090', total.sub(total.div(n).mul(paid)))
 }
-{ // 091: 頭金1/5、手数料は残額の1/4、10回 → 手数料は1回分の何倍か
-  const rest = ONE.sub(f(1, 5))
-  const fee = rest.mul(f(1, 4))
-  const per = rest.add(fee).div(10)
+{ // 091: 頭金1/4、手数料は残額の1/6、14回 → 手数料は1回分の何倍か
+  const rest = ONE.sub(f(1, 4))
+  const fee = rest.mul(f(1, 6))
+  const per = rest.add(fee).div(14)
   v.num('hg-bunkatsu-091', fee.div(per).value)
 }
 { // 092: 頭金1/10、残額の1/3をボーナス（6・12か月後）、残りを毎月12回。支払済みが初めて2/3以上になる月
@@ -571,8 +571,8 @@ const raPer = raRest.div(RA.n)
   // k×(1−x)＝ratio×x を x について解く
   frac('hg-bunkatsu-094', k.div(k.add(ratio)))
 }
-{ // 095: 頭金1/6、毎月24回＋ボーナス4回。ボーナス月の支払額はボーナスのない月の5倍 → ボーナスの合計
-  const rest = ONE.sub(f(1, 6)), months = 24, bonusTimes = 4, mul = 5
+{ // 095: 頭金1/6、毎月30回＋ボーナス5回。ボーナス月の支払額はボーナスのない月の3倍 → ボーナスの合計
+  const rest = ONE.sub(f(1, 6)), months = 30, bonusTimes = 5, mul = 3
   const x = rest.div(months + bonusTimes * (mul - 1))
   frac('hg-bunkatsu-095', x.mul(bonusTimes * (mul - 1)))
 }
@@ -620,8 +620,8 @@ const rbPer = rbRest.add(rbFee).div(RB.n)
   const per = r1.sub(hand).div(6)
   v.num('hg-bunkatsu-103', hand.div(per).value)
 }
-{ // 104: 購入時1/6、設置時1/4、残り7回。4回目まで払った時点の未払いは支払済みのどれだけか
-  const buy = f(1, 6), set = f(1, 4), n = 7, paidCount = 4
+{ // 104: 購入時1/4、設置時1/12、残り8回。5回目まで払った時点の未払いは支払済みのどれだけか
+  const buy = f(1, 4), set = f(1, 12), n = 8, paidCount = 5
   const per = ONE.sub(buy).sub(set).div(n)
   const paid = buy.add(set).add(per.mul(paidCount))
   frac('hg-bunkatsu-104', ONE.sub(paid).div(paid))
@@ -668,8 +668,8 @@ const rbPer = rbRest.add(rbFee).div(RB.n)
   for (let n = 1; n <= 100; n++) if (f(limit).ge(rest.div(n))) { ans = n; break }
   v.num('hg-bunkatsu-111', ans)
 }
-{ // 112: A＝頭金なし10回、B＝頭金1/3・残り6回 → 1回分の比較
-  const a = ONE.div(10), b = ONE.sub(f(1, 3)).div(6)
+{ // 112: A＝頭金なし9回、B＝頭金1/4・残り6回 → 1回分の比較
+  const a = ONE.div(9), b = ONE.sub(f(1, 4)).div(6)
   const d = b.sub(a)
   const label = d.n === 0 ? 'どちらも同じ'
     : d.n > 0 ? `Bのほうが代金の${d.n}/${d.d}多い` : `Aのほうが代金の${-d.n}/${d.d}多い`
@@ -685,10 +685,10 @@ const rbPer = rbRest.add(rbFee).div(RB.n)
   const per = ONE.sub(down).mul(ONE.add(f(1, 10))).div(11)
   frac('hg-bunkatsu-114', per.div(down))
 }
-{ // 115: 頭金1/6、残額の2/5をボーナス2回、残りを毎月12回。毎月6回目とボーナス1回目の後の未払い
-  const down = f(1, 6), rest = ONE.sub(down)
-  const bonus = rest.mul(f(2, 5)).div(2)
-  const monthly = rest.sub(rest.mul(f(2, 5))).div(12)
+{ // 115: 頭金1/5、残額の3/8をボーナス2回、残りを毎月12回。毎月6回目とボーナス1回目の後の未払い
+  const down = f(1, 5), rest = ONE.sub(down)
+  const bonus = rest.mul(f(3, 8)).div(2)
+  const monthly = rest.sub(rest.mul(f(3, 8))).div(12)
   frac('hg-bunkatsu-115', ONE.sub(down).sub(monthly.mul(6)).sub(bonus))
 }
 { // 116: 頭金1/4、13回。1回目と13回目は他の回の半額 → 2回目
@@ -702,8 +702,8 @@ const rbPer = rbRest.add(rbFee).div(RB.n)
   for (let n = 1; n <= 100; n++) if (limit.ge(total.div(n))) { ans = n; break }
   v.num('hg-bunkatsu-117', ans)
 }
-{ // 118: 頭金1/4、手数料は残額の1/9。合計の2/5をボーナス2回、残りを毎月10回 → 毎月の1回分は頭金のどれだけか
-  const down = f(1, 4)
+{ // 118: 頭金2/5、手数料は残額の1/9。合計の2/5をボーナス2回、残りを毎月10回 → 毎月の1回分は頭金のどれだけか
+  const down = f(2, 5)
   const total = ONE.sub(down).mul(ONE.add(f(1, 9)))
   const monthly = total.sub(total.mul(f(2, 5))).div(10)
   frac('hg-bunkatsu-118', monthly.div(down))
@@ -714,16 +714,300 @@ const rbPer = rbRest.add(rbFee).div(RB.n)
   for (let k = 1; k <= 10; k++) if (gt(a.mul(k), downB.add(b.mul(k)))) { ans = k; break }
   v.num('hg-bunkatsu-119', ans)
 }
-{ // 120: A＝総額の1/10の手数料。B＝頭金（1/10きざみ）＋残額の1/6の手数料。B案のほうが少なくなる最小の頭金
-  const totalA = ONE.add(f(1, 10))
+{ // 120: A＝総額の1/15の手数料。B＝頭金（1/10きざみ）＋残額の1/9の手数料。B案のほうが少なくなる最小の頭金
+  const totalA = ONE.add(f(1, 15))
   let ans: Fr | null = null
   for (let k = 1; k <= 9; k++) {
     const x = f(k, 10)
-    const totalB = x.add(ONE.sub(x).mul(ONE.add(f(1, 6))))
+    const totalB = x.add(ONE.sub(x).mul(ONE.add(f(1, 9))))
     if (gt(totalA, totalB)) { ans = x; break }
   }
   if (!ans) throw new Error('hg-bunkatsu-120: 条件を満たす頭金がない')
   frac('hg-bunkatsu-120', ans)
+}
+
+// ---- r4（121〜168）----
+{ // 121: 頭金1/10、残りを3年間の毎月払い → 1回分
+  const down = f(1, 10), years = 3
+  frac('hg-bunkatsu-121', ONE.sub(down).div(12 * years))
+}
+{ // 122: 着手時1/4、上棟時に残額の1/4、完成時に残り → 完成時は上棟時の何倍か
+  const start = f(1, 4), rate = f(1, 4)
+  const mid = ONE.sub(start).mul(rate)
+  const last = ONE.sub(start).sub(mid)
+  v.num('hg-bunkatsu-122', last.div(mid).value)
+}
+{ // 123: 頭金1/5、12回。4回目の後に未払いを4回の均等払いに変更 → 変更後の1回分
+  const down = f(1, 5), n = 12, paid = 4, newN = 4
+  const per = ONE.sub(down).div(n)
+  frac('hg-bunkatsu-123', ONE.sub(down).sub(per.mul(paid)).div(newN))
+}
+{ // 124: 4回目の後の未払い2/3、7回目の後の未払い1/2 → 頭金
+  const k1 = 4, u1 = f(2, 3), k2 = 7, u2 = f(1, 2)
+  const per = u1.sub(u2).div(k2 - k1)
+  const n = u1.div(per).add(k1)
+  if (n.d !== 1) throw new Error('hg-bunkatsu-124: 回数が整数にならない')
+  frac('hg-bunkatsu-124', ONE.sub(per.mul(n)))
+}
+{ // 125: 頭金2/5、手数料は残額の1/12 → 手数料の額
+  frac('hg-bunkatsu-125', ONE.sub(f(2, 5)).mul(f(1, 12)))
+}
+{ // 126: 480,000円、購入時1/4、設置時96,000円、残りに5%の手数料、12回 → 1回分（円）
+  const price = 480000, setPay = 96000
+  const rest = price - price / 4 - setPay
+  v.num('hg-bunkatsu-126', (rest + (rest * 5) / 100) / 12)
+}
+{ // 127: 頭金＝ボーナス1回分、ボーナス2回、毎月払いは1/24を12回 → 頭金
+  const monthly = f(1, 24).mul(12)
+  // x＋2x＋monthly＝1 を x について解く
+  frac('hg-bunkatsu-127', ONE.sub(monthly).div(3))
+}
+{ // 128: 頭金1/4、12回。未払いが初めて頭金より少なくなる回
+  const down = f(1, 4), n = 12
+  const per = ONE.sub(down).div(n)
+  let ans = -1
+  for (let k = 1; k <= n; k++) if (gt(down, ONE.sub(down).sub(per.mul(k)))) { ans = k; break }
+  v.num('hg-bunkatsu-128', ans)
+}
+{ // 129: 頭金1/4、12回。1〜4回目 x、5〜8回目 2x、9〜12回目 3x → 9回目
+  const rest = ONE.sub(f(1, 4))
+  const x = rest.div(4 * 1 + 4 * 2 + 4 * 3)
+  frac('hg-bunkatsu-129', x.mul(3))
+}
+// 130〜132（組問 bunkatsu-r4-1）: 契約時1/10、設置時に残額の1/3、残りに手数料1/9、20回
+const R4G1 = { first: f(1, 10), setRate: f(1, 3), feeRate: f(1, 9), n: 20 }
+const r4g1Set = ONE.sub(R4G1.first).mul(R4G1.setRate)
+const r4g1Rest = ONE.sub(R4G1.first).sub(r4g1Set)
+const r4g1Fee = r4g1Rest.mul(R4G1.feeRate)
+{ // 130: 設置時の支払額
+  frac('hg-bunkatsu-130', r4g1Set)
+}
+{ // 131: 分割払いの1回分
+  frac('hg-bunkatsu-131', r4g1Rest.add(r4g1Fee).div(R4G1.n))
+}
+{ // 132: 手数料が42,000円 → 代金の総額（円）
+  v.num('hg-bunkatsu-132', f(42000).div(r4g1Fee).value)
+}
+{ // 133: 頭金1/5、残り16回 → 1回分（%）
+  const per = ONE.sub(f(1, 5)).div(16)
+  v.num('hg-bunkatsu-133', per.mul(100).value)
+}
+{ // 134: 契約時 a、着工時に残額の1/4、完成時に残り全額。完成時＝契約時 → a
+  // (1−a)×(1−1/4)＝a を a について解くと a＝k/(1＋k)（k＝1−1/4）
+  const k = ONE.sub(f(1, 4))
+  const a = k.div(ONE.add(k))
+  if (ONE.sub(a).mul(k).sub(a).n !== 0) throw new Error('hg-bunkatsu-134: 条件を満たさない')
+  frac('hg-bunkatsu-134', a)
+}
+{ // 135: 頭金2/7、12回。7回目の後の未払いは残額のどれだけか
+  const rest = ONE.sub(f(2, 7)), n = 12, paid = 7
+  const unpaid = rest.sub(rest.div(n).mul(paid))
+  frac('hg-bunkatsu-135', unpaid.div(rest))
+}
+{ // 136: 頭金1/5、支払額の合計21/20 → 手数料は残額のどれだけか
+  const down = f(1, 5), total = f(21, 20)
+  const rest = ONE.sub(down)
+  // 頭金＋残額×(1＋r)＝total → r＝(total−1)÷残額
+  const r = total.sub(ONE).div(rest)
+  if (down.add(rest.mul(ONE.add(r))).sub(total).n !== 0) throw new Error('hg-bunkatsu-136: 支払額の合計が合わない')
+  frac('hg-bunkatsu-136', r)
+}
+{ // 137: 頭金1/5、手数料は残額の1/8 → 支払額の合計に占める頭金の割合
+  const down = f(1, 5)
+  const total = down.add(ONE.sub(down).mul(ONE.add(f(1, 8))))
+  frac('hg-bunkatsu-137', down.div(total))
+}
+{ // 138: 頭金30,000円なら1回分18,000円、頭金66,000円なら1回分15,000円（回数は同じ）→ 代金（円）
+  const d1 = 30000, p1 = 18000, d2 = 66000, p2 = 15000
+  const n = (d2 - d1) / (p1 - p2)
+  if (!Number.isInteger(n)) throw new Error('hg-bunkatsu-138: 回数が整数にならない')
+  if (d1 + p1 * n !== d2 + p2 * n) throw new Error('hg-bunkatsu-138: 総額が一致しない')
+  v.num('hg-bunkatsu-138', d1 + p1 * n)
+}
+{ // 139: 頭金1/4、ボーナス2回＋毎月12回。ボーナス1回分は毎月1回分より1/12多い → ボーナスの合計
+  const rest = ONE.sub(f(1, 4)), diff = f(1, 12)
+  // 2b＋12m＝rest、b＝m＋diff → 14m＝rest−2diff
+  const m = rest.sub(diff.mul(2)).div(14)
+  const b = m.add(diff)
+  frac('hg-bunkatsu-139', b.mul(2))
+}
+{ // 140: 購入時1/4、設置時に残額の1/5、残り15回。分割払いの合計が購入時＋設置時を初めて上回る回
+  const buy = f(1, 4), set = ONE.sub(buy).mul(f(1, 5)), n = 15
+  const before = buy.add(set)
+  const per = ONE.sub(before).div(n)
+  let ans = -1
+  for (let k = 1; k <= n; k++) if (gt(per.mul(k), before)) { ans = k; break }
+  v.num('hg-bunkatsu-140', ans)
+}
+{ // 141: 頭金1/4、10回。1回目は2回目以降より1/12多い → 2回目
+  const rest = ONE.sub(f(1, 4)), extra = f(1, 12), n = 10
+  frac('hg-bunkatsu-141', rest.sub(extra).div(n))
+}
+{ // 142: A＝1/20×24回、B＝1/16×18回 → 支払額の合計の比較
+  const a = f(1, 20).mul(24), b = f(1, 16).mul(18)
+  const d = a.sub(b)
+  const label = d.n === 0 ? 'どちらも同じ'
+    : d.n > 0 ? `A案のほうが代金の${d.n}/${d.d}多い` : `B案のほうが代金の${-d.n}/${d.d}多い`
+  v.text('hg-bunkatsu-142', label)
+}
+{ // 143: X＝頭金1/4＋残額の1/5の手数料・10回、Y＝代金の1/8の手数料・12回。ア・イ・ウの正誤
+  const xRest = ONE.sub(f(1, 4)), xFee = xRest.mul(f(1, 5))
+  const xPer = xRest.add(xFee).div(10), xTotal = f(1, 4).add(xRest).add(xFee)
+  const yFee = f(1, 8)
+  const yPer = ONE.add(yFee).div(12), yTotal = ONE.add(yFee)
+  const truth: [string, boolean][] = [
+    ['ア', gt(xPer, yPer)],
+    ['イ', gt(yTotal, xTotal)],
+    ['ウ', xFee.sub(yFee).sub(f(1, 40)).n === 0],
+  ]
+  const names = truth.filter(([, t]) => t).map(([s]) => s)
+  if (names.length === 0) throw new Error('hg-bunkatsu-143: 正しいものがない')
+  v.text('hg-bunkatsu-143', names.length === 1 ? `${names[0]}だけ` : names.join('と'))
+}
+{ // 144: 15回。5回目の後、未払いは支払済み（頭金を含む）より1/5多い → 1回分
+  const n = 15, paidCount = 5, diff = f(1, 5)
+  const unpaid = ONE.add(diff).div(2)
+  const per = unpaid.div(n - paidCount)
+  if (!ONE.sub(unpaid).sub(per.mul(paidCount)).ge(0)) throw new Error('hg-bunkatsu-144: 頭金が負になる')
+  frac('hg-bunkatsu-144', per)
+}
+{ // 145: 頭金は頭金を除いた残りの2/5、10回 → 1回分
+  const ratio = f(2, 5), n = 10
+  // R×ratio＋R＝1 → R＝1/(1＋ratio)
+  const rest = ONE.div(ONE.add(ratio))
+  frac('hg-bunkatsu-145', rest.div(n))
+}
+{ // 146: 契約時1/6、着工時に残額の一定割合、残り6回で1回分1/12 → 着工時の割合（着工時点の残額に対する）
+  const first = f(1, 6), n = 6, per = f(1, 12)
+  const before = ONE.sub(first)
+  const pay = before.sub(per.mul(n))
+  frac('hg-bunkatsu-146', pay.div(before))
+}
+{ // 147: 頭金10%、手数料は残額の10%、18回。10回目の後の未払い（%）
+  const down = f(10, 100), feeRate = f(10, 100), n = 18, paid = 10
+  const per = ONE.sub(down).mul(ONE.add(feeRate)).div(n)
+  v.num('hg-bunkatsu-147', per.mul(n - paid).mul(100).value)
+}
+{ // 148: 手数料は残額の10%、15回。1回分を代金の5.5%以下にする最小の頭金（%）。選択肢の値を当てはめて最小のものを選ぶ
+  const ok = (d: Fr) => f(55, 1000).ge(ONE.sub(d).mul(f(11, 10)).div(15))
+  const q = v.get('hg-bunkatsu-148')
+  const vals = q.choices.map((c) => f(Math.round(parseFloat(c) * 10), 1000))
+  const passing = vals.filter(ok).sort((a, b) => a.value - b.value)
+  // 境目（等号が成り立つ値）を式から求め、選択肢の最小の合格値と一致することも確かめる
+  const bound = ONE.sub(f(55, 1000).mul(15).div(f(11, 10)))
+  if (passing[0].sub(bound).n !== 0) throw new Error('hg-bunkatsu-148: 最小の頭金が選択肢にない')
+  v.num('hg-bunkatsu-148', bound.mul(100).value)
+}
+{ // 149: 頭金30%、手数料は残額の10% → 支払額の合計（%）
+  const down = f(30, 100)
+  v.num('hg-bunkatsu-149', down.add(ONE.sub(down).mul(f(11, 10))).mul(100).value)
+}
+{ // 150: 252,000円、頭金72,000円、12回 → 1回分（円）
+  v.num('hg-bunkatsu-150', (252000 - 72000) / 12)
+}
+{ // 151: 15回。支払済み（頭金込み）が6回目に初めて半分以上 → 選択肢のうち当てはまる頭金
+  const n = 15, target = f(1, 2)
+  const firstHalf = (down: Fr) => firstReach(down, ONE.sub(down).div(n), n, target)
+  const q = v.get('hg-bunkatsu-151')
+  const fits = q.choices.filter((c) => { const [a, b] = c.split('/').map(Number); return firstHalf(f(a, b)) === 6 })
+  if (fits.length !== 1) throw new Error(`hg-bunkatsu-151: 当てはまる選択肢が ${fits.length} 個`)
+  v.text('hg-bunkatsu-151', fits[0])
+}
+{ // 152: 頭金なし10回。1回目1%、以後2%ずつ増える（10回目で完済）→ 支払済みが初めて半分以上になる回
+  const pays = Array.from({ length: 10 }, (_, i) => 1 + 2 * i)
+  if (pays.reduce((s, x) => s + x, 0) !== 100) throw new Error('hg-bunkatsu-152: 10回で完済しない')
+  let sum = 0, ans = -1
+  for (let k = 1; k <= pays.length; k++) { sum += pays[k - 1]; if (sum >= 50) { ans = k; break } }
+  v.num('hg-bunkatsu-152', ans)
+}
+{ // 153: P＝頭金1/6・手数料は残額の1/10、Q＝頭金1/3・手数料は残額の1/16 → 支払額の合計の差
+  const total = (down: Fr, rate: Fr) => down.add(ONE.sub(down).mul(ONE.add(rate)))
+  frac('hg-bunkatsu-153', total(f(1, 6), f(1, 10)).sub(total(f(1, 3), f(1, 16))))
+}
+// 154〜156（組問 bunkatsu-r4-2）: 頭金1/10、残額の1/3をボーナス4回（6・12・18・24か月後）、残りを毎月24回
+const R4G2 = { down: f(1, 10), bonusShare: f(1, 3), bonusTimes: 4, months: 24 }
+const r4g2Rest = ONE.sub(R4G2.down)
+const r4g2Bonus = r4g2Rest.mul(R4G2.bonusShare).div(R4G2.bonusTimes)
+const r4g2Monthly = r4g2Rest.sub(r4g2Rest.mul(R4G2.bonusShare)).div(R4G2.months)
+const r4g2PaidBy = (m: number) => R4G2.down.add(r4g2Monthly.mul(m)).add(r4g2Bonus.mul(Math.floor(m / 6)))
+{ // 154: ボーナス払いの1回分
+  frac('hg-bunkatsu-154', r4g2Bonus)
+}
+{ // 155: 12か月後までの支払額の合計（頭金を含む）
+  frac('hg-bunkatsu-155', r4g2PaidBy(12))
+}
+{ // 156: 支払済みが初めて2/3以上になる月
+  let ans = -1
+  for (let m = 1; m <= R4G2.months; m++) if (r4g2PaidBy(m).ge(f(2, 3))) { ans = m; break }
+  if (r4g2PaidBy(R4G2.months).sub(ONE).n !== 0) throw new Error('hg-bunkatsu-156: 24か月後に完済しない')
+  v.num('hg-bunkatsu-156', ans)
+}
+{ // 157: 11回。頭金は1回分より1/5多い → 1回分
+  const n = 11, extra = f(1, 5)
+  // (x＋extra)＋n×x＝1 → x＝(1−extra)/(n＋1)
+  frac('hg-bunkatsu-157', ONE.sub(extra).div(n + 1))
+}
+{ // 158: 当初は契約1/10・着工に残額の4/9。契約を3/10に増やし、着工後の残りを同じにする → 着工時の割合
+  const keep = ONE.sub(f(1, 10)).mul(ONE.sub(f(4, 9)))
+  const before = ONE.sub(f(3, 10))
+  frac('hg-bunkatsu-158', before.sub(keep).div(before))
+}
+{ // 159: 頭金1/4、15回。9回目の後、支払済み（頭金込み）−未払い
+  const down = f(1, 4), n = 15, k = 9
+  const paid = down.add(ONE.sub(down).div(n).mul(k))
+  frac('hg-bunkatsu-159', paid.sub(ONE.sub(paid)))
+}
+{ // 160: 購入時1/6、設置時に残額の1/4、残りに手数料1/5、10回。6回目の後の未払い（手数料込み）
+  const buy = f(1, 6), set = ONE.sub(buy).mul(f(1, 4))
+  const rest = ONE.sub(buy).sub(set)
+  const per = rest.mul(ONE.add(f(1, 5))).div(10)
+  frac('hg-bunkatsu-160', per.mul(10 - 6))
+}
+{ // 161: 購入時1/4、設置時に残額の1/6、1回分1/32 → 回数
+  const rest = ONE.sub(f(1, 4)).mul(ONE.sub(f(1, 6)))
+  const n = rest.div(f(1, 32))
+  if (n.d !== 1) throw new Error('hg-bunkatsu-161: 回数が整数にならない')
+  v.num('hg-bunkatsu-161', n.value)
+}
+{ // 162: 頭金1/6、手数料は残額の r、12回。8回目の後の未払い（手数料込み）が7/24 → r
+  const rest = ONE.sub(f(1, 6)), n = 12, k = 8, unpaid = f(7, 24)
+  const total = unpaid.div(n - k).mul(n)
+  const r = total.div(rest).sub(ONE)
+  // 求めた r で8回目の後の未払いを計算し直して、条件と一致することを確かめる
+  if (rest.mul(ONE.add(r)).div(n).mul(n - k).sub(unpaid).n !== 0) throw new Error('hg-bunkatsu-162: 未払いが合わない')
+  frac('hg-bunkatsu-162', r)
+}
+{ // 163: 元金1/10ずつ10回、手数料は支払い前の元金の1/100 → 手数料の合計
+  let fee = f(0)
+  for (let k = 0; k < 10; k++) fee = fee.add(ONE.sub(f(k, 10)).mul(f(1, 100)))
+  frac('hg-bunkatsu-163', fee)
+}
+{ // 164: 150,000円、頭金30,000円、残額に4%の手数料 → 支払額の合計（円）
+  const price = 150000, down = 30000
+  v.num('hg-bunkatsu-164', price + ((price - down) * 4) / 100)
+}
+{ // 165: 毎月12回、ボーナス2回（1回分は毎月の6倍）、毎月の1回分は頭金の1/8 → 頭金
+  const m = ONE.div(8 + 6 * 2 + 12)
+  frac('hg-bunkatsu-165', m.mul(8))
+}
+{ // 166: 180,000円、頭金36,000円、16回。支払済みが初めて100,000円を超える回
+  const price = 180000, down = 36000, n = 16, target = 100000
+  const per = (price - down) / n
+  let ans = -1
+  for (let k = 1; k <= n; k++) if (down + per * k > target) { ans = k; break }
+  v.num('hg-bunkatsu-166', ans)
+}
+{ // 167: 6回。1回目1/5、同じ額ずつ減って6回目1/30 → 頭金
+  const first = f(1, 5), last = f(1, 30), n = 6
+  const step = first.sub(last).div(n - 1)
+  let sum = f(0)
+  for (let i = 0; i < n; i++) sum = sum.add(first.sub(step.mul(i)))
+  frac('hg-bunkatsu-167', ONE.sub(sum))
+}
+{ // 168: 本体の手数料1/8、工事の手数料1/20、合計の手数料が1/10 → 本体の割合
+  const a = f(1, 8), b = f(1, 20), all = f(1, 10)
+  // x×a＋(1−x)×b＝all → x＝(all−b)/(a−b)
+  frac('hg-bunkatsu-168', all.sub(b).div(a.sub(b)))
 }
 
 v.done()

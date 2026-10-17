@@ -409,4 +409,304 @@ const PA = rate(10), PB = rate(15), PC = rate(30)
   v.num('hg-shigoto-072', n)
 }
 
+
+// ---- 073〜120（3倍化の追加分） ----
+
+/** 給水・排水を phases の順にくり返したとき、水の量（満水＝1）が初めて1になる時刻（分）。phases は [1分あたりの増減, 分] */
+function fillTimeCycle(phases: [Fr, number][]): Fr {
+  let level = f(0), t = f(0)
+  for (let k = 0; k < 1000; k++) {
+    const [r, dur] = phases[k % phases.length]
+    if (r.value > 0 && level.add(r.mul(dur)).ge(ONE)) return t.add(ONE.sub(level).div(r))
+    level = level.add(r.mul(dur))
+    if (level.value < 0) level = f(0)
+    t = t.add(dur)
+  }
+  throw new Error('満水にならない')
+}
+/** ニュートン算：n1台でt1、n2台でt2かかる（1台1単位時間の量を1）→ [はじめの量, 単位時間に増える量] */
+function newtonBase(n1: number, t1: number, n2: number, t2: number): [Fr, Fr] {
+  const inflow = f(n1 * t1 - n2 * t2, t1 - t2)
+  return [f(n1 * t1).sub(inflow.mul(t1)), inflow]
+}
+
+{ // 073: 窓ガラス A3時間、B7時間 → 2人で（時間→分）
+  minutes('hg-shigoto-073', ONE.div(sum(rate(3), rate(7))).mul(60))
+}
+{ // 074: ホースA36分、B45分 → 2本同時（分）
+  minutes('hg-shigoto-074', ONE.div(sum(rate(36), rate(45))))
+}
+{ // 075: AとBで6時間、A8時間 → B1人（時間→分）
+  minutes('hg-shigoto-075', ONE.div(rate(6).sub(rate(8))).mul(60))
+}
+{ // 076: A12時間、B20時間。2人で3時間 → 残りの割合
+  const rest = ONE.sub(sum(rate(12), rate(20)).mul(3))
+  v.frac('hg-shigoto-076', rest.n, rest.d)
+}
+{ // 077: フォークリフト1台＝作業員5人分。リフト2台＋作業員4人で6日 → 作業員12人
+  const lift = 5, total = (lift * 2 + 4) * 6
+  v.num('hg-shigoto-077', total / 12)
+}
+{ // 078: 1日6時間ずつで A8日、B12日。2人で毎日6時間 → 最終日の作業時間（時間→分）
+  const perDay = 6
+  const a = rate(perDay * 8), b = rate(perDay * 12) // 1時間あたり
+  const hours = ONE.div(sum(a, b))
+  const fullDays = Math.ceil(hours.value / perDay) - 1
+  minutes('hg-shigoto-078', hours.sub(perDay * fullDays).mul(60))
+}
+{ // 079: A12日、B18日、C9日。AとBで3日 → Bが抜けてCが加わりAとCで残り → 全体の日数
+  const a = rate(12), b = rate(18), c = rate(9), first = 3
+  const rest = ONE.sub(sum(a, b).mul(first))
+  v.num('hg-shigoto-079', rest.div(sum(a, c)).add(first).value)
+}
+{ // 080: 2人で8日の予定、B24日。Aが休んで10日かかった（Bは毎日） → Aが休んだ日数
+  const both = rate(8), b = rate(24), days = 10
+  const a = both.sub(b)
+  const aDays = ONE.sub(b.mul(days)).div(a)
+  v.num('hg-shigoto-080', f(days).sub(aDays).value)
+}
+{ // 081: 窓口3つで24分、5つで8分 → 8つ（分）
+  const [initial, inflow] = newtonBase(3, 24, 5, 8)
+  minutes('hg-shigoto-081', initial.div(f(8).sub(inflow)))
+}
+{ // 082: 給水A20分、排水B40分。Aだけ10分 → Bだけ5分 をくり返す → 満水の時刻（分）
+  minutes('hg-shigoto-082', fillTimeCycle([[rate(20), 10], [f(0).sub(rate(40)), 5]]))
+}
+{ // 083: 2人で6日、その時点でAの量＝Bの量×2。その後B1人で6日 → A1人の日数
+  const k = 2, both = 6, solo = 6
+  // Bの1日の量を b とすると、both×(k×b＋b)＋solo×b＝1
+  const b = ONE.div(both * (k + 1) + solo)
+  v.num('hg-shigoto-083', ONE.div(b.mul(k)).value)
+}
+{ // 084: A10日、B15日、C30日。AB → BC → CA の順に2人ずつ日替わり → 何日目
+  const a = rate(10), b = rate(15), c = rate(30)
+  v.num('hg-shigoto-084', finishDay([sum(a, b), sum(b, c), sum(c, a)]))
+}
+
+{ // 085: 餃子 A60分、B90分、C180分 → 3人で（分）
+  minutes('hg-shigoto-085', ONE.div(sum(rate(60), rate(90), rate(180))))
+}
+{ // 086: 同じ性能のミシン5台で12時間 → 8台（時間→分）
+  minutes('hg-shigoto-086', f(5 * 12, 8).mul(60))
+}
+{ // 087: A8日、B16日。AとBで2日 → Aが抜けて残りをB → 全体の日数
+  const a = rate(8), b = rate(16), both = 2
+  v.num('hg-shigoto-087', ONE.sub(sum(a, b).mul(both)).div(b).add(both).value)
+}
+{ // 088: はじめ168人、毎分4人加わる、レーン1本毎分6人 × 3本（分）
+  minutes('hg-shigoto-088', f(168, 6 * 3 - 4))
+}
+{ // 089: 450通、A90分、B135分。同時に始めて同時に終わるように分担 → Aの通数
+  const total = 450, a = f(total, 90), b = f(total, 135)
+  const time = f(total).div(a.add(b))
+  v.num('hg-shigoto-089', a.mul(time).value)
+}
+{ // 090: いま満水の1/4。ポンプA12時間、B18時間（空→満水） → 満水まで（時間→分）
+  const rest = ONE.sub(f(1, 4))
+  minutes('hg-shigoto-090', rest.div(sum(rate(12), rate(18))).mul(60))
+}
+{ // 091: A16日、B48日。2人で行うとそれぞれ20%増 → 日数
+  const boost = f(6, 5)
+  v.num('hg-shigoto-091', ONE.div(sum(rate(16), rate(48)).mul(boost)).value)
+}
+{ // 092: 給水A36分、排水B72分。途中でBが開いて50分で満水 → Bが開いた時刻（分後）
+  const a = rate(36), b = rate(72), total = 50
+  // Aは total 分ずっと給水し、Bは (total − x) 分開いていた：a×total − b×(total − x)＝1
+  const bOpen = a.mul(total).sub(1).div(b)
+  minutes('hg-shigoto-092', f(total).sub(bOpen))
+}
+{ // 093: A9日、B18日。A・A・B の順に1日ずつ → 何日目
+  v.num('hg-shigoto-093', finishDay([rate(9), rate(9), rate(18)]))
+}
+{ // 094: Aが1人なら (22−2) 日。A:B＝5:4。途中からBに交代して22日 → Aの日数
+  const total = 22, delay = 2
+  const a = rate(total - delay), b = a.mul(f(4, 5))
+  // a×x＋b×(total−x)＝1
+  const x = ONE.sub(b.mul(total)).div(a.sub(b))
+  v.num('hg-shigoto-094', x.value)
+}
+{ // 095: 熟練2人＋見習い2人で9日、熟練1人＋見習い4人で12日 → 見習い6人
+  // 熟練1人＝a（見習い1人＝1）：(2a＋2)×9＝(a＋4)×12
+  const a = f(4 * 12 - 2 * 9, 2 * 9 - 12)
+  const total = a.mul(2).add(2).mul(9)
+  v.num('hg-shigoto-095', total.div(6).value)
+}
+{ // 096: 同じ量の仕事P・Q。A（P）15日、B（Q）20日、C12日。CはPからQへ移り、同時に終わる → CがPにいた日数
+  const a = rate(15), b = rate(20), c = rate(12)
+  const days = f(2).div(sum(a, b, c))
+  const cOnP = ONE.sub(a.mul(days)).div(c)
+  v.num('hg-shigoto-096', cOnP.value)
+}
+
+{ // 097: 排水口AとBで6分、Aだけ10分 → Bだけ（分）
+  minutes('hg-shigoto-097', ONE.div(rate(6).sub(rate(10))))
+}
+{ // 098: Bの1日の量＝Aの3/4、A12日 → B1人
+  v.num('hg-shigoto-098', ONE.div(rate(12).mul(f(3, 4))).value)
+}
+{ // 099: A7日、B14日 → 2人で何日目
+  v.num('hg-shigoto-099', finishDay([sum(rate(7), rate(14))]))
+}
+{ // 100: A10日、B15日。2人で作業、雨で何日か休んで全部で9日 → 休んだ日数
+  const work = ONE.div(sum(rate(10), rate(15)))
+  v.num('hg-shigoto-100', f(9).sub(work).value)
+}
+{ // 101: AとBで10日。Aが3日＋2人で8日でも終わる → B1人
+  const both = rate(10)
+  const a = ONE.sub(both.mul(8)).div(3)
+  v.num('hg-shigoto-101', ONE.div(both.sub(a)).value)
+}
+{ // 102: 部屋Qの床＝部屋Pの1.5倍。AはPを8日、BはQを36日 → 2人でQ
+  const aOnQ = rate(8).div(f(3, 2)), b = rate(36)
+  v.num('hg-shigoto-102', ONE.div(sum(aOnQ, b)).value)
+}
+{ // 103: 14人で8日の予定。はじめ3日は14人、4日目から減って2日遅れ → 移った人数
+  const people = 14, plan = 8, first = 3, delay = 2
+  const rest = people * plan - people * first
+  const after = rest / (plan + delay - first)
+  v.num('hg-shigoto-103', people - after)
+}
+{ // 104: A10時間、B15時間。A1人で2時間 → 2人で3時間 → B1人で残り（時間→分）
+  const a = rate(10), b = rate(15)
+  const done = a.mul(2).add(sum(a, b).mul(3))
+  minutes('hg-shigoto-104', ONE.sub(done).div(b).add(2 + 3).mul(60))
+}
+{ // 105: はじめ480人、毎分12人加わる、ゲート1つ毎分18人。10分間は2つ → 4つ（分）
+  const queue = 480, join = 12, gate = 18, first = 10
+  const left = queue - (gate * 2 - join) * first
+  minutes('hg-shigoto-105', f(left, gate * 4 - join).add(first))
+}
+{ // 106: Aは2人より6日多い、Bは2人の3倍の日数 → 2人の日数
+  const extra = 6, k = 3
+  // 2人の日数をTとすると、Aの1日の量＝1/T−1/(kT) → Aの日数＝T×k/(k−1)。T×k/(k−1)−T＝extra
+  const t = f(extra).div(f(k, k - 1).sub(1))
+  const check = rate(t.value).sub(f(1).div(t.mul(k))).sub(f(1).div(t.add(extra)))
+  if (check.n !== 0) throw new Error('hg-shigoto-106: 条件に合わない')
+  v.num('hg-shigoto-106', t.value)
+}
+{ // 107: A6日、B18日、C9日。Aが1/3 → Bが残りの半分 → BとCで残り → 全体の日数
+  const a = rate(6), b = rate(18), c = rate(9)
+  const p1 = f(1, 3), p2 = ONE.sub(p1).div(2), p3 = ONE.sub(p1).sub(p2)
+  v.num('hg-shigoto-107', p1.div(a).add(p2.div(b)).add(p3.div(sum(b, c))).value)
+}
+{ // 108: ポンプ4台で30分、6台で15分 → 5台で10分のあと7台（分）
+  const [initial, inflow] = newtonBase(4, 30, 6, 15)
+  const first = 10
+  const left = initial.sub(f(5).sub(inflow).mul(first))
+  minutes('hg-shigoto-108', left.div(f(7).sub(inflow)).add(first))
+}
+
+{ // 109: ワックスがけ A1時間50分（110分）、B2時間12分（132分） → 2人で（分）
+  minutes('hg-shigoto-109', ONE.div(sum(rate(60 + 50), rate(2 * 60 + 12))))
+}
+{ // 110: AとBで1時間45分（105分）、A3時間（180分） → B1人（分）
+  minutes('hg-shigoto-110', ONE.div(rate(105).sub(rate(180))))
+}
+{ // 111: 12人で5日 → 3日で終えるのに増やす人数
+  const total = 12 * 5
+  v.num('hg-shigoto-111', Math.ceil(total / 3) - 12)
+}
+{ // 112: 未発送480個、毎日40個増える、窯1台で1日80個 × 2台 → 何日後
+  v.num('hg-shigoto-112', f(480, 80 * 2 - 40).value)
+}
+{ // 113: 給水A20分、B60分。2本で8分 → Bが止まりAだけ（分）
+  const a = rate(20), b = rate(60), first = 8
+  const rest = ONE.sub(sum(a, b).mul(first))
+  minutes('hg-shigoto-113', rest.div(a).add(first))
+}
+{ // 114: Aの3日分＝Bの5日分、A16日 → 2人で
+  const a = rate(16), b = a.mul(f(3, 5))
+  v.num('hg-shigoto-114', ONE.div(sum(a, b)).value)
+}
+{ // 115: A5時間、B10時間。9時A → 10時からA・B → 正午〜13時休み → 13時からB → 終わる時刻
+  const a = rate(5), b = rate(10)
+  const done = a.mul(1).add(sum(a, b).mul(2))
+  const bHours = ONE.sub(done).div(b)
+  v.text('hg-shigoto-115', clock(13 * 60 + bHours.mul(60).value))
+}
+{ // 116: A2時間、B5時間。A→Bに交代して3時間 → Bの時間（時間→分）
+  const a = rate(2), b = rate(5), total = 3
+  // a×x＋b×(total−x)＝1（xはAの時間）
+  const x = ONE.sub(b.mul(total)).div(a.sub(b))
+  minutes('hg-shigoto-116', f(total).sub(x).mul(60))
+}
+{ // 117: 1/3入った状態から A＋B（給水−排水）で40分で満水、Bだけで10分で空 → Aだけで空から満水（分）
+  const start = f(1, 3)
+  const b = start.div(10)
+  const net = ONE.sub(start).div(40)
+  minutes('hg-shigoto-117', ONE.div(net.add(b)))
+}
+{ // 118: A6日＋B8日＝A3日＋B12日＝全体 → B1人
+  const [, b] = solve2(6, 8, 1, 3, 12, 1)
+  v.num('hg-shigoto-118', ONE.div(b).value)
+}
+{ // 119: A12日、B18日。Aは月水金、Bは火木土、日曜休み。月曜にAから → 何日目（日曜も数える）
+  const a = rate(12), b = rate(18), none = f(0)
+  v.num('hg-shigoto-119', finishDay([a, b, a, b, a, b, none]))
+}
+{ // 120: A12日、B24日。Aが1人でx日 → 2人で2x日 → 全体の日数
+  const a = rate(12), b = rate(24)
+  const x = ONE.div(a.add(sum(a, b).mul(2)))
+  v.num('hg-shigoto-120', x.mul(3).value)
+}
+
+{ // 121: 障子 A50分、B1時間15分（75分） → 2人で（分）
+  minutes('hg-shigoto-121', ONE.div(sum(rate(50), rate(60 + 15))))
+}
+{ // 122: 池540L、毎分18L入り6L流れ出る（分）
+  const cap = 540, inflow = 18, leak = 6
+  minutes('hg-shigoto-122', f(cap, inflow - leak))
+}
+{ // 123: 大人6人で4時間、子ども＝大人の1/2 → 大人2人＋子ども4人（時間→分）
+  const adult = f(1), child = f(1, 2)
+  const total = adult.mul(6 * 4)
+  minutes('hg-shigoto-123', total.div(adult.mul(2).add(child.mul(4))).mul(60))
+}
+{ // 124: AとB 1時間12分（72分）、A 2時間（120分） → B1人（分）
+  minutes('hg-shigoto-124', ONE.div(rate(60 + 12).sub(rate(2 * 60))))
+}
+{ // 125: A＝Bの2倍。2人で6日で3/4 → 残りをB1人
+  const doneShare = f(3, 4), days = 6, ratioA = 2
+  const both = doneShare.div(days)
+  const b = both.div(ratioA + 1)
+  v.num('hg-shigoto-125', ONE.sub(doneShare).div(b).value)
+}
+{ // 126: A18日、B12日。A3日 → 2人で3日 → 残りB → 全体の日数
+  const a = rate(18), b = rate(12), aOnly = 3, both = 3
+  const done = a.mul(aOnly).add(sum(a, b).mul(both))
+  v.num('hg-shigoto-126', ONE.sub(done).div(b).add(aOnly + both).value)
+}
+{ // 127: A30日、B20日、C12日。3人で始めCが途中で抜け、全体10日 → Cの日数
+  const a = rate(30), b = rate(20), c = rate(12), days = 10
+  v.num('hg-shigoto-127', ONE.sub(sum(a, b).mul(days)).div(c).value)
+}
+{ // 128: A10日、B15日。2人で作業、Bは3の倍数の日に休む → 何日目
+  const a = rate(10), b = rate(15)
+  v.num('hg-shigoto-128', finishDay([sum(a, b), sum(a, b), a]))
+}
+{ // 129: 窓口1つ毎分6人。2つで40分、3つで16分 → はじめの人数
+  const gate = 6
+  const [initial] = newtonBase(gate * 2, 40, gate * 3, 16)
+  v.num('hg-shigoto-129', initial.value)
+}
+{ // 130: BはAより5日多い、2人で6日 → A（整数の日数を総当たり）
+  const diff = 5, both = 6
+  const sols: number[] = []
+  for (let x = 1; x <= 200; x++) if (sum(rate(x), rate(x + diff)).sub(rate(both)).n === 0) sols.push(x)
+  if (sols.length !== 1) throw new Error('hg-shigoto-130: 解が1つに決まらない')
+  v.num('hg-shigoto-130', sols[0])
+}
+{ // 131: A1/3→B残りで16日、B1/3→A残りで14日 → A1人
+  const [a] = solve2(f(1, 3), f(2, 3), 16, f(2, 3), f(1, 3), 14)
+  v.num('hg-shigoto-131', a.value)
+}
+{ // 132: P＝Qの1.5倍。AでP45分、BでQ60分。P満水後AをQへ → 両方満水（分）
+  const q = 120, p = (q * 3) / 2
+  const a = f(p, 45), b = f(q, 60)
+  const tP = f(p).div(a)
+  if (!f(q).div(b).ge(tP)) throw new Error('hg-shigoto-132: Qが先に満水になる')
+  const rest = f(q).sub(b.mul(tP))
+  minutes('hg-shigoto-132', tP.add(rest.div(a.add(b))))
+}
+
 v.done()

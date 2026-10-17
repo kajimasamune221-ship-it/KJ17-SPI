@@ -582,4 +582,735 @@ function toInt(x: number, label: string): number {
   v.num('hg-hayasa-072', -hat(got))
 }
 
+// ==== r3 追加分（hg-hayasa-073〜）====
+
+{ // hg-hayasa-073: 単位のちがう速さを分速にそろえ、最も速いものを選ぶ（選択肢の文字列から速さを読み取る）
+  const toMpm = (c: string): number => {
+    let m: RegExpMatchArray | null
+    if ((m = c.match(/^時速([\d.]+)km$/))) return kmhToMpm(Number(m[1]))
+    if ((m = c.match(/^分速([\d.]+)m$/))) return Number(m[1])
+    if ((m = c.match(/^秒速([\d.]+)m$/))) return Number(m[1]) * 60
+    if ((m = c.match(/^([\d.]+)mを([\d.]+)秒で進む速さ$/))) return (Number(m[1]) / Number(m[2])) * 60
+    throw new Error(`hg-hayasa-073: 読めない選択肢 ${c}`)
+  }
+  const speeds = v.get('hg-hayasa-073').choices.map(toMpm)
+  const best = Math.max(...speeds)
+  if (speeds.filter((s) => Math.abs(s - best) < 1e-9).length !== 1) throw new Error('hg-hayasa-073: 最も速いものが1つに決まらない')
+  v.match('hg-hayasa-073', (c) => Math.abs(toMpm(c) - best) < 1e-9, `分速${best}m`)
+}
+{ // hg-hayasa-074: 7:35に家を出て600mを分速75m、4分待ち、6kmを時速30kmのバス
+  const t = 600 / 75 + 4 + (6 / 30) * 60
+  v.text('hg-hayasa-074', fmtClock(toInt(7 * 60 + 35 + t, 'hg-hayasa-074')))
+}
+{ // hg-hayasa-075: 20分を分速150m、10分を分速120m。全体の平均
+  v.num('hg-hayasa-075', (150 * 20 + 120 * 10) / (20 + 10))
+}
+{ // hg-hayasa-076: 分速75mと分速85mで向かい合い、21分後に出会う。道の長さ
+  const len = (75 + 85) * 21
+  if (75 * 21 + 85 * 21 !== len) throw new Error('hg-hayasa-076: 2人の道のりの和と一致しない')
+  v.num('hg-hayasa-076', len)
+}
+{ // hg-hayasa-077: トラック時速40km、15分後にバイク時速60km。追いつく地点（1秒ごとに追う）
+  let place = -1
+  for (let s = 1; s <= 5 * 3600; s++) {
+    const h = s / 3600 // トラックの出発からの時間
+    const truck = 40 * h
+    const bike = h <= 0.25 ? 0 : 60 * (h - 0.25)
+    if (h > 0.25 && bike >= truck - 1e-9) { place = bike; break }
+  }
+  if (place < 0) throw new Error('hg-hayasa-077: 追いつかない')
+  v.num('hg-hayasa-077', place)
+}
+{ // hg-hayasa-078: 長さ120mの隊列が時速2.4kmで360mの橋を渡る（先頭が橋に入ってから最後尾が出るまで。1秒ごとに追う）
+  const len = 120, bridge = 360, mpm = kmhToMpm(2.4)
+  let done = -1
+  for (let s = 1; s <= 3 * 3600; s++) {
+    const tail = (mpm * s) / 60 - len // 先頭が橋の手前の端に着いた時を0とした、最後尾の位置
+    if (tail >= bridge - 1e-9) { done = s / 60; break }
+  }
+  if (done < 0) throw new Error('hg-hayasa-078: 渡り終えない')
+  v.text('hg-hayasa-078', fmtMin(done))
+}
+{ // hg-hayasa-079: 同じ方向に分速85mと分速65m、1時間15分後に初めて追いつく。1周（mの整数で総当たり）
+  const t = 60 + 15
+  const sols: number[] = []
+  for (let L = 1; L <= 20000; L++) {
+    // 初めて1周の差がつくのが t 分ちょうど
+    if (Math.abs(L / (85 - 65) - t) < 1e-9) sols.push(L)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-079: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-079', sols[0])
+}
+{ // hg-hayasa-080: 時間の比 兄：弟＝4：5、兄 分速80m。弟の速さ
+  const D = 80 * 4 // 道のりを仮に決める（比だけで決まる）
+  const younger = D / 5
+  if (Math.abs(D / 80 / (D / younger) - 4 / 5) > 1e-9) throw new Error('hg-hayasa-080: 時間の比が4：5にならない')
+  v.num('hg-hayasa-080', younger)
+}
+{ // hg-hayasa-081: 静水 時速12km、流れ 時速4km、16kmを往復
+  v.text('hg-hayasa-081', fmtMin((16 / (12 + 4) + 16 / (12 - 4)) * 60))
+}
+
+// ロードレースの通過記録の組問（hayasa-r3-2）。道のりはスタートから
+{
+  const points = [
+    { name: 'スタート', km: 0, at: '8:00' },
+    { name: '第1チェックポイント', km: 15, at: '8:36' },
+    { name: '第2チェックポイント', km: 27, at: '9:12' },
+    { name: '第3チェックポイント', km: 45, at: null },
+    { name: 'ゴール', km: 60, at: '10:27' },
+  ] as const
+  for (const id of ['hg-hayasa-082', 'hg-hayasa-083', 'hg-hayasa-084']) {
+    const passage = v.get(id).passage ?? ''
+    const rows = passage.split('\n').filter((l) => l.trim().startsWith('|')).slice(2)
+      .map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((s) => s.trim()))
+    const want = points.map((p) => [p.name, `${p.km}km`, p.at ?? '（ア）'])
+    if (JSON.stringify(rows) !== JSON.stringify(want)) throw new Error(`hayasa-r3-2: ${id} の表が一致しない ${JSON.stringify(rows)}`)
+  }
+  const [S, P1, P2, P3, G] = points
+  // 082: 第1→第2の速さ
+  const v12 = (P2.km - P1.km) / ((hm(P2.at) - hm(P1.at)) / 60)
+  v.num('hg-hayasa-082', v12)
+  // 083: 第3→ゴールを時速30km。（ア）
+  const t3 = hm(G.at) - ((G.km - P3.km) / 30) * 60
+  if (t3 <= hm(P2.at)) throw new Error('hg-hayasa-083: 第3の時刻が第2より前')
+  v.text('hg-hayasa-083', fmtClock(toInt(t3, 'hg-hayasa-083')))
+  // 084: Yが8:12スタート、時速30km。Xに追いつく時刻（1秒ごとに追う）
+  const marks = [hm(S.at), hm(P1.at), hm(P2.at), t3, hm(G.at)]
+  const kms = points.map((p) => p.km)
+  const posX = (t: number) => {
+    for (let i = 0; i < 4; i++) if (t <= marks[i + 1]) return kms[i] + ((kms[i + 1] - kms[i]) * (t - marks[i])) / (marks[i + 1] - marks[i])
+    return G.km
+  }
+  const yDep = hm('8:12')
+  const posY = (t: number) => (t <= yDep ? 0 : (30 * (t - yDep)) / 60)
+  let caught = -1
+  for (let s = yDep * 60 + 1; s <= hm(G.at) * 60; s++) {
+    const t = s / 60
+    if (posY(t) >= posX(t) - 1e-9) { caught = t; break }
+  }
+  if (caught < 0) throw new Error('hg-hayasa-084: 追いつかない')
+  // 式でも確かめる：8:36の差÷速さの差
+  const gap = P1.km - posY(hm(P1.at))
+  const byFormula = hm(P1.at) + (gap / (30 - v12)) * 60
+  if (Math.abs(byFormula - caught) > 1e-6 || caught > hm(P2.at)) throw new Error(`hg-hayasa-084: 式 ${byFormula} と追跡 ${caught} が一致しない`)
+  v.text('hg-hayasa-084', fmtClock(toInt(caught, 'hg-hayasa-084')))
+}
+
+{ // hg-hayasa-085: 高さ450mを分速600mのエレベーター
+  v.text('hg-hayasa-085', fmtMin(450 / 600))
+}
+{ // hg-hayasa-086: 72kmを時速80km、9kmを時速30km
+  v.text('hg-hayasa-086', fmtMin((72 / 80 + 9 / 30) * 60))
+}
+{ // hg-hayasa-087: 20km、Aは時速4km、1時間15分後に出会う。Bの時速（0.1km/時きざみで総当たり）
+  const t = 1 + 15 / 60
+  const sols: number[] = []
+  for (let k = 1; k <= 600; k++) { const b = k / 10; if (Math.abs((4 + b) * t - 20) < 1e-9) sols.push(b) }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-087: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-087', sols[0])
+}
+{ // hg-hayasa-088: 差20m、A秒速8m・B秒速6m。追いつくまでにAが走る道のり（0.01秒ごとに追う）
+  let dist = -1
+  for (let k = 1; k <= 100000; k++) { const t = k / 100; if (8 * t >= 20 + 6 * t - 1e-9) { dist = 8 * t; break } }
+  if (dist < 0) throw new Error('hg-hayasa-088: 追いつかない')
+  v.num('hg-hayasa-088', dist)
+}
+{ // hg-hayasa-089: 長さ150m・時速54kmの電車が、同じ向きに秒速5mの自転車を追い越す
+  v.text('hg-hayasa-089', fmtMin(150 / (54 / 3.6 - 5) / 60))
+}
+{ // hg-hayasa-090: 1kmを6分40秒のペース。時速
+  v.num('hg-hayasa-090', mpsToKmh(1000 / (6 * 60 + 40)))
+}
+{ // hg-hayasa-091: 歩幅60cm、1分間に125歩。時速
+  const mpm = (60 / 100) * 125
+  v.num('hg-hayasa-091', (mpm * 60) / 1000)
+}
+{ // hg-hayasa-092: 8.4km、はじめの3kmを分速60m、全体で1時間30分。残りを走った時速
+  const walk = 3000 / 60
+  const run = 90 - walk
+  if (run <= 0) throw new Error('hg-hayasa-092: 走る時間がない')
+  v.num('hg-hayasa-092', (8.4 - 3) / (run / 60))
+}
+{ // hg-hayasa-093: 行き14kmを時速21km、帰り10kmを時速12km。往復の平均
+  v.num('hg-hayasa-093', (14 + 10) / (14 / 21 + 10 / 12))
+}
+{ // hg-hayasa-094: 4.2km、A分速80m（Pから）、B分速60m（Qから）。出会う地点の真ん中からのずれ
+  const D = 4200
+  const t = D / (80 + 60)
+  const fromP = 80 * t
+  if (Math.abs(fromP + 60 * t - D) > 1e-9) throw new Error('hg-hayasa-094: 出会っていない')
+  const off = fromP - D / 2
+  v.text('hg-hayasa-094', `${off > 0 ? 'Q' : 'P'}側に${Math.abs(off)}m`)
+}
+{ // hg-hayasa-095: 弟 分速60mで1.8km、兄 分速150m。駅までに追いつける最も遅い出発（1秒きざみで総当たり）
+  const D = 1800
+  const canCatch = (lagSec: number) => {
+    // 兄が出発してから弟が駅に着くまでに、兄が弟の位置以上に達する瞬間があるか（駅で同時も含む）
+    const lag = lagSec / 60
+    const tEnd = D / 60
+    for (let s = lagSec; s <= tEnd * 60; s++) {
+      const t = s / 60
+      if (150 * (t - lag) >= 60 * t - 1e-9 && t > lag) return true
+    }
+    return false
+  }
+  let latest = -1
+  for (let s = 1; s <= 30 * 60; s++) if (canCatch(s)) latest = s
+  v.text('hg-hayasa-095', fmtMin(latest / 60) + '後')
+}
+{ // hg-hayasa-096: 1周1,050m、反対方向に分速80mと70m。3回目に出会う地点（Aの向き）。1秒ごとに数える
+  const L = 1050
+  let count = 0, at = -1
+  for (let s = 1; s <= 3600 * 3; s++) {
+    const sum = ((80 + 70) * s) / 60
+    const prev = ((80 + 70) * (s - 1)) / 60
+    count += Math.floor(sum / L + 1e-12) - Math.floor(prev / L + 1e-12)
+    if (count >= 3) { at = ((80 * s) / 60) % L; break }
+  }
+  if (at < 0) throw new Error('hg-hayasa-096: 3回出会わない')
+  v.num('hg-hayasa-096', at)
+}
+
+{ // hg-hayasa-097: 分速80mで15分の道を時速16kmの自転車で
+  v.text('hg-hayasa-097', fmtMin((80 * 15) / kmhToMpm(16)))
+}
+{ // hg-hayasa-098: 9:00から、待ち2分・リフト1.5kmを分速250m・滑り1.5kmを分速500m。正午までに滑り終える回数（1回分ずつ時間を足していく）
+  let t = 0, done = 0
+  for (;;) {
+    t += 2 + 1500 / 250 + 1500 / 500
+    if (t > 180 + 1e-9) break
+    done++
+  }
+  v.num('hg-hayasa-098', done)
+}
+{ // hg-hayasa-099: 8km、停車を含め平均時速16km、走行は時速20km、途中9か所で同じだけ停車。1か所あたり（秒の整数で総当たり）
+  const sols: number[] = []
+  for (let sec = 1; sec <= 600; sec++) {
+    const total = (8 / 20) * 60 + (9 * sec) / 60 // 走る時間＋停車時間（分）
+    if (Math.abs(8 / (total / 60) - 16) < 1e-9) sols.push(sec)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-099: 解が1つに決まらない ${sols}`)
+  v.text('hg-hayasa-099', fmtMin(sols[0] / 60))
+}
+{ // hg-hayasa-100: 6km、A分速200m（Pから）、B分速150m（Qから）。真ん中で出会うためのAの出発の遅れ（1秒きざみで総当たり）
+  const sols: number[] = []
+  for (let s = 0; s <= 60 * 60; s++) {
+    const lag = s / 60
+    const t = (6000 + 200 * lag) / (200 + 150) // Bの出発からの出会う時刻（200(t－lag)＋150t＝6000）
+    if (t >= lag && Math.abs(150 * t - 3000) < 1e-9) sols.push(lag)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-100: 解が1つに決まらない ${sols}`)
+  v.text('hg-hayasa-100', fmtMin(sols[0]) + '後')
+}
+{ // hg-hayasa-101: A東へ分速60m、B西へ分速90m。10分後にBが向きを変え分速210m。追いつく時刻（1秒ごとに追う）
+  const posA = (t: number) => 60 * t
+  const posB = (t: number) => (t <= 10 ? -90 * t : -900 + 210 * (t - 10))
+  let caught = -1
+  for (let s = 1; s <= 3 * 3600; s++) { const t = s / 60; if (t > 10 && posB(t) >= posA(t) - 1e-9) { caught = t; break } }
+  if (caught < 0) throw new Error('hg-hayasa-101: 追いつかない')
+  v.text('hg-hayasa-101', fmtMin(caught) + '後')
+}
+{ // hg-hayasa-102: 1周2,100m、同じ方向に分速100mと70m。初めて追いつく地点（1秒ごとに追う）
+  const L = 2100
+  let at = -1
+  for (let s = 1; s <= 5 * 3600; s++) {
+    const t = s / 60
+    if (100 * t - 70 * t >= L - 1e-9) { at = (100 * t) % L; if (L - at < 1e-9) at = 0; break }
+  }
+  if (at < 0) throw new Error('hg-hayasa-102: 追いつかない')
+  if (Math.abs(((70 * L) / 30) % L - at) > 1e-9) throw new Error('hg-hayasa-102: Bの位置と一致しない')
+  v.num('hg-hayasa-102', at)
+}
+{ // hg-hayasa-103: 長さ300m・時速108km、完全に隠れていた時間40秒。トンネルの長さ（mの整数で総当たり）
+  const sols: number[] = []
+  for (let T = 301; T <= 20000; T++) if (Math.abs((T - 300) / (108 / 3.6) - 40) < 1e-9) sols.push(T)
+  if (sols.length !== 1) throw new Error(`hg-hayasa-103: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-103', sols[0])
+}
+{ // hg-hayasa-104: 人の前を6秒、240mのホームを18秒。時速（秒速0.1mきざみ・列車の長さを総当たり）
+  const sols: number[] = []
+  for (let k = 1; k <= 1000; k++) {
+    const mps = k / 10
+    const len = mps * 6
+    if (Math.abs((240 + len) / mps - 18) < 1e-9) sols.push(mps)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-104: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-104', mpsToKmh(sols[0]))
+}
+{ // hg-hayasa-105: A 30分、B 45分の道のりを向かい合って同時に。出会うまで（道のりの値によらない）
+  const meet = (D: number) => D / (D / 30 + D / 45)
+  if ([1, 7, 2.5].some((D) => Math.abs(meet(D) - meet(90)) > 1e-9)) throw new Error('hg-hayasa-105: 道のりで答えが変わる')
+  v.text('hg-hayasa-105', fmtMin(meet(90)) + '後')
+}
+{ // hg-hayasa-106: ふだん36分、速さを2割落とす
+  const D = 36 // ふだんの速さを1とした道のり
+  v.text('hg-hayasa-106', fmtMin(D / (1 - 0.2)))
+}
+{ // hg-hayasa-107: P（上流）とQ 30km、A静水15km/時がP→Q、B静水10km/時がQ→P、流れ3km/時。出会う地点（Pから）
+  const a = 15 + 3, b = 10 - 3
+  const t = 30 / (a + b)
+  if (Math.abs(t - 30 / (15 + 10)) > 1e-9) throw new Error('hg-hayasa-107: 静水の和と時間が一致しない')
+  v.num('hg-hayasa-107', a * t)
+}
+{ // hg-hayasa-108: 24kmを上るのに、ふだん2時間、流れが2倍の日は3時間。静水での速さ（0.1km/時きざみで総当たり）
+  const sols: number[] = []
+  for (let i = 1; i <= 500; i++) for (let j = 1; j < i; j++) {
+    const x = i / 10, y = j / 10
+    if (x - 2 * y <= 0) continue
+    if (Math.abs(24 / (x - y) - 2) < 1e-9 && Math.abs(24 / (x - 2 * y) - 3) < 1e-9) sols.push(x)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-108: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-108', sols[0])
+}
+
+{ // hg-hayasa-109: 上り時速3km・下り時速5km、A→B 1時間54分・B→A 2時間6分。Aから峠まで（0.1kmきざみで総当たり）
+  const sols: number[] = []
+  for (let i = 1; i <= 200; i++) for (let j = 1; j <= 200; j++) {
+    const x = i / 10, y = j / 10
+    const go = (x / 3 + y / 5) * 60, back = (y / 3 + x / 5) * 60
+    if (Math.abs(go - 114) < 1e-9 && Math.abs(back - 126) < 1e-9) sols.push(x)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-109: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-109', sols[0])
+}
+{ // hg-hayasa-110: 24km。Aは時間の前半を時速12km・後半を時速8km、Bは道のりの前半を時速12km・後半を時速8km
+  // Aの所要時間：1秒ごとに、その時刻までに進んだ道のりを調べる（前半・後半は全体の時間で決まるので、T を総当たり）
+  let tA = -1
+  for (let s = 1; s <= 5 * 3600; s++) {
+    const T = s / 3600
+    if (Math.abs(12 * (T / 2) + 8 * (T / 2) - 24) < 1e-9) { tA = T; break }
+  }
+  const tB = 12 / 12 + 12 / 8
+  if (tA < 0) throw new Error('hg-hayasa-110: Aの時間が決まらない')
+  const diff = toInt((tB - tA) * 60, 'hg-hayasa-110')
+  v.text('hg-hayasa-110', diff === 0 ? '2人は同時に着いた' : `${diff > 0 ? 'A' : 'B'}さんが${Math.abs(diff)}分早く着いた`)
+}
+{ // hg-hayasa-111: 時速4kmで歩き時速12kmで走って平均時速8km。走った道のり：歩いた道のり（全体を1として総当たり）
+  const sols: [number, number][] = []
+  for (let k = 1; k < 1000; k++) {
+    const walk = k / 1000, run = 1 - walk
+    if (Math.abs(1 / (walk / 4 + run / 12) - 8) < 1e-9) sols.push([run, walk])
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-111: 解が1つに決まらない ${sols}`)
+  const [run, walk] = sols[0].map((x) => Math.round(x * 1000))
+  const gcd = (x: number, y: number): number => (y === 0 ? x : gcd(y, x % y))
+  const g = gcd(run, walk)
+  v.text('hg-hayasa-111', `${run / g}：${walk / g}`)
+}
+{ // hg-hayasa-112: 2.1km、同時に向かい合うと14分、Aだけ2倍で10分。Bの速さ（分速の整数で総当たり）
+  const sols: number[] = []
+  for (let a = 1; a <= 300; a++) for (let b = 1; b <= 300; b++) {
+    if (Math.abs(2100 / (a + b) - 14) < 1e-9 && Math.abs(2100 / (2 * a + b) - 10) < 1e-9) sols.push(b)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-112: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-112', sols[0])
+}
+{ // hg-hayasa-113: Bの10分後にA（分速90m）が出て20分後に追いつく。Bの6分後にCが出て18分後に追いつく。Cの速さ
+  const bs: number[] = []
+  for (let b = 1; b < 90; b++) if (Math.abs(90 * 20 - b * (10 + 20)) < 1e-9) bs.push(b)
+  if (bs.length !== 1) throw new Error(`hg-hayasa-113: Bの速さが決まらない ${bs}`)
+  const cs: number[] = []
+  for (let c = bs[0] + 1; c <= 300; c++) if (Math.abs(c * 18 - bs[0] * (6 + 18)) < 1e-9) cs.push(c)
+  if (cs.length !== 1) throw new Error(`hg-hayasa-113: Cの速さが決まらない ${cs}`)
+  v.num('hg-hayasa-113', cs[0])
+}
+{ // hg-hayasa-114: 1周1,500m、同じ方向に分速90mと60m。10分後にBだけ向きを変える。出会う時刻（1秒ごと、周の上の位置で追う）
+  const L = 1500
+  const posA = (t: number) => 90 * t
+  const posB = (t: number) => (t <= 10 ? 60 * t : 600 - 60 * (t - 10))
+  // 2人の位置の差が L の倍数になった瞬間が出会い（出発の瞬間を除く）
+  const lap = (t: number) => Math.floor((posA(t) - posB(t)) / L + 1e-9)
+  let met = -1
+  for (let s = 1; s <= 3 * 3600; s++) { const t = s / 60; if (lap(t) !== lap((s - 1) / 60) || Math.abs((posA(t) - posB(t)) % L) < 1e-9) { met = t; break } }
+  if (met < 0) throw new Error('hg-hayasa-114: 出会わない')
+  v.text('hg-hayasa-114', fmtMin(met) + '後')
+}
+{ // hg-hayasa-115: 反対方向、速さの比5：3。2回目に出会うまでにAはBより480m多く歩いた。1周（mの整数で総当たり）
+  const sols: number[] = []
+  for (let L = 1; L <= 20000; L++) {
+    const t2 = (2 * L) / (5 + 3) // 速さを5と3（m/単位時間）としたときの2回目の時刻
+    if (Math.abs(5 * t2 - 3 * t2 - 480) < 1e-9) sols.push(L)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-115: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-115', sols[0])
+}
+{ // hg-hayasa-116: 秒速2mの人を追い越すのに15秒、反対向きに秒速2mの人とすれ違うのに12秒。列車の長さ（秒速0.1mきざみ）
+  const sols: number[] = []
+  for (let k = 21; k <= 1000; k++) {
+    const vt = k / 10
+    if (Math.abs((vt - 2) * 15 - (vt + 2) * 12) < 1e-9) sols.push((vt - 2) * 15)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-116: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-116', sols[0])
+}
+{ // hg-hayasa-117: 80m走でAがゴールしたときBは16m手前。同時にゴールするためにAを下げる距離（0.1mきざみ）
+  const vA = 80, vB = 80 - 16 // 同じ時間に走る道のり＝速さ（単位時間あたり）
+  const sols: number[] = []
+  for (let k = 0; k <= 1000; k++) { const x = k / 10; if (Math.abs((80 + x) / vA - 80 / vB) < 1e-9) sols.push(x) }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-117: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-117', sols[0])
+}
+{ // hg-hayasa-118: 1回目はPから1.8km、2回目はQから1.2km。PQ間（0.1kmきざみで総当たりし、往復を追って確かめる）
+  const reflect = (s: number, L: number) => { const r = s % (2 * L); return r <= L ? r : 2 * L - r }
+  const secondMeet = (L: number) => {
+    const a = 1.8, b = L - 1.8 // 1回目までの時間を1としたときの速さ
+    const f = (t: number) => reflect(a * t, L) - (L - reflect(b * t, L))
+    let count = 0, prev = f(0)
+    const dt = 1e-4
+    for (let t = dt; t <= 20; t += dt) {
+      const cur = f(t)
+      if (cur === 0 || Math.sign(cur) !== Math.sign(prev)) {
+        // 2分法で出会いの時刻を詰める
+        let lo = t - dt, hi = t
+        for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (Math.sign(f(mid)) === Math.sign(f(lo))) lo = mid; else hi = mid }
+        count++
+        if (count === 2) return a * hi >= L && b * hi >= L ? reflect(a * hi, L) : NaN // 2人とも折り返したあとの出会いだけを認める
+        t = hi + dt
+        prev = f(t)
+        continue
+      }
+      prev = cur
+    }
+    return NaN
+  }
+  const sols: number[] = []
+  for (let k = 19; k <= 200; k++) {
+    const L = k / 10
+    const p = secondMeet(L)
+    if (Math.abs(p - (L - 1.2)) < 1e-6) sols.push(L)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-118: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-118', sols[0])
+}
+{ // hg-hayasa-119: 下りの時間＝上りの時間×3/5、流れ時速3km。静水での速さ（0.1km/時きざみ）
+  const sols: number[] = []
+  for (let k = 31; k <= 1000; k++) {
+    const s = k / 10
+    const D = 1 // 道のりは何でもよい
+    if (Math.abs(D / (s + 3) - (D / (s - 3)) * (3 / 5)) < 1e-9) sols.push(s)
+  }
+  if (sols.length !== 1) throw new Error(`hg-hayasa-119: 解が1つに決まらない ${sols}`)
+  v.num('hg-hayasa-119', sols[0])
+}
+{ // hg-hayasa-120: 上り3時間・下り2時間。静水での速さが半分の日の上りの時間（道のりによらない）
+  const upTime = (D: number) => {
+    const up = D / 3, down = D / 2
+    const still = (up + down) / 2, cur = (down - up) / 2
+    return D / (still / 2 - cur)
+  }
+  if ([6, 13, 50].some((D) => Math.abs(upTime(D) - upTime(24)) > 1e-9)) throw new Error('hg-hayasa-120: 道のりで答えが変わる')
+  v.text('hg-hayasa-120', fmtMin(upTime(24) * 60))
+}
+
+// ---- r4 追加（hg-hayasa-121〜）ここから ----
+/** 条件を満たす値を候補から総当たりで探し、ちょうど1つであることを確かめる */
+function only1<T>(id: string, cands: T[], ok: (x: T) => boolean): T {
+  const sols = cands.filter(ok)
+  if (sols.length !== 1) throw new Error(`${id}: 解が1つに決まらない（${sols.length}個: ${sols.slice(0, 5).join(', ')}）`)
+  return sols[0]
+}
+/** from から to まで step きざみの候補（小数の誤差をなくすため、整数で数えてから割る） */
+function grid(from: number, to: number, step: number): number[] {
+  const out: number[] = []
+  const n = Math.round((to - from) / step)
+  for (let i = 0; i <= n; i++) out.push(Math.round((from + i * step) * 1e6) / 1e6)
+  return out
+}
+const near = (a: number, b: number) => Math.abs(a - b) < 1e-9
+/** 時速(km) → 秒速(m) */
+const kmh2mps = (kmh: number) => (kmh * 1000) / 3600
+
+{ // hg-hayasa-121: 時速252kmで1秒間に進む道のり
+  v.num('hg-hayasa-121', (252 * 1000) / 3600)
+}
+{ // hg-hayasa-122: 分速70mで40分、10分休み、分速60mで25分。歩いた道のり（km）
+  v.num('hg-hayasa-122', (70 * 40 + 0 * 10 + 60 * 25) / 1000)
+}
+{ // hg-hayasa-123: 11.2km、時速6kmと8kmで向かい合う
+  v.text('hg-hayasa-123', fmtMin((11.2 / (6 + 8)) * 60) + '後')
+}
+{ // hg-hayasa-124: バス時速72km、5分後に乗用車時速90km。乗用車が出てから追いつくまで（1秒ごとに位置を追う）
+  const bus = (s: number) => (72 / 3600) * s // km（バスの出発から s 秒）
+  const car = (s: number) => (s < 300 ? 0 : (90 / 3600) * (s - 300))
+  let s = 301
+  while (car(s) < bus(s) - 1e-9) s++
+  v.text('hg-hayasa-124', fmtMin((s - 300) / 60) + '後')
+}
+{ // hg-hayasa-125: トラック12m・時速72km、乗用車4m・時速90km。追い越しにかかる秒数（0.1秒ごとに位置を追う）
+  // 乗用車の先頭がトラックの最後尾に並んだ瞬間を0秒とし、先頭どうしの位置で考える
+  const truckFront0 = 12, carFront0 = 0
+  let t = 0
+  for (let k = 0; k <= 100000; k++) {
+    t = k / 10
+    const carRear = carFront0 + kmh2mps(90) * t - 4
+    const truckFront = truckFront0 + kmh2mps(72) * t
+    if (carRear >= truckFront - 1e-9) break
+  }
+  v.num('hg-hayasa-125', t)
+}
+{ // hg-hayasa-126: 道のりの3/4を時速12km、1/4を時速6km。平均の速さ（全体の道のりによらない）
+  const avg = (D: number) => D / ((D * 3) / 4 / 12 + D / 4 / 6)
+  if ([1, 7, 100].some((D) => !near(avg(D), avg(24)))) throw new Error('hg-hayasa-126: 道のりで平均が変わる')
+  v.num('hg-hayasa-126', avg(24))
+}
+{ // hg-hayasa-127: 反対方向に分速75mと65m、2回目に出会うのが30分後。1周（mの整数で総当たり）
+  const L = only1('hg-hayasa-127', grid(1, 20000, 1), (L) => near((2 * L) / (75 + 65), 30))
+  v.num('hg-hayasa-127', L)
+}
+{ // hg-hayasa-128: 速さの比 行き：帰り＝2：3、往復40分、帰り分速90m。片道（mの整数で総当たり）
+  const back = 90, go = (back * 2) / 3
+  const d = only1('hg-hayasa-128', grid(1, 10000, 1), (d) => near(d / go + d / back, 40))
+  v.num('hg-hayasa-128', d)
+}
+{ // hg-hayasa-129: 動く歩道 立つと60秒、歩くと24秒。動かない通路を歩く秒数（長さによらない）
+  const walkTime = (L: number) => L / (L / 24 - L / 60)
+  if ([50, 84, 300].some((L) => !near(walkTime(L), walkTime(120)))) throw new Error('hg-hayasa-129: 長さで答えが変わる')
+  v.text('hg-hayasa-129', fmtMin(walkTime(120) / 60))
+}
+{ // hg-hayasa-130: A80・B60（P→Q）、C70（Q→P）。CはAと出会って4分後にBと出会う。PQ（mの整数で総当たり）
+  const D = only1('hg-hayasa-130', grid(1, 30000, 1), (D) => near(D / (60 + 70) - D / (80 + 70), 4))
+  v.num('hg-hayasa-130', D)
+}
+{ // hg-hayasa-131: 1周1,500m、反対方向で6分後に出会う。Aが1周したときBはあと500m。Aの速さ（分速の整数で総当たり）
+  const cands = grid(1, 500, 1).flatMap((a) => grid(1, 500, 1).map((b) => [a, b] as [number, number]))
+  const [a] = only1('hg-hayasa-131', cands, ([a, b]) => near((a + b) * 6, 1500) && near(b * (1500 / a), 1500 - 500))
+  v.num('hg-hayasa-131', a)
+}
+{ // hg-hayasa-132: 兄の速さは弟の4/3倍。弟は5分早く出て2分遅く着く。弟の時間（0.01分きざみで総当たり）
+  const T = only1('hg-hayasa-132', grid(0.01, 200, 0.01), (T) => {
+    const elder = T / (4 / 3) // 同じ道のりなので時間は速さに反比例
+    return near(T - (5 + elder), 2)
+  })
+  v.num('hg-hayasa-132', T)
+}
+
+// 鉄道の組問（hayasa-r4-1）：時刻表と道のり。passage の表と一致することも確かめる
+{
+  const st = [
+    { name: 'A駅', km: 0 }, { name: 'B駅', km: 12 }, { name: 'C駅', km: 30 }, { name: 'D駅', km: 45 },
+  ]
+  // [着, 発]（始発は着なし、終点は発なし）
+  const down: [string | null, string | null][] = [[null, '9:00'], ['9:15', '9:17'], ['9:41', '9:43'], ['10:01', null]]
+  const up: [string | null, string | null][] = [['10:14', null], ['9:57', '9:59'], ['9:31', '9:33'], [null, '9:13']]
+  const cell = ([a, d]: [string | null, string | null]) => (a && d ? `${a}着・${d}発` : a ? `${a}着` : `${d}発`)
+  for (const id of ['hg-hayasa-133', 'hg-hayasa-134', 'hg-hayasa-135']) {
+    const p = v.get(id).passage ?? ''
+    st.forEach((s, i) => {
+      const line = `| ${s.name} | ${s.km}km | ${cell(down[i])} | ${cell(up[i])} |`
+      if (!p.includes(line)) throw new Error(`${id}: 表の行が検算データと違う: ${line}`)
+    })
+  }
+  /** 時刻（分）→ A駅からの位置（km）。stops は通る順の [位置, 着, 発] */
+  const posFn = (stops: [number, number | null, number | null][]) => (t: number): number | null => {
+    for (let i = 0; i < stops.length; i++) {
+      const [x, a, d] = stops[i]
+      if (a !== null && d !== null && t >= a && t <= d) return x // 停車中
+      if (i + 1 < stops.length) {
+        const [x2, a2] = stops[i + 1]
+        const dep = d!
+        if (t >= dep && t <= a2!) return x + ((x2 - x) * (t - dep)) / (a2! - dep)
+      }
+    }
+    return null // 走っていない
+  }
+  const h = (s: string | null) => (s === null ? null : hm(s))
+  const downStops = st.map((s, i) => [s.km, h(down[i][0]), h(down[i][1])] as [number, number | null, number | null])
+  const upStops = st.map((s, i) => [s.km, h(up[i][0]), h(up[i][1])] as [number, number | null, number | null]).reverse()
+
+  // hg-hayasa-133: 上り D→C の速さ
+  const [dKm, , dDep] = upStops[0], [cKm, cArr] = upStops[1]
+  v.num('hg-hayasa-133', (dKm - cKm) / ((cArr! - dDep!) / 60))
+
+  // hg-hayasa-134: 下りがBを3分遅れで出て、B→Cを時速54km
+  const bDep = downStops[1][2]! + 3
+  v.text('hg-hayasa-134', fmtClock(bDep + ((downStops[2][0] - downStops[1][0]) / 54) * 60))
+
+  // hg-hayasa-135: すれ違う時刻（1秒ごとに2本の位置を比べ、下りが上りを越えた最初の時刻）
+  const pd = posFn(downStops), pu = posFn(upStops)
+  let meet = -1
+  for (let s = 9 * 3600; s <= 10 * 3600 + 30 * 60; s++) {
+    const t = s / 60
+    const a = pd(t), b = pu(t)
+    if (a !== null && b !== null && a >= b - 1e-9) { meet = t; break }
+  }
+  if (meet < 0 || Math.abs(meet - Math.round(meet)) > 1e-9) throw new Error(`hg-hayasa-135: すれ違いの時刻が分で割り切れない ${meet}`)
+  v.text('hg-hayasa-135', fmtClock(Math.round(meet)))
+}
+
+{ // hg-hayasa-136: 2.2kmを秒速5m
+  v.text('hg-hayasa-136', fmtMin(2200 / 5 / 60))
+}
+{ // hg-hayasa-137: 長さ180m・時速72kmの列車が1,020mのトンネルを通過
+  v.text('hg-hayasa-137', fmtMin((1020 + 180) / kmh2mps(72) / 60))
+}
+{ // hg-hayasa-138: 9kmを27分、33kmを33分。平均の速さ
+  v.num('hg-hayasa-138', (9 + 33) / ((27 + 33) / 60))
+}
+{ // hg-hayasa-139: 2.8km、7:20出発、1.6kmを分速80m。7:50の2分前に着く走る速さ（分速の整数で総当たり）
+  const s = only1('hg-hayasa-139', grid(1, 1000, 1), (s) => near(hm('7:20') + 1600 / 80 + (2800 - 1600) / s, hm('7:50') - 2))
+  v.num('hg-hayasa-139', s)
+}
+{ // hg-hayasa-140: A時速18km、1.2km後ろのB時速24km。追い越したあと600m離れるまで（1秒ごと、mで追う）
+  let t = -1
+  let passed = false
+  for (let s = 1; s <= 4 * 3600; s++) {
+    const a = 1200 + (18000 / 3600) * s, b = (24000 / 3600) * s
+    if (b > a + 1e-9) passed = true
+    if (passed && b - a >= 600 - 1e-9) { t = s / 60; break }
+  }
+  v.text('hg-hayasa-140', fmtMin(t) + '後')
+}
+{ // hg-hayasa-141: 4.8km、分速70mと90mで向かい合う。出会ったあと1.6km離れる時刻（1秒ごと）
+  let t = -1
+  for (let s = 1; s <= 3 * 3600; s++) {
+    const m = s / 60
+    const a = 70 * m, b = 4800 - 90 * m // Aの出発点からの位置
+    if (a <= 4800 && b >= 0 && a - b >= 1600 - 1e-9) { t = m; break }
+  }
+  v.text('hg-hayasa-141', fmtMin(t) + '後')
+}
+{ // hg-hayasa-142: 縮尺1：25,000で12cm、時速4.5km
+  const km = (12 * 25000) / 100 / 1000
+  v.text('hg-hayasa-142', fmtMin((km / 4.5) * 60))
+}
+{ // hg-hayasa-143: 列車150m、渡り始め〜渡り終わり36秒、全体が鉄橋の上24秒。鉄橋（秒速0.1mきざみ・mの整数）
+  const cands: [number, number][] = []
+  for (const sp of grid(0.1, 100, 0.1)) {
+    const x = 36 * sp - 150
+    if (x > 150 && Math.abs(x - Math.round(x)) < 1e-6) cands.push([Math.round(x), sp])
+  }
+  const [x] = only1('hg-hayasa-143', cands, ([x, sp]) => near(x - 150, 24 * sp))
+  v.num('hg-hayasa-143', x)
+}
+{ // hg-hayasa-144: いかだ（時速2km）がPから、船（静水8km）がQ（12km下流）から。出会って引き返しQに戻るまで（1秒ごと）
+  const cur = 2, still = 8, L = 12
+  let s = 0, raft = 0, ship = L, phase = 0
+  while (s < 10 * 3600) {
+    s++
+    raft += cur / 3600
+    ship += phase === 0 ? -(still - cur) / 3600 : (still + cur) / 3600
+    if (phase === 0 && ship <= raft + 1e-9) phase = 1
+    else if (phase === 1 && ship >= L - 1e-9) break
+  }
+  v.text('hg-hayasa-144', fmtMin(s / 60) + '後')
+}
+
+{ // hg-hayasa-145: 1周3.6km、同じ方向に時速10kmと8km。初めて追いつくまで（1秒ごと、mで追う）
+  let s = 1
+  while ((10000 / 3600) * s - (8000 / 3600) * s < 3600 - 1e-9) s++
+  v.text('hg-hayasa-145', fmtMin(s / 60) + '後')
+}
+{ // hg-hayasa-146: 反対向きに15分で2,400m、速さの比 兄：弟＝9：7。弟の速さ（分速の整数で総当たり）
+  const b = only1('hg-hayasa-146', grid(1, 500, 1), (b) => near((b * 9) / 7 * 15 + b * 15, 2400))
+  v.num('hg-hayasa-146', b)
+}
+{ // hg-hayasa-147: 静水16km/時、流れ4km/時、18km上る
+  v.text('hg-hayasa-147', fmtMin((18 / (16 - 4)) * 60))
+}
+{ // hg-hayasa-148: 10:43出発、時速16kmで6.4km、15分買い物、分速70mで840m
+  v.text('hg-hayasa-148', fmtClock(hm('10:43') + (6.4 / 16) * 60 + 15 + 840 / 70))
+}
+{ // hg-hayasa-149: 同じ長さの列車、時速72kmと90kmですれ違うのに8秒。1本の長さ（mの整数で総当たり）
+  const L = only1('hg-hayasa-149', grid(1, 2000, 1), (L) => near((L + L) / (kmh2mps(72) + kmh2mps(90)), 8))
+  v.num('hg-hayasa-149', L)
+}
+{ // hg-hayasa-150: 12km、休み1時間、休みを含めた平均時速2.4km。歩く速さ（0.01km/時きざみ）
+  const w = only1('hg-hayasa-150', grid(0.01, 20, 0.01), (w) => near(12 / (12 / w + 1), 2.4))
+  v.num('hg-hayasa-150', w)
+}
+{ // hg-hayasa-151: いつも30分。途中を1.5倍の速さで歩き4分早く着いた。1.5倍で歩いた時間（いつもの時間 x を0.01分きざみで総当たり）
+  const x = only1('hg-hayasa-151', grid(0.01, 30, 0.01), (x) => near(30 - ((30 - x) + x / 1.5), 4))
+  v.text('hg-hayasa-151', fmtMin(x / 1.5) + '間')
+}
+{ // hg-hayasa-152: Aは10:00に時速5km、Bは時速20kmで追い10:48に追いつく。Bの出発時刻（1分ごとに総当たり）
+  const catchT = hm('10:48')
+  const start = only1('hg-hayasa-152', grid(hm('10:00'), catchT - 1, 1), (b) => near((20 * (catchT - b)) / 60, (5 * (catchT - hm('10:00'))) / 60))
+  v.text('hg-hayasa-152', fmtClock(start))
+}
+{ // hg-hayasa-153: 流れ2km/時、上り2時間30分・下り1時間30分。道のり（静水での速さを0.1km/時きざみで総当たり）
+  const s = only1('hg-hayasa-153', grid(2.1, 100, 0.1), (s) => near((s - 2) * 2.5, (s + 2) * 1.5))
+  v.num('hg-hayasa-153', (s - 2) * 2.5)
+}
+{ // hg-hayasa-154: 時速72kmで岩壁に向かう車、4秒後にこだま、音速340m/秒。鳴らした地点から岩壁（mの整数で総当たり）
+  // 音は時刻 D/340 に岩壁に着き、その後は位置 2D－340t。車の位置は 20t。出会う時刻が4秒になる D を探す
+  const car = kmh2mps(72)
+  const D = only1('hg-hayasa-154', grid(1, 5000, 1), (D) => near((2 * D) / (340 + car), 4) && 4 >= D / 340)
+  v.num('hg-hayasa-154', D)
+}
+{ // hg-hayasa-155: 歩くと分速80mで36分。途中まで歩き、3分待ち、時速24kmのバスで9分早く着く。歩いた道のり（mの整数）
+  const total = 80 * 36, bus = 24000 / 60
+  const x = only1('hg-hayasa-155', grid(0, total, 1), (x) => near(x / 80 + 3 + (total - x) / bus, 36 - 9))
+  v.num('hg-hayasa-155', x)
+}
+{ // hg-hayasa-156: 行き時速4km、30分休み、帰り時速6km、休みを含めた平均時速4km。往復の道のり（片道0.01kmきざみ）
+  const d = only1('hg-hayasa-156', grid(0.01, 50, 0.01), (d) => near((2 * d) / (d / 4 + 0.5 + d / 6), 4))
+  v.num('hg-hayasa-156', 2 * d)
+}
+
+{ // hg-hayasa-157: 5.4km、時速15kmと12kmで向かい合う。Bが走った道のり
+  v.num('hg-hayasa-157', 12 * (5.4 / (15 + 12)))
+}
+{ // hg-hayasa-158: Aは橋から分速70m、Bは橋の下流800mから分速110m、同じ向き。追いつく地点（橋から上流へ。1秒ごと）
+  let s = 0
+  while (-800 + (110 / 60) * s < (70 / 60) * s - 1e-9) s++
+  v.num('hg-hayasa-158', (70 / 60) * s)
+}
+{ // hg-hayasa-159: 時速54kmで300mの鉄橋を渡るのに28秒。列車の長さ（mの整数で総当たり）
+  const L = only1('hg-hayasa-159', grid(1, 2000, 1), (L) => near((300 + L) / kmh2mps(54), 28))
+  v.num('hg-hayasa-159', L)
+}
+{ // hg-hayasa-160: 3kmを30分、6kmを20分。平均の速さ
+  v.num('hg-hayasa-160', (3 + 6) / ((30 + 20) / 60))
+}
+{ // hg-hayasa-161: 1.8km、A分速80m・B時速6km・C秒速1.2m。最初と最後の差
+  const times = [1800 / 80, 1800 / ((6 * 1000) / 60), 1800 / (1.2 * 60)]
+  v.text('hg-hayasa-161', fmtMin(Math.max(...times) - Math.min(...times)))
+}
+{ // hg-hayasa-162: 上り時速2km、下り時速4km、往復4時間30分。片道（0.01kmきざみ）
+  const d = only1('hg-hayasa-162', grid(0.01, 50, 0.01), (d) => near(d / 2 + d / 4, 4.5))
+  v.num('hg-hayasa-162', d)
+}
+{ // hg-hayasa-163: 5.4km、Aは分速90m、Bは分速60mで向かい合う。出会ってからAがQに着くまで（1秒ごと）
+  let s = 0
+  while ((90 / 60) * s + (60 / 60) * s < 5400 - 1e-9) s++
+  const rest = 5400 - (90 / 60) * s
+  v.text('hg-hayasa-163', fmtMin(rest / 90) + '後')
+}
+{ // hg-hayasa-164: 1周400m、Aは1周60秒・Bは1周84秒、同じ方向。1周の差がつくまで（1秒ごと）
+  let s = 1
+  while (s / 60 - s / 84 < 1 - 1e-9) s++
+  v.text('hg-hayasa-164', fmtMin(s / 60) + '後')
+}
+{ // hg-hayasa-165: A分速90m（20分後から15分休む）、B分速60m。休んだあとのAがBに追いつく時刻（1秒ごと）
+  const posA = (m: number) => (m <= 20 ? 90 * m : m <= 35 ? 1800 : 1800 + 90 * (m - 35))
+  const posB = (m: number) => 60 * m
+  let passed = false, t = -1
+  for (let s = 1; s <= 5 * 3600; s++) {
+    const m = s / 60
+    if (posB(m) > posA(m) + 1e-9) passed = true
+    if (passed && m > 35 && posA(m) >= posB(m) - 1e-9) { t = m; break }
+  }
+  v.text('hg-hayasa-165', fmtMin(t) + '後')
+}
+{ // hg-hayasa-166: 1周1,200m、A分速200m、B分速150m（10分後から4分休む）、同じ方向。1周の差がつくまで（1秒ごと）
+  const posA = (m: number) => 200 * m
+  const posB = (m: number) => (m <= 10 ? 150 * m : m <= 14 ? 1500 : 1500 + 150 * (m - 14))
+  let s = 1
+  while (posA(s / 60) - posB(s / 60) < 1200 - 1e-9) s++
+  v.text('hg-hayasa-166', fmtMin(s / 60) + '後')
+}
+{ // hg-hayasa-167: Aの4歩＝Bの5歩、Aの3歩の間にBは4歩。Aが1,500m進んだときのBの先行（歩幅・歩数から速さを作る）
+  const strideA = 1, strideB = (4 * strideA) / 5 // 4×Aの歩幅＝5×Bの歩幅
+  const rateA = 3, rateB = 4 // 同じ時間の歩数
+  const vA = strideA * rateA, vB = strideB * rateB
+  v.num('hg-hayasa-167', 1500 * (vB / vA) - 1500)
+}
+{ // hg-hayasa-168: 上り2時間、下り1時間12分。流れだけで流される時間（道のりによらない）
+  const drift = (D: number) => { const up = D / 2, down = D / 1.2; return D / ((down - up) / 2) }
+  if ([6, 13, 100].some((D) => !near(drift(D), drift(24)))) throw new Error('hg-hayasa-168: 道のりで答えが変わる')
+  v.text('hg-hayasa-168', fmtMin(drift(24) * 60))
+}
+// ---- r4 追加 ここまで ----
+
 v.done()

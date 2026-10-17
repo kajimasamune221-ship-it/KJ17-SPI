@@ -1534,7 +1534,7 @@
     "field": "english",
     "category": "kuran",
     "difficulty": 2,
-    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nIt's only two in the afternoon, but I'm already starving. I (　　　) breakfast this morning, but I didn't have time.",
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nIt's only ten in the morning, but I'm already starving. I (　　　) breakfast, but I didn't have time.",
     "choices": [
       "should eat",
       "should have eaten",
@@ -1543,7 +1543,7 @@
       "should have ate"
     ],
     "answer": 1,
-    "explanation": "文法事項：should have ＋ 過去分詞（〜すべきだったのに〈しなかった〉）\n\n手順1：「まだ午後2時なのに、もうおなかがぺこぺこだ」と言い、空所の後ろに but I didn't have time（でも時間がなかった）と続く。実際には朝食を食べなかったことを悔やんでいる。\n手順2：過去にしなかったことを「〜すべきだったのに」と悔やむときは should have ＋ 過去分詞 を使う。eat の過去分詞は eaten なので should have eaten が入る。\n\n訳：まだ午後2時なのに、もうおなかがぺこぺこだ。今朝、朝食を食べておくべきだったが、時間がなかった。\n\nshould eat・will eat は今やこれからのことを表し、this morning（今朝。もう過ぎた時間）と合わない。must have eaten は「食べたにちがいない」という過去の推量で、「時間がなかった（だから食べなかった）」と矛盾する。should have ate は ate が過去形で、have の後ろは過去分詞 eaten でなければならない。",
+    "explanation": "文法事項：should have ＋ 過去分詞（〜すべきだったのに〈しなかった〉）\n\n手順1：「まだ午前10時なのに、もうおなかがぺこぺこだ」と言い、空所の後ろに but I didn't have time（でも時間がなかった）と続く。実際には朝食を食べなかったことを悔やんでいる。\n手順2：過去にしなかったことを「〜すべきだったのに」と悔やむときは should have ＋ 過去分詞 を使う。eat の過去分詞は eaten なので should have eaten が入る。\n\n訳：まだ午前10時なのに、もうおなかがぺこぺこだ。朝食を食べておくべきだったが、時間がなかった。\n\nshould eat・will eat は今やこれからのことを表し、but I didn't have time（時間がなかった）という過去のことと合わない（朝食を食べる時間はもう過ぎている）。must have eaten は「食べたにちがいない」という過去の推量で、「時間がなかった（だから食べなかった）」と矛盾する。should have ate は ate が過去形で、have の後ろは過去分詞 eaten でなければならない。",
     "tips": "助動詞 ＋ have ＋ 過去分詞 は過去のことを表す。should have done（すべきだったのに）、must have done（したにちがいない）、can't have done（したはずがない）を意味で区別する。"
   },
   {
@@ -2038,5 +2038,1637 @@
     "answer": 2,
     "explanation": "ポイント：否定の疑問文（否定の文 ＋ 付加疑問）への答え方\n\n手順1：A の You didn't go to the meeting yesterday, did you? は「昨日の会議には行かなかったよね」と確かめる文である。\n手順2：B は空所の後ろで「ひどい頭痛がしたので家にいた」と言っているので、会議には行かなかった。英語では、質問の形に関係なく、答えの内容が否定（行かなかった）なら No を使い、No, I didn't. と答える。\n\n訳：A：昨日の会議には行かなかったよね。\nB：うん、行かなかった。ひどい頭痛がしたので家にいたんだ。\n\nYes, I did. と Yes, I went. は「行った」という意味になり、「家にいた」と矛盾する。Yes, I didn't. は日本語の「はい、行きませんでした」をそのまま英語にした誤りで、No, I did. も英語では使わない組み合わせである（Yes の後ろは肯定、No の後ろは否定の形がくる）。",
     "tips": "否定の疑問文や否定の付加疑問には、日本語の「はい・いいえ」で考えず、答えの内容が肯定なら Yes、否定なら No と決める。Yes, I didn't.／No, I did. のような組み合わせは無い。"
+  },
+  {
+    "id": "en-kuran-121",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nLook! Some children (　　　) in the river over there.",
+    "choices": [
+      "swim",
+      "swam",
+      "are swimming",
+      "have swum",
+      "were swimming"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：現在進行形（am／is／are ＋ -ing）\n\n手順1：文の最初の Look!（見て！）は、「今、目の前で起きていること」に相手の注意を向ける言葉である。\n手順2：「今まさに〜しているところだ」は現在進行形（be動詞の現在形 ＋ -ing）で表す。主語の Some children は複数なので be動詞は are にし、are swimming が入る。swim の -ing 形は m を重ねて swimming と書く。\n\n訳：見て！向こうの川で子どもたちが泳いでいるよ。\n\nswim は現在形で、「ふだん泳ぐ」という習慣を表すので、「今」のことを言う Look! と合わない。swam は過去形、were swimming は過去進行形で、どちらも過去のことになってしまう。have swum は現在完了で「（もう）泳いだ・泳いだことがある」という意味になり、目の前の様子を表さない。",
+    "tips": "Look!・Listen!・now・right now などがあれば、「今していること」を表す現在進行形を考える。be動詞は、主語が複数か you なら are、単数なら is、I なら am。"
+  },
+  {
+    "id": "en-kuran-122",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI don't know anyone there, so I won't go to the party (　　　) you come with me.",
+    "choices": [
+      "if",
+      "because",
+      "so that",
+      "unless",
+      "when"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：接続詞 unless（〜しない限り・〜でなければ）\n\n手順1：前半の I don't know anyone there（そこには知り合いが1人もいない）が、パーティーに行かない理由になっている。\n手順2：知り合いがいないから行きたくないのだから、「あなたが一緒に来てくれない限り、行かない」という意味にする。「〜しない限り」は unless で表す（unless ＝ if 〜 not）。条件を表すまとまりなので、これから先のことでも現在形の come を使う。\n\n訳：そこには知り合いが1人もいないので、あなたが一緒に来てくれない限り、私はパーティーに行かないよ。\n\nif を入れると「あなたが一緒に来るなら行かない」となり、知り合いがいないことを理由にしている前半と合わない。when も「あなたが一緒に来るときは行かない」となり、if と同じく理由と食い違う。because は「あなたが一緒に来るから行かない」、so that は「あなたが一緒に来るように行かない」となり、どちらも意味が通らない。",
+    "tips": "unless 〜 ＝ if 〜 not（〜しなければ・〜しない限り）。unless の後ろは not を付けない肯定の形で書く（unless you come で「あなたが来ない限り」）。"
+  },
+  {
+    "id": "en-kuran-123",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMy little brother has grown a lot. He is now as (　　　) as my father.",
+    "choices": [
+      "tall",
+      "taller",
+      "tallest",
+      "more tall",
+      "the tallest"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：原級の比較 as ＋ 原級 ＋ as（…と同じくらい〜）\n\n手順1：空所の前後が as (　　　) as my father で、「父と同じくらい〜」と2人を比べている。\n手順2：as と as の間には、形を変えない形容詞（原級）を入れる。tall のままで as tall as になる。\n\n訳：弟はずいぶん大きくなった。今では父と同じくらいの背の高さだ。\n\ntaller は比較級で、比較級は than と組み合わせて使う（taller than my father）。more tall も比較級のつもりの形だが、tall のような短い語は -er を付けるので誤り。tallest・the tallest は最上級で、as 〜 as の間には入らない。",
+    "tips": "as と as の間は原級（そのままの形）。否定の not as 〜 as … は「…ほど〜ではない」になる（He is not as tall as my father.）。"
+  },
+  {
+    "id": "en-kuran-124",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMy father stopped (　　　) three years ago for his health.",
+    "choices": [
+      "to smoke",
+      "smoke",
+      "smoked",
+      "to smoking",
+      "smoking"
+    ],
+    "answer": 4,
+    "explanation": "文法事項：stop -ing（〜するのをやめる）と stop to 〜（〜するために立ち止まる・手を止める）\n\n手順1：for his health（健康のために）とあるので、父がやめたのはたばこを吸うことだとわかる。\n手順2：「〜するのをやめる」は stop ＋ 動名詞（-ing）で表す。stop smoking で「たばこを吸うのをやめる（禁煙する）」になる。\n\n訳：父は健康のために、3年前にたばこをやめた。\n\nto smoke を入れた stop to smoke は「たばこを吸うために（していたことの）手を止める」という意味になり、「健康のために」と合わない。smoke・smoked は動詞の形のままで、stopped の後ろに続けられない。to smoking は、stop の後ろに置く形ではない。",
+    "tips": "stop の後ろの -ing は「やめる内容」、to 〜 は「手を止めた目的（〜するために）」。remember・forget・try も、後ろが -ing か to 〜 かで意味が変わる。"
+  },
+  {
+    "id": "en-kuran-125",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI have about thirty cookbooks, most of (　　　) were given to me by my aunt.",
+    "choices": [
+      "them",
+      "which",
+      "those",
+      "what",
+      "that"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：非制限用法の関係代名詞 ＜数量を表す語 ＋ of ＋ which＞（most of which）\n\n手順1：コンマの前の I have about thirty cookbooks（料理の本を30冊ほど持っている）と、後ろの most of (　　　) were given to me by my aunt（その大部分はおばにもらった）は、どちらも主語と動詞がそろった文である。\n手順2：2つの文をつなぐ and などの接続詞が無いので、空所には文と文をつなぐ働きをもつ関係代名詞が入る。前の cookbooks（物）を指すので which を使い、most of which（そのうちの大部分）とする。\n\n訳：私は料理の本を30冊ほど持っていて、そのほとんどはおばからもらったものだ。\n\nthem・those は代名詞で、文と文をつなぐ働きが無い（and most of them とすれば正しい）。what は先行詞をふくむ関係代名詞（＝ the thing(s) which）なので、前に cookbooks という先行詞がある文には使えない。that は、前置詞の後ろやコンマの後ろ（非制限用法）では使えない。",
+    "tips": "「コンマ ＋ most／some／all／both ＋ of ＋ which／whom」は、前の名詞の一部や全部を説明する形。物なら which、人なら whom（many of whom）。接続詞が無ければ them は使えない。"
+  },
+  {
+    "id": "en-kuran-126",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nIt's a little hot in here. Would you mind (　　　) the window?",
+    "choices": [
+      "open",
+      "to open",
+      "opening",
+      "opened",
+      "to opening"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：mind -ing（〜するのをいやがる）を使った頼み方 Would you mind -ing?\n\n手順1：mind は後ろに動名詞（-ing）をとる動詞で、to 不定詞はとらない。\n手順2：Would you mind -ing? は「〜するのはおいやですか」から、「〜していただけませんか」というていねいな頼み方になる。opening が入る。\n\n訳：ここは少し暑いですね。窓を開けていただけませんか。\n\nto open・to opening は、mind の後ろに置けない形（mind は to 不定詞をとらない）。open・opened は動詞の形のままで、mind の目的語にならない。",
+    "tips": "mind・enjoy・finish・give up・avoid は後ろに -ing をとる。Would you mind -ing? に「いいですよ」と答えるときは、「いやではない」という意味で Not at all. や Of course not. と答える。"
+  },
+  {
+    "id": "en-kuran-127",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThere (　　　) be a movie theater on this corner, but now it's a parking lot.",
+    "choices": [
+      "used to",
+      "is used to",
+      "was used to",
+      "would",
+      "uses to"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：used to ＋ 動詞の原形（以前は〜だった・よく〜したものだ）\n\n手順1：後半の but now it's a parking lot（しかし今は駐車場だ）から、前半は「以前は映画館があった」と、今とは違う過去の状態を言っているとわかる。\n手順2：「（今はそうではないが）以前は〜だった」は used to ＋ 動詞の原形 で表す。There used to be 〜 で「以前は〜があった」になる。\n\n訳：以前はこの角に映画館があったが、今は駐車場になっている。\n\nis used to・was used to は be used to 〜（〜に慣れている）の形で、後ろには名詞か -ing が来るので、原形の be とつながらない。would も「よく〜したものだ」と過去の習慣を表すが、動作にしか使えず、「あった」という状態には使えない。uses to という形はない。",
+    "tips": "used to 〜 は「今は違う」過去の状態・習慣。be used to -ing（〜に慣れている）と形が似ているので、be動詞があるかどうかと、後ろが原形か -ing かで見分ける。"
+  },
+  {
+    "id": "en-kuran-128",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nWho do you think (　　　)? He has been standing in front of our house for an hour.",
+    "choices": [
+      "is that man",
+      "that man",
+      "is he",
+      "that man is",
+      "that man are"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：疑問詞 ＋ do you think ＋ 主語 ＋ 動詞（…は〜だと思いますか）\n\n手順1：「あの男の人はだれだと思いますか」とたずねる文。Yes／No ではなく「だれ」を聞きたいので、疑問詞 Who を文の先頭に出し、その後ろに do you think を続ける。\n手順2：do you think の後ろは、ふつうの文と同じ 主語 ＋ 動詞 の語順にする（疑問文の語順にしない）。that man is が入る。\n\n訳：あの男の人はだれだと思う？1時間も家の前に立っているよ。\n\nis that man は疑問文の語順で、do you think の後ろには置けない（Who is that man? なら正しい）。is he も同じく疑問文の語順になっている。that man は動詞が無いので、文として成り立たない。that man are は、主語が単数の that man なのに複数用の are を使っている。",
+    "tips": "think・believe・guess などで「〜だと思うか」と聞くときは、疑問詞を文の先頭に出す（Who do you think he is?）。know のときは Do you know who he is? と、疑問詞が do you know の後ろに来る。"
+  },
+  {
+    "id": "en-kuran-129",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMy skin is very (　　　) to sunlight, so I always wear a hat and long sleeves in summer.",
+    "choices": [
+      "sensible",
+      "sensational",
+      "senseless",
+      "sensory",
+      "sensitive"
+    ],
+    "answer": 4,
+    "explanation": "ポイント：形の似た形容詞 sensitive（敏感な）と sensible（分別のある）\n\n手順1：後半の so I always wear a hat and long sleeves in summer（だから夏はいつも帽子をかぶり、長袖を着る）から、肌が日光に弱いことがわかる。\n手順2：「（刺激など）に敏感だ・弱い」は be sensitive to 〜 で表す。sensitive が入る。\n\n訳：私の肌は日光にとても敏感なので、夏はいつも帽子をかぶり、長袖を着ている。\n\nsensible は「分別のある・賢明な」（a sensible decision など）で、肌の性質には使わない。sensational は「世間をあっと言わせる」、senseless は「無意味な・意識を失った」、sensory は「感覚の」（sensory organs で「感覚器官」）で、どれも「日光に弱い」という意味にならない。",
+    "tips": "sensitive は「敏感な・傷つきやすい」、sensible は「分別のある」。同じ sense から生まれた語でも意味が違う。considerate／considerable、economic／economical も同じ種類の出題。"
+  },
+  {
+    "id": "en-kuran-130",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nPlease (　　　) your shoes before you enter this room. The floor is covered with tatami mats.",
+    "choices": [
+      "put on",
+      "take off",
+      "take out",
+      "put off",
+      "turn off"
+    ],
+    "answer": 1,
+    "explanation": "ポイント：句動詞 take off（〈服・靴など〉を脱ぐ）\n\n手順1：後半の The floor is covered with tatami mats.（床には畳が敷いてある）から、部屋に入る前に靴を脱ぐように頼んでいるとわかる。\n手順2：「（身につけている物）を脱ぐ・外す」は take off で表す。\n\n訳：この部屋に入る前に靴を脱いでください。床には畳が敷いてあります。\n\nput on は「〜を身につける」で、take off と反対の意味になる。take out は「〜を取り出す」、put off は「〜を延期する」、turn off は「（明かり・電源など）を消す」で、どれも靴を脱ぐ意味にならない。",
+    "tips": "take off ⇔ put on（脱ぐ ⇔ 身につける）。take off には「（飛行機が）離陸する」という意味もある。"
+  },
+  {
+    "id": "en-kuran-131",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe number of foreign tourists visiting this town (　　　) increasing every year.",
+    "choices": [
+      "is",
+      "are",
+      "be",
+      "have",
+      "were"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：the number of 〜（〜の数）は単数として扱う\n\n手順1：主語は The number of foreign tourists visiting this town（この町を訪れる外国人観光客の数）。中心になる語は number（数）で、tourists ではない。\n手順2：「数」は1つの量なので単数として扱い、be動詞は is にする。is increasing で「増えている」となる。\n\n訳：この町を訪れる外国人観光客の数は、毎年増えている。\n\nare・were は複数の主語に使う形で、主語の中心の number（単数）と合わない。すぐ前の tourists につられて複数にするのが典型的なまちがい。be は原形で、主語の後ろにそのまま置けない。have は、have increasing という形にならない。",
+    "tips": "the number of 〜（〜の数）は単数扱い、a number of 〜（たくさんの〜）は複数扱い（A number of tourists are 〜）。the か a かで見分ける。"
+  },
+  {
+    "id": "en-kuran-132",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の会話の空所に入る最も適切なものを選びなさい。\n\nA: Why don't we take a taxi to the station?\nB: (　　　) It's only a five-minute walk from here.",
+    "choices": [
+      "Because it's raining hard.",
+      "That's a good idea.",
+      "I don't think we need to.",
+      "Yes, let's.",
+      "Because I'm too tired."
+    ],
+    "answer": 2,
+    "explanation": "ポイント：提案の Why don't we 〜?（〜しませんか）への応じ方\n\n手順1：A の Why don't we 〜? は「なぜ〜しないのか」と理由をたずねる文ではなく、「（一緒に）〜しませんか」と提案する決まった言い方である。\n手順2：B は空所の後ろで It's only a five-minute walk from here.（ここから歩いてたった5分だよ）と言っているので、タクシーに乗る提案を断る応答が入る。I don't think we need to.（その必要はないと思う）が合う（need to の後ろの take a taxi が省かれている）。\n\n訳：A：駅までタクシーに乗らない？\nB：その必要はないと思うよ。ここから歩いてたった5分だもの。\n\nBecause it's raining hard.・Because I'm too tired. は、Why don't we 〜? を理由をたずねる疑問文と取り違えた応答で、提案への返事にならない。That's a good idea.・Yes, let's. は提案に賛成する言い方で、「歩いて5分だ」という後ろの発言と合わない。",
+    "tips": "Why don't we 〜? ＝ Let's 〜.（〜しよう）、Why don't you 〜? は「〜したらどう？」と相手にすすめる言い方。どちらも理由を聞く文ではないので、Because 〜 では答えない。"
+  },
+  {
+    "id": "en-kuran-133",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nWhen we got to the theater, the movie (　　　), so we missed the first ten minutes.",
+    "choices": [
+      "already started",
+      "has already started",
+      "had already started",
+      "will already start",
+      "already starts"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：過去完了（had ＋ 過去分詞）＝ 過去のある時点までにすでに起きていたこと\n\n手順1：When we got to the theater（私たちが映画館に着いたとき）は過去の時点。映画が始まったのは、それよりも前のことである。\n手順2：過去のある時点よりも前に起きたこと（「もう〜してしまっていた」）は、過去完了 had ＋ 過去分詞 で表す。had already started が入る（already は had と過去分詞の間に置く）。\n\n訳：映画館に着いたときには映画はもう始まっていて、私たちは最初の10分を見逃した。\n\nalready started は過去形で、「着いた」と同じ過去の一点の出来事として並べるだけになり、「着く前にもう始まっていた」という前後関係を表せない。has already started は現在完了で、「今」を基準にする形なので、過去の When 〜 と一緒に使えない。will already start は未来、already starts は現在のことで、どちらも過去の話に合わない。",
+    "tips": "過去の2つの出来事のうち、先に起きたほうを had ＋ 過去分詞 にする。基準になる過去の時点（When 〜・By the time 〜 など）を探すのがポイント。"
+  },
+  {
+    "id": "en-kuran-134",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nIt's freezing outside. Put on your coat, (　　　) you'll catch a cold.",
+    "choices": [
+      "and",
+      "or",
+      "but",
+      "so",
+      "if"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：命令文 ＋ or 〜（…しなさい、さもないと〜）\n\n手順1：前半は Put on your coat（コートを着なさい）という命令文、後半は you'll catch a cold（あなたはかぜをひくだろう）。\n手順2：「コートを着なさい。そうしないとかぜをひくよ」という意味にするには、命令文の後ろに or（さもないと）を続ける。\n\n訳：外はひどく寒いよ。コートを着なさい。さもないとかぜをひくよ。\n\nand を入れると、命令文 ＋ and 〜（…しなさい、そうすれば〜）の形になり、「コートを着ればかぜをひく」と意味が逆になる。but（しかし）・so（だから）では「コートを着なさい。だからかぜをひく」のように、前後のつながりがおかしくなる。if は「もしかぜをひくなら、コートを着なさい」という意味になり、寒いから着るように言っている流れと合わない。",
+    "tips": "命令文 ＋ and 〜 は「…しなさい、そうすれば〜」、命令文 ＋ or 〜 は「…しなさい、さもないと〜」。後ろの内容が、望ましいことか困ることかで見分ける。"
+  },
+  {
+    "id": "en-kuran-135",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nAs (　　　) as 30,000 people came to the fireworks festival last night.",
+    "choices": [
+      "many",
+      "much",
+      "more",
+      "most",
+      "a lot"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：as many as ＋ 数（〜もの数の）\n\n手順1：As (　　　) as 30,000 people は、「3万人もの人々」と数の多さを強調する形になっている。\n手順2：数えられる名詞（people）の数が多いことを強調するときは as many as ＋ 数 を使う。many が入る。\n\n訳：昨夜の花火大会には、3万人もの人が来た。\n\nmuch は数えられない物の量や金額に使う語で、as much as ＋ 量・金額（as much as 10,000 yen で「1万円もの金額」）の形になる。people は数えられる名詞なので合わない。more・most は比較級・最上級で、as と as の間には入らない。a lot は、as a lot as という形では使わない。",
+    "tips": "as many as ＋ 数（〜もの数）、as much as ＋ 量・金額（〜もの量・金額）。反対に「たった〜」は as few as ＋ 数、as little as ＋ 量・金額。"
+  },
+  {
+    "id": "en-kuran-136",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI went to the city library (　　　) some books about space.",
+    "choices": [
+      "borrow",
+      "borrowing",
+      "borrowed",
+      "to borrow",
+      "borrows"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：目的を表す to 不定詞（〜するために）\n\n手順1：前半の I went to the city library（市立図書館へ行った）に、「何のために行ったのか」を付け加える。\n手順2：「〜するために」と動作の目的を表すときは、to ＋ 動詞の原形 を使う。to borrow が入る。\n\n訳：私は宇宙についての本を借りるために、市立図書館へ行った。\n\nborrow・borrowed・borrows は動詞の形のままで、すでに went という動詞がある文に、接続詞なしでは続けられない。borrowing を入れると「借りながら行った」のような意味になってしまい、行った目的を表さない。",
+    "tips": "「〜しに行く・〜するために…する」は to ＋ 動詞の原形。in order to 〜 とすると「〜するために」の意味がよりはっきりする。"
+  },
+  {
+    "id": "en-kuran-137",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThis is the café (　　　) I told you about last week. Their cheesecake is amazing.",
+    "choices": [
+      "where",
+      "which",
+      "who",
+      "what",
+      "how"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：前置詞が後ろに残る関係代名詞（目的格の which）\n\n手順1：空所の後ろの I told you about last week（先週あなたに話した）は、about の後ろにあるはずの目的語（何について話したか）が欠けている。\n手順2：欠けている目的語は前の the café（カフェ）である。物を指す目的格の関係代名詞 which を使い、the café which I told you about で「先週あなたに話したカフェ」になる。\n\n訳：ここが、先週あなたに話したカフェだよ。ここのチーズケーキは最高なんだ。\n\nwhere は先行詞が場所のときに使う関係副詞だが、後ろに欠けている語が無い文（I first met her など）が続くときに使う。この文は about の目的語が欠けているので where は使えない。who は人を指す語で、カフェには使わない。what は先行詞をふくむ関係代名詞なので、the café の後ろには置けない。how は「〜する方法」を表し、名詞の後ろに置いて説明する使い方はしない。",
+    "tips": "先行詞が場所でも、すぐに where にしない。後ろの文で前置詞や動詞の目的語が欠けていれば which（that）、欠けていなければ where。目的格の which は省略もできる（the café I told you about）。"
+  },
+  {
+    "id": "en-kuran-138",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI'm sorry to have kept you (　　　) so long. The train was delayed.",
+    "choices": [
+      "wait",
+      "to wait",
+      "waited",
+      "for waiting",
+      "waiting"
+    ],
+    "answer": 4,
+    "explanation": "文法事項：keep ＋ 人 ＋ -ing（人を〜している状態にしておく）\n\n手順1：keep は keep ＋ 目的語 ＋ 〜 の形で、「（目的語）を〜の状態にしておく」という意味になる。\n手順2：「あなたを待っている状態にしておく」＝「あなたを待たせる」。you と wait は「あなたが待つ」という能動の関係なので、-ing を使って kept you waiting とする。\n\n訳：長い間お待たせしてすみません。電車が遅れてしまって。\n\nwaited（過去分詞）を入れると「あなたが待たれる」という受け身の関係になり、意味が通らない。wait・to wait は、keep ＋ 目的語 の後ろに置く形ではない。for waiting という形も、この位置には入らない。",
+    "tips": "keep ＋ 人 ＋ -ing は「人に〜させたままにする」。I'm sorry to have kept you waiting.（お待たせしてすみません）は決まり文句として覚える。to have kept は、謝っている今より前に待たせていたことを表す完了の形。"
+  },
+  {
+    "id": "en-kuran-139",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nHe talks as if he (　　　) everything about cars, but actually he can't even change a tire.",
+    "choices": [
+      "knew",
+      "had known",
+      "has known",
+      "will know",
+      "to know"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：as if ＋ 仮定法過去（まるで〜であるかのように）\n\n手順1：後半の but actually he can't even change a tire（でも実際はタイヤの交換すらできない）から、「車のことは何でも知っている」は事実ではないとわかる。\n手順2：事実と違うことを「まるで〜であるかのように」と言うときは、as if の後ろを仮定法にする。話している時点（talks ＝ 現在）と同じ時のことなので仮定法過去（過去形）にし、knew が入る。\n\n訳：彼はまるで車のことなら何でも知っているかのような話し方をするが、実際はタイヤの交換すらできない。\n\nhad known は仮定法過去完了で、「（それより前に）知っていたかのように」と、主節より前の時のことになる。has known・will know は事実をそのまま述べる形で、「事実とは違う」という意味を表さない。to know は、as if he の後ろに続ける形ではない。",
+    "tips": "as if の後ろは、主節と同じ時のことなら過去形（be動詞は were も使う）、主節より前のことなら had ＋ 過去分詞。「まるで〜みたいに」という文脈なら as if ＋ 仮定法を考える。"
+  },
+  {
+    "id": "en-kuran-140",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nLet's take a short break, (　　　)?",
+    "choices": [
+      "will you",
+      "won't you",
+      "don't we",
+      "shall we",
+      "do we"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：Let's 〜 の付加疑問 shall we?\n\n手順1：文の終わりに付けて「〜ですよね」「〜しましょうよ」と念を押したり誘ったりする短い疑問を、付加疑問という。\n手順2：Let's 〜（〜しよう）の文に付ける付加疑問は、shall we? と決まっている。\n\n訳：少し休憩しませんか。\n\nwill you?・won't you? は、命令文（Open the door, will you? など）に付ける付加疑問。don't we?・do we? は We like 〜 のような we が主語のふつうの文に付ける形で、Let's の文には使わない。",
+    "tips": "Let's 〜, shall we?（〜しましょうよ）、命令文, will you?（〜してくれる？）とセットで覚える。"
+  },
+  {
+    "id": "en-kuran-141",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI forgot my umbrella. Could you (　　　) me yours?",
+    "choices": [
+      "borrow",
+      "lend",
+      "keep",
+      "take",
+      "return"
+    ],
+    "answer": 1,
+    "explanation": "ポイント：lend（貸す）と borrow（借りる）\n\n手順1：前半の I forgot my umbrella.（かさを忘れた）から、相手のかさを使わせてほしいと頼んでいるとわかる。\n手順2：空所の後ろは me yours（私に あなたのものを）と「人 ＋ 物」の形。「人に物を貸す」は lend ＋ 人 ＋ 物 で表す。lend が入る。\n\n訳：かさを忘れてしまったんだ。あなたのかさを貸してくれない？\n\nborrow は「借りる」で、借りる側が主語になる（Can I borrow yours?）。Could you borrow me 〜 とは言えない。keep は「持ち続ける・とっておく」、take は「持っていく・取る」、return は「返す」で、どれも「貸す」の意味にならない。",
+    "tips": "lend（貸す）⇔ borrow（借りる）。借りる側から頼むなら Can I borrow your umbrella?、相手に貸してと頼むなら Could you lend me your umbrella? となる。"
+  },
+  {
+    "id": "en-kuran-142",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMy grandparents (　　　) my sister and me while our parents were working abroad.",
+    "choices": [
+      "grew up",
+      "brought about",
+      "set up",
+      "picked out",
+      "brought up"
+    ],
+    "answer": 4,
+    "explanation": "ポイント：句動詞 bring up（〈子ども〉を育てる）\n\n手順1：後半の while our parents were working abroad（両親が海外で働いていた間）から、その間、祖父母が姉と私を育ててくれたという意味になるとわかる。\n手順2：「（子ども）を育てる」は bring up で表す。過去の話なので、過去形の brought up にする（bring の過去形は brought）。目的語の my sister and me（姉と私）は、brought up の後ろに置く。\n\n訳：両親が海外で働いていた間、祖父母が姉と私を育ててくれた。\n\ngrew up は「（人が）育つ・成長する」で、後ろに目的語をとらないので grew up my sister and me とは言えない（My sister and I grew up with our grandparents. なら正しい）。brought about は「〜を引き起こす」、set up は「〜を設立する・準備する」、picked out は「〜を選び出す」で、どれも「育てる」の意味にならない。",
+    "tips": "bring up ＝ raise（〜を育てる）、grow up は「育つ」で目的語をとらない。目的語が me・her などの代名詞1語のときは brought me up のように up の前に置く（brought up me とは言わない）。I was brought up by my grandparents.（祖父母に育てられた）という受け身の形もよく出る。"
+  },
+  {
+    "id": "en-kuran-143",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\n(　　　) of my two brothers lives in Tokyo. One lives in Osaka, and the other lives in Sapporo.",
+    "choices": [
+      "Both",
+      "Either",
+      "Neither",
+      "Any",
+      "All"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：neither（2つ・2人のどちらも〜ない）\n\n手順1：後ろの文に One lives in Osaka, and the other lives in Sapporo.（1人は大阪に、もう1人は札幌に住んでいる）とあるので、2人の兄弟のどちらも東京には住んでいない。\n手順2：2人（2つ）について「どちらも〜ない」と言うときは neither を使う。neither of 〜 はふつう単数として扱うので、動詞の lives（3人称単数の形）ともつながる。\n\n訳：私の2人の兄弟は、どちらも東京に住んでいない。1人は大阪に、もう1人は札幌に住んでいる。\n\nBoth は「2人とも」で、2人とも東京に住んでいることになって後ろの文と合わないうえ、複数として扱う語なので lives（単数の形）とも合わない。All は3つ（3人）以上に使う語で、これも複数として扱う。Either は肯定の文では「どちらか一方」の意味になり、「どちらかが東京に住んでいる」となって後ろの文と食い違う。Any も「どれでも・だれか」の意味で、2人のどちらも住んでいないことを表せない。",
+    "tips": "2つ（2人）なら both（両方）・either（どちらか）・neither（どちらも〜ない）、3つ（3人）以上なら all（全部）・any（どれか）・none（どれも〜ない）。数が2か、3以上かで選ぶ。"
+  },
+  {
+    "id": "en-kuran-144",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の会話の空所に入る最も適切なものを選びなさい。\n\nA: Excuse me. How can I get to the city hall?\nB: (　　　) I'm a stranger here myself.",
+    "choices": [
+      "Go straight and turn left at the bank.",
+      "It takes about ten minutes.",
+      "Yes, you can.",
+      "I'm sorry, but I don't know.",
+      "Here it is."
+    ],
+    "answer": 3,
+    "explanation": "ポイント：I'm a stranger here myself.（私もこのあたりは不案内なのです）\n\n手順1：A は「市役所へはどうやって行けばいいですか」と道をたずねている。\n手順2：B は空所の後ろで I'm a stranger here myself.（私自身もこのあたりはよく知らないのです）と言っている。道を知らないことをわびる応答の I'm sorry, but I don't know. が合う。\n\n訳：A：すみません。市役所へはどうやって行けばいいですか。\nB：すみませんが、わかりません。私もこのあたりは不案内なのです。\n\nGo straight and turn left at the bank.（まっすぐ行って、銀行の角を左に曲がってください）は道を教える応答で、「このあたりはよく知らない」という後ろの発言と合わない。It takes about ten minutes.（10分ほどかかります）は時間を答えていて、行き方をたずねる質問に合わない。Yes, you can. は How can I 〜? を「〜できますか」という Yes／No の質問と取り違えた応答。Here it is.（はい、どうぞ・ここにあります）は物を渡すときなどの言葉で、道案内の場面に合わない。",
+    "tips": "道をたずねられて知らないときは I'm sorry, I don't know. I'm a stranger here (myself). と答える。stranger は「見知らぬ人」のほかに「その土地に不案内な人」の意味でも使う。"
+  },
+  {
+    "id": "en-kuran-145",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI (　　　) for the bus for twenty minutes, but it still hasn't come.",
+    "choices": [
+      "am waiting",
+      "was waiting",
+      "have been waiting",
+      "had been waiting",
+      "wait"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：現在完了進行形（have been ＋ -ing）＝ 過去から今まで続いている動作\n\n手順1：for twenty minutes（20分間）と、後半の it still hasn't come（まだ来ない）から、20分前に待ち始めて、今もまだ待ち続けているとわかる。\n手順2：過去に始まった動作が今も続いていることを「（ずっと）〜し続けている」と言うときは、現在完了進行形 have been ＋ -ing を使う。have been waiting が入る。\n\n訳：もう20分もバスを待っているのに、まだ来ない。\n\nam waiting は現在進行形で、「今待っている」ことは表せるが、for twenty minutes のように「どれだけの間続いているか」を言う語句とは一緒に使えない。was waiting・had been waiting は過去の時点の話になり、「まだ来ない」という今のことと合わない。wait は現在形で、「ふだん待つ」という習慣の意味になる。",
+    "tips": "「（今まで）ずっと〜している」は、動作なら have been -ing、状態（know・be など）なら have ＋ 過去分詞。for 〜（〜の間）や since 〜（〜から）が手がかりになる。"
+  },
+  {
+    "id": "en-kuran-146",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe price of the lunch set went up (　　　) 50 yen last month, so it now costs 900 yen.",
+    "choices": [
+      "by",
+      "for",
+      "at",
+      "with",
+      "of"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：差を表す前置詞 by（〜だけ）\n\n手順1：後半の it now costs 900 yen（今は900円する）から、50円は値上がりした後の値段ではなく、「上がった額（差）」だとわかる（値上がりの前は 900 − 50 ＝ 850円）。\n手順2：「〜だけ上がる・下がる」と変化の差を表すときは、前置詞 by を使う。went up by 50 yen で「50円値上がりした」になる。\n\n訳：先月、ランチセットの値段が50円上がり、今は900円になっている。\n\nfor は buy it for 900 yen（900円で買う）のように、物と引きかえに払う代金を表す語で、上がった差は表さない。at は at 900 yen（900円で）のように値段そのものを表すときに使う。with（〜を持って・〜と一緒に）・of（〜の）は、変化の差を表さない。",
+    "tips": "差は by で表す（The train was late by ten minutes.）。上がった後の値段そのものを言うなら to（went up to 900 yen）。by と to を区別する。"
+  },
+  {
+    "id": "en-kuran-147",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nWe had (　　　) rain this June than last June, so the rice fields became very dry.",
+    "choices": [
+      "fewer",
+      "less",
+      "little",
+      "lesser",
+      "more few"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：数えられない名詞に使う比較級 less（より少ない）\n\n手順1：後ろに than last June（去年の6月より）があるので、空所には比較級が入る。後半の so the rice fields became very dry（だから田んぼがひどく乾いた）から、「雨が少なかった」という意味になる。\n手順2：rain（雨）は数えられない名詞。数えられない名詞の量が「より少ない」は、little の比較級 less で表す。\n\n訳：今年の6月は去年の6月より雨が少なかったので、田んぼがひどく乾いてしまった。\n\nfewer は few の比較級で、数えられる名詞の複数形（fewer cars など）に使うので rain には合わない。little は原級で、than と一緒には使えない。lesser は「（重要さ・程度が）劣るほうの」という意味の形容詞（a lesser problem など）で、量の比較には使わない。more few という形はない。",
+    "tips": "数えられる名詞なら few／fewer／fewest、数えられない名詞なら little／less／least。rain・snow・water・money・time は数えられない名詞。"
+  },
+  {
+    "id": "en-kuran-148",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\n(　　　) in a foreign country for a year was a great experience for me.",
+    "choices": [
+      "Live",
+      "Lived",
+      "Lives",
+      "Be living",
+      "Living"
+    ],
+    "answer": 4,
+    "explanation": "文法事項：主語になる動名詞（-ing ＝ 〜すること）\n\n手順1：空所から a year までが文の主語で、その後ろに動詞 was が続いている。主語には「〜すること」という名詞の働きをする語が必要。\n手順2：動詞を「〜すること」という名詞の働きにするには、動名詞（-ing）にする。Living in a foreign country で「外国で暮らすこと」となる。\n\n訳：外国で1年間暮らしたことは、私にとってすばらしい経験だった。\n\nLive・Lived・Lives は動詞の形のままで、文の主語にはなれない（この文の動詞は was がすでにある）。Be living も動詞の形で、主語にならない。",
+    "tips": "「〜することは…だ」は -ing（動名詞）を主語にする。to 不定詞で表すこともできるが、その場合は It was a great experience to live 〜. のように It を主語にした形がふつう。"
+  },
+  {
+    "id": "en-kuran-149",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nPlease show me (　　　) you bought at the department store yesterday.",
+    "choices": [
+      "that",
+      "who",
+      "where",
+      "what",
+      "whose"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：先行詞をふくむ関係代名詞 what（〜するもの・〜すること）\n\n手順1：show me 〜 で「私に〜を見せて」。空所から yesterday までが、見せる物（show の目的語）にあたる。\n手順2：空所の後ろの you bought at the department store yesterday は、bought の目的語（何を買ったか）が欠けていて、空所の前に先行詞になる名詞も無い。「〜するもの」と先行詞をふくむ関係代名詞 what を使い、what you bought で「あなたが買ったもの」となる。\n\n訳：昨日デパートで買ったものを見せてよ。\n\nthat は、関係代名詞なら前に先行詞（名詞）が必要で、show me の後ろにすぐ置くと「〜ということを見せる」という意味になり、bought の目的語が欠けたままになる。who は人、where は場所を表す語で、「買ったもの」を表せない。whose は「その人の〜」と後ろに名詞をともなう語。",
+    "tips": "what ＝ the thing(s) which（〜するもの）。空所の前に先行詞が無く、後ろの文で目的語や主語が欠けていれば what を選ぶ。"
+  },
+  {
+    "id": "en-kuran-150",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nA man in a black jacket was seen (　　　) the office building around midnight.",
+    "choices": [
+      "enter",
+      "to enter",
+      "entered",
+      "enters",
+      "to entering"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：知覚動詞 see の受け身 be seen to ＋ 動詞の原形\n\n手順1：能動の文にすると Someone saw a man in a black jacket enter the office building.（だれかが、黒い上着の男がビルに入るのを見た）となり、see ＋ 人 ＋ 動詞の原形 の形になる。\n手順2：この文は受け身（was seen）の文。知覚動詞（see・hear）や使役の make を受け身にすると、原形の前に to が必要になり、be seen to ＋ 原形 となる。to enter が入る。\n\n訳：黒い上着を着た男が、真夜中ごろにそのオフィスビルに入るところを目撃された。\n\nenter は、能動の文（saw a man enter）なら正しいが、受け身の文では to が必要。entered・enters は動詞の形で、was seen の後ろに続けられない。to entering という形は、ここには入らない。",
+    "tips": "能動の see／hear／make ＋ 人 ＋ 原形 は、受け身になると be seen／be heard／be made ＋ to ＋ 原形 になる。受け身の後ろに -ing を置く形（was seen entering）もあるが、原形のまま（was seen enter）とは言わない。"
+  },
+  {
+    "id": "en-kuran-151",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nIt (　　　) rain this afternoon, so take an umbrella just in case.",
+    "choices": [
+      "may",
+      "must",
+      "can't",
+      "won't",
+      "has to"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：推量の may（〜かもしれない）\n\n手順1：後半の so take an umbrella just in case（だから念のためかさを持っていきなさい）から、「午後は雨が降るかもしれない」という意味になるとわかる。just in case（念のため）は、確実ではないことに備えるときに使う言葉。\n手順2：「〜かもしれない」と、そうなる可能性があることを表すのは助動詞 may。\n\n訳：今日の午後は雨が降るかもしれないから、念のためかさを持っていきなさい。\n\nmust は「〜しなければならない」「〜にちがいない」という強い意味の語で、「念のため」と合わない。can't は「〜のはずがない」、won't は「〜しないだろう」で、かさを持っていく理由にならない。has to も「〜しなければならない」「〜にちがいない」という強い意味の語で、must と同じく「念のため」と合わない。",
+    "tips": "推量は、must（〜にちがいない）・will（〜だろう）が強く、may・might（〜かもしれない）は弱い。「念のため」のように確実ではない話なら may・might を選ぶ。否定の can't は「〜のはずがない」。"
+  },
+  {
+    "id": "en-kuran-152",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI had never even touched skis before. Not until I moved to Hokkaido (　　　) how to ski.",
+    "choices": [
+      "I learned",
+      "I did learn",
+      "did I learn",
+      "learned I",
+      "did I learned"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：否定の語句が文頭に出たときの倒置（Not until 〜 ＋ 助動詞 ＋ 主語 ＋ 動詞の原形）\n\n手順1：ふつうの語順にすると I didn't learn how to ski until I moved to Hokkaido.（北海道に引っ越すまでスキーを覚えなかった ＝ 北海道に引っ越して初めてスキーを覚えた）という文になる。\n手順2：not until 〜 を文の先頭に出して強めると、後ろは疑問文と同じ語順（助動詞 ＋ 主語 ＋ 動詞の原形）になる。過去の文なので did を使い、did I learn となる。\n\n訳：それまでスキーにさわったことさえなかった。北海道に引っ越して初めて、スキーの滑り方を覚えた。\n\nI learned・I did learn はふつうの文の語順のままで、否定の語句が文頭に来たときの倒置になっていない。learned I は一般動詞を主語の前に出していて誤り（一般動詞の文は do／does／did を前に出して倒置する）。did I learned は、did の後ろの動詞が原形になっていない。",
+    "tips": "Not until 〜 ＋ 倒置 ＝ It was not until 〜 that …（〜して初めて…した）。Never・Little・Not until などの否定の語句が文頭に出ると、後ろは疑問文の語順になる。"
+  },
+  {
+    "id": "en-kuran-153",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe doctor gave me a (　　　) for some medicine, so I took it to the pharmacy.",
+    "choices": [
+      "receipt",
+      "recipe",
+      "description",
+      "subscription",
+      "prescription"
+    ],
+    "answer": 4,
+    "explanation": "ポイント：形の似た名詞 prescription（処方せん）\n\n手順1：「医者が私に薬の（　）をくれたので、私はそれを薬局（pharmacy）に持って行った」という文。医者が書いてくれて、薬局に持って行く物である。\n手順2：医者が出す「処方せん」は prescription。a prescription for 〜 で「〜の処方せん」となる。\n\n訳：医者が薬の処方せんを出してくれたので、私はそれを薬局に持って行った。\n\nreceipt は「領収書・レシート」、recipe は「料理の作り方（レシピ）」、description は「説明・描写」、subscription は「定期購読・（サービスの）定額の契約」で、どれも医者が薬のために出す物ではない。",
+    "tips": "prescribe（処方する）→ prescription（処方せん）、describe（説明する）→ description（説明）、subscribe（定期購読する）→ subscription。-scribe（書く）の仲間は、前に付く部分で意味を区別する。"
+  },
+  {
+    "id": "en-kuran-154",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nPlease (　　　) your application form at the front desk by Friday.",
+    "choices": [
+      "give up",
+      "take off",
+      "look up",
+      "hand in",
+      "put away"
+    ],
+    "answer": 3,
+    "explanation": "ポイント：句動詞 hand in（〜を提出する）\n\n手順1：your application form（あなたの申込書）を、at the front desk（受付で）、by Friday（金曜日までに）どうするのかを考える。\n手順2：「（書類など）を提出する」は hand in で表す（turn in・submit と同じ意味）。\n\n訳：申込書は金曜日までに受付に提出してください。\n\ngive up は「〜をあきらめる」、take off は「〜を脱ぐ」、look up は「（辞書などで）〜を調べる」、put away は「〜を片づける」で、どれも書類を受付に出すという意味にならない。",
+    "tips": "hand in ＝ turn in ＝ submit（提出する）。hand out は「〜を配る」なので、in と out を取り違えない。"
+  },
+  {
+    "id": "en-kuran-155",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nHow (　　　) eggs do we need for this cake?",
+    "choices": [
+      "much",
+      "few",
+      "many",
+      "lot",
+      "little"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：数をたずねる How many ＋ 数えられる名詞の複数形\n\n手順1：eggs（卵）は数えられる名詞の複数形で、「何個の卵が要るか」と数をたずねている。\n手順2：数をたずねるときは How many ＋ 数えられる名詞の複数形 を使う。\n\n訳：このケーキには卵が何個要るの？\n\nmuch は数えられない名詞の量をたずねる語で（How much milk 〜? など）、eggs には使わない。few・little は「ほとんど無い」という意味の語で、数をたずねる How の後ろにはふつう置かない（little は数えられない名詞に使う語でもある）。lot は a lot of の形で使う語で、How lot とは言わない。",
+    "tips": "How many ＋ 数えられる名詞の複数形、How much ＋ 数えられない名詞。値段をたずねる How much is this? も、量をたずねる much の仲間。"
+  },
+  {
+    "id": "en-kuran-156",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の会話の空所に入る最も適切なものを選びなさい。\n\nA: Would you like to go fishing with us on Sunday?\nB: (　　　) I have to work all day on Sunday.",
+    "choices": [
+      "Yes, I'd love to.",
+      "Sure, why not?",
+      "Go ahead.",
+      "Thanks. I'll take it.",
+      "I'd love to, but I can't."
+    ],
+    "answer": 4,
+    "explanation": "ポイント：誘いをていねいに断る I'd love to, but I can't.\n\n手順1：A の Would you like to 〜? は「〜しませんか」と誘う言い方。\n手順2：B は空所の後ろで I have to work all day on Sunday.（日曜日は一日じゅう仕事をしなければならない）と言っているので、誘いを断る応答が入る。I'd love to, but I can't.（ぜひ行きたいけど、行けないんだ）が合う。\n\n訳：A：日曜日に私たちと釣りに行かない？\nB：ぜひ行きたいけど、行けないんだ。日曜日は一日じゅう仕事なんだよ。\n\nYes, I'd love to.・Sure, why not? は誘いを受ける言い方で、「一日じゅう仕事だ」という後ろの発言と合わない。Go ahead.（どうぞ）は相手に許可を与えたり、先をすすめたりする言葉。Thanks. I'll take it. は店で「これをください」と買う物を決めるときの言葉で、どちらも誘いへの返事にならない。",
+    "tips": "誘いを断るときは I'd love to, but 〜. や I'm afraid I can't. のように、残念な気持ちを示してから理由を言う。I'd love to の後ろには go fishing with you が省かれている。"
+  },
+  {
+    "id": "en-kuran-157",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI'll lend you this novel when I (　　　) reading it.",
+    "choices": [
+      "will finish",
+      "will have finished",
+      "have finished",
+      "had finished",
+      "finished"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：時を表す副詞節では、未来完了の代わりに現在完了を使う\n\n手順1：I'll lend you this novel（この小説をあなたに貸すよ）はこれから先のこと。when 〜 は「いつ貸すか」を表す時のまとまり（副詞節）である。\n手順2：時や条件を表す副詞節の中では、未来のことでも will を使わない。「読み終えたら（読み終えてしまったら）」と完了を表すので、will have finished の代わりに現在完了の have finished を使う。\n\n訳：この小説を読み終えたら、あなたに貸してあげるよ。\n\nwill finish・will have finished は will を使っていて、時を表す副詞節の中では使えない。had finished は過去完了、finished は過去形で、どちらもこれから先のことを表せない。",
+    "tips": "when・after・before・as soon as・until・if の後ろでは、未来のことを現在形で、「〜し終えたら」は現在完了で表す（after I have finished 〜）。この文は when I finish reading it と現在形で言ってもよい。"
+  },
+  {
+    "id": "en-kuran-158",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\n(　　　) taking the elevator, I walked up the stairs to the fifth floor for exercise.",
+    "choices": [
+      "Because of",
+      "Instead of",
+      "According to",
+      "In front of",
+      "Thanks to"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：instead of 〜（〜の代わりに・〜しないで）\n\n手順1：taking the elevator（エレベーターに乗ること）と、I walked up the stairs（階段を歩いて上った）は、同時にはできない、どちらか一方を選ぶ行動である。\n手順2：「エレベーターに乗らずに、その代わりに階段を上った」という意味にするには、instead of 〜（〜の代わりに）を使う。instead of は前置詞のはたらきをするので、後ろの動詞は -ing（taking）になっている。\n\n訳：運動のために、私はエレベーターに乗らずに5階まで階段を歩いて上った。\n\nBecause of（〜のせいで）・Thanks to（〜のおかげで）は理由を表し、「エレベーターに乗ったので階段を上った」となって意味が通らない。According to は「〜によれば」と情報の出どころを、In front of は「〜の前に」と場所を表し、どちらも「〜の代わりに」の意味にならない。",
+    "tips": "instead of 〜 は「〜しないで、その代わりに」。前置詞のはたらきをする語句の後ろでは、動詞を -ing にする（instead of taking・without saying）。"
+  },
+  {
+    "id": "en-kuran-159",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nNo other student in my class can swim (　　　) Ryo.",
+    "choices": [
+      "as fast as",
+      "faster",
+      "the fastest",
+      "so fast than",
+      "as faster as"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：No other ＋ 単数名詞 ＋ as 〜 as …（…ほど〜な人はほかにいない）＝ 最上級の意味\n\n手順1：主語は No other student in my class（クラスのほかのどの生徒も〜ない）。空所の後ろの Ryo と比べている。\n手順2：「ほかのどの生徒も、リョウと同じくらい速くは泳げない」は、as 〜 as …（…と同じくらい〜）を使って can swim as fast as Ryo とする。文全体で「リョウがクラスでいちばん速く泳げる」という最上級の意味になる。\n\n訳：クラスでリョウほど速く泳げる生徒はほかにいない。\n\nfaster は比較級なので、後ろに than が必要（faster than Ryo）。the fastest は最上級で、後ろに Ryo を直接続けられない。so fast than・as faster as は、as 〜 as の形と比較級 〜 than の形をまぜてしまった誤り。",
+    "tips": "「A がいちばん〜だ」は、A is the 〜est、No other 〜 is as 〜 as A、No other 〜 is 〜er than A、A is 〜er than any other 〜 のどれでも表せる。"
+  },
+  {
+    "id": "en-kuran-160",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\n(　　　) what to do, I called my older sister for advice.",
+    "choices": [
+      "Knowing not",
+      "Don't know",
+      "Not known",
+      "Not knowing",
+      "Having known"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：否定の分詞構文（Not ＋ -ing 〜 ＝ 〜しないので・〜しなくて）\n\n手順1：コンマの後ろが I called my older sister for advice（姉に電話して助言を求めた）という文で、空所から do までは、その理由を表すまとまりになる。\n手順2：「どうしたらよいかわからなかったので」を分詞構文で表す。接続詞を使えば Because I didn't know what to do となり、これを分詞構文にすると、否定の not を分詞の前に置いて Not knowing what to do となる。\n\n訳：どうしたらよいかわからなかったので、私は姉に電話して助言を求めた。\n\nKnowing not は not の位置が誤り（分詞構文の否定は、not を分詞の前に置く）。Don't know は動詞の形で、接続詞なしでは後ろの文とつながらない。Not known は過去分詞で、「（私が）知られていない」という受け身の意味になってしまう。Having known は「（それより前に）知っていたので」となり、助言を求めた理由と合わない。",
+    "tips": "分詞構文の否定は、not（never）を分詞の前に置く（Not knowing 〜・Never having seen 〜）。「〜しないので・〜しなくて」の意味になることが多い。"
+  },
+  {
+    "id": "en-kuran-161",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI overslept this morning. That's (　　　) I was late for school.",
+    "choices": [
+      "why",
+      "because",
+      "what",
+      "which",
+      "where"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：That's why 〜（そういうわけで〜・だから〜）＝ 理由を表す関係副詞 why\n\n手順1：前の文は I overslept this morning.（今朝、寝坊した）。空所の後ろの I was late for school（学校に遅刻した）は、その結果である。\n手順2：「それが〜した理由だ」＝「だから〜した」と、前の文を理由として受けるときは That's why 〜 を使う。That's the reason why 〜 の the reason が省かれた形で、why は理由を表す関係副詞。\n\n訳：今朝、寝坊してしまった。だから学校に遅刻したんだ。\n\nbecause を入れた That's because 〜 は「それは〜だからだ」と後ろに理由が来る形で、「寝坊したのは学校に遅刻したからだ」となり、原因と結果が逆になる。what・which は関係代名詞で、後ろには主語や目的語が欠けた文が来るが、I was late for school は欠けている語の無い完全な文である。where は場所を表し、理由を表さない。",
+    "tips": "That's why 〜 は「だから〜」（後ろが結果）、That's because 〜 は「それは〜だからだ」（後ろが理由）。前の文と後ろの文のどちらが原因かで見分ける。"
+  },
+  {
+    "id": "en-kuran-162",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThis song always reminds me (　　　) my high school days.",
+    "choices": [
+      "to",
+      "with",
+      "for",
+      "from",
+      "of"
+    ],
+    "answer": 4,
+    "explanation": "文法事項：remind ＋ 人 ＋ of 〜（人に〜を思い出させる）\n\n手順1：主語は This song（この歌）。この歌を聞くと、高校時代のことを思い出すという意味の文である。\n手順2：「（物が）人に〜を思い出させる」は remind ＋ 人 ＋ of 〜 で表す。reminds me of my high school days で「私に高校時代を思い出させる」になる。\n\n訳：この歌を聞くと、いつも高校時代を思い出す。\n\nwith・for・from は、remind ＋ 人 の後ろに置いて「〜を思い出させる」の意味を作らない。to は remind ＋ 人 ＋ to ＋ 動詞の原形 の形で「人に〜するよう念を押す」という別の意味になり（Please remind me to call him.）、後ろに名詞の my high school days を置けない。",
+    "tips": "remind A of B（A に B を思い出させる）は、rob A of B・inform A of B と同じ「動詞 ＋ 人 ＋ of ＋ 名詞」の形。人を主語にすると I remember my high school days. と言いかえられる。"
+  },
+  {
+    "id": "en-kuran-163",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nIf I had taken the medicine last night, I (　　　) better now.",
+    "choices": [
+      "would have felt",
+      "would feel",
+      "will feel",
+      "felt",
+      "had felt"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：if 節は仮定法過去完了、主節は仮定法過去（過去と今がまざった仮定法）\n\n手順1：if 節の If I had taken the medicine last night（もし昨夜その薬を飲んでいたら）は、last night（昨夜）という過去の事実に反する仮定なので、仮定法過去完了 had ＋ 過去分詞 になっている（実際には飲まなかった）。\n手順2：主節には now（今）があるので、「（今）もっと気分がよいだろうに」と、今の事実に反することを言っている。今の事実に反する仮定の結果は would ＋ 動詞の原形（仮定法過去）で表し、would feel が入る。\n\n訳：昨夜その薬を飲んでいたら、今ごろはもっと気分がよいだろうに。\n\nwould have felt は「（そのとき）気分がよかっただろうに」と過去のことになり、now と合わない。will feel は仮定法ではない、ふつうの未来の言い方。felt・had felt は、仮定の結果を表す would が無いので、主節の形にならない。",
+    "tips": "if 節と主節の時がずれる仮定法では、それぞれの時を表す語（last night・now など）を見て形を決める。過去の事実に反するなら had ＋ 過去分詞、今の事実に反するなら would ＋ 原形。"
+  },
+  {
+    "id": "en-kuran-164",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\n(　　　) my father nor my mother can drive, so we always take the bus.",
+    "choices": [
+      "Either",
+      "Both",
+      "Not",
+      "Neither",
+      "No"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：相関の表現 neither A nor B（A も B も〜ない）\n\n手順1：空所の後ろに my father nor my mother と nor があり、後半に so we always take the bus（だから私たちはいつもバスに乗る）とある。\n手順2：nor と組になるのは neither で、neither A nor B は「A も B も〜ない」。Neither my father nor my mother can drive で「父も母も車を運転できない」となり、いつもバスに乗る理由とつながる。\n\n訳：父も母も車を運転できないので、私たちはいつもバスに乗る。\n\nEither は either A or B（A か B のどちらか）と or と組になる語で、nor とは組にならない。Both は both A and B（A も B も両方）と and と組になる。Not・No は、nor と組にして「A も B も〜ない」を表す形にならない（not を使うなら My father can't drive, and my mother can't, either. のように2つの文に分ける）。",
+    "tips": "相関の組み合わせは both A and B（両方）、either A or B（どちらか）、neither A nor B（どちらも〜ない）、not only A but also B（A だけでなく B も）。後ろの and・or・nor・but から前の語を決める。neither A nor B が主語のときは、動詞を B に合わせる（Neither my father nor my brothers are 〜）。"
+  },
+  {
+    "id": "en-kuran-165",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe company is going to (　　　) the price of its coffee next month because coffee beans have become more expensive.",
+    "choices": [
+      "rise",
+      "raise",
+      "arise",
+      "grow",
+      "rose"
+    ],
+    "answer": 1,
+    "explanation": "ポイント：raise（〜を上げる：他動詞）と rise（上がる：自動詞）\n\n手順1：空所の後ろに the price of its coffee（そのコーヒーの値段）という目的語がある。会社が値段を「上げる」という意味になる。\n手順2：目的語をとって「〜を上げる」と言うのは、他動詞の raise。be going to の後ろなので原形の raise が入る。\n\n訳：コーヒー豆が値上がりしたので、その会社は来月、コーヒーの値段を上げる予定だ。\n\nrise は「（物が）上がる」という自動詞で、目的語をとらない（The price will rise. なら正しい）。rose は rise の過去形で、be going to の後ろにも置けない。arise は「（問題などが）起こる」で、これも目的語をとらない。grow は「育つ・〜を育てる」で、値段を上げるという意味では使わない。",
+    "tips": "raise ＋ 目的語（〜を上げる）、rise は目的語なし（上がる）。lay（〜を置く）と lie（横になる）も同じ組み合わせ。"
+  },
+  {
+    "id": "en-kuran-166",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe fire alarm (　　　) in the middle of the night, and all the guests hurried outside.",
+    "choices": [
+      "went out",
+      "got over",
+      "put out",
+      "broke into",
+      "went off"
+    ],
+    "answer": 4,
+    "explanation": "ポイント：句動詞 go off（〈警報器・目覚まし時計などが〉鳴る）\n\n手順1：主語は The fire alarm（火災報知器）。後半の all the guests hurried outside（宿泊客は全員急いで外に出た）から、報知器が鳴ったとわかる。\n手順2：「（警報器・目覚まし時計などが）鳴る」は go off で表す。過去の話なので went off にする。\n\n訳：真夜中に火災報知器が鳴り、宿泊客は全員急いで外に出た。\n\nwent out は「（火・明かりが）消えた・外出した」で、報知器が鳴る意味にならない。got over は「〜を乗り越えた・（病気など）から回復した」、put out は「（火）を消した」、broke into は「〜に押し入った」で、どれも後ろに目的語が必要なうえ、意味も合わない。",
+    "tips": "go off には「（警報などが）鳴る」「（爆弾が）爆発する」「（電気が）消える」など、いくつかの意味がある。主語が alarm（警報器）なら「鳴る」と覚えておく。"
+  },
+  {
+    "id": "en-kuran-167",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThis coffee is delicious. Can I have (　　　) cup?",
+    "choices": [
+      "other",
+      "the other",
+      "another",
+      "others",
+      "more"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：another ＋ 単数名詞（もう1つの〜）\n\n手順1：コーヒーがおいしいので、「もう1杯飲みたい」と頼んでいる。空所の後ろの cup は単数。\n手順2：「（同じ種類のものを）もう1つ」は another ＋ 単数名詞 で表す。another cup で「もう1杯」になる。\n\n訳：このコーヒー、おいしいですね。もう1杯いただけますか。\n\nother を名詞の前に置くときは、後ろが複数名詞（other cups）になるか、前に the・some などが必要で、other cup とは言えない。the other cup は「（2つのうちの）もう一方のカップ」という特定のカップになり、「もう1杯」の意味にならない。others は代名詞で、後ろに名詞を置けない。more は more coffee（もっとコーヒーを）や one more cup のように使い、単数の cup の前に more だけを置くことはしない。",
+    "tips": "another ＝ an ＋ other なので、後ろは単数名詞。「もう1杯」は another cup (of coffee) または one more cup、「もう少し」は some more coffee。"
+  },
+  {
+    "id": "en-kuran-168",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の会話の空所に入る最も適切なものを選びなさい。\n\nA: Hi, I'm Mika Sato. Nice to meet you.\nB: (　　　) I'm Daniel Lee. Welcome to the team.",
+    "choices": [
+      "Nice to meet you, too.",
+      "Nice to see you again.",
+      "See you later.",
+      "You're welcome.",
+      "How about you?"
+    ],
+    "answer": 0,
+    "explanation": "ポイント：初対面のあいさつ Nice to meet you. への返し方\n\n手順1：A は Hi, I'm Mika Sato. Nice to meet you.（こんにちは、佐藤美香です。はじめまして）と、初めて会った人にあいさつしている。\n手順2：Nice to meet you.（はじめまして・お会いできてうれしいです）と言われたら、Nice to meet you, too.（こちらこそ、はじめまして）と too を付けて返す。\n\n訳：A：こんにちは、佐藤美香です。はじめまして。\nB：こちらこそ、はじめまして。ダニエル・リーです。チームへようこそ。\n\nNice to see you again. は「また会えてうれしい」と前に会ったことがある人に言う言葉で、初対面のあいさつに合わない。See you later.（またあとで）は別れるときのあいさつ。You're welcome.（どういたしまして）はお礼を言われたときの返事。How about you?（あなたはどうですか）は、何かをたずねられたときに同じことを聞き返す言い方で、あいさつの返事にならない。",
+    "tips": "初対面では meet（Nice to meet you.）、2回目からは see（Nice to see you again.）を使う。言われた側は too を付けて Nice to meet you, too. と返す。"
+  },
+  {
+    "id": "en-kuran-169",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMy family has lived in this apartment (　　　) 2019.",
+    "choices": [
+      "for",
+      "since",
+      "from",
+      "during",
+      "ago"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：since ＋ 起点（〜から今まで）と for ＋ 期間の長さ（〜の間）\n\n手順1：動詞は has lived（現在完了）で、「（過去のある時から）今までずっと住んでいる」という継続を表している。\n手順2：空所の後ろの 2019 は「2019年」という、住み始めた時（起点）である。現在完了と組んで「〜から今までずっと」と起点を表すのは since。\n\n訳：私の家族は2019年からこのマンションに住んでいる。\n\nfor は for three years（3年間）のように、後ろに期間の長さを置く。from も「〜から」だが、現在完了の継続で「〜から今まで」を表すときは since を使う（from は from 2019 to 2022 のように、始まりと終わりのある範囲で使う）。during は during the summer（夏の間）のように、後ろに期間を表す名詞を置く。ago は three years ago（3年前）のように期間の長さの後ろに置く副詞で、過去形といっしょに使い、2019 の前には置けない。",
+    "tips": "現在完了の継続では、起点（2019・last year・I was a child）なら since、期間の長さ（five years・a long time）なら for。since の後ろには文も置ける（since I was a child）。"
+  },
+  {
+    "id": "en-kuran-170",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMy sister loves English, so she has decided (　　　) in Canada next year.",
+    "choices": [
+      "studying",
+      "study",
+      "studied",
+      "to study",
+      "to studying"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：decide ＋ to 不定詞（〜することに決める）\n\n手順1：空所の前の decide（決める）は、後ろに動詞を続けるとき、to ＋ 動詞の原形（to 不定詞）の形をとる。\n手順2：next year（来年）とあるように、カナダで勉強するのはこれから先のこと。decide・hope・plan・want など「これから先のことを考える」動詞は to 不定詞をとるので、to study が入る。\n\n訳：姉は英語が大好きなので、来年カナダで勉強することに決めた。\n\nstudying（動名詞）は enjoy・finish・stop などがとる形で、decide の後ろには置かない。study・studied は has decided の後ろに動詞をそのまま重ねることになり、文にならない。to studying は to の後ろが -ing になっていて、to 不定詞（to ＋ 動詞の原形）の形ではない。",
+    "tips": "decide・hope・plan・want・promise は to 不定詞（これから先のこと）、enjoy・finish・mind・stop・give up は -ing をとる。迷ったら「これから先のことを言っているか」で考える。"
+  },
+  {
+    "id": "en-kuran-171",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nOur new teacher can speak not only English (　　　) also Spanish.",
+    "choices": [
+      "but",
+      "and",
+      "or",
+      "nor",
+      "so"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：相関の表現 not only A but also B（A だけでなく B も）\n\n手順1：空所の前に not only English（英語だけでなく）、後ろに also Spanish（スペイン語も）とある。\n手順2：not only と組になって「A だけでなく B も」を表すのは but also。空所に but を入れて not only English but also Spanish とする。\n\n訳：私たちの新しい先生は、英語だけでなくスペイン語も話せる。\n\nand は both A and B（A も B も両方）、or は either A or B（A か B のどちらか）、nor は neither A nor B（A も B も〜ない）と組になる語で、not only とは組にならない。so は「だから」と結果を表す接続詞で、not only と組にして使うことはない。",
+    "tips": "not only A but also B は B as well as A と言いかえられる（Spanish as well as English）。also は省かれることもある（not only English but Spanish）。"
+  },
+  {
+    "id": "en-kuran-172",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nWhen I find a new word in an English book, I always (　　　) its meaning in my dictionary.",
+    "choices": [
+      "look after",
+      "look like",
+      "give up",
+      "put off",
+      "look up"
+    ],
+    "answer": 4,
+    "explanation": "ポイント：句動詞 look up 〜（〈辞書などで〉〜を調べる）\n\n手順1：空所の後ろは its meaning（その意味）と in my dictionary（辞書で）。英語の本で新しい単語を見つけたときにすることを言っている。\n手順2：「（辞書・インターネットなどで）〜を調べる」は look up で表す。look up its meaning in my dictionary で「辞書でその意味を調べる」になる。\n\n訳：英語の本で新しい単語を見つけると、私はいつも辞書でその意味を調べる。\n\nlook after は「〜の世話をする」、look like は「〜に似ている・〜のように見える」で、意味を調べることにならない。give up は「〜をあきらめる」、put off は「〜を延期する」で、後ろの in my dictionary（辞書で）とつながらない。",
+    "tips": "look up は、目的語が代名詞のときは look it up のように、it を look と up の間にはさむ。look up 〜 in a dictionary（辞書で〜を調べる）のまとまりで覚えておく。"
+  },
+  {
+    "id": "en-kuran-173",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nKen isn't at his desk now. He (　　　) to the post office to send a package.",
+    "choices": [
+      "has been",
+      "had gone",
+      "has gone",
+      "have gone",
+      "goes"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：have gone to 〜（〜へ行ってしまった・今ここにいない）と have been to 〜（〜へ行ってきたところだ・〜へ行ったことがある）\n\n手順1：前の文の Ken isn't at his desk now（ケンは今、自分の机にいない）から、ケンは出かけていて、今ここにはいないとわかる。\n手順2：「〜へ行ってしまって、今ここにいない」という、行った結果が今も続いていることは、現在完了の have gone to 〜 で表す。主語の He は3人称単数なので has gone にする。\n\n訳：ケンは今、席を外しています。小包を送りに郵便局へ行っています。\n\nhas been to 〜 は「〜へ行ってきたところだ・〜へ行ったことがある」で、もう戻ってきていることになり、今いないことと合わない。had gone は過去完了で、過去のある時を基準にするときの形。have gone は主語の He（3人称単数）に合わない。goes は「（ふだん）行く」という習慣を表し、今いない理由にならない。",
+    "tips": "has gone to は「行ってしまった（今はいない）」、has been to は「行ってきた・行ったことがある（今は戻っている）」。話題の人が今その場にいるかどうかで見分ける。"
+  },
+  {
+    "id": "en-kuran-174",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nOur city hall is the (　　　) building in the city. Only the new hotel by the station is taller.",
+    "choices": [
+      "second tall",
+      "second taller",
+      "tallest second",
+      "two tallest",
+      "second tallest"
+    ],
+    "answer": 4,
+    "explanation": "文法事項：the ＋ 序数（second・third など）＋ 最上級（〜番目に…な）\n\n手順1：後ろの文に Only the new hotel by the station is taller.（駅のそばの新しいホテルだけが、それより高い）とある。市役所より高い建物はホテル1つだけなので、市役所は市内で2番目に高い建物である。\n手順2：「2番目に高い」は、the の後ろに序数の second を置き、その後ろに最上級の tallest を続けて the second tallest とする。\n\n訳：私たちの市役所は、市内で2番目に高い建物だ。駅のそばの新しいホテルだけが、それより高い。\n\nsecond tall は原級、second taller は比較級で、「〜番目に…な」は最上級で表すので、どちらも誤り。tallest second は second と tallest の語順が逆。two tallest は「最も高い2つの」という意味になり、後ろの building（単数）とも合わない。",
+    "tips": "「〜番目に…な」は the ＋ 序数 ＋ 最上級（the third largest city ＝ 3番目に大きい都市）。序数は最上級の前に置く。"
+  },
+  {
+    "id": "en-kuran-175",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI watched English movies with English subtitles every day. That's (　　　) I learned to understand spoken English.",
+    "choices": [
+      "what",
+      "which",
+      "the way how",
+      "how",
+      "whose"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：関係副詞 how（That's how 〜 ＝ そうやって〜した・それが〜したやり方だ）\n\n手順1：前の文は「毎日、英語の字幕付きで英語の映画を見た」という、自分がしたやり方。空所の後ろの I learned to understand spoken English（話される英語がわかるようになった）は、そのやり方でできるようになったことである。\n手順2：「それが〜したやり方だ」＝「そうやって〜した」と、前の文を方法として受けるときは That's how 〜 を使う。how は方法を表す関係副詞で、the way（やり方）と同じ意味になる。\n\n訳：私は毎日、英語の字幕付きで英語の映画を見た。そうやって、話される英語がわかるようになった。\n\nthe way how は、the way と how を並べて使うことができないので誤り（the way I learned 〜 か how I learned 〜 のどちらか一方にする）。what・which は関係代名詞で、後ろには主語や目的語の欠けた文が来るが、I learned to understand spoken English は欠けている語の無い完全な文である。whose は後ろに名詞が必要で、「だれの」という意味も合わない。",
+    "tips": "That's how 〜（そうやって〜した：方法）と That's why 〜（だから〜した：理由を受けて結果）を区別する。方法を表すときは the way か how のどちらか一方だけを使う。"
+  },
+  {
+    "id": "en-kuran-176",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThis report was harder than I expected. It (　　　) me almost five hours to finish it.",
+    "choices": [
+      "took",
+      "spent",
+      "made",
+      "had",
+      "needed"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：It takes ＋ 人 ＋ 時間 ＋ to 〜（人が〜するのに〈時間〉がかかる）\n\n手順1：主語は It で、空所の後ろに me（人）、almost five hours（5時間近く：時間）、to finish it（それを仕上げるのに）が続いている。\n手順2：It ＋ take ＋ 人 ＋ 時間 ＋ to 〜 で「人が〜するのに（時間が）かかる」を表す。過去の話なので、take の過去形 took が入る。\n\n訳：このレポートは思ったより難しかった。仕上げるのに5時間近くかかった。\n\nspent は「人 ＋ spend ＋ 時間 ＋ -ing」の形で使い、主語が人でなければならない（I spent almost five hours finishing it. なら正しい）。made・had は「人に〜させた」という使役の意味の動詞で、時間がかかるという意味にならない。needed は「〜を必要とした」だが、It needed me 〜 のように人を目的語にして「時間がかかる」を表すことはできない。",
+    "tips": "「時間がかかる」は、It takes ＋ 人 ＋ 時間 ＋ to 〜（It が主語）と、人 ＋ spend ＋ 時間 ＋ -ing（人が主語）の2つの形で覚える。主語が It なら take、人なら spend。"
+  },
+  {
+    "id": "en-kuran-177",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nIf I were you, I (　　　) the job offer. It's a great chance to work abroad.",
+    "choices": [
+      "will accept",
+      "would accept",
+      "accepted",
+      "had accepted",
+      "accept"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：仮定法過去 If I were you, I would ＋ 動詞の原形（もし私があなたなら〜するだろう）\n\n手順1：If I were you（もし私があなたなら）は、今の事実に反する仮定（実際には私はあなたではない）で、仮定法過去の形である。相手に助言するときによく使う。\n手順2：仮定法過去では、結果を表す側（主節）を would ＋ 動詞の原形 にする。would accept で「（その仕事の話を）受けるだろう」になる。\n\n訳：私があなただったら、その仕事の話を受けるよ。海外で働けるいいチャンスだから。\n\nwill accept は、ふつうの未来の言い方で、If I were you（仮定法）とは組み合わせない。accepted（過去形）・had accepted（過去完了）は、主節に必要な would が無いので、仮定の結果を表せない（had ＋ 過去分詞 は if 節の側で使う形）。accept は現在形で、仮定法の主節にならない。",
+    "tips": "If I were you, I would 〜.（私なら〜する）は助言の決まった言い方。仮定法過去では、be 動詞は主語に関係なく were を使うのが基本。"
+  },
+  {
+    "id": "en-kuran-178",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe forests where these birds live are being cut down, so the birds are now in danger of (　　　).",
+    "choices": [
+      "existence",
+      "extension",
+      "extinction",
+      "exhibition",
+      "expansion"
+    ],
+    "answer": 2,
+    "explanation": "ポイント：in danger of extinction（絶滅の危機にある）\n\n手順1：前半は The forests where these birds live are being cut down（この鳥たちがすむ森が切り倒されている）で、後半はその結果、鳥たちがどんな危険にあるかを言っている。\n手順2：in danger of 〜 は「〜の危険がある」。すむ森がなくなると、鳥がいなくなってしまうおそれがあるので、extinction（絶滅）を入れて in danger of extinction（絶滅の危機にある）とする。\n\n訳：この鳥たちがすむ森が切り倒されているので、この鳥たちは今、絶滅の危機にある。\n\nexistence は「存在」、extension は「延長・拡張」、exhibition は「展示・展覧会」、expansion は「拡大・発展」で、どれも「〜の危険がある」の後ろに置くと意味が通らない。ex- で始まる、つづりの似た語を意味で区別できるかが問われている。",
+    "tips": "be in danger of 〜 は「〜の危険がある」。extinct（絶滅した）・extinction（絶滅）・endangered species（絶滅危惧種）をまとめて覚えておく。"
+  },
+  {
+    "id": "en-kuran-179",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI tried on two jackets at the store, but I didn't like (　　　) of them, so I left without buying anything.",
+    "choices": [
+      "neither",
+      "none",
+      "no",
+      "either",
+      "every"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：not 〜 either（2つのうちのどちらも〜ない）\n\n手順1：試着したジャケットは two jackets（2着）。後半の so I left without buying anything（だから何も買わずに店を出た）から、2着とも気に入らなかったとわかる。\n手順2：文にはすでに didn't（〜ない）があるので、空所には否定の語ではなく either（どちらか）を入れる。not 〜 either of them で「2つのうちのどちらも〜ない」になる。\n\n訳：店でジャケットを2着試着したが、どちらも気に入らなかったので、何も買わずに店を出た。\n\nneither・none・no はそれ自体が否定の語なので、didn't と重ねると否定が2つになってしまう（I liked neither of them. なら正しい）。また、none は3つ以上のものについて使う語、no は no ＋ 名詞 の形で使う語で、no of them とは言わない。every は every ＋ 単数名詞 の形で使い、every of them とは言えない。",
+    "tips": "2つのどちらも〜ない は not 〜 either または neither、3つ以上なら not 〜 any または none。not と neither・none を重ねて使わない。"
+  },
+  {
+    "id": "en-kuran-180",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の会話の空所に入る最も適切なものを選びなさい。\n\nA: Excuse me. Do you have the time?\nB: (　　　) My watch may be a little fast, though.",
+    "choices": [
+      "Sure. I'm free all afternoon.",
+      "Sorry, I don't have much time.",
+      "For about two hours.",
+      "Every day at four.",
+      "Sure. It's ten to four."
+    ],
+    "answer": 4,
+    "explanation": "ポイント：Do you have the time?（今、何時ですか）\n\n手順1：A の Do you have the time? は、the time（〈今の〉時刻）を使って「今、何時かわかりますか」とたずねる言い方。the の無い Do you have time?（時間はありますか・お暇ですか）とは意味が違う。\n手順2：B は空所の後ろで My watch may be a little fast, though.（私の時計は少し進んでいるかもしれませんが）と言っているので、時計を見て時刻を答えたとわかる。Sure. It's ten to four.（ええ、4時10分前です）が合う。\n\n訳：A：すみません、今何時かわかりますか。\nB：ええ、4時10分前です。私の時計は少し進んでいるかもしれませんが。\n\nSure. I'm free all afternoon.（ええ、午後はずっと暇です）・Sorry, I don't have much time.（すみません、あまり時間がないんです）は、Do you have time?（時間はありますか）と取り違えた答え。For about two hours.（2時間ほど）は期間を、Every day at four.（毎日4時に）は習慣をたずねられたときの答えで、どちらも今の時刻にならない。",
+    "tips": "Do you have the time? ＝ What time is it?（今何時ですか）。Do you have time? は「時間はありますか」。the があるかないかで意味が変わる。ten to four は「4時まで10分」＝ 3時50分。"
+  },
+  {
+    "id": "en-kuran-181",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe bookstore is (　　　) the bank and the flower shop, so it's easy to find.",
+    "choices": [
+      "among",
+      "between",
+      "across",
+      "along",
+      "through"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：between A and B（A と B の間に）\n\n手順1：空所の後ろに the bank and the flower shop（銀行と花屋）と、2つの場所が and でつながれている。\n手順2：「2つのものの間に」は between を使い、between A and B の形にする。between the bank and the flower shop で「銀行と花屋の間に」になる。\n\n訳：その本屋は銀行と花屋の間にあるので、すぐに見つかる。\n\namong も「〜の間に」だが、among the trees（木々の間に）のように3つ以上のものや集団の中について使い、A and B の2つの間には使わない。across は「〜を横切って・〜の向こう側に」、along は「〜に沿って」、through は「〜を通り抜けて」で、どれも A and B と組にして「2つの間」を表さない。",
+    "tips": "between は2つの間（between A and B）、among は3つ以上・集団の中（among the students）。後ろが A and B の形なら between を選ぶ。"
+  },
+  {
+    "id": "en-kuran-182",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI've never used this copy machine before. Could you show me (　　　) to use it?",
+    "choices": [
+      "how",
+      "what",
+      "which",
+      "who",
+      "whose"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：疑問詞 ＋ to 不定詞（how to 〜 ＝ 〜のしかた）\n\n手順1：前の文で「このコピー機を一度も使ったことがない」と言っているので、使い方を教えてほしいと頼んでいる。\n手順2：「〜のしかた・どうやって〜すればよいか」は how ＋ to 不定詞 で表す。show me how to use it で「その使い方を私に教える（やって見せる）」になる。\n\n訳：このコピー機は一度も使ったことがないんです。使い方を教えてもらえますか。\n\nwhat to 〜（何を〜すればよいか）・which to 〜（どれを〜すればよいか）は、what・which が to use の目的語になる形で、use の後ろにさらに it を置くことはできない。who・whose は「だれ（の）」で、使い方をたずねる意味にならない（whose は後ろに名詞も必要）。",
+    "tips": "how to 〜（〜のしかた）・what to 〜（何を〜すべきか）・where to 〜（どこで〜すべきか）・when to 〜（いつ〜すべきか）。what・which を使うときは、to の後ろの動詞に目的語を付けない（what to buy）。"
+  },
+  {
+    "id": "en-kuran-183",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nLook! Here (　　　) our bus. Let's get on.",
+    "choices": [
+      "come",
+      "coming",
+      "is coming",
+      "to come",
+      "comes"
+    ],
+    "answer": 4,
+    "explanation": "文法事項：Here comes ＋ 名詞（ほら、〜が来た）の語順\n\n手順1：Look!（見て）と Let's get on.（乗ろう）から、乗るバスが今やって来たところだとわかる。\n手順2：「ほら、〜が来た」は、Here を文の初めに置き、動詞 come、主語の順に並べて Here comes ＋ 名詞 とする。主語の our bus は3人称単数なので comes になる。\n\n訳：見て！バスが来たよ。乗ろう。\n\ncome は主語の our bus（3人称単数）に合わない。coming・to come は動詞の形ではないので、文が成り立たない。is coming は、Here で始めて動詞を主語の前に出すこの言い方では使わない（Our bus is coming. なら正しい）。",
+    "tips": "Here comes 〜.・There goes 〜. は、動詞を主語の前に出す決まった言い方。主語が代名詞のときは Here it comes. のように、代名詞を動詞の前に置く。"
+  },
+  {
+    "id": "en-kuran-184",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI (　　　) the bus one stop too early, so I had to walk the rest of the way.",
+    "choices": [
+      "got on",
+      "got over",
+      "got off",
+      "got up",
+      "got along"
+    ],
+    "answer": 2,
+    "explanation": "ポイント：句動詞 get off 〜（〈バス・電車など〉を降りる）\n\n手順1：後半の so I had to walk the rest of the way（だから残りの道を歩かなければならなかった）から、降りる停留所を間違えたとわかる。\n手順2：「（バス・電車など）を降りる」は get off で表す。過去の話なので got off にする。one stop too early で「1つ手前の停留所で」になる。\n\n訳：私はバスを1つ手前の停留所で降りてしまったので、残りの道を歩かなければならなかった。\n\ngot on は「（バスなど）に乗った」で、乗ったことでは歩かなければならない理由にならない。got over は「〜を乗り越えた・（病気など）から回復した」、got up は「起きた」、got along は「うまくやっていった」で、どれもバスについて言う意味にならない。",
+    "tips": "バス・電車・飛行機は get on（乗る）・get off（降りる）、車・タクシーは get in（乗る）・get out of（降りる）。"
+  },
+  {
+    "id": "en-kuran-185",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMs. Ono looked very tired when I saw her in the evening. She (　　　) in the garden since early morning.",
+    "choices": [
+      "has been working",
+      "have been working",
+      "is working",
+      "had been working",
+      "was worked"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：過去完了進行形 had been ＋ -ing（〈過去のある時まで〉ずっと〜し続けていた）\n\n手順1：前の文の when I saw her in the evening（夕方に私が彼女に会ったとき）は過去のこと。その時までの様子を言っている。\n手順2：since early morning（朝早くから）とあるので、「朝早くから、会った夕方まで、ずっと庭で働き続けていた」ことを表す。過去のある時までの動作の継続は、過去完了進行形の had been working で表す。\n\n訳：夕方に会ったとき、小野さんはとても疲れているように見えた。彼女は朝早くからずっと庭仕事をしていたのだ。\n\nhas been working（現在完了進行形）は「今までずっと」で、基準が今になり、過去の when I saw her と合わない。have been working は主語の She（3人称単数）にも合わない。is working は今していることを表す形。was worked は受け身の形で、「彼女が働かされた」という意味にもならず、文として誤り。",
+    "tips": "基準が今なら have been -ing、過去のある時なら had been -ing。since 〜・for 〜 があったら、「いつまでの継続か」を前後の文の時制から決める。"
+  },
+  {
+    "id": "en-kuran-186",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMy grandfather is (　　　) older than my grandmother. He is 78, and she is 75.",
+    "choices": [
+      "three years",
+      "for three years",
+      "three years more",
+      "in three years",
+      "three year"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：差 ＋ 比較級 ＋ than（〜だけ…だ）\n\n手順1：後ろの文から、祖父は78歳、祖母は75歳で、78 − 75 ＝ 3 なので、祖父は3歳年上である。\n手順2：比べたときの差（どれだけ違うか）は、比較級の前に置いて表す。three years older than 〜 で「〜より3歳年上」になる。\n\n訳：祖父は祖母より3歳年上だ。祖父は78歳で、祖母は75歳だ。\n\nfor three years は「3年間」と期間を表し、差を表さない。three years more は more が older（比較級）と重なってしまう。in three years は「3年後に」という意味になる。three year は、3つなので years と複数形にしなければならない。",
+    "tips": "差は比較級の前に置く（three years older・two centimeters taller）。by を使って than の後ろに置く言い方もある（older than my grandmother by three years）。"
+  },
+  {
+    "id": "en-kuran-187",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nLast spring we visited Nara, (　　　) we fed the deer in the park.",
+    "choices": [
+      "which",
+      "that",
+      "what",
+      "when",
+      "where"
+    ],
+    "answer": 4,
+    "explanation": "文法事項：関係副詞 where の非制限用法（, where 〜 ＝ そしてそこで〜）\n\n手順1：空所の前は Nara（奈良）という場所。空所の後ろの we fed the deer in the park（公園でシカにえさをやった）は、奈良でしたことである。\n手順2：we fed the deer は、主語（we）も目的語（the deer）もそろった完全な文なので、空所には関係代名詞ではなく関係副詞が入る。場所を表すので where を使う。コンマの後ろの where は「そしてそこで」と、場所について説明を付け足す。\n\n訳：去年の春、私たちは奈良へ行き、そこで公園のシカにえさをやった。\n\nwhich は関係代名詞で、後ろに主語や目的語の欠けた文が来る（Nara, which we visited 〜 のような形）。that はコンマの後ろ（非制限用法）では使えない。what は先行詞をふくむ関係代名詞で、前に Nara のような名詞を置かない。when は時を表す関係副詞で、場所の Nara には合わない。",
+    "tips": "関係詞の後ろが完全な文なら関係副詞（場所 where・時 when・理由 why）、何かが欠けた文なら関係代名詞。コンマの後ろ（非制限用法）では that を使わない。"
+  },
+  {
+    "id": "en-kuran-188",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe (　　　) of this town is about 20,000, and it is getting smaller every year.",
+    "choices": [
+      "people",
+      "number",
+      "population",
+      "citizens",
+      "crowd"
+    ],
+    "answer": 2,
+    "explanation": "ポイント：population（人口）\n\n手順1：空所の後ろに is about 20,000（約2万だ）とあり、町に住む人の数を言っている。また、it is getting smaller（だんだん小さくなっている）とも言っている。\n手順2：町や国の人口は population で表す。The population of this town で「この町の人口」になり、人口が「多い・少ない」は large・small（大きい・小さい）で表すので、getting smaller（小さくなっている）ともつながる。\n\n訳：この町の人口は約2万人で、年々減ってきている。\n\npeople は「人々」で人の数そのものではなく、複数として扱うので is とも合わない。number は the number of ＋ 複数名詞（〜の数）の形で使い、the number of this town とは言わない。citizens（市民）も複数なので is と合わない。crowd は「群衆・人ごみ」で、町の人口の意味にならない。",
+    "tips": "人口は population。「人口が多い・少ない」は large・small（many・few ではない）、「人口はどれくらいですか」は What is the population of 〜? と what でたずねる。"
+  },
+  {
+    "id": "en-kuran-189",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\n(　　　) of the five students passed the test, so the teacher decided to go over the lesson again.",
+    "choices": [
+      "Neither",
+      "Nothing",
+      "No",
+      "None",
+      "Not"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：none of ＋ 複数名詞（3つ〈3人〉以上のうちだれも〜ない）\n\n手順1：空所の後ろに of the five students（5人の生徒のうち）とあり、後半は so the teacher decided to go over the lesson again（だから先生はその授業をもう一度やり直すことにした）と言っている。\n手順2：もう一度授業をやり直すのは、5人のうちだれも合格しなかったから。3人以上のうち「だれも〜ない」は none of 〜 で表すので、None が入る。\n\n訳：5人の生徒のうちだれもテストに合格しなかったので、先生はその授業をもう一度やり直すことにした。\n\nNeither of 〜 は「2つ（2人）のうちどちらも〜ない」で、5人には使わない。Nothing は「何も〜ない」と物について言う語で、of the five students と組まない。No は no ＋ 名詞（no students）の形で使い、No of とは言わない。Not も Not of 〜 の形で主語にならない。",
+    "tips": "2つ（2人）なら neither of 〜、3つ（3人）以上なら none of 〜。名詞の前に置いて「1つも〜ない」と言うときは no ＋ 名詞（No students passed the test.）。"
+  },
+  {
+    "id": "en-kuran-190",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI can't fix this bike by myself, so I'll get my brother (　　　) me this weekend.",
+    "choices": [
+      "help",
+      "to help",
+      "helped",
+      "helps",
+      "to helping"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：get ＋ 人 ＋ to 不定詞（人に〜してもらう）\n\n手順1：前半で「この自転車を自分だけでは直せない」と言っているので、後半は「兄に手伝ってもらう」という意味になる。\n手順2：「人に〜してもらう（させる）」の get は、get ＋ 人 ＋ to ＋ 動詞の原形 の形をとる。get my brother to help me で「兄に手伝ってもらう」になる。\n\n訳：この自転車は自分だけでは直せないので、今週末に兄に手伝ってもらうつもりだ。\n\nhelp（原形）は、make・let・have（使役動詞）の後ろなら使える形だが、get の後ろでは to が必要。helped（過去分詞）は get ＋ 物 ＋ 過去分詞（〜を…してもらう：get my bike fixed）の形で使い、「兄が手伝われる」という意味になってしまう。helps は動詞の形で、get my brother の後ろに置けない。to helping は to の後ろが -ing で、不定詞の形ではない。",
+    "tips": "「人に〜させる・してもらう」は make・let・have ＋ 人 ＋ 原形、get ＋ 人 ＋ to 原形。get だけ to が付くと覚えておく。"
+  },
+  {
+    "id": "en-kuran-191",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThank you for coming to the station to pick me up, but you (　　　) have come. I could have taken a taxi.",
+    "choices": [
+      "needn't",
+      "mustn't",
+      "can't",
+      "should",
+      "must"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：needn't have ＋ 過去分詞（〜する必要はなかったのに〈実際にはした〉）\n\n手順1：前半で「駅まで迎えに来てくれてありがとう」とお礼を言っているので、相手は実際に来てくれている。後ろの I could have taken a taxi.（タクシーに乗ることもできたのに）から、「来なくてもよかったのに」という意味になる。\n手順2：「（実際には）〜したが、その必要はなかった」は needn't have ＋ 過去分詞 で表す。you needn't have come で「来てくれなくてもよかったのに」になる。\n\n訳：駅まで迎えに来てくれてありがとう。でも、来てくれなくてもよかったのに。タクシーに乗ることもできたから。\n\nmustn't have come は、推量として読むと「来なかったにちがいない」になり、実際に来てくれた相手に言うと矛盾する。can't have come は「来たはずがない」で、実際に来ている相手に言うと矛盾する。should have come は「来るべきだったのに（来なかった）」、must have come は「来たにちがいない」で、どちらもお礼の後ろの but とつながらない。",
+    "tips": "needn't have ＋ 過去分詞（する必要はなかったのに〈したのに〉）と、didn't need to 〜（する必要がなかった〈したかどうかは問わない〉）を区別する。should have ＋ 過去分詞 は「すべきだったのに〈しなかった〉」。"
+  },
+  {
+    "id": "en-kuran-192",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の会話の空所に入る最も適切なものを選びなさい。\n\nA: Is there a convenience store near here?\nB: (　　　) The nearest one is by the station, and it takes about thirty minutes to walk there.",
+    "choices": [
+      "I'm afraid so.",
+      "Yes, there is.",
+      "Here it is.",
+      "I don't mind.",
+      "I'm afraid not."
+    ],
+    "answer": 4,
+    "explanation": "ポイント：I'm afraid not.（残念ながら、そうではありません）\n\n手順1：A は Is there a convenience store near here?（この近くにコンビニはありますか）とたずねている。\n手順2：B は空所の後ろで「いちばん近い店は駅のそばで、歩いて30分くらいかかる」と言っているので、近くにはないと答えている。「残念ながら、ありません」と、相手の期待に沿えないことをやわらかく伝えるのは I'm afraid not.（＝ I'm afraid there isn't one near here.）。\n\n訳：A：この近くにコンビニはありますか。\nB：残念ながらありません。いちばん近い店は駅のそばで、歩いて30分くらいかかります。\n\nI'm afraid so. は「残念ながら、そうです（ある）」で、近くにあることになってしまう。Yes, there is. も「あります」と答えていて、歩いて30分かかるという後ろの説明と合わない。Here it is.（はい、ここにあります）は物を手渡すときなどの言葉。I don't mind.（かまいません）は許可や頼みごとへの返事で、どちらも質問の答えにならない。",
+    "tips": "I'm afraid not. は否定の答え（残念ながら〜ない）、I'm afraid so. は肯定の答え（残念ながらそうだ）。I hope so. ／ I hope not. も同じ形で、so は肯定、not は否定を受ける。"
+  },
+  {
+    "id": "en-kuran-193",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMy father usually (　　　) to work by train, but today he is driving because it's raining hard.",
+    "choices": [
+      "go",
+      "goes",
+      "went",
+      "is going",
+      "has gone"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：今の習慣は現在形（usually ＋ 現在形）\n\n手順1：usually（ふだん・たいてい）は、いつもくり返していること（習慣）を表す語である。\n手順2：今の習慣は現在形で表す。主語の My father は3人称単数なので、go に es を付けた goes にする。後半の but today he is driving（でも今日は車で行っている）は今日だけのことなので、進行形になっている。\n\n訳：父はふだん電車で通勤しているが、今日は雨が激しいので車で行っている。\n\ngo は主語の My father（3人称単数）に合わない。went は過去形で、今の習慣を表せない。is going は「今〜しているところ」という一時的なことを表す形で、usually（ふだん）と合わない。has gone は「行ってしまった（今はいない）」で、ふだんの習慣を表さない。",
+    "tips": "usually・always・often・every day など、くり返しを表す語があれば現在形。now・today だけのことなら進行形（today he is driving）。"
+  },
+  {
+    "id": "en-kuran-194",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI had a bad cold yesterday, but I feel much (　　　) today.",
+    "choices": [
+      "good",
+      "well",
+      "better",
+      "best",
+      "more good"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：well（体の調子がよい）の比較級 better と、比較級を強める much\n\n手順1：前半で「昨日はひどい風邪をひいていた」と言い、but でつないでいるので、後半は「今日は（昨日より）ずっと気分がよい」という意味になる。\n手順2：空所の前の much は、比較級の前に置いて「ずっと〜」と強める語。「体の調子がよい」の well（good）の比較級は better なので、feel much better（ずっと気分がよい）とする。\n\n訳：昨日はひどい風邪をひいていたが、今日はずっと気分がよい。\n\ngood・well は原級で、比較級を強める much の後ろに置けない。best は最上級で、これも much の後ろに置けない。more good は、good の比較級を more を使って作った誤り（good・well の比較級は better）。",
+    "tips": "good・well → better → best、bad・ill → worse → worst は不規則に変化する。比較級を強めるのは much・even・far・a lot で、very は使わない。"
+  },
+  {
+    "id": "en-kuran-195",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe bus (　　　) goes to the airport leaves from Bus Stop 3.",
+    "choices": [
+      "who",
+      "which",
+      "whose",
+      "where",
+      "what"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：主格の関係代名詞 which（先行詞が物・動物のとき）\n\n手順1：空所の前の The bus（バス）を、空所の後ろの goes to the airport（空港へ行く）が説明している。goes の主語が欠けているので、空所には主語のはたらきをする関係代名詞が入る。\n手順2：先行詞の The bus は物なので which を使う。The bus which goes to the airport で「空港へ行くバス」になり、文全体の動詞は leaves である。\n\n訳：空港へ行くバスは、3番のバス乗り場から出る。\n\nwho は先行詞が人のときに使う。whose は「その〜の」という意味で後ろに名詞が必要なので、goes の主語にならない。where は場所を表す関係副詞で、後ろに主語のそろった完全な文が来る（ここでは goes の主語が欠けている）。what は先行詞をふくむ関係代名詞で、前に The bus を置かない。",
+    "tips": "先行詞が人なら who、物・動物なら which（どちらも that でもよい）。関係詞の後ろで主語が欠けていたら、主格の関係代名詞が入る。"
+  },
+  {
+    "id": "en-kuran-196",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMy brother is very good (　　　) drawing pictures of animals.",
+    "choices": [
+      "at",
+      "of",
+      "for",
+      "with",
+      "to"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：be good at 〜（〜が上手だ・得意だ）\n\n手順1：空所の後ろは drawing pictures of animals（動物の絵をかくこと）で、兄が上手なことを言っている。\n手順2：「〜が上手だ・得意だ」は be good at 〜 で表す。at は前置詞なので、後ろの動詞は -ing（drawing）になっている。\n\n訳：兄は動物の絵をかくのがとても上手だ。\n\ngood for 〜 は「〜に役立つ・〜によい」（Walking is good for your health.）、good with 〜 は「（子ども・動物・道具）の扱いがうまい」（good with children）で、どちらも絵をかくのが上手という意味にならない。good of 〜 は It is good of you to 〜（〜してくれて親切だ）の形で使う。good to 〜 は「（人）に親切だ」で、後ろに -ing を置かない。",
+    "tips": "be good at 〜（〜が得意だ）⇔ be poor at 〜（〜が苦手だ）。at の後ろに動詞を置くときは -ing にする（good at swimming）。"
+  },
+  {
+    "id": "en-kuran-197",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThis report is excellent, but Kenta (　　　) it by himself. He joined the company only last week. Someone must have helped him.",
+    "choices": [
+      "must have written",
+      "should have written",
+      "needn't have written",
+      "will write",
+      "can't have written"
+    ],
+    "answer": 4,
+    "explanation": "文法事項：can't have ＋ 過去分詞（〜したはずがない：過去のことについての推量）\n\n手順1：後ろに He joined the company only last week.（彼は先週入社したばかりだ）、Someone must have helped him.（だれかが手伝ったにちがいない）とあるので、話し手は「ケンタが一人で書いたはずがない」と考えている。\n手順2：過去のことについて「〜したはずがない」と強く打ち消して推量するときは can't have ＋ 過去分詞 を使う。can't have written で「書いたはずがない」になる。\n\n訳：この報告書はすばらしいが、ケンタが一人で書いたはずがない。彼は先週入社したばかりだ。だれかが手伝ったにちがいない。\n\nmust have written は「書いたにちがいない」で、だれかが手伝ったという後ろの文と反対になる。should have written は「書くべきだったのに（書かなかった）」、needn't have written は「書く必要はなかったのに（書いた）」で、どちらも推量の意味にならない。will write は「（これから）書くだろう」で、報告書がもうできていることと合わない。",
+    "tips": "過去への推量は、must have ＋ 過去分詞（〜したにちがいない）、may have ＋ 過去分詞（〜したかもしれない）、can't have ＋ 過去分詞（〜したはずがない）の3つをセットで覚える。"
+  },
+  {
+    "id": "en-kuran-198",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI'd love to buy that car, but I can't (　　　) it. It's far too expensive for me.",
+    "choices": [
+      "effort",
+      "offer",
+      "spend",
+      "afford",
+      "cost"
+    ],
+    "answer": 3,
+    "explanation": "ポイント：can't afford 〜（〜を買う〈お金の〉余裕がない）\n\n手順1：前半は「あの車をぜひ買いたい」、後ろの文は It's far too expensive for me.（私には高すぎる）。お金が足りずに買えないことを言っている。\n手順2：「〜を買う（お金・時間の）余裕がある」は afford で、ふつう can・can't といっしょに使う。can't afford it で「それを買う余裕がない」になる。\n\n訳：あの車をぜひ買いたいけれど、買う余裕がない。私には高すぎるんだ。\n\neffort（努力）は名詞で、can't の後ろに置けない。offer は「〜を申し出る・提供する」で、買えない理由とつながらない。spend は「（お金・時間）を使う」で、後ろに使うお金や時間を置くので、it（その車）を目的語にできない。cost は「（費用が）かかる」で、物が主語になる（It costs 〜.）ので、I can't cost it とは言えない。",
+    "tips": "can't afford ＋ 物（〜を買う余裕がない）、can't afford to 〜（〜する余裕がない：I can't afford to take a long vacation.）。つづりの似た effort（努力）と区別する。"
+  },
+  {
+    "id": "en-kuran-199",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nOur teacher gave us (　　　) homework this weekend, so I can't go to the movies.",
+    "choices": [
+      "many",
+      "a few",
+      "several",
+      "a number of",
+      "a lot of"
+    ],
+    "answer": 4,
+    "explanation": "文法事項：数えられない名詞 homework と a lot of\n\n手順1：空所の後ろの homework（宿題）は数えられない名詞で、homeworks のように複数形にしない。\n手順2：数えられる名詞にも数えられない名詞にも使えて「たくさんの」を表すのは a lot of。a lot of homework で「たくさんの宿題」になる。\n\n訳：今週末は先生が宿題をたくさん出したので、映画に行けない。\n\nmany・a few・several・a number of は、数えられる名詞の複数形といっしょに使う語（many books・a few books・several books・a number of books）で、数えられない homework には使えない。",
+    "tips": "homework・information・advice・furniture・baggage は数えられない名詞。量の多さは a lot of・much、少しは a little で表し、many・a few は使わない。"
+  },
+  {
+    "id": "en-kuran-200",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の会話の空所に入る最も適切なものを選びなさい。\n\nA: You moved to Sapporo last month, right? How do you like it there?\nB: (　　　) The food is great, but it's much colder than I expected.",
+    "choices": [
+      "Yes, I do.",
+      "I really like it.",
+      "By plane from Tokyo.",
+      "For about a month.",
+      "I'd like some tea, please."
+    ],
+    "answer": 1,
+    "explanation": "ポイント：How do you like 〜?（〜はどうですか・気に入っていますか）\n\n手順1：A の How do you like it there? は、how（どのように）を使って「そこ（札幌）はどうですか・気に入っていますか」と感想をたずねる言い方。\n手順2：B は空所の後ろで「食べ物はすばらしいけれど、思っていたよりずっと寒い」と感想を続けているので、空所にも感想が入る。I really like it.（とても気に入っています）が合う。\n\n訳：A：先月、札幌に引っ越したんだよね。そっちはどう？\nB：とても気に入っているよ。食べ物はすばらしいけど、思っていたよりずっと寒いんだ。\n\nYes, I do. は、Do you like 〜?（〜が好きですか）のように Yes・No でたずねられたときの答えで、how の疑問文には Yes・No で答えない。By plane from Tokyo.（東京から飛行機で）は How did you get there?（どうやって行ったか）、For about a month.（1か月ほど）は How long 〜?（どれくらいの間か）への答え。I'd like some tea, please.（紅茶をお願いします）は What would you like?（何になさいますか）と飲み物をすすめられたときの答え。",
+    "tips": "How do you like 〜? は感想をたずねる（答えは I like it very much. など）。How would you like 〜? は好みの仕方をたずねる（How would you like your steak? — Medium, please.）。"
+  },
+  {
+    "id": "en-kuran-201",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe outdoor concert was (　　　) because of the typhoon, so we got our money back.",
+    "choices": [
+      "called off",
+      "called on",
+      "put on",
+      "turned up",
+      "taken over"
+    ],
+    "answer": 0,
+    "explanation": "ポイント：句動詞 call off 〜（〜を中止する ＝ cancel）\n\n手順1：because of the typhoon（台風のために）と so we got our money back（だから私たちはお金を払い戻してもらった）から、コンサートは行われなかったとわかる。\n手順2：「（予定していたこと）を中止する」は call off で表す。主語が The outdoor concert（野外コンサート）で「中止された」という受け身なので、was called off になる。\n\n訳：野外コンサートは台風のために中止になったので、私たちはお金を払い戻してもらった。\n\ncalled on は call on 〜（〈人〉を訪ねる）の過去分詞で、コンサートには使わない。put on は「（劇・催しなど）を上演する・開く」で、was put on だと「開かれた」となり、払い戻しと合わない。turned up は「（音量など）を上げられた」、taken over は「引き継がれた」で、どちらも中止の意味にならない。",
+    "tips": "call off ＝ cancel（中止する）、put off ＝ postpone（延期する）。中止なら払い戻し、延期なら日を変えて行う、と文脈から見分ける。"
+  },
+  {
+    "id": "en-kuran-202",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\n(　　　) English, Ms. Mori speaks French and Korean. She uses all three languages in her job as a tour guide.",
+    "choices": [
+      "Beside",
+      "Except",
+      "Besides",
+      "Instead of",
+      "Without"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：besides 〜（〜に加えて・〜のほかに）と beside 〜（〜のそばに）\n\n手順1：後ろの文に She uses all three languages（3つの言語すべてを使う）とあるので、森さんは英語・フランス語・韓国語の3つを話す。\n手順2：「英語に加えて、フランス語と韓国語も話す」という意味にするには、besides 〜（〜に加えて・〜のほかに）を使う。\n\n訳：森さんは英語に加えて、フランス語と韓国語も話す。ツアーガイドの仕事で、その3つの言語すべてを使っている。\n\nBeside は s の無い形で「〜のそばに」と場所を表し、意味が合わない。Except（〜を除いて）・Instead of（〜の代わりに）・Without（〜なしで）では、森さんは英語を話さないことになり、3つの言語すべてを使うという後ろの文と合わない。",
+    "tips": "besides（〜に加えて）は s が付く、beside（〜のそばに）は s が無い。besides は「そのうえ」という副詞としても使う（It's late. Besides, it's raining.）。"
+  },
+  {
+    "id": "en-kuran-203",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nHiro seems (　　　) sick last week, but he looks fine now.",
+    "choices": [
+      "to be",
+      "being",
+      "having been",
+      "to have been",
+      "to been"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：完了不定詞 to have ＋ 過去分詞（seem to have been 〜 ＝〈それより前に〉〜だったようだ）\n\n手順1：動詞の seems（〜のようだ）は現在形で、今そう思えることを表している。一方、sick（病気の）だったのは last week（先週）で、seems の時（今）よりも前のことである。\n手順2：seem to 〜 で、to 以下が seem より前の時のことを表すときは、完了不定詞の to have ＋ 過去分詞 にする。seems to have been sick last week で「先週は病気だったようだ」になる。\n\n訳：ヒロは先週、病気だったようだが、今は元気そうだ。\n\nto be は seems と同じ時（今）のことになり、last week と合わない（He seems to be sick. ＝ 今、病気のようだ）。being・having been は -ing の形で、seem の後ろには to 不定詞を置く。to been は to の後ろが過去分詞で、不定詞の形（to ＋ 動詞の原形）ではない。",
+    "tips": "It seems that 〜 に言いかえると時のずれがわかる：Hiro seems to have been sick last week. ＝ It seems that Hiro was sick last week.（seems は今、was は過去）。"
+  },
+  {
+    "id": "en-kuran-204",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThis river is too dangerous to swim (　　　). The current is very strong.",
+    "choices": [
+      "in it",
+      "it",
+      "into it",
+      "with",
+      "in"
+    ],
+    "answer": 4,
+    "explanation": "文法事項：too 〜 to … の文で、主語が前置詞の目的語を兼ねるときは、目的語をくり返さない\n\n手順1：too 〜 to … は「あまりに〜なので…できない」。ここでは「この川は危険すぎて泳げない」という意味になる。\n手順2：「川で泳ぐ」は swim in the river と、前置詞 in が必要。この文では、主語の This river が in の目的語を兼ねているので、in の後ろに it を置かず、to swim in で終える。\n\n訳：この川は危険すぎて泳げない。流れがとても速いのだ。\n\nin it・into it・it は、主語の This river と同じものを it でもう一度くり返すことになり、誤り（It is too dangerous to swim in this river. のように It で始めるなら、in の後ろに名詞を置く）。with は「〜といっしょに」で、川で泳ぐという意味にならない。",
+    "tips": "This box is too heavy to carry.（carry it としない）、This chair is comfortable to sit on.（on を落とさない）。主語が不定詞の目的語を兼ねる文では、目的語を書かず、前置詞は残す。"
+  },
+  {
+    "id": "en-kuran-205",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nPhone calls are not allowed in this library. You (　　　) talk on your phone here.",
+    "choices": [
+      "don't have to",
+      "have to",
+      "must not",
+      "must",
+      "need not"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：must not 〜（〜してはいけない：禁止）と don't have to 〜（〜しなくてよい）\n\n手順1：前の文で Phone calls are not allowed in this library.（この図書館では電話は禁止されている）と言っている。\n手順2：「〜してはいけない」と禁止を表すのは must not ＋ 動詞の原形。You must not talk on your phone here. で「ここで電話で話してはいけない」になる。\n\n訳：この図書館では電話は禁止されています。ここで電話で話してはいけません。\n\ndon't have to・need not は「〜しなくてよい・〜する必要はない」で、禁止の意味にならない。have to・must は「〜しなければならない」で、電話が禁止されていることと反対になる。",
+    "tips": "must not（mustn't）は「〜してはいけない」、don't have to は「〜しなくてよい」。must と have to は肯定では同じ「〜しなければならない」だが、否定にすると意味が大きく変わる。"
+  },
+  {
+    "id": "en-kuran-206",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nExcuse me. Could you (　　　) me the way to the nearest station?",
+    "choices": [
+      "say",
+      "speak",
+      "talk",
+      "tell",
+      "teach"
+    ],
+    "answer": 3,
+    "explanation": "ポイント：tell ＋ 人 ＋ the way（人に道を教える）\n\n手順1：空所の後ろに me（人）と the way to the nearest station（いちばん近い駅への道）が続いている。道をたずねている場面である。\n手順2：「人に道を（言葉で）教える」は tell ＋ 人 ＋ the way で表す。tell は、後ろに「人」と「伝える内容」の2つの目的語を置ける。\n\n訳：すみません。いちばん近い駅への道を教えていただけますか。\n\nteach は「（勉強・技術など）を教える」で、道を教えるときには使わない（日本語の「教える」につられやすい誤り）。say・speak・talk は、後ろに me などの人をそのまま目的語として置けない（say to me・speak to me・talk to me のように to が必要）。",
+    "tips": "道を教えるのは tell（言葉で）か show（地図をかく・連れて行く）。teach は勉強や技術を教えるとき（teach English・teach me how to swim）。"
+  },
+  {
+    "id": "en-kuran-207",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nIt's Sunday, so there aren't (　　　) students at school today.",
+    "choices": [
+      "any",
+      "some",
+      "no",
+      "much",
+      "little"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：否定文の any（1つも〈1人も〉〜ない）\n\n手順1：前半の It's Sunday（日曜日だ）から、今日は学校に生徒がいないという意味になる。空所の前に aren't があり、否定文である。\n手順2：否定文で「1つも（1人も）〜ない」は not 〜 any ＋ 名詞 で表す。there aren't any students で「生徒が1人もいない」になる。\n\n訳：日曜日なので、今日は学校に生徒が1人もいない。\n\nsome はふつう肯定文で使い、否定文では any にする。no はそれ自体が否定の語で、aren't と重ねると否定が2つになる（There are no students 〜. なら正しい）。much・little は数えられない名詞に使う語で、数えられる students には使えない。",
+    "tips": "肯定文は some、否定文・疑問文は any が基本。not 〜 any ＝ no（There aren't any students. ＝ There are no students.）。"
+  },
+  {
+    "id": "en-kuran-208",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 1,
+    "stem": "次の会話の空所に入る最も適切なものを選びなさい。\n\nA: I'm sorry I'm late. My train was delayed.\nB: (　　　) The meeting hasn't started yet.",
+    "choices": [
+      "You're welcome.",
+      "Here you are.",
+      "Me, too.",
+      "Same to you.",
+      "That's all right."
+    ],
+    "answer": 4,
+    "explanation": "ポイント：謝られたときの返事 That's all right.（大丈夫ですよ）\n\n手順1：A は I'm sorry I'm late.（遅れてすみません）と謝り、My train was delayed.（電車が遅れたんです）と理由を言っている。\n手順2：B は空所の後ろで The meeting hasn't started yet.（会議はまだ始まっていませんよ）と言っているので、「気にしなくていい」と答えたとわかる。謝られたときに「大丈夫ですよ」と返すのは That's all right.\n\n訳：A：遅れてすみません。電車が遅れたんです。\nB：大丈夫ですよ。会議はまだ始まっていませんから。\n\nYou're welcome.（どういたしまして）はお礼を言われたときの返事。Here you are.（はい、どうぞ）は物を手渡すときの言葉。Me, too.（私もです）は相手と同じだと言うときの言葉。Same to you.（あなたもね）は Have a nice weekend! のような、相手のためを願う言葉への返事で、どれも謝られたときの返事にならない。",
+    "tips": "謝られたら That's all right.・That's OK.・No problem.・Don't worry about it.。お礼を言われたら You're welcome.・My pleasure.。"
+  },
+  {
+    "id": "en-kuran-209",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nThe train was delayed for an hour (　　　) a problem with the signals.",
+    "choices": [
+      "because",
+      "due to",
+      "although",
+      "instead of",
+      "in spite of"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：due to ＋ 名詞（〜のために：原因）と because ＋ 文\n\n手順1：前半は「電車が1時間遅れた」、空所の後ろは a problem with the signals（信号の故障）という名詞のまとまりで、遅れた原因を表している。\n手順2：名詞の前に置いて「〜のために・〜が原因で」を表すのは、前置詞のはたらきをする due to。due to a problem with the signals で「信号の故障のために」になる。\n\n訳：信号の故障のため、電車が1時間遅れた。\n\nbecause は接続詞で、後ろに主語と動詞のある文を置く（because there was a problem 〜）。名詞を置くなら because of にする。although（〜だけれども）も接続詞で、後ろに文が必要。instead of（〜の代わりに）・in spite of（〜にもかかわらず）は後ろに名詞を置けるが、原因を表さず、意味が通らない。",
+    "tips": "原因を表す語は、名詞の前なら due to・because of・owing to、文の前なら because・since・as。後ろが名詞か文かで選ぶ。"
+  },
+  {
+    "id": "en-kuran-210",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nGenerally (　　　), trains in Japan are very punctual.",
+    "choices": [
+      "spoken",
+      "to speak",
+      "speaking",
+      "speak",
+      "speaks"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：分詞構文の決まった言い方 generally speaking（一般的に言えば）\n\n手順1：空所の前の Generally（一般的に）と、コンマの後ろの文 trains in Japan are very punctual（日本の電車はとても時間に正確だ）から、空所までは「一般的に言えば」という前置きになる。\n手順2：「一般的に言えば」は、speak の -ing 形を使って Generally speaking と表す。話し手が「言う」ので、能動の意味の -ing（現在分詞）を使う。\n\n訳：一般的に言えば、日本の電車はとても時間に正確だ。\n\nspoken は過去分詞で、「話される」という受け身の意味になる。to speak は不定詞で、Generally の後ろに置いてこの意味を表す言い方はない。speak・speaks は動詞の形で、コンマの後ろの文とつながらない。",
+    "tips": "generally speaking（一般的に言えば）・frankly speaking（率直に言えば）・strictly speaking（厳密に言えば）・judging from 〜（〜から判断すると）は、主語を気にせずに使える分詞構文の決まった言い方。"
+  },
+  {
+    "id": "en-kuran-211",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nHis joke was so funny that I couldn't help (　　　) out loud.",
+    "choices": [
+      "to laugh",
+      "laugh",
+      "laughed",
+      "laughing",
+      "to laughing"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：can't help ＋ -ing（〜せずにはいられない）\n\n手順1：前半で His joke was so funny（彼の冗談はとてもおもしろかった）と言い、that 以下はその結果である。\n手順2：「〜せずにはいられない」は can't help ＋ -ing で表す。ここでは過去なので couldn't help laughing（笑わずにはいられなかった）になる。この help は「〜を避ける」という意味で、後ろに動名詞（-ing）をとる。\n\n訳：彼の冗談がとてもおもしろかったので、私は声を出して笑わずにはいられなかった。\n\nto laugh・laugh（原形）は、この意味の help の後ろには置かない（原形を使うなら couldn't help but laugh と but が必要）。laughed は過去形で、help の後ろに動詞をそのまま重ねることになる。to laughing は to の後ろが -ing で、不定詞の形でもない。",
+    "tips": "can't help -ing ＝ can't help but ＋ 原形（〜せずにはいられない）。help が「手伝う」の意味のときは help ＋ 人 ＋ (to) 原形 になる。"
+  },
+  {
+    "id": "en-kuran-212",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 2,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nWhether you like it (　　　) not, you have to attend tomorrow's meeting.",
+    "choices": [
+      "or",
+      "and",
+      "nor",
+      "but",
+      "if"
+    ],
+    "answer": 0,
+    "explanation": "文法事項：whether 〜 or not（〜であろうとなかろうと）\n\n手順1：空所の前に Whether you like it（あなたがそれを好きであろうと）、後ろに not がある。コンマの後ろは you have to attend tomorrow's meeting（明日の会議に出なければならない）。\n手順2：whether は or と組になって「〜であろうと…であろうと」を表す。Whether you like it or not で「好きであろうとなかろうと（いやでも）」になる。\n\n訳：好きでも嫌いでも、あなたは明日の会議に出なければならない。\n\nand・nor・but は whether と組になって「〜であろうとなかろうと」を表さない（nor は neither と組になる語）。if は接続詞で、or の代わりに it と not の間に置くことはできない。",
+    "tips": "whether A or B（A であろうと B であろうと）・whether 〜 or not（〜であろうとなかろうと）。whether のまとまりが文の初めにあるときは、コンマの後ろに主な文を続ける。"
+  },
+  {
+    "id": "en-kuran-213",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nI don't know if Mr. Saito (　　　) to the party tomorrow. He hasn't answered my e-mail yet.",
+    "choices": [
+      "comes",
+      "will come",
+      "came",
+      "has come",
+      "come"
+    ],
+    "answer": 1,
+    "explanation": "文法事項：「〜かどうか」の if（名詞節）の中では、未来のことは will で表す\n\n手順1：if Mr. Saito … tomorrow は know の目的語になって、「斎藤さんが明日パーティーに来るかどうか」を表すまとまり（名詞節）である。「もし〜なら」という意味の if（副詞節）ではない。\n手順2：「もし〜なら」を表す副詞節の if の中では、未来のことでも現在形を使うが、「〜かどうか」を表す名詞節の if の中では、未来のことはそのまま will で表す。tomorrow（明日）のことなので will come が入る。\n\n訳：斎藤さんが明日パーティーに来るかどうかわからない。まだ私のメールに返事をくれていないのだ。\n\ncomes は現在形で、「もし〜なら」の副詞節で未来のことを表すときの形。名詞節の「〜かどうか」では明日のことを表せない。came（過去形）・has come（現在完了）は tomorrow と合わない。come は主語の Mr. Saito（3人称単数）に合わず、時も表さない。",
+    "tips": "If it rains tomorrow, 〜.（もし明日雨なら：副詞節 → 現在形）と I don't know if it will rain tomorrow.（明日雨が降るかどうか：名詞節 → will）を区別する。when も同じで、「いつ〜するか」の名詞節なら will を使う。"
+  },
+  {
+    "id": "en-kuran-214",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nOur new office is about twice the size (　　　) the old one, so everyone has a bigger desk now.",
+    "choices": [
+      "than",
+      "as",
+      "of",
+      "to",
+      "for"
+    ],
+    "answer": 2,
+    "explanation": "文法事項：倍数 ＋ the ＋ 名詞 ＋ of 〜（〜の…倍の大きさ・長さなど）\n\n手順1：空所の前に twice the size（2倍の大きさ）とあり、空所の後ろの the old one（前のオフィス）と比べている。\n手順2：「〜の2倍の大きさ」は、twice（2倍）の後ろに the size（大きさ）を置き、比べる相手を of で示して twice the size of 〜 とする。twice as large as 〜 と同じ意味になる。\n\n訳：新しいオフィスは前のオフィスの約2倍の広さなので、今はみんなの机が大きくなった。\n\nthan は比較級と（larger than 〜）、as は as 〜 as の形で（twice as large as 〜）使う語で、the size の後ろに置いて比べる相手を示すことはできない。to・for も、the size と組んで比べる相手を示す形にならない。",
+    "tips": "倍数の表し方は2通り：twice as large as 〜 ＝ twice the size of 〜。length（長さ）・height（高さ）・number（数）なども同じ形で使える（three times the length of 〜）。"
+  },
+  {
+    "id": "en-kuran-215",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nMy hometown is not (　　　) it was twenty years ago. Many of the shops on the main street have closed.",
+    "choices": [
+      "that",
+      "which",
+      "whose",
+      "what",
+      "who"
+    ],
+    "answer": 3,
+    "explanation": "文法事項：関係代名詞 what を使った what S was（以前の S の姿・様子）\n\n手順1：後ろの文に Many of the shops on the main street have closed.（大通りの店の多くが閉店した）とあるので、故郷が20年前とは様子が変わってしまったことを言っている。\n手順2：空所の後ろの it was twenty years ago は、was の後ろに来る語（補語）が欠けている。「〜するもの・こと」を表す関係代名詞 what を入れると、what it was twenty years ago で「20年前の故郷の姿」になる。is not what it was で「以前の姿ではない」＝「昔とは変わってしまった」という意味になる。\n\n訳：私の故郷は20年前とは変わってしまった。大通りの店の多くが閉店してしまった。\n\nthat・which は、前に説明される名詞（先行詞）が必要だが、空所の前の not は名詞ではない。whose は後ろに名詞が必要。who は人について使う語で、町の様子を表すのには使わない。",
+    "tips": "what S is（今の S）・what S was ／ what S used to be（昔の S）は決まった言い方。He is not what he used to be.（彼は昔の彼ではない）。"
+  },
+  {
+    "id": "en-kuran-216",
+    "field": "english",
+    "category": "kuran",
+    "difficulty": 3,
+    "stem": "次の英文の空所に入る最も適切な語句を選びなさい。\n\nEveryone thought the rumor was true, but it (　　　) to be false.",
+    "choices": [
+      "turned off",
+      "carried out",
+      "found out",
+      "made out",
+      "turned out"
+    ],
+    "answer": 4,
+    "explanation": "ポイント：句動詞 turn out to be 〜（〜だとわかる・結局〜となる）\n\n手順1：前半の Everyone thought the rumor was true（みんなそのうわさは本当だと思っていた）と but でつながれているので、後半は「実際にはうそだとわかった」という意味になる。\n手順2：「（結果として）〜だとわかる」は turn out to be 〜 で表す。過去の話なので turned out to be false（うそだとわかった）になる。\n\n訳：みんなそのうわさは本当だと思っていたが、うそだとわかった。\n\nturned off は「（明かり・機械など）を消した」、carried out は「（計画など）を実行した」、made out は「〜を理解した・見分けた」で、どれも後ろに to be を続けて「〜だとわかった」の意味にならない。found out は「（調べて）〜を知った」で、知る人が主語になるので、うわさ（it）を主語にして found out to be とは言えない。",
+    "tips": "turn out to be 〜 ＝ prove to be 〜（〜だとわかる）。It turned out that the rumor was false. のように that 節を続ける形もある。"
   }
 ]

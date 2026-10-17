@@ -1228,9 +1228,9 @@ function leagueWithDraws(teams: string[]) {
   })
 }
 
-{ // hg-suiron-081: 2けたの整数N（位を入れかえた数がNより27大きい・3の倍数でない・4で割ると2余る）
+{ // hg-suiron-081: 2けたの整数N（位を入れかえた数がNより27大きい・3の倍数でない・偶数）
   const sols = range(10, 99).map((N) => ({ N, a: Math.floor(N / 10), b: N % 10 }))
-    .filter(({ N, a, b }) => b >= 1 && (10 * b + a) - N === 27 && N % 3 !== 0 && N % 4 === 2)
+    .filter(({ N, a, b }) => b >= 1 && (10 * b + a) - N === 27 && N % 3 !== 0 && N % 2 === 0)
   v.text('hg-suiron-081', grid(
     judge(sols, (s) => s.a % 2 === 0),
     judge(sols, (s) => s.b - s.a >= 4),
@@ -1267,6 +1267,1092 @@ function leagueWithDraws(teams: string[]) {
   const sols = product([d, d, d]).filter(([p, q, r]) =>
     new Set([p, q, r]).size === 3 && p * q * r === 30 && p > q && r % 2 === 0)
   unique('hg-suiron-084', sols, ([p]) => String(p))
+}
+
+{ // hg-suiron-085: バス停の6人（o は前から順）
+  const sols = permutations(['A', 'B', 'C', 'D', 'E', 'F']).filter((o) =>
+    Math.abs(at(o, 'A') - at(o, 'B')) === 3 // AとBの間に2人
+    && at(o, 'C') < at(o, 'D') && Math.abs(at(o, 'C') - at(o, 'D')) !== 1 // CはDより前で、隣り合わない
+    && at(o, 'E') === 2 // Eは前から3番目
+    && at(o, 'F') > at(o, 'A')) // FはAより後ろ
+  certain('hg-suiron-085', sols, {
+    'Cは前から1番目か2番目に並んでいた': (o) => at(o, 'C') <= 1,
+    'Fは最後尾に並んでいた': (o) => at(o, 'F') === 5,
+    'AはBより前に並んでいた': (o) => at(o, 'A') < at(o, 'B'),
+    'BとEは隣り合って並んでいた': (o) => Math.abs(at(o, 'B') - at(o, 'E')) === 1,
+    'FはEより前に並んでいた': (o) => at(o, 'F') < at(o, 'E'),
+  })
+}
+
+// hg-suiron-086〜088: 商店街の7つの店（o は西から順）
+const shops = permutations(['花屋', 'パン屋', '書店', '薬局', 'カフェ', '八百屋', '文具店']).filter((o) =>
+  at(o, 'パン屋') === at(o, '花屋') + 1 // パン屋は花屋のすぐ東隣
+  && at(o, '書店') === 3 // 書店は西から4番目
+  && Math.abs(at(o, 'カフェ') - at(o, '薬局')) === 3 // 間にちょうど2つの店
+  && at(o, '八百屋') < at(o, '文具店'))
+const nextTo = (o: string[], x: string, y: string) => Math.abs(at(o, x) - at(o, y)) === 1
+
+{ // hg-suiron-086
+  v.text('hg-suiron-086', grid(
+    judge(shops, (o) => nextTo(o, 'パン屋', '書店')),
+    judge(shops, (o) => at(o, '文具店') === at(o, '八百屋') + 1),
+  ))
+}
+
+{ // hg-suiron-087: さらに カフェは花屋より東 → 東の端の店
+  unique('hg-suiron-087', shops.filter((o) => at(o, 'カフェ') > at(o, '花屋')), (o) => o[6])
+}
+
+{ // hg-suiron-088: 1つ加わるだけで並び方が1通りに決まる情報
+  decisive('hg-suiron-088', shops, {
+    'カフェは書店の隣にある': (o) => nextTo(o, 'カフェ', '書店'),
+    '八百屋は西の端にある': (o) => at(o, '八百屋') === 0,
+    '薬局は西から6番目にある': (o) => at(o, '薬局') === 5,
+    'カフェは八百屋の隣にある': (o) => nextTo(o, 'カフェ', '八百屋'),
+    '文具店は書店の隣にある': (o) => nextTo(o, '文具店', '書店'),
+  })
+}
+
+{ // hg-suiron-089: 4人掛け a 卓・6人掛け b 卓（どちらも1卓以上、空席なしで46人、合計9卓以下）
+  const n = range(1, 46)
+  const sols = product([n, n]).filter(([a, b]) => 4 * a + 6 * b === 46 && a + b <= 9)
+  v.text('hg-suiron-089', grid(
+    judge(sols, ([a, b]) => a + b === 9),
+    judge(sols, ([, b]) => b >= 5),
+  ))
+}
+
+{ // hg-suiron-090: 遅刻した2人（うそは1人だけ）
+  const names = ['P', 'Q', 'R', 'S', 'T']
+  const sols: string[][] = []
+  for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) {
+    const late = [names[i], names[j]]
+    const L = (x: string) => late.includes(x)
+    const said = [
+      L('Q'), // P「Qは遅刻した」
+      !L('Q'), // Q「私は遅刻していない」
+      L('P') || L('S'), // R「PとSのうち、少なくとも1人は遅刻した」
+      !L('T'), // S「Tは遅刻していない」
+      L('R'), // T「Rは遅刻した」
+    ]
+    if (said.filter((t) => !t).length === 1) sols.push([...late, names[said.indexOf(false)]]) // [遅刻, 遅刻, うそをついた人]
+  }
+  certain('hg-suiron-090', sols, {
+    'Pは遅刻した': (s) => s.slice(0, 2).includes('P'),
+    'Qは遅刻した': (s) => s.slice(0, 2).includes('Q'),
+    'うそをついたのはQである': (s) => s[2] === 'Q',
+    'Sは遅刻していない': (s) => !s.slice(0, 2).includes('S'),
+    'Rは遅刻した': (s) => s.slice(0, 2).includes('R'),
+  })
+}
+
+{ // hg-suiron-091: 10点満点の小テスト4回（整数）
+  const pt = range(0, 10)
+  const sols = product([pt, pt, pt, pt]).filter(([a, b, c, d]) =>
+    a + b + c + d === 7.5 * 4 // 4回の平均7.5点
+    && a + b + c === 7 * 3 // 1〜3回目の平均7点
+    && b === a + 2
+    && [b, c, d].every((x) => x > a)) // 最も低いのは1回目だけ
+  v.text('hg-suiron-091', grid(
+    judge(sols, ([, , c, d]) => c > d),
+    judge(sols, ([, b]) => b >= 8),
+  ))
+}
+
+{ // hg-suiron-092: P:Q＝5:3、PがQに600円渡すと等しい（P・Qは10円単位で総当たり）
+  const yen = range(1, 1000).map((k) => k * 10)
+  const sols = product([yen, yen]).filter(([p, q]) => p * 3 === q * 5 && p - 600 === q + 600)
+  unique('hg-suiron-092', sols, ([p]) => `${p.toLocaleString('en-US')}円`)
+}
+
+{ // hg-suiron-093: 5チームの総当たり戦（引き分けなし）
+  const T = ['A', 'B', 'C', 'D', 'E']
+  const sols = leagueWithDraws(T).filter((l) =>
+    l.draws === 0
+    && l.wins('A') === 3 && l.losses('A') === 1
+    && l.r('B', 'A') === '○' && l.r('B', 'C') === '×'
+    && l.wins('C') === 2 && l.losses('C') === 2
+    && l.wins('D') === l.wins('E'))
+  certain('hg-suiron-093', sols, {
+    'Bは3勝1敗だった': (l) => l.wins('B') === 3 && l.losses('B') === 1,
+    'CはDとEのうち、一方だけに勝った': (l) => [l.r('C', 'D'), l.r('C', 'E')].filter((x) => x === '○').length === 1,
+    'DはEに勝った': (l) => l.r('D', 'E') === '○',
+    '2勝のチームは1チームだけだった': (l) => T.filter((x) => l.wins(x) === 2).length === 1,
+    '全勝したチームがあった': (l) => T.some((x) => l.wins(x) === 4),
+  })
+}
+
+{ // hg-suiron-094: 公園の5本の木（Pを原点、1目もりの格子点で総当たり）
+  const pts = grid2(-10, 10)
+  const P: Pt = [0, 0]
+  const sols: Record<'P' | 'Q' | 'R' | 'S' | 'T', Pt>[] = []
+  for (const Q of pts.filter((q) => dir(P, q) === '真北')) {
+    for (const R of pts.filter((r) => dir(P, r) === '真東')) {
+      for (const S of pts.filter((s) => dir(Q, s) === '真東' && dir(R, s) === '真北')) {
+        for (const T of pts.filter((t) => dir(P, t) === '北東' && dir(S, t) === '真西')) sols.push({ P, Q, R, S, T })
+      }
+    }
+  }
+  certain('hg-suiron-094', sols, {
+    'TはRから見て北西にある': (s) => dir(s.R, s.T) === '北西',
+    'SはPから見て北東にある': (s) => dir(s.P, s.S) === '北東',
+    'PとRの距離は、PとQの距離より長い': (s) => dist(s.P, s.R) > dist(s.P, s.Q),
+    'Tは、QとSのちょうど中間にある': (s) => s.T[0] * 2 === s.Q[0] + s.S[0] && s.T[1] * 2 === s.Q[1] + s.S[1],
+    'QはTから見て南西にある': (s) => dir(s.T, s.Q) === '南西',
+  })
+}
+
+{ // hg-suiron-095: 男子 m 人・女子 f 人（m の1/3と f の1/4が自転車、自転車は10人、m＞f、どちらも1人以上）
+  const n = range(1, 60)
+  const sols = product([n, n]).filter(([m, f]) =>
+    m % 3 === 0 && f % 4 === 0 && m / 3 + f / 4 === 10 && m > f)
+  v.text('hg-suiron-095', grid(
+    judge(sols, ([m, f]) => m + f >= 35),
+    judge(sols, ([m]) => m / 3 >= 6),
+  ))
+}
+
+{ // hg-suiron-096: 5人のジュース（o[i] は P・Q・R・S・T が選んだもの）
+  const sols = permutations(['りんご', 'みかん', 'ぶどう', 'もも', 'いちご']).filter(([p, q, r, s]) =>
+    q === 'ぶどう'
+    && p !== 'りんご' && p !== 'みかん'
+    && ![p, q, r].includes('いちご')
+    && s !== 'りんご' && s !== 'いちご')
+  unique('hg-suiron-096', sols, ([, , r]) => r)
+}
+
+{ // hg-suiron-097: 歩数（o は多い順）
+  const sols = permutations(['P', 'Q', 'R', 'S', 'T']).filter((o) =>
+    at(o, 'P') < at(o, 'Q') && at(o, 'S') > at(o, 'Q') && at(o, 'R') < at(o, 'T') && at(o, 'T') < at(o, 'Q'))
+  v.text('hg-suiron-097', grid(
+    judge(sols, (o) => at(o, 'P') === 1),
+    judge(sols, (o) => at(o, 'Q') === 2),
+  ))
+}
+
+{ // hg-suiron-098: 横1列6区画の駐車場（o[i] は左から i+1 番目。'空' は空き区画）
+  const seen = new Set<string>()
+  const sols = permutations(['A', 'B', 'C', 'D', '空', '空']).filter((o) => {
+    const key = o.join(',')
+    if (seen.has(key)) return false // 空き区画どうしの入れかえは同じ止まり方
+    seen.add(key)
+    const b = at(o, 'B')
+    const c = at(o, 'C')
+    const d = at(o, 'D')
+    return at(o, 'A') === 0 // Aは左端
+      && Math.abs(b - c) === 2 && o[(b + c) / 2] === '空' // BとCの間に1区画、そこは空き
+      && d < 5 && o[d + 1] === '空' // Dのすぐ右は空き
+  })
+  certain('hg-suiron-098', sols, {
+    '右端の区画は空いている': (o) => o[5] === '空',
+    'Dは左から2番目の区画に止まっている': (o) => at(o, 'D') === 1,
+    'BはCより左に止まっている': (o) => at(o, 'B') < at(o, 'C'),
+    'BとCは隣り合って止まっている': (o) => Math.abs(at(o, 'B') - at(o, 'C')) === 1,
+    '左から3番目の区画は空いている': (o) => o[2] === '空',
+  })
+}
+
+{ // hg-suiron-099: 30人のサークル（[1年男子, 1年女子, 2年男子, 2年女子] を総当たり）
+  const n = range(0, 30)
+  const sols = product([n, n, n, n]).filter(([a, b, c, d]) =>
+    a + b + c + d === 30
+    && (a + b) - (c + d) === 4 // 1年生は2年生より4人多い
+    && a + c === 18 // 男子は18人
+    && d > b // 2年女子は1年女子より多い
+    && b >= 1 && c >= 1)
+  v.text('hg-suiron-099', grid(
+    judge(sols, ([, , c]) => c >= 7),
+    judge(sols, ([, b]) => b >= 6),
+  ))
+}
+
+{ // hg-suiron-100: 玉の個数（1個以上）の発言
+  const domain = range(1, 1000)
+  const X = (n: number) => n % 6 === 0
+  const Y = (n: number) => n % 2 === 0
+  const Z = (n: number) => n % 3 === 0
+  v.text('hg-suiron-100', which([
+    implies(domain, Y, Z),
+    implies(domain, Z, X),
+    implies(domain, (n) => !X(n), (n) => !Y(n)),
+  ]))
+}
+
+{ // hg-suiron-101: 4人の身長（整数cm・すべて異なる。条件に合わない枝は打ち切る）
+  const cm = range(100, 220)
+  const sols: Record<'P' | 'Q' | 'R' | 'S', number>[] = []
+  for (const P of cm) {
+    if (P >= 180) continue
+    for (const Q of cm) {
+      if (P + Q !== 170 * 2) continue
+      for (const S of cm) {
+        const R = S + 6 // RはSより6cm高い
+        if (P + Q + R + S !== 165 * 4) continue
+        if (new Set([P, Q, R, S]).size !== 4) continue
+        if (!(P > Q && P > R && P > S)) continue // 最も高いのはP
+        sols.push({ P, Q, R, S })
+      }
+    }
+  }
+  const rank = (s: Record<'P' | 'Q' | 'R' | 'S', number>, x: 'P' | 'Q' | 'R' | 'S') =>
+    1 + (Object.values(s) as number[]).filter((h) => h > s[x]).length
+  certain('hg-suiron-101', sols, {
+    'Qは4人の中で2番目に背が高い': (s) => rank(s, 'Q') === 2,
+    'Sは4人の中で最も背が低い': (s) => rank(s, 'S') === 4,
+    'Rの身長は164cm以上である': (s) => s.R >= 164,
+    'Pの身長は175cm以上である': (s) => s.P >= 175,
+    'QとRの身長の差は5cm以上である': (s) => Math.abs(s.Q - s.R) >= 5,
+  })
+}
+
+{ // hg-suiron-102: 値段15%上げ・個数20%減（値段 p 円・個数 n 個を総当たり。金額×10000で整数比較）
+  const sols = product([range(1, 200).map((k) => k * 5), range(1, 200).map((k) => k * 5)]).map(([p, n]) => ({ p, n }))
+  const before = (s: { p: number; n: number }) => s.p * s.n * 10000
+  const after = (s: { p: number; n: number }) => s.p * (100 + 15) * s.n * (100 - 20) // 値段×個数×10000
+  const always = (f: (s: { p: number; n: number }) => boolean) => judge(sols, f) === '正しい'
+  v.text('hg-suiron-102', which([
+    always((s) => after(s) * 100 === before(s) * (100 - 5)), // ア: 5%少ない
+    always((s) => after(s) * 100 === before(s) * (100 - 8)), // イ: 8%少ない
+    always((s) => s.n * (100 - 20) * (100 + 25) === s.n * 100 * 100), // ウ: 値上げ後の個数を25%増やすと元の個数
+  ]))
+}
+
+{ // hg-suiron-103: 4チームのリーグ戦（勝ち2点・引き分け1点・負け0点）
+  const T = ['A', 'B', 'C', 'D']
+  const pts = (l: ReturnType<typeof leagueWithDraws>[number], x: string) => 2 * l.wins(x) + (3 - l.wins(x) - l.losses(x))
+  const sols = leagueWithDraws(T).filter((l) =>
+    pts(l, 'A') === 5 && l.losses('B') === 0 && pts(l, 'C') === 3 && l.draws === 2)
+  unique('hg-suiron-103', sols, (l) => `${pts(l, 'B')}点`)
+}
+
+{ // hg-suiron-104: 4人の生まれた季節（o[i] は P・Q・R・S の季節）
+  const sols = permutations(['春', '夏', '秋', '冬']).filter(([p, , r, s]) =>
+    p !== '夏' && p !== '冬' && r !== '秋' && r !== '冬' && s !== '冬')
+  certain('hg-suiron-104', sols, {
+    'Qは冬に生まれた': ([, q]) => q === '冬',
+    'Pは春に生まれた': ([p]) => p === '春',
+    'Rは夏に生まれた': ([, , r]) => r === '夏',
+    'Sは秋に生まれた': ([, , , s]) => s === '秋',
+    '春に生まれたのはSである': ([, , , s]) => s === '春',
+  })
+}
+
+{ // hg-suiron-105: 連続する4つの正の整数（n は最も小さい数）
+  const sols = range(1, 100).map((n) => [n, n + 1, n + 2, n + 3]).filter((xs) => {
+    const sum = xs.reduce((a, b) => a + b, 0)
+    return sum >= 50 && sum < 60 && xs.filter((x) => x % 5 === 0).length === 1
+  })
+  const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
+  v.text('hg-suiron-105', grid(
+    judge(sols, (xs) => sum(xs) % 4 === 0),
+    judge(sols, (xs) => sum(xs) >= 54),
+  ))
+}
+
+{ // hg-suiron-106: 5人の得点の順（o は高い順）。Pの順位が決まるか
+  const domain = permutations(['P', 'Q', 'R', 'S', 'T']).filter((o) =>
+    at(o, 'Q') < at(o, 'P') && at(o, 'R') > at(o, 'P') && at(o, 'S') > at(o, 'R'))
+  v.text('hg-suiron-106', sufficiency(domain,
+    (o) => at(o, 'T') < at(o, 'Q'),
+    (o) => at(o, 'T') < at(o, 'R'),
+    (o) => String(at(o, 'P') + 1)))
+}
+
+{ // hg-suiron-107: 5つの建物（郵便局を原点、格子点で総当たり）
+  const pts = grid2(-8, 8)
+  const post: Pt = [0, 0]
+  const sols: { bank: Pt; school: Pt; station: Pt; park: Pt }[] = []
+  for (const school of pts.filter((p) => dir(post, p) === '真東')) {
+    for (const bank of pts.filter((p) => dir(post, p) === '北東' && dir(school, p) === '真北')) {
+      for (const station of pts.filter((p) => dir(post, p) === '南東' && dir(school, p) === '真南')) {
+        for (const park of pts.filter((p) => dir(bank, p) === '真西' && dir(post, p) === '真北')) sols.push({ bank, school, station, park })
+      }
+    }
+  }
+  v.text('hg-suiron-107', grid(
+    judge(sols, (s) => dir(s.park, s.station) === '南東'),
+    judge(sols, (s) => dist(post, s.bank) === dist(post, s.school)),
+  ))
+}
+
+{ // hg-suiron-108: 4月29日が金曜日の年の、7月の最初の日曜日（2000〜2099年で、4月29日が金曜日の年をすべて調べる）
+  const days: string[] = []
+  for (let y = 2000; y <= 2099; y++) {
+    if (new Date(Date.UTC(y, 3, 29)).getUTCDay() !== 5) continue // 4月29日が金曜日
+    const first = range(1, 7).find((d) => new Date(Date.UTC(y, 6, d)).getUTCDay() === 0)!
+    days.push(`7月${first}日`)
+  }
+  unique('hg-suiron-108', days, (d) => d)
+}
+
+{ // hg-suiron-109: 水泳の6人（o は上位から）
+  const sols = permutations(['A', 'B', 'C', 'D', 'E', 'F']).filter((o) =>
+    at(o, 'B') - at(o, 'A') === 3 // AはBより上位で、間に2人
+    && at(o, 'D') === at(o, 'C') + 1 // DはCのすぐ下
+    && at(o, 'E') < at(o, 'C') // EはCより上位
+    && at(o, 'F') !== 0 && at(o, 'F') !== 5) // Fは1位でも6位でもない
+  v.text('hg-suiron-109', grid(
+    judge(sols, (o) => at(o, 'C') <= 2),
+    judge(sols, (o) => at(o, 'B') === 4),
+  ))
+}
+
+{ // hg-suiron-110: 20枚のカードを3人で分ける（どの人も1枚以上・P＞Q＞R・P−R≦5）
+  const n = range(1, 20)
+  const sols = product([n, n, n]).filter(([p, q, r]) => p + q + r === 20 && p > q && q > r && p - r <= 5)
+  certain('hg-suiron-110', sols, {
+    'Rは4枚以上もらった': ([, , r]) => r >= 4,
+    'Pは9枚もらった': ([p]) => p === 9,
+    'Qは7枚もらった': ([, q]) => q === 7,
+    'QとRの枚数の差は2枚以上である': ([, q, r]) => q - r >= 2,
+    'Pは10枚以上もらった': ([p]) => p >= 10,
+  })
+}
+
+{ // hg-suiron-111: 動物園の大人 a 人・子ども c 人（どちらも1人以上）の発言
+  const domain = product([range(1, 300), range(1, 300)])
+  const X = ([a, c]: number[]) => a + c >= 100
+  const Y = ([a, c]: number[]) => a >= 2 * c
+  const Z = ([, c]: number[]) => c <= 40
+  v.text('hg-suiron-111', which([
+    implies(domain, (x) => X(x) && Y(x), Z),
+    implies(domain, (x) => Y(x) && Z(x), X),
+    implies(domain, (x) => X(x) && !Z(x), Y),
+  ]))
+}
+
+{ // hg-suiron-112: 5人の握力（整数kgで総当たり。P＋Q と R＋S の組を作ってから T を決める）
+  const kg = range(1, 80)
+  const sols: number[] = []
+  for (const P of kg) for (const Q of kg) {
+    if (P + Q !== 38 * 2) continue
+    for (const R of kg) for (const S of kg) {
+      if (R + S !== 27 * 2) continue
+      for (const T of kg) if (P + Q + R + S + T === 32 * 5) sols.push(T)
+    }
+  }
+  unique('hg-suiron-112', sols, (T) => `${T}kg`)
+}
+
+{ // hg-suiron-113: 男性 m 人・女性 w 人（合格者が整数になる人数で総当たり）
+  const sols = product([range(1, 300), range(1, 300)]).filter(([m, w]) =>
+    (m * 40) % 100 === 0 && (w * 60) % 100 === 0 // 合格者の人数は整数
+    && (m * 40 + w * 60) === (m + w) * 48) // 全体の合格率48%（人数×100で比べる）
+  v.text('hg-suiron-113', grid(
+    judge(sols, ([m, w]) => m === 2 * w),
+    judge(sols, ([m, w]) => w * (100 - 60) > m * (100 - 40)), // 不合格者（×100）
+  ))
+}
+
+{ // hg-suiron-114: 4人のトーナメント（1回戦 A対B・C対D、決勝、3位決定戦）
+  const sols: { wins: (x: string) => number; losses: (x: string) => number; champ: string; finalist: (x: string) => boolean }[] = []
+  for (const w1 of ['A', 'B']) for (const w2 of ['C', 'D']) {
+    const l1 = w1 === 'A' ? 'B' : 'A'
+    const l2 = w2 === 'C' ? 'D' : 'C'
+    for (const champ of [w1, w2]) for (const third of [l1, l2]) {
+      const winners = [w1, w2, champ, third] // 4試合の勝者（全員が2試合する）
+      const wins = (x: string) => winners.filter((y) => y === x).length
+      sols.push({ wins, losses: (x) => 2 - wins(x), champ, finalist: (x) => x === w1 || x === w2 })
+    }
+  }
+  const ok = sols.filter((t) => t.wins('A') === 1 && t.losses('A') === 1 && t.finalist('C'))
+  v.text('hg-suiron-114', grid(
+    judge(ok, (t) => t.champ === 'C'),
+    judge(ok, (t) => t.champ === 'A'),
+  ))
+}
+
+// hg-suiron-115〜117: 6人を受付・会場・片付けに2人ずつ（r[i] は A〜F の係）
+const roles = product(['A', 'B', 'C', 'D', 'E', 'F'].map(() => ['受付', '会場', '片付け'])).filter((r) =>
+  ['受付', '会場', '片付け'].every((k) => r.filter((x) => x === k).length === 2))
+const team = roles.filter(([A, B, C, D, E]) => A !== B && C === '受付' && D === E)
+const roleOf = (r: string[], x: string) => r['ABCDEF'.indexOf(x)]
+
+{ // hg-suiron-115
+  v.text('hg-suiron-115', grid(
+    judge(team, (r) => roleOf(r, 'F') === '受付'),
+    judge(team, (r) => [roleOf(r, 'A'), roleOf(r, 'B')].filter((x) => x === '受付').length === 1),
+  ))
+}
+
+{ // hg-suiron-116: さらに Fは片付け係 → 会場係の2人
+  unique('hg-suiron-116', team.filter((r) => roleOf(r, 'F') === '片付け'), (r) =>
+    'ABCDEF'.split('').filter((x) => roleOf(r, x) === '会場').join('と'))
+}
+
+{ // hg-suiron-117: 1つ加わるだけで6人の係が1通りに決まる情報
+  decisive('hg-suiron-117', team, {
+    'Aは受付係だった': (r) => roleOf(r, 'A') === '受付',
+    'Fは会場係だった': (r) => roleOf(r, 'F') === '会場',
+    'DとFは違う係だった': (r) => roleOf(r, 'D') !== roleOf(r, 'F'),
+    'Eは片付け係だった': (r) => roleOf(r, 'E') === '片付け',
+    'Bは会場係だった': (r) => roleOf(r, 'B') === '会場',
+  })
+}
+
+{ // hg-suiron-118: a＜b、最大公約数6・最小公倍数72
+  const gcd2 = (x: number, y: number): number => (y === 0 ? x : gcd2(y, x % y))
+  const sols = product([range(1, 200), range(1, 200)]).filter(([a, b]) =>
+    a < b && gcd2(a, b) === 6 && (a * b) / gcd2(a, b) === 72)
+  certain('hg-suiron-118', sols, {
+    'aは6である': ([a]) => a === 6,
+    'bは24以上である': ([, b]) => b >= 24,
+    'aとbの差は6である': ([a, b]) => b - a === 6,
+    'bはaの3倍である': ([a, b]) => b === 3 * a,
+    'aとbの和は100以上である': ([a, b]) => a + b >= 100,
+  })
+}
+
+{ // hg-suiron-119: 湖のほとりの5つの施設（案内所を原点、50m単位の格子点で総当たり。どの2つも別の場所）
+  const pts = grid2(-20, 20)
+  const A: Pt = [0, 0] // 案内所
+  /** p が a と b を結ぶ線分の途中（両端を除く）にあるか */
+  const between = (a: Pt, b: Pt, p: Pt) => {
+    const cross = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+    const dot = (p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])
+    const len2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2
+    return cross === 0 && dot > 0 && dot < len2
+  }
+  const sols: { shop: Pt; boat: Pt; park: Pt; rest: Pt }[] = []
+  for (const shop of pts.filter((p) => dir(A, p) === '真南' && dist(A, p) === 8)) { // 売店は案内所の真南400m
+    for (const boat of pts.filter((p) => dir(shop, p) === '真東')) {
+      for (const park of pts.filter((p) => dir(A, p) === '真東' && dir(boat, p) === '真北')) {
+        for (const rest of pts.filter((p) => dir(A, p) === '南東' && between(park, boat, p))) {
+          const all = [A, shop, boat, park, rest].map((p) => p.join(','))
+          if (new Set(all).size === 5) sols.push({ shop, boat, park, rest })
+        }
+      }
+    }
+  }
+  v.text('hg-suiron-119', grid(
+    judge(sols, (s) => dir(A, s.boat) === '南東'),
+    judge(sols, (s) => dir(s.shop, s.rest) === '北東'),
+  ))
+}
+
+{ // hg-suiron-120: りんご r 個・みかん 18−r 個（どちらも1個以上）
+  const domain = range(1, 17)
+  v.text('hg-suiron-120', sufficiency(domain,
+    (r) => 18 - r === 2 * r,
+    (r) => 18 - r < 3 * r,
+    (r) => String(r)))
+}
+
+// ===== hg-suiron-121〜168（3倍化の追加分・2回目） =====
+
+{ // hg-suiron-121: ケーキの値段（o は高い順）
+  const sols = permutations(['P', 'Q', 'R', 'S', 'T']).filter((o) =>
+    at(o, 'P') < at(o, 'R') // PはRより高い
+    && at(o, 'S') < at(o, 'P') && at(o, 'T') < at(o, 'S') // SはPより高く、Tより安い
+    && at(o, 'S') < at(o, 'Q')) // QはSより安い
+  v.text('hg-suiron-121', grid(
+    judge(sols, (o) => at(o, 'Q') === 2),
+    judge(sols, (o) => at(o, 'P') === 1),
+  ))
+}
+
+{ // hg-suiron-122: ワゴン車の6席（i＝0〜5 の席は [列, 側]。列 0＝前・1＝中・2＝後、側 0＝左・1＝右。前列の右が運転席）
+  const seats: [number, number][] = [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1]]
+  const sols = permutations(['A', 'B', 'C', 'D', 'E', 'F']).map((o) => (x: string) => seats[at(o, x)]).filter((s) =>
+    s('D')[0] === 0 && s('D')[1] === 1 // 運転したのはD
+    && s('F')[1] === s('A')[1] && s('F')[0] === s('A')[0] + 1 // Aのすぐ後ろがF
+    && s('B')[0] === s('C')[0]) // BとCは同じ列
+  const behind = (s: (x: string) => [number, number], x: string, y: string) => s(y)[1] === s(x)[1] && s(y)[0] === s(x)[0] + 1
+  certain('hg-suiron-122', sols, {
+    'Aは前列の左側に座った': (s) => s('A')[0] === 0 && s('A')[1] === 0,
+    'Eは中列の左側に座った': (s) => s('E')[0] === 1 && s('E')[1] === 0,
+    'Bは後列の右側に座った': (s) => s('B')[0] === 2 && s('B')[1] === 1,
+    'Fのすぐ後ろの席には、Cが座った': (s) => behind(s, 'F', 'C'),
+    'Eのすぐ前の席には、Aが座った': (s) => behind(s, 'A', 'E'),
+  })
+}
+
+{ // hg-suiron-123: 釣った魚 合計14匹（3人とも1匹以上、P＝2Q、Q＜R＜P）
+  const n = range(1, 14)
+  const sols = product([n, n, n]).filter(([p, q, r]) => p + q + r === 14 && p === 2 * q && q < r && r < p)
+  unique('hg-suiron-123', sols, ([, , r]) => `${r}匹`)
+}
+
+{ // hg-suiron-124: 倍数の発言（N は正の整数）
+  const domain = range(1, 1000)
+  const X = (n: number) => n % 12 === 0
+  const Y = (n: number) => n % 4 === 0
+  const Z = (n: number) => n % 6 === 0
+  v.text('hg-suiron-124', which([
+    implies(domain, X, Y),
+    implies(domain, Y, Z),
+    implies(domain, (n) => Y(n) && Z(n), X),
+  ]))
+}
+
+{ // hg-suiron-125: ボランティアの時間（1時間以上の整数。P＝10 が最長でほかは10未満）
+  const n = range(1, 9)
+  const sols = product([n, n, n, n]).map(([q, r, s, t]) => ({ P: 10, Q: q, R: r, S: s, T: t })).filter((x) => {
+    const all = [x.P, x.Q, x.R, x.S, x.T]
+    const sorted = [...all].sort((a, b) => a - b)
+    return all.reduce((a, b) => a + b, 0) === 6 * 5 // 平均6時間
+      && sorted[2] === 5 // 真ん中は5時間
+      && x.Q === 2 * x.R && x.T > x.S
+  })
+  const rankLong = (x: Record<string, number>, k: string) => 1 + Object.values(x).filter((h) => h > x[k]).length
+  v.text('hg-suiron-125', grid(
+    judge(sols, (x) => rankLong(x, 'T') === 2),
+    judge(sols, (x) => new Set(Object.values(x)).size < 5),
+  ))
+}
+
+{ // hg-suiron-126: 先月の食品 f・日用品 d（今月は 1.2f と 0.8d で、比が 60:40）。金額は10倍して整数で比べる
+  const sols = product([range(1, 300), range(1, 300)]).filter(([f, d]) => (12 * f) * 40 === (8 * d) * 60)
+  v.text('hg-suiron-126', grid(
+    judge(sols, ([f, d]) => 12 * f + 8 * d > 10 * (f + d)),
+    judge(sols, ([f, d]) => f === d),
+  ))
+}
+
+// hg-suiron-127〜129: 5チームの総当たり戦（勝ち3点・引き分け1点・負け0点）。引き分けありの全3^10通りを調べる
+const r4league = (() => {
+  const T = ['P', 'Q', 'R', 'S', 'T']
+  return leagueWithDraws(T).map((l) => {
+    const pts = (x: string) => 3 * l.wins(x) + (4 - l.wins(x) - l.losses(x))
+    return { ...l, pts, T }
+  }).filter((l) =>
+    l.draws === 1 // 引き分けは1試合だけ
+    && l.pts('P') === 10 && l.pts('Q') === 7
+    && l.r('T', 'Q') === '○'
+    && l.pts('R') > l.pts('S'))
+})()
+
+{ // hg-suiron-127
+  v.text('hg-suiron-127', grid(
+    judge(r4league, (l) => l.pts('R') > l.pts('Q')),
+    judge(r4league, (l) => l.T.some((x) => l.pts(x) === 0)),
+  ))
+}
+
+{ // hg-suiron-128: さらに S は T に勝った → T の勝ち点
+  unique('hg-suiron-128', r4league.filter((l) => l.r('S', 'T') === '○'), (l) => `${l.pts('T')}点`)
+}
+
+{ // hg-suiron-129: 1つ加わるだけで全試合の結果が1通りに決まる情報
+  const rank = (l: (typeof r4league)[number], x: string) => 1 + l.T.filter((y) => l.pts(y) > l.pts(x)).length
+  decisive('hg-suiron-129', r4league, {
+    'RはTに勝った': (l) => l.r('R', 'T') === '○',
+    'Rは2勝した': (l) => l.wins('R') === 2,
+    'Sの勝ち点は0点だった': (l) => l.pts('S') === 0,
+    'Tは3勝した': (l) => l.wins('T') === 3,
+    'Qの勝ち点は、5チームの中で2番目に多かった': (l) => rank(l, 'Q') === 2,
+  })
+}
+
+{ // hg-suiron-130: 4人×4種目、1人2種目・各種目2人（m[人][種目] が true なら習っている。種目 0＝テニス・1＝水泳・2＝卓球・3＝ゴルフ）
+  const pairs = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]]
+  const sols = product([pairs, pairs, pairs, pairs]).filter((m) =>
+    [0, 1, 2, 3].every((s) => m.filter((p) => p.includes(s)).length === 2) // どの種目も2人
+    && m[0].join() === '0,1' // Aはテニスと水泳
+    && !m[2].some((s) => m[3].includes(s)) // CとDが2人とも習っている種目はない
+    && m[3].includes(3)) // Dはゴルフ
+  v.text('hg-suiron-130', grid(
+    judge(sols, (m) => m[1].includes(1)),
+    judge(sols, (m) => m[1].some((s) => m[3].includes(s))),
+  ))
+}
+
+{ // hg-suiron-131: 異なる素数 P＞Q＞R、和は20
+  const primes = range(2, 20).filter((n) => range(2, n - 1).every((d) => n % d !== 0))
+  const sols = product([primes, primes, primes]).filter(([p, q, r]) => p > q && q > r && p + q + r === 20)
+  certain('hg-suiron-131', sols, {
+    'Pが選んだ数は11である': ([p]) => p === 11,
+    'Qが選んだ数は5である': ([, q]) => q === 5,
+    'PとQが選んだ数の差は6以上である': ([p, q]) => p - q >= 6,
+    '3つの数の積は150より大きい': ([p, q, r]) => p * q * r > 150,
+    'Rが選んだ数は2である': ([, , r]) => r === 2,
+  })
+}
+
+{ // hg-suiron-132: 正直者とうそつき（H[x] が true なら正直者。発言の真偽が役と一致する割り当てを総当たり）
+  const names = ['P', 'Q', 'R', 'S', 'T']
+  const sols = product(names.map(() => [true, false])).map((b) => Object.fromEntries(names.map((x, i) => [x, b[i]]))).filter((H) => {
+    const liars = names.filter((x) => !H[x]).length
+    const said: Record<string, boolean> = {
+      P: !H.Q, // Qはうそつきだ
+      Q: !H.R || !H.S, // RとSのうち、少なくとも1人はうそつきだ
+      R: H.T, // Tは正直者だ
+      S: liars === 2, // うそつきは、ちょうど2人だ
+      T: H.P && H.S, // PとSは、2人とも正直者だ
+    }
+    return names.every((x) => said[x] === H[x])
+  })
+  unique('hg-suiron-132', sols, (H) => {
+    const honest = names.filter((x) => H[x])
+    return honest.length === 1 ? `${honest[0]}だけ` : honest.length === 2 ? honest.join('と') : honest.join('、')
+  })
+}
+
+{ // hg-suiron-133: 面接の順番（o は受けた順）
+  const sols = permutations(['A', 'B', 'C', 'D', 'E', 'F']).filter((o) =>
+    at(o, 'B') === 3 // Bは4番目
+    && at(o, 'E') < at(o, 'A') && at(o, 'A') < at(o, 'B') // AはBより前で、Eより後
+    && Math.abs(at(o, 'C') - at(o, 'D')) === 1) // CとDは続けて
+  v.text('hg-suiron-133', grid(
+    judge(sols, (o) => at(o, 'C') === 2),
+    judge(sols, (o) => at(o, 'F') > at(o, 'B')),
+  ))
+}
+
+{ // hg-suiron-134: 駅を原点に [東, 北]（m）。Qは東へ300m のあと北か南へ400m
+  const park: Pt = [300, 400]
+  const sols = ([[300, 400], [300, -400]] as Pt[]).filter((lib) => lib.join() !== park.join()) // 公園と図書館は別の場所
+  const station: Pt = [0, 0]
+  certain('hg-suiron-134', sols, {
+    '図書館は、公園の真南にある': (lib) => dir(park, lib) === '真南',
+    '公園は、駅から見て北東にある': () => dir(station, park) === '北東',
+    '駅から公園までの直線距離は700mである': () => dist(station, park) === 700,
+    '図書館は、駅の真南にある': (lib) => dir(station, lib) === '真南',
+    '公園と図書館の距離は400mである': (lib) => dist(park, lib) === 400,
+  })
+}
+
+{ // hg-suiron-135: 15問、正解 +5点・不正解 −2点・答えなし 0点で、得点26点（c 正解・w 不正解・u 答えなし）
+  const n = range(0, 15)
+  const sols = product([n, n, n]).filter(([c, w, u]) => c + w + u === 15 && 5 * c - 2 * w === 26)
+  v.text('hg-suiron-135', grid(
+    judge(sols, ([, , u]) => u > 0),
+    judge(sols, ([c, w]) => c < w),
+  ))
+}
+
+{ // hg-suiron-136: 100点満点・整数。平均70、P以外の平均66、Q以外の平均72、R＞S
+  const sols: number[][] = []
+  for (const p of range(0, 100)) for (const q of range(0, 100)) for (const r of range(0, 100)) {
+    const s = 70 * 4 - p - q - r // 4人の合計は 70×4 点
+    if (s < 0 || s > 100) continue
+    if (q + r + s === 66 * 3 && p + r + s === 72 * 3 && r > s) sols.push([p, q, r, s])
+  }
+  v.text('hg-suiron-136', grid(
+    judge(sols, ([p, q, r, s]) => (r + s) / 2 > (p + q + r + s) / 4),
+    judge(sols, ([, q, r]) => r > q),
+  ))
+}
+
+{ // hg-suiron-137: 本のページ数 T（各日のページ数は整数）。1日目 2/5、2日目 残りの1/3、3日目 残りの120ページ
+  const sols = range(1, 3000).filter((t) => (2 * t) % 5 === 0 && (t - (2 * t) / 5) % 3 === 0).map((t) => {
+    const d1 = (2 * t) / 5
+    const d2 = (t - d1) / 3
+    return { t, d1, d2, d3: t - d1 - d2 }
+  }).filter((x) => x.d3 === 120)
+  const always = (f: (x: (typeof sols)[number]) => boolean) => judge(sols, f) === '正しい'
+  v.text('hg-suiron-137', which([
+    always((x) => x.t === 450),
+    always((x) => x.d2 === 60),
+    always((x) => x.d1 === x.d3),
+  ]))
+}
+
+// hg-suiron-138・139: 正方形のテーブル（席 s＝0〜7。辺は s÷2 の商〈0北・1東・2南・3西〉、辺の中の位置は s%2。正面は向かい側の辺の同じ位置）
+const r4square = (() => {
+  const side = (s: number) => Math.floor(s / 2)
+  const face = (s: number) => ((side(s) + 2) % 4) * 2 + (s % 2)
+  return permutations(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']).map((o) => {
+    const seat = (x: string) => at(o, x)
+    const sideOf = (x: string) => side(seat(x))
+    const faceOf = (x: string) => o[face(seat(x))]
+    return { sideOf, faceOf }
+  }).filter(({ sideOf, faceOf }) =>
+    sideOf('A') === sideOf('B') // AとBは同じ辺
+    && faceOf('A') === 'C' // Aの正面はC
+    && sideOf('D') === sideOf('E') // DとEは同じ辺
+    && faceOf('F') === 'D') // Fの正面はD
+})()
+
+{ // hg-suiron-138
+  v.text('hg-suiron-138', grid(
+    judge(r4square, (s) => s.sideOf('C') === s.sideOf('F')),
+    judge(r4square, (s) => s.faceOf('B') === 'G'),
+  ))
+}
+
+{ // hg-suiron-139: 情報を加えたとき、8人の正面の人（正面の組）が1通りに決まるか
+  type Sq = (typeof r4square)[number]
+  const pairs = (s: Sq) => ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((x) => [x, s.faceOf(x)].sort().join('')).sort().join(' ')
+  const info: Record<string, (s: Sq) => boolean> = {
+    'Gの正面には、BかEが座った': (s) => ['B', 'E'].includes(s.faceOf('G')),
+    'GとHは、同じ辺に座っていない': (s) => s.sideOf('G') !== s.sideOf('H'),
+    'Eの正面にはHが座った': (s) => s.faceOf('E') === 'H',
+    'Fと同じ辺に座ったのは、GかHのどちらかである': (s) => ['G', 'H'].some((x) => s.sideOf(x) === s.sideOf('F')),
+    'Hの正面には、Dは座っていない': (s) => s.faceOf('H') !== 'D',
+  }
+  if (!sameChoices('hg-suiron-139', Object.keys(info))) v.match('hg-suiron-139', () => false, '検算の選択肢が問題の選択肢と一致しない')
+  else {
+    const ok = Object.keys(info).filter((k) => new Set(r4square.filter(info[k]).map(pairs)).size === 1)
+    v.match('hg-suiron-139', (c) => ok.includes(c.trim()), `正面の組が1通りに決まる: ${ok.join(' / ') || 'なし'}`)
+  }
+}
+
+{ // hg-suiron-140: 101〜104号室（左から）。room[i] は i 番目の部屋の人、pet[i] はその部屋のペット
+  const sols = product([permutations(['A', 'B', 'C', 'D']), permutations(['犬', '猫', '小鳥', '金魚'])]).map(([room, pet]) => {
+    const r = (x: string) => room.indexOf(x)
+    const petOf = (x: string) => pet[r(x)]
+    return { room, pet, r, petOf }
+  }).filter((s) =>
+    s.pet.indexOf('犬') === s.r('B') + 1 // 犬の人はBのすぐ右隣
+    && s.petOf('C') === '猫' && s.r('C') !== 0 && s.r('C') !== 3 // Cは猫で、両端ではない
+    && s.r('D') !== 3) // Dは104号室ではない
+  certain('hg-suiron-140', sols, {
+    'Dは犬を飼っている': (s) => s.petOf('D') === '犬',
+    '金魚を飼っている人は、101号室に住んでいる': (s) => s.pet[0] === '金魚',
+    'Bは102号室に住んでいる': (s) => s.r('B') === 1,
+    'Aは104号室に住んでいる': (s) => s.r('A') === 3,
+    'Cのすぐ右隣の部屋には、小鳥を飼っている人が住んでいる': (s) => s.pet[s.r('C') + 1] === '小鳥',
+  })
+}
+
+{ // hg-suiron-141: 1〜8のカードを2枚ずつ（Pの和7・Qの積12・Rの差5）
+  const sols: number[][][] = []
+  const cards = range(1, 8)
+  const pairsOf = (xs: number[]) => xs.flatMap((a, i) => xs.slice(i + 1).map((b) => [a, b]))
+  for (const p of pairsOf(cards)) {
+    const r1 = cards.filter((c) => !p.includes(c))
+    for (const q of pairsOf(r1)) {
+      const r2 = r1.filter((c) => !q.includes(c))
+      for (const r of pairsOf(r2)) {
+        const s = r2.filter((c) => !r.includes(c))
+        if (p[0] + p[1] === 7 && q[0] * q[1] === 12 && Math.abs(r[0] - r[1]) === 5) sols.push([p, q, r, s])
+      }
+    }
+  }
+  v.text('hg-suiron-141', grid(
+    judge(sols, ([, q]) => q.includes(6)),
+    judge(sols, ([, , r]) => r[0] + r[1] === 8),
+  ))
+}
+
+{ // hg-suiron-142: 荷物の重さ（0.25kg 刻みで 0〜15kg を調べる。境目の 4・4.5・5・6・7・8kg をふくむ）
+  const domain = range(0, 60).map((k) => k / 4)
+  const X = (w: number) => w >= 5
+  const Y = (w: number) => w >= 4 && w < 6
+  const Z = (w: number) => w > 5 && w <= 7
+  v.text('hg-suiron-142', which([
+    implies(domain, X, Z),
+    implies(domain, Y, (w) => X(w) || Z(w)),
+    implies(domain, (w) => Y(w) && Z(w), X),
+  ]))
+}
+
+{ // hg-suiron-143: 5人の卓球の総当たり（引き分けなし）。全員2勝2敗、AはBとCに勝ち、BはCに勝った
+  const sols = leagueWithDraws(['A', 'B', 'C', 'D', 'E']).filter((l) =>
+    l.draws === 0
+    && ['A', 'B', 'C', 'D', 'E'].every((x) => l.wins(x) === 2 && l.losses(x) === 2)
+    && l.r('A', 'B') === '○' && l.r('A', 'C') === '○' && l.r('B', 'C') === '○')
+  v.text('hg-suiron-143', grid(
+    judge(sols, (l) => l.r('D', 'B') === '○' && l.r('E', 'B') === '○'),
+    judge(sols, (l) => l.r('D', 'E') === '○'),
+  ))
+}
+
+{ // hg-suiron-144: P を原点に [東, 北]（m）。PS＝d（d＞300、50m 刻みで調べる）、T は P から北東・S から北西
+  const sols: { Q: Pt; R: Pt; T: Pt }[] = []
+  for (const d of range(1, 40).map((k) => k * 50)) {
+    if (!(d > 300)) continue // PとSの距離は、PとQの距離（300m）より長い
+    const Q: Pt = [0, 300]
+    const S: Pt = [d, 0]
+    const R: Pt = [d, 300]
+    for (const T of grid2(0, 40).map(([x, y]) => [x * 25, y * 25] as Pt)) {
+      if (dir([0, 0], T) === '北東' && dir(S, T) === '北西') sols.push({ Q, R, T })
+    }
+  }
+  v.text('hg-suiron-144', grid(
+    judge(sols, (s) => dir(s.Q, s.T) === '南東'),
+    judge(sols, (s) => dist(s.Q, s.T) === dist(s.R, s.T)),
+  ))
+}
+
+{ // hg-suiron-145: アルバイトの時間（o は長い順）
+  const sols = permutations(['P', 'Q', 'R', 'S', 'T']).filter((o) =>
+    at(o, 'Q') < at(o, 'P') // QはPより長い
+    && at(o, 'S') < at(o, 'R') && at(o, 'R') < at(o, 'T') // RはTより長く、Sより短い
+    && at(o, 'P') === 2) // Pは3番目
+  v.text('hg-suiron-145', grid(
+    judge(sols, (o) => at(o, 'T') === 3),
+    judge(sols, (o) => at(o, 'S') > at(o, 'P')),
+  ))
+}
+
+{ // hg-suiron-146: 4人用の席（席 0＝進行方向・窓側、1＝進行方向・通路側、2＝逆向き・窓側、3＝逆向き・通路側。正面は 0↔2、1↔3）
+  const bench = (s: number) => Math.floor(s / 2) // 0＝進行方向を向いた座席、1＝逆向き
+  const isWindow = (s: number) => s % 2 === 0
+  const face = (s: number) => (s + 2) % 4
+  const sols = permutations(['P', 'Q', 'R', 'S']).filter((o) =>
+    isWindow(at(o, 'P')) // Pは窓側
+    && bench(at(o, 'Q')) === bench(at(o, 'P')) // QはPと同じ座席の隣
+    && bench(at(o, 'R')) === 0) // Rは進行方向を向いた座席
+  v.text('hg-suiron-146', grid(
+    judge(sols, (o) => o[face(at(o, 'R'))] === 'P'),
+    judge(sols, (o) => bench(at(o, 'P')) === 0),
+  ))
+}
+
+{ // hg-suiron-147: 3kg の箱 x 箱・5kg の箱 y 箱（どちらも1箱以上）で合計41kg
+  const n = range(1, 41)
+  const sols = product([n, n]).filter(([x, y]) => 3 * x + 5 * y === 41)
+  v.text('hg-suiron-147', grid(
+    judge(sols, ([x]) => x >= 7),
+    judge(sols, ([, y]) => y >= 8),
+  ))
+}
+
+{ // hg-suiron-148: 福袋の中身（タオル・マグカップ・手ぬぐい・そのほかの品物の、空でない組合せをすべて調べる）
+  const items = ['タオル', 'マグカップ', '手ぬぐい', 'そのほか']
+  const domain = product(items.map(() => [true, false])).filter((b) => b.some((x) => x))
+    .map((b) => new Set(items.filter((_, i) => b[i])))
+  const X = (s: Set<string>) => s.has('タオル')
+  const Y = (s: Set<string>) => s.has('タオル') && s.has('マグカップ')
+  const Z = (s: Set<string>) => s.has('マグカップ') || s.has('手ぬぐい')
+  v.text('hg-suiron-148', which([
+    implies(domain, Y, X),
+    implies(domain, Y, Z),
+    implies(domain, (s) => !X(s), (s) => !Y(s)),
+  ]))
+}
+
+{ // hg-suiron-149: 年齢（整数）。P＝Q＋4、R＝P−6、|S−R|＝3、合計115歳
+  const sols: number[][] = []
+  for (const q of range(0, 115)) for (const s of range(0, 115)) {
+    const p = q + 4 // PはQより4歳年上
+    const r = p - 6 // RはPより6歳年下
+    if (r >= 0 && Math.abs(s - r) === 3 && p + q + r + s === 115) sols.push([p, q, r, s])
+  }
+  v.text('hg-suiron-149', grid(
+    judge(sols, ([, , r, s]) => s < r),
+    judge(sols, ([p, , , s]) => Math.abs(p - s) === 3),
+  ))
+}
+
+{ // hg-suiron-150: 昨年の販売本数 L（本数はすべて整数になる L を調べる）。今年は 1.2L、通販の割合は 30%→25%
+  const sols = range(1, 2000).filter((l) => (l * 3) % 10 === 0 && (l * 12) % 10 === 0 && (l * 12 * 25) % 1000 === 0).map((l) => {
+    const now = (l * 12) / 10
+    const mailLast = (l * 3) / 10
+    const mailNow = (now * 25) / 100
+    return { mailLast, mailNow, otherLast: l - mailLast, otherNow: now - mailNow }
+  })
+  v.text('hg-suiron-150', grid(
+    judge(sols, (s) => s.mailNow < s.mailLast),
+    judge(sols, (s) => s.otherNow * 10 === s.otherLast * 12),
+  ))
+}
+
+// hg-suiron-151・152: Tシャツの色と飲み物（c[i]・d[i] は P・Q・R・S の色と飲み物）
+const r4cafe = product([permutations(['赤', '青', '黄', '緑']), permutations(['コーヒー', '紅茶', '緑茶', 'ジュース'])]).filter(([c, d]) =>
+  d[c.indexOf('赤')] === 'コーヒー' // 赤の人はコーヒー
+  && c[0] === '青' && d[0] !== 'ジュース' // Pは青で、ジュースではない
+  && d[1] === '緑茶' // Qは緑茶
+  && c[2] !== '黄') // Rは黄ではない
+
+{ // hg-suiron-151
+  v.text('hg-suiron-151', grid(
+    judge(r4cafe, ([c, d]) => d[c.indexOf('黄')] === 'コーヒー'),
+    judge(r4cafe, ([c]) => c[3] === '赤'),
+  ))
+}
+
+{ // hg-suiron-152: さらに黄の人は緑茶ではない → Qの色
+  unique('hg-suiron-152', r4cafe.filter(([c, d]) => d[c.indexOf('黄')] !== '緑茶'), ([c]) => c[1])
+}
+
+{ // hg-suiron-153: 3人の年齢（整数）。合計36、P＞Q＞R。ア P＝R＋12、イ Q＝2R
+  const n = range(0, 36)
+  const domain = product([n, n, n]).filter(([p, q, r]) => p + q + r === 36 && p > q && q > r)
+  v.text('hg-suiron-153', sufficiency(domain,
+    ([p, , r]) => p === r + 12,
+    ([, q, r]) => q === 2 * r,
+    ([, , r]) => String(r)))
+}
+
+{ // hg-suiron-154: 家を原点に [東, 北]（m）。向きは 0＝北・1＝東・2＝南・3＝西（右に曲がると +1）
+  const step = (p: Pt, h: number, m: number): Pt => [p[0] + [0, m, 0, -m][h], p[1] + [m, 0, -m, 0][h]]
+  const sols: Pt[] = []
+  for (const turn2 of [1, -1]) { // 2で右（+1）か左（−1）
+    let h = 0
+    let p = step([0, 0], h, 200)
+    h = (h + turn2 + 4) % 4
+    p = step(p, h, 300)
+    h = (h + 1) % 4 // 3で右
+    p = step(p, h, 500)
+    sols.push(p)
+  }
+  v.text('hg-suiron-154', grid(
+    judge(sols, (p) => dir([0, 0], p) === '真北'),
+    judge(sols, (p) => dir([0, 0], p) === '南東'),
+  ))
+}
+
+{ // hg-suiron-155: 2けたの N（6で割ると4余り、8で割ると6余る）
+  const sols = range(10, 99).filter((n) => n % 6 === 4 && n % 8 === 6)
+  v.text('hg-suiron-155', grid(
+    judge(sols, (n) => n % 3 === 0),
+    judge(sols, (n) => n % 5 === 0),
+  ))
+}
+
+{ // hg-suiron-156: P を原点に [東, 北]。Q は北東、R は真東、QR＝PR、S は Q の真西で P から北西（距離は2乗で比べる）
+  const d2 = (a: Pt, b: Pt) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+  const P0: Pt = [0, 0]
+  const sols: { Q: Pt; R: Pt; S: Pt }[] = []
+  const pts = grid2(-30, 30)
+  for (const Q of pts.filter((p) => dir(P0, p) === '北東')) {
+    for (const R of pts.filter((p) => dir(P0, p) === '真東' && d2(Q, p) === d2(P0, p))) {
+      for (const S of pts.filter((p) => dir(Q, p) === '真西' && dir(P0, p) === '北西')) sols.push({ Q, R, S })
+    }
+  }
+  v.text('hg-suiron-156', grid(
+    judge(sols, (s) => dir(s.R, s.Q) === '北東'),
+    judge(sols, (s) => d2(s.Q, s.S) === 4 * d2(P0, s.R)),
+  ))
+}
+
+{ // hg-suiron-157: エレベーター（o[i] は i＋2 階で降りた人。下の階ほど先に降りる）
+  const fl = (o: string[], x: string) => at(o, x) + 2
+  const sols = permutations(['A', 'B', 'C', 'D', 'E', 'F']).filter((o) =>
+    6 - (at(o, 'A') + 1) === 4 // Aが降りたとき、まだ4人が残っていた
+    && fl(o, 'B') === fl(o, 'C') + 2 // BはCより2つ上の階
+    && at(o, 'D') !== 5 // Dは最後ではない
+    && fl(o, 'E') % 2 === 0 // Eは偶数の階
+    && at(o, 'E') < at(o, 'F')) // EはFより先
+  v.text('hg-suiron-157', grid(
+    judge(sols, (o) => at(o, 'F') === 5),
+    judge(sols, (o) => fl(o, 'C') === 6),
+  ))
+}
+
+{ // hg-suiron-158: 3階建て・各階に左中右の3部屋（i＝0〜8 の部屋は 階＝1＋⌊i/3⌋、列＝i%3。'空' は空き部屋）
+  const fl = (i: number) => 1 + Math.floor(i / 3)
+  const col = (i: number) => i % 3
+  const room = (f: number, c: number) => (f - 1) * 3 + c
+  const sols = permutations(['A', 'B', 'C', 'D', 'E', 'F', '空1', '空2', '空3']).filter((o) => {
+    const isEmpty = (i: number) => i >= 0 && i < 9 && o[i].startsWith('空')
+    const r = (x: string) => at(o, x)
+    const empties = range(0, 8).filter(isEmpty)
+    return o.indexOf('空1') < o.indexOf('空2') && o.indexOf('空2') < o.indexOf('空3') // 空き部屋どうしは区別しない
+      && [1, 2, 3].every((f) => empties.filter((i) => fl(i) === f).length === 1) // 空き部屋は各階に1つ
+      && fl(r('A')) < 3 && isEmpty(r('A') + 3) // Aの真上は空き部屋
+      && fl(r('B')) === fl(r('C')) && Math.abs(col(r('B')) - col(r('C'))) === 1 // BとCは同じ階で隣り合う
+      && r('D') === room(3, 2) // Dは3階の右
+      && fl(r('E')) > 1 && o[r('E') - 3] === 'F' // Eの真下はF
+  })
+  v.text('hg-suiron-158', grid(
+    judge(sols, (o) => !o[room(3, 2) - 3].startsWith('空')),
+    judge(sols, (o) => o[room(1, 1)].startsWith('空')),
+  ))
+}
+
+{ // hg-suiron-159: 袋 P・Q・R の赤玉・白玉（どれも1個以上）。赤は合計10個、白は合計8個
+  const sols: number[][] = []
+  for (const [pr, qr, rr] of product([range(1, 10), range(1, 10), range(1, 10)])) {
+    if (pr + qr + rr !== 10) continue // 赤は合計10個
+    for (const [pw, qw, rw] of product([range(1, 8), range(1, 8), range(1, 8)])) {
+      if (pw + qw + rw !== 8) continue // 白は合計8個
+      if (pr + pw === 7 && pr > pw // Pは7個で赤のほうが多い
+        && qw > qr // Qは白のほうが多い
+        && rr === pr) sols.push([pr, pw, qr, qw, rr, rw]) // Rの赤はPの赤と同じ
+    }
+  }
+  v.text('hg-suiron-159', grid(
+    judge(sols, ([pr]) => pr >= 5),
+    judge(sols, ([pr, pw, qr, qw, rr, rw]) => rr + rw > pr + pw && rr + rw > qr + qw),
+  ))
+}
+
+{ // hg-suiron-160: P店 p 人・Q店 q 人（0〜300人の整数を調べる）
+  const n = range(0, 300)
+  const domain = product([n, n])
+  const X = ([p, q]: number[]) => p > q
+  const Y = ([p, q]: number[]) => p + q >= 120
+  const Z = ([p]: number[]) => p >= 60
+  v.text('hg-suiron-160', which([
+    implies(domain, (d) => X(d) && Y(d), Z),
+    implies(domain, (d) => Z(d) && !Y(d), X),
+    implies(domain, (d) => X(d) && !Z(d), (d) => !Y(d)),
+  ]))
+}
+
+{ // hg-suiron-161: 通勤時間（1分以上の整数）。3人の平均40分、PとQの平均36分
+  const sols: number[][] = []
+  for (const p of range(1, 120)) for (const q of range(1, 120)) {
+    const r = 40 * 3 - p - q // 3人の合計は 40×3 分
+    if (r >= 1 && p + q === 36 * 2) sols.push([p, q, r])
+  }
+  v.text('hg-suiron-161', grid(
+    judge(sols, ([, , r]) => r < 40),
+    judge(sols, ([p, q, r]) => r > p && r > q),
+  ))
+}
+
+{ // hg-suiron-162: 1組 男子3k・女子2k、2組 男子m・女子2m（k、m は正の整数）。合わせると男女が等しい
+  const n = range(1, 40)
+  const sols = product([n, n]).filter(([k, m]) => 3 * k + m === 2 * k + 2 * m)
+  v.text('hg-suiron-162', grid(
+    judge(sols, ([k, m]) => 2 * m > 2 * k),
+    judge(sols, ([k, m]) => 5 * k === 2 * (3 * m)),
+  ))
+}
+
+{ // hg-suiron-163: 日曜日にしたこと（o[i] は P・Q・R・S がしたこと）
+  const sols = permutations(['映画', '買い物', '釣り', '読書']).filter(([p, q, r]) =>
+    p !== '映画' && p !== '釣り' && q === '買い物' && r !== '読書')
+  v.text('hg-suiron-163', grid(
+    judge(sols, ([, , r]) => r === '買い物'),
+    judge(sols, ([p]) => p === '読書'),
+  ))
+}
+
+{ // hg-suiron-164: 父 f 歳・子 48−f 歳（どちらも0歳以上の整数）
+  const domain = range(0, 48)
+  v.text('hg-suiron-164', sufficiency(domain,
+    (f) => f - (48 - f) === 24,
+    (f) => 48 - f >= 6 && f - 6 === 5 * (48 - f - 6),
+    (f) => String(f)))
+}
+
+{ // hg-suiron-165: 記念写真（o は左から）。PはQのすぐ右、Rは端、SはTより左
+  const sols = permutations(['P', 'Q', 'R', 'S', 'T']).filter((o) =>
+    at(o, 'P') === at(o, 'Q') + 1 && (at(o, 'R') === 0 || at(o, 'R') === 4) && at(o, 'S') < at(o, 'T'))
+  decisive('hg-suiron-165', sols, {
+    'Sは左から2番目に並んだ': (o) => at(o, 'S') === 1,
+    'Tは真ん中に並んだ': (o) => at(o, 'T') === 2,
+    'Qは真ん中に並んだ': (o) => at(o, 'Q') === 2,
+    'Tは右端に並んだ': (o) => at(o, 'T') === 4,
+    'PとTは隣どうしに並んだ': (o) => Math.abs(at(o, 'P') - at(o, 'T')) === 1,
+  })
+}
+
+{ // hg-suiron-166: P を原点に [東, 北]（km）。Q は真北2km、R は Q の真東（x km、1〜10km を調べる）、S は R の真南2km
+  const P0: Pt = [0, 0]
+  const sols = range(1, 10).map((x) => {
+    const R: Pt = [x, 2]
+    const S: Pt = [R[0], R[1] - 2]
+    return { R, S }
+  })
+  v.text('hg-suiron-166', grid(
+    judge(sols, (s) => dir(P0, s.R) === '北東'),
+    judge(sols, (s) => dir(P0, s.S) === '南東'),
+  ))
+}
+
+{ // hg-suiron-167: 赤と青のさいころ（目の和8、積は偶数）
+  const sols = product([range(1, 6), range(1, 6)]).filter(([a, b]) => a + b === 8 && (a * b) % 2 === 0)
+  v.text('hg-suiron-167', grid(
+    judge(sols, ([a, b]) => a % 2 === 1 || b % 2 === 1),
+    judge(sols, ([a, b]) => a === b),
+  ))
+}
+
+{ // hg-suiron-168: 4チームのリーグ戦（引き分けなし）。Aは全勝、BはCに勝ち、Dは1勝
+  const T = ['A', 'B', 'C', 'D']
+  const sols = leagueWithDraws(T).filter((l) =>
+    l.draws === 0 && l.wins('A') === 3 && l.r('B', 'C') === '○' && l.wins('D') === 1)
+  v.text('hg-suiron-168', grid(
+    judge(sols, (l) => T.some((x) => T.filter((y) => l.wins(y) === l.wins(x)).length === 3)),
+    judge(sols, (l) => l.r('D', 'B') === '○' && l.r('D', 'C') === '○'),
+  ))
 }
 
 v.done()
