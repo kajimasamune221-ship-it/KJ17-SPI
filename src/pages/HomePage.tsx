@@ -179,7 +179,7 @@ export default function HomePage() {
  * iPhone はホーム画面のアプリと Safari で保存場所が別なので、先にホーム画面に追加してからアイコンで準備してもらう。
  * Mac の Safari には「ホーム画面に追加」が無く、同じ役目の「Dockに追加」がある（Safari のタブのままでも使える）。
  */
-const MAC_NOTE = 'Mac の Safari では、「共有」→「Dockに追加」で、Dock から開くアプリにもできます。Safari のタブのままでも機内で使えますが、しばらくこのサイトを開かないと保存データが消えることがあるので、乗る前にもう一度開いて「機内モードOK」を確かめてください。Dock のアプリは Safari と保存場所が別なので、追加したら Dock のアイコンから開いて準備し直してください（学習記録は「学習記録」→「書き出す／読み込む」で移せます）。'
+const MAC_NOTE = 'Mac の Safari では、「共有」→「Dockに追加」で、Dock から開くアプリにもできます（macOS Sonoma 以降）。Dock のアプリは Safari と保存場所が別なので、追加したらネットにつながった状態で Dock のアイコンから開き、「機内モードOK」になるまで待って準備し直してください（学習記録は「学習記録」→「書き出す／読み込む」で移せます）。Safari のタブのままでも機内で使えますが、しばらくこのサイトを開かないと保存データが消えることがあるので、乗る前にもう一度開いて確かめてください。'
 
 function OfflineGuide({ status }: { status: OfflineStatus }) {
   const ios = isIOS()
