@@ -1366,5 +1366,917 @@
     "answer": 1,
     "explanation": "お知らせは、来館者の多くが1つの作品の前で1分足らずしか過ごさない現状を変えたいと述べたうえで、毎月第1日曜日の午後に開く催しの内容（12点のリストから最大4点を選び、1点に約10分かけて見る、学芸員のトーク、入館料など）を説明し、最後に「We hope you will join us」（ご参加をお待ちしています）と呼びかけている。よって To invite visitors to an event where they look at a few works slowly and carefully（少数の作品をゆっくり丁寧に見る催しに来館者を誘うこと）が目的として最も適切。\n\n・To announce the museum's new opening hours：午後1時〜4時はイベントの時間で、美術館の開館時間が新しくなるという知らせではない。\n・To ask people to donate artworks to the museum：作品の寄付は求めていない。\n・To explain why phones are not allowed in museums：スマートフォンをかばんにしまうよう頼んでいるのは参加のしかたの一部で、美術館で禁止される理由を説明する文章ではない。\n・To introduce the curator who gives the talk：学芸員のトークは催しの一部にすぎず、学芸員本人の紹介もしていない。",
     "tips": "お知らせ文の目的は、冒頭の告知（何を始めるか）と最後の呼びかけ（We hope you will join us）に表れる。途中の細かい案内（電話・トーク・料金）だけに当てはまる選択肢は、目的としては狭すぎる。"
+  },
+  {
+    "id": "en-chobun-073",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Subject: Apply Now for a Plot at Maple Street Community Garden\n\nDear Neighbors,\n\nThe Maple Street Community Garden will open for its fifth season on April 1. This year we have 40 plots for individuals and families. Each plot is about two meters wide and four meters long, which is enough space for vegetables, herbs, or flowers.\n\nTo apply, please fill out the form on our website by March 10. If we receive more applications than we have plots, we will hold a ( A ) on March 15, and the results will be sent by email the next day. Gardeners who had a plot last year and attended at least three work days may keep the same plot without entering the lottery.\n\nThe yearly fee is $25 per plot. This covers water, shared tools, and compost. We do not want money to keep anyone out of the garden, so if the fee is difficult for you, please write to us. We can lower it or waive it, and no one else will be told.\n\nEvery gardener agrees to a few simple rules. Please use only the shared hoses, which are turned on from 6 a.m. to 8 p.m. Do not use chemical sprays of any kind; ask a volunteer if you need help with insects. Plants must stay inside your plot and must not grow taller than 1.5 meters, so that they do not block the sun for your neighbors. Finally, we ask everyone to join at least two of our monthly work days, when we clean the paths and turn the compost together.\n\nIf a plot is left without care for four weeks, we will contact the gardener first. If we hear nothing within one week, the plot will be given to the next person on the waiting list.\n\nWe look forward to growing with you!\n\nThe Garden Committee",
+    "groupId": "en-chobun-r3-7",
+    "stem": "本文の内容から、次の問いの答えとして最も適切なものを選びなさい。\nAccording to the email, who may keep the same plot without entering the lottery?",
+    "choices": [
+      "Anyone who sends the form before March 10",
+      "Gardeners who had a plot last year and attended at least two work days",
+      "People who ask the committee to lower the fee",
+      "Gardeners who had a plot last year and attended at least three work days",
+      "People whose names are on the waiting list"
+    ],
+    "answer": 3,
+    "explanation": "第2段落の最後に「Gardeners who had a plot last year and attended at least three work days may keep the same plot without entering the lottery.」（昨年区画を借りていて、作業日に3回以上参加した人は、抽選に参加せずに同じ区画を使い続けることができる）とある。条件は「昨年も借りていたこと」と「作業日に3回以上参加したこと」の2つなので、Gardeners who had a plot last year and attended at least three work days が正しい。\n\n・attended at least two work days（2回以上）：「2回」は第4段落の、全員に求める作業日の参加回数（join at least two of our monthly work days）。同じ区画を使い続ける条件は3回以上で、2回だけの人は当てはまらない。\n・Anyone who sends the form before March 10：3月10日は申し込みの締め切りで、申し込んだ人は区画が足りなければ抽選に参加する。\n・People who ask the committee to lower the fee：会費の相談ができるという話で、抽選とは関係がない。\n・People whose names are on the waiting list：順番待ちの名簿は、手入れされない区画を次に渡す相手の話である。",
+    "tips": "お知らせ文では、似た数字（作業日の「2回」と「3回」）が別々の規則に出てくることが多い。設問の語（keep the same plot, without entering the lottery）が出てくる文を探し、その文の数字だけを使う。"
+  },
+  {
+    "id": "en-chobun-074",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Subject: Apply Now for a Plot at Maple Street Community Garden\n\nDear Neighbors,\n\nThe Maple Street Community Garden will open for its fifth season on April 1. This year we have 40 plots for individuals and families. Each plot is about two meters wide and four meters long, which is enough space for vegetables, herbs, or flowers.\n\nTo apply, please fill out the form on our website by March 10. If we receive more applications than we have plots, we will hold a ( A ) on March 15, and the results will be sent by email the next day. Gardeners who had a plot last year and attended at least three work days may keep the same plot without entering the lottery.\n\nThe yearly fee is $25 per plot. This covers water, shared tools, and compost. We do not want money to keep anyone out of the garden, so if the fee is difficult for you, please write to us. We can lower it or waive it, and no one else will be told.\n\nEvery gardener agrees to a few simple rules. Please use only the shared hoses, which are turned on from 6 a.m. to 8 p.m. Do not use chemical sprays of any kind; ask a volunteer if you need help with insects. Plants must stay inside your plot and must not grow taller than 1.5 meters, so that they do not block the sun for your neighbors. Finally, we ask everyone to join at least two of our monthly work days, when we clean the paths and turn the compost together.\n\nIf a plot is left without care for four weeks, we will contact the gardener first. If we hear nothing within one week, the plot will be given to the next person on the waiting list.\n\nWe look forward to growing with you!\n\nThe Garden Committee",
+    "groupId": "en-chobun-r3-7",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "lottery",
+      "sale",
+      "lecture",
+      "festival",
+      "tour"
+    ],
+    "answer": 0,
+    "explanation": "空欄を含む文は「If we receive more applications than we have plots, we will hold a ( A ) on March 15, and the results will be sent by email the next day.」（区画の数より多くの申し込みがあった場合は、3月15日に（　）を行い、結果は翌日メールで送る）。区画より申し込みが多いときに、借りる人を決めるために行うものが入る。同じ段落の最後に「without entering the lottery」（抽選に参加せずに）とあるので、lottery（抽選）が入る。\n\n・sale（販売）／lecture（講義）／festival（祭り）／tour（見学）：どれも、区画を借りる人を決める方法にならず、「結果をメールで送る」ともつながらない。",
+    "tips": "空欄の前の条件（申し込みが区画より多い）と後ろ（結果を送る）から、「人数を絞る手段」が入るとわかる。同じ段落の後半にある the lottery が答えの手がかりになる。"
+  },
+  {
+    "id": "en-chobun-075",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Subject: Apply Now for a Plot at Maple Street Community Garden\n\nDear Neighbors,\n\nThe Maple Street Community Garden will open for its fifth season on April 1. This year we have 40 plots for individuals and families. Each plot is about two meters wide and four meters long, which is enough space for vegetables, herbs, or flowers.\n\nTo apply, please fill out the form on our website by March 10. If we receive more applications than we have plots, we will hold a ( A ) on March 15, and the results will be sent by email the next day. Gardeners who had a plot last year and attended at least three work days may keep the same plot without entering the lottery.\n\nThe yearly fee is $25 per plot. This covers water, shared tools, and compost. We do not want money to keep anyone out of the garden, so if the fee is difficult for you, please write to us. We can lower it or waive it, and no one else will be told.\n\nEvery gardener agrees to a few simple rules. Please use only the shared hoses, which are turned on from 6 a.m. to 8 p.m. Do not use chemical sprays of any kind; ask a volunteer if you need help with insects. Plants must stay inside your plot and must not grow taller than 1.5 meters, so that they do not block the sun for your neighbors. Finally, we ask everyone to join at least two of our monthly work days, when we clean the paths and turn the compost together.\n\nIf a plot is left without care for four weeks, we will contact the gardener first. If we hear nothing within one week, the plot will be given to the next person on the waiting list.\n\nWe look forward to growing with you!\n\nThe Garden Committee",
+    "groupId": "en-chobun-r3-7",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "年会費は1区画25ドルで、会費を払えない人は区画を借りることができない。",
+      "共用のホースは、一日中いつでも使うことができる。",
+      "虫の害がひどいときに限り、薬剤を散布してもよい。",
+      "区画を4週間手入れしないと、連絡なしにすぐ次の人に渡される。",
+      "植物の高さは1.5メートルまでとし、隣の区画の日当たりを妨げないようにする。"
+    ],
+    "answer": 4,
+    "explanation": "規則を説明した段落に「Plants must stay inside your plot and must not grow taller than 1.5 meters, so that they do not block the sun for your neighbors.」（植物は自分の区画の中に収め、1.5メートルより高くしてはならない。隣の人の日当たりをさえぎらないためである）とある。よって「植物の高さは1.5メートルまでとし、隣の区画の日当たりを妨げないようにする」が一致する。\n\n・会費を払えない人は借りられない：「We can lower it or waive it」（会費を下げたり免除したりできる）とあり、誤り。\n・ホースはいつでも使える：「turned on from 6 a.m. to 8 p.m.」（午前6時から午後8時まで水が出る）とあり、誤り。\n・虫の害がひどいときに限り薬剤を使える：「Do not use chemical sprays of any kind」（どんな種類の薬剤も使ってはならない）とあり、例外はない。虫で困ったらボランティアに相談する。\n・連絡なしにすぐ渡される：4週間手入れがないと、まず本人に連絡し（we will contact the gardener first）、1週間以内に返事がない場合に次の人に渡す。",
+    "tips": "規則の一致問題は、「いつでも」「〜に限り」「連絡なしにすぐ」のような条件の言い方を本文の数値・例外と照らし合わせる。本文に of any kind（どんな〜も）とあれば、例外を認める選択肢は誤り。"
+  },
+  {
+    "id": "en-chobun-076",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Subject: Apply Now for a Plot at Maple Street Community Garden\n\nDear Neighbors,\n\nThe Maple Street Community Garden will open for its fifth season on April 1. This year we have 40 plots for individuals and families. Each plot is about two meters wide and four meters long, which is enough space for vegetables, herbs, or flowers.\n\nTo apply, please fill out the form on our website by March 10. If we receive more applications than we have plots, we will hold a ( A ) on March 15, and the results will be sent by email the next day. Gardeners who had a plot last year and attended at least three work days may keep the same plot without entering the lottery.\n\nThe yearly fee is $25 per plot. This covers water, shared tools, and compost. We do not want money to keep anyone out of the garden, so if the fee is difficult for you, please write to us. We can lower it or waive it, and no one else will be told.\n\nEvery gardener agrees to a few simple rules. Please use only the shared hoses, which are turned on from 6 a.m. to 8 p.m. Do not use chemical sprays of any kind; ask a volunteer if you need help with insects. Plants must stay inside your plot and must not grow taller than 1.5 meters, so that they do not block the sun for your neighbors. Finally, we ask everyone to join at least two of our monthly work days, when we clean the paths and turn the compost together.\n\nIf a plot is left without care for four weeks, we will contact the gardener first. If we hear nothing within one week, the plot will be given to the next person on the waiting list.\n\nWe look forward to growing with you!\n\nThe Garden Committee",
+    "groupId": "en-chobun-r3-7",
+    "stem": "昨年もこの農園の区画を借りていたBさんは、昨年、月1回の作業日に2回参加した。今年も区画を使いたいが、仕事の都合で家計が苦しく、年会費の25ドルを払うのは難しい。本文の内容にしたがうとき、Bさんの行動として最も適切なものを選びなさい。",
+    "choices": [
+      "昨年の区画をそのまま使えるので、何もせずに4月1日の開園を待つ。",
+      "3月10日までにウェブサイトで申し込み、あわせて会費について委員会に相談する。",
+      "会費を払えないので、順番待ちの名簿に名前を載せてもらうよう頼む。",
+      "抽選に参加しなくてすむように、3月15日までに作業日に1回参加する。",
+      "会費の相談をすると近所の人に知られてしまうので、今年は申し込みをあきらめる。"
+    ],
+    "answer": 1,
+    "explanation": "Bさんにかかわる本文の内容は2つある。\n\n1つ目は申し込みについて。同じ区画を抽選なしで使い続けられるのは「had a plot last year and attended at least three work days」（昨年区画を借りていて、作業日に3回以上参加した人）である。Bさんの参加は2回なので当てはまらず、ほかの人と同じように3月10日までにウェブサイトの申込書を出す必要がある。\n\n2つ目は会費について。「if the fee is difficult for you, please write to us. We can lower it or waive it, and no one else will be told.」（会費が難しければ連絡してほしい。下げたり免除したりでき、ほかの人には知らされない）とある。\n\nこの2つに合うのは「3月10日までにウェブサイトで申し込み、あわせて会費について委員会に相談する」である。\n\n・何もせずに開園を待つ：作業日の参加が3回に足りないので、申し込まないと区画を借りられない。\n・順番待ちの名簿に載せてもらう：名簿は手入れされない区画を次に渡す相手の話で、会費の相談の方法ではない。\n・3月15日までに作業日に1回参加する：抽選を免除される条件は昨年の参加回数で、抽選前に作業日に出れば免除されるとは書かれていない。\n・近所の人に知られるのであきらめる：「no one else will be told」（ほかの人には知らされない）とあり、心配は当たらない。",
+    "tips": "場面への当てはめ問題は、人物の条件（昨年借りていた・参加2回・会費が苦しい）を一つずつ本文の規則に当てはめる。「3回以上」の条件を満たさない点を見落とすと、「何もせずに待つ」を選んでしまう。"
+  },
+  {
+    "id": "en-chobun-077",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Most of us have had this experience. A report is due on Friday, and we have plenty of time to finish it. Yet on Monday we clean the kitchen, on Tuesday we answer old emails, and on Wednesday we suddenly decide to organize our photos. By Thursday night, we are working in a panic and promising ourselves that next time will be different.\n\nWe usually blame poor planning for this habit. If only we had a better calendar or a stricter schedule, we think, we would get things done. Many psychologists, however, now believe that putting things off is less about time and more about feelings. When a task makes us feel bored, anxious, or unsure of ourselves, avoiding it gives us quick relief. The problem is that the relief does not last, and the task is still waiting for us, often bigger than before.\n\nSeen this way, buying a new planner may not help much. It can be more useful to deal with the feeling that the task creates. One method is to make the first step so small that it no longer seems 【daunting】. For example, instead of \"write the report,\" the first step might be \"open the file and type the title.\" ( A ) we have started, the task often feels less unpleasant than we expected, and we keep going.\n\nAnother method is to be kind to ourselves. In one study, students who forgave themselves for delaying their studies before one exam put things off less before the next one. Blaming ourselves, it seems, only adds another bad feeling to the task, which makes us want to avoid it even more.\n\nSo the next time you find yourself cleaning the kitchen instead of working, do not just ask, \"Why am I so lazy?\" Ask, \"What feeling am I trying to escape?\"",
+    "groupId": "en-chobun-r3-8",
+    "stem": "本文中の下線部【daunting】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "relaxing",
+      "boring",
+      "overwhelming",
+      "familiar",
+      "unimportant"
+    ],
+    "answer": 2,
+    "explanation": "下線部を含む文は「One method is to make the first step so small that it no longer seems 【daunting】.」（一つの方法は、最初の一歩をとても小さくして、もはや（　）と感じられないようにすることだ）。最初の一歩を小さくすることで感じなくなるのは、「大変そうで手が出ない」という気持ちである。daunting は「（大きすぎて・難しすぎて）ひるませるような、気が重くなる」という意味で、overwhelming（圧倒されるような、手に負えないような）が最も近い。\n\n・relaxing（くつろげる）：一歩を小さくすると「くつろげると感じなくなる」ことになり、文意と逆。\n・boring（退屈な）：本文には「退屈に感じる作業」も出てくるが、一歩を小さくしても退屈さが消えるとは限らず、「小さくすると感じなくなる」ものとして合わない。\n・familiar（なじみのある）／unimportant（重要でない）：小さくすることで「なじみがない」「重要でない」と感じなくなる、という流れにはならない。",
+    "tips": "so small that it no longer seems ～（とても小さくして、もう～に見えないようにする）の形から、「～」には「大きい・大変」の側の語が入ると見当がつく。知らない単語でも、文の構造から意味の向きを決められる。"
+  },
+  {
+    "id": "en-chobun-078",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Most of us have had this experience. A report is due on Friday, and we have plenty of time to finish it. Yet on Monday we clean the kitchen, on Tuesday we answer old emails, and on Wednesday we suddenly decide to organize our photos. By Thursday night, we are working in a panic and promising ourselves that next time will be different.\n\nWe usually blame poor planning for this habit. If only we had a better calendar or a stricter schedule, we think, we would get things done. Many psychologists, however, now believe that putting things off is less about time and more about feelings. When a task makes us feel bored, anxious, or unsure of ourselves, avoiding it gives us quick relief. The problem is that the relief does not last, and the task is still waiting for us, often bigger than before.\n\nSeen this way, buying a new planner may not help much. It can be more useful to deal with the feeling that the task creates. One method is to make the first step so small that it no longer seems 【daunting】. For example, instead of \"write the report,\" the first step might be \"open the file and type the title.\" ( A ) we have started, the task often feels less unpleasant than we expected, and we keep going.\n\nAnother method is to be kind to ourselves. In one study, students who forgave themselves for delaying their studies before one exam put things off less before the next one. Blaming ourselves, it seems, only adds another bad feeling to the task, which makes us want to avoid it even more.\n\nSo the next time you find yourself cleaning the kitchen instead of working, do not just ask, \"Why am I so lazy?\" Ask, \"What feeling am I trying to escape?\"",
+    "groupId": "en-chobun-r3-8",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "Unless",
+      "Until",
+      "Although",
+      "Whether",
+      "Once"
+    ],
+    "answer": 4,
+    "explanation": "空欄を含む文は「( A ) we have started, the task often feels less unpleasant than we expected, and we keep going.」（（　）始めてしまうと、作業は思っていたほど嫌なものではないと感じられることが多く、そのまま続けられる）。直前で、最初の一歩を「ファイルを開いて題名を打つ」ほど小さくする方法を紹介している。「いったん始めれば、思ったほど嫌ではない」という流れなので、Once（いったん〜すると）が入る。\n\n・Unless（〜しない限り）：「始めない限り、思ったほど嫌ではない」となり、文意と逆。\n・Until（〜するまでは）：「始めるまでは思ったほど嫌ではない」となり、始めてから楽になるという本文の流れに反する。\n・Although（〜だけれども）：「始めたけれども、思ったほど嫌ではない」は、前後が対立していないので不自然。\n・Whether（〜かどうか）：後ろに or が無く、「始めたかどうか」では主節とつながらない。",
+    "tips": "接続詞の空欄は、候補を入れて日本語にしてみると速い。Once は「いったん〜すると」の意味の接続詞として、「始めてしまえば楽になる」のような場面でよく使われる。"
+  },
+  {
+    "id": "en-chobun-079",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Most of us have had this experience. A report is due on Friday, and we have plenty of time to finish it. Yet on Monday we clean the kitchen, on Tuesday we answer old emails, and on Wednesday we suddenly decide to organize our photos. By Thursday night, we are working in a panic and promising ourselves that next time will be different.\n\nWe usually blame poor planning for this habit. If only we had a better calendar or a stricter schedule, we think, we would get things done. Many psychologists, however, now believe that putting things off is less about time and more about feelings. When a task makes us feel bored, anxious, or unsure of ourselves, avoiding it gives us quick relief. The problem is that the relief does not last, and the task is still waiting for us, often bigger than before.\n\nSeen this way, buying a new planner may not help much. It can be more useful to deal with the feeling that the task creates. One method is to make the first step so small that it no longer seems 【daunting】. For example, instead of \"write the report,\" the first step might be \"open the file and type the title.\" ( A ) we have started, the task often feels less unpleasant than we expected, and we keep going.\n\nAnother method is to be kind to ourselves. In one study, students who forgave themselves for delaying their studies before one exam put things off less before the next one. Blaming ourselves, it seems, only adds another bad feeling to the task, which makes us want to avoid it even more.\n\nSo the next time you find yourself cleaning the kitchen instead of working, do not just ask, \"Why am I so lazy?\" Ask, \"What feeling am I trying to escape?\"",
+    "groupId": "en-chobun-r3-8",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "Avoiding an unpleasant task makes us feel better, but only for a short time.",
+      "The author believes that a better calendar is the best way to stop putting things off.",
+      "In the study, students who blamed themselves delayed less before the next exam.",
+      "Starting a task usually makes it feel more unpleasant than we expected.",
+      "People put off only the tasks that they find boring."
+    ],
+    "answer": 0,
+    "explanation": "第2段落に「avoiding it gives us quick relief. The problem is that the relief does not last」（作業を避けるとすぐに気持ちが楽になる。問題は、その安心が長続きしないことだ）とある。よって Avoiding an unpleasant task makes us feel better, but only for a short time.（嫌な作業を避けると気分は良くなるが、それは短い間だけである）が一致する。\n\n・a better calendar is the best way：「良いカレンダーさえあれば」と考えるのは私たちのふだんの思い込みとして紹介されており、筆者は「buying a new planner may not help much」（新しい手帳を買ってもあまり役に立たないかもしれない）と述べている。\n・students who blamed themselves delayed less：先延ばしが減ったのは、自分を許した（forgave themselves）学生である。自分を責めると、かえって作業を避けたくなると書かれている。\n・Starting a task makes it feel more unpleasant：本文は「the task often feels less unpleasant than we expected」（思っていたほど嫌ではないと感じられることが多い）で、逆。\n・only the tasks that they find boring：先延ばしにつながる気持ちとして、退屈（bored）のほかに不安（anxious）、自信がない（unsure of ourselves）も挙げられており、only が言い過ぎ。",
+    "tips": "英文の一致問題では、only や the best way のような強い言い方と、more／less の向きに注目する。本文の less unpleasant を more unpleasant に変えた選択肢のような「逆の向き」は、比べる語を確かめればすぐに消せる。"
+  },
+  {
+    "id": "en-chobun-080",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Most of us have had this experience. A report is due on Friday, and we have plenty of time to finish it. Yet on Monday we clean the kitchen, on Tuesday we answer old emails, and on Wednesday we suddenly decide to organize our photos. By Thursday night, we are working in a panic and promising ourselves that next time will be different.\n\nWe usually blame poor planning for this habit. If only we had a better calendar or a stricter schedule, we think, we would get things done. Many psychologists, however, now believe that putting things off is less about time and more about feelings. When a task makes us feel bored, anxious, or unsure of ourselves, avoiding it gives us quick relief. The problem is that the relief does not last, and the task is still waiting for us, often bigger than before.\n\nSeen this way, buying a new planner may not help much. It can be more useful to deal with the feeling that the task creates. One method is to make the first step so small that it no longer seems 【daunting】. For example, instead of \"write the report,\" the first step might be \"open the file and type the title.\" ( A ) we have started, the task often feels less unpleasant than we expected, and we keep going.\n\nAnother method is to be kind to ourselves. In one study, students who forgave themselves for delaying their studies before one exam put things off less before the next one. Blaming ourselves, it seems, only adds another bad feeling to the task, which makes us want to avoid it even more.\n\nSo the next time you find yourself cleaning the kitchen instead of working, do not just ask, \"Why am I so lazy?\" Ask, \"What feeling am I trying to escape?\"",
+    "groupId": "en-chobun-r3-8",
+    "stem": "Cさんは、苦手な英語のプレゼン資料作りを何日も先延ばしにしてしまい、「自分はなんて怠け者なんだ」と自分を責めている。本文の筆者がCさんに勧めると考えられることとして、最も適切なものを選びなさい。",
+    "choices": [
+      "新しい手帳を買い、1週間の予定を細かく書き込んで管理する。",
+      "先延ばしにした罰として、週末の楽しみの予定をすべて取りやめる。",
+      "資料を一気に仕上げられる気分になるまで、作業を始めずに待つ。",
+      "自分を責めるのをやめ、まずスライドのファイルを開いて表紙に題名だけを入れてみる。",
+      "先延ばしの原因は時間の使い方にあるので、毎日の作業時間を記録して見直す。"
+    ],
+    "answer": 3,
+    "explanation": "筆者は、先延ばしは時間よりも気持ちの問題だと考え、2つの方法を勧めている。1つ目は、最初の一歩を「大変そうだ」と感じないほど小さくすること（例：「ファイルを開いて題名を打つ」）。2つ目は、自分にやさしくすること（be kind to ourselves）で、自分を責めると作業にさらに嫌な気持ちが加わり、ますます避けたくなると述べている。\n\nこの2つに合うのは「自分を責めるのをやめ、まずスライドのファイルを開いて表紙に題名だけを入れてみる」である。\n\n・新しい手帳を買って予定を管理する：筆者は「buying a new planner may not help much」（新しい手帳を買ってもあまり役に立たないかもしれない）と述べている。\n・罰として週末の予定をやめる：自分を責めることにあたり、筆者の考えと逆。\n・気分になるまで始めずに待つ：筆者は小さな一歩でまず始めることを勧めており、待つことは勧めていない。\n・時間の使い方が原因なので作業時間を記録する：「less about time and more about feelings」（時間よりも気持ちの問題）という筆者の考えに反する。",
+    "tips": "筆者の勧めを当てはめる問題では、筆者が否定した考え（計画・手帳の問題だという見方、自分を責めること）を含む選択肢を先に外す。残った選択肢が、本文の2つの方法（小さな一歩・自分にやさしく）の両方に合うかを確かめる。"
+  },
+  {
+    "id": "en-chobun-081",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Every autumn, the hills in many parts of the world turn yellow, orange, and red. Many people think that leaves change color because the weather becomes cold, but the real story is a little more surprising. Much of the color was inside the leaves all summer long.\n\nDuring spring and summer, leaves are busy making food for the tree from sunlight, water, and air. They do this with the help of a green substance called chlorophyll. There is so much chlorophyll in a summer leaf that its green color ( A ) everything else. Yellow and orange substances are also present, but we cannot see them.\n\nAs the days get shorter in autumn, the tree begins to prepare for winter. Making food becomes harder with less sunlight, and keeping thin leaves alive through freezing weather would cost the tree too much water and energy. So the tree stops producing chlorophyll and slowly cuts off the water supply to its leaves. As the green breaks down, the yellow and orange colors that were hidden appear at last.\n\nRed is different. In some trees, such as certain maples, the leaves produce new red substances in autumn. Scientists are still discussing why trees spend energy on 【this】 just before dropping their leaves. One idea is that the red color works like sunscreen, protecting the leaf while the tree takes back useful nutrients from it.\n\nThe weather does play a role. Sunny days and cool nights tend to produce the brightest reds, while an early frost or a very dry summer can make leaves turn brown and fall quickly. That is why the colors in the same forest can be brilliant one year and dull the next.",
+    "groupId": "en-chobun-r3-9",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "shows",
+      "hides",
+      "removes",
+      "creates",
+      "feeds"
+    ],
+    "answer": 1,
+    "explanation": "空欄を含む文は「There is so much chlorophyll in a summer leaf that its green color ( A ) everything else.」（夏の葉には葉緑素がとても多いので、その緑色がほかのすべての色を（　））。直後に「Yellow and orange substances are also present, but we cannot see them.」（黄色やだいだい色の物質もあるが、私たちには見えない）とあり、第3段落にも「the yellow and orange colors that were hidden」（隠れていた黄色やだいだい色）とある。緑色がほかの色を見えなくしているので、hides（隠す）が入る。\n\n・shows（見せる）：ほかの色は「見えない」と書かれており、逆。\n・removes（取り除く）：黄色やだいだい色の物質は夏の間も葉の中にあり（also present）、取り除かれてはいない。\n・creates（作り出す）：緑色がほかの色を作るという話ではない。\n・feeds（養う）：葉が木の養分を作る話はあるが、「色がほかのすべてを養う」では意味が通らない。",
+    "tips": "空欄の直後の文（but we cannot see them）が、空欄の言いかえになっていることが多い。「見えない」と同じ向きの語を選べばよい。"
+  },
+  {
+    "id": "en-chobun-082",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Every autumn, the hills in many parts of the world turn yellow, orange, and red. Many people think that leaves change color because the weather becomes cold, but the real story is a little more surprising. Much of the color was inside the leaves all summer long.\n\nDuring spring and summer, leaves are busy making food for the tree from sunlight, water, and air. They do this with the help of a green substance called chlorophyll. There is so much chlorophyll in a summer leaf that its green color ( A ) everything else. Yellow and orange substances are also present, but we cannot see them.\n\nAs the days get shorter in autumn, the tree begins to prepare for winter. Making food becomes harder with less sunlight, and keeping thin leaves alive through freezing weather would cost the tree too much water and energy. So the tree stops producing chlorophyll and slowly cuts off the water supply to its leaves. As the green breaks down, the yellow and orange colors that were hidden appear at last.\n\nRed is different. In some trees, such as certain maples, the leaves produce new red substances in autumn. Scientists are still discussing why trees spend energy on 【this】 just before dropping their leaves. One idea is that the red color works like sunscreen, protecting the leaf while the tree takes back useful nutrients from it.\n\nThe weather does play a role. Sunny days and cool nights tend to produce the brightest reds, while an early frost or a very dry summer can make leaves turn brown and fall quickly. That is why the colors in the same forest can be brilliant one year and dull the next.",
+    "groupId": "en-chobun-r3-9",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "How to Grow Maple Trees in Your Garden",
+      "Why Cold Weather Paints the Leaves Red",
+      "The Best Places to See Autumn Colors",
+      "Why Leaves Change Color in Autumn",
+      "How Trees Make Food from Sunlight"
+    ],
+    "answer": 3,
+    "explanation": "本文は、秋に葉の色が変わるしくみを順に説明している。夏は葉緑素の緑がほかの色を隠していること、秋に木が葉緑素を作るのをやめると隠れていた黄色やだいだい色が見えてくること、赤は秋に新しく作られること、天気が色づき方に影響することである。全体の話題は「秋に葉の色が変わる理由」なので、Why Leaves Change Color in Autumn（秋に葉の色が変わるのはなぜか）が最も適切。\n\n・Why Cold Weather Paints the Leaves Red：第1段落で「寒くなるから色が変わる」という考えは多くの人の思い込みとして紹介され、本当の話は違うと述べている。\n・How to Grow Maple Trees in Your Garden：カエデは赤くなる木の例として出てくるだけで、育て方の話はない。\n・The Best Places to See Autumn Colors：紅葉の名所は紹介していない。\n・How Trees Make Food from Sunlight：日光で養分を作る話は、緑色の理由を説明する一部にすぎない。",
+    "tips": "タイトル問題では、第1段落で否定された考え（寒さで色が変わる）をそのまま題にした選択肢がひっかけになる。本文全体が何を説明しているか（色が変わるしくみ）で選ぶ。"
+  },
+  {
+    "id": "en-chobun-083",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Every autumn, the hills in many parts of the world turn yellow, orange, and red. Many people think that leaves change color because the weather becomes cold, but the real story is a little more surprising. Much of the color was inside the leaves all summer long.\n\nDuring spring and summer, leaves are busy making food for the tree from sunlight, water, and air. They do this with the help of a green substance called chlorophyll. There is so much chlorophyll in a summer leaf that its green color ( A ) everything else. Yellow and orange substances are also present, but we cannot see them.\n\nAs the days get shorter in autumn, the tree begins to prepare for winter. Making food becomes harder with less sunlight, and keeping thin leaves alive through freezing weather would cost the tree too much water and energy. So the tree stops producing chlorophyll and slowly cuts off the water supply to its leaves. As the green breaks down, the yellow and orange colors that were hidden appear at last.\n\nRed is different. In some trees, such as certain maples, the leaves produce new red substances in autumn. Scientists are still discussing why trees spend energy on 【this】 just before dropping their leaves. One idea is that the red color works like sunscreen, protecting the leaf while the tree takes back useful nutrients from it.\n\nThe weather does play a role. Sunny days and cool nights tend to produce the brightest reds, while an early frost or a very dry summer can make leaves turn brown and fall quickly. That is why the colors in the same forest can be brilliant one year and dull the next.",
+    "groupId": "en-chobun-r3-9",
+    "stem": "本文によると、秋に葉が黄色やだいだい色に見えるようになるのはなぜか。最も適切なものを選びなさい。",
+    "choices": [
+      "寒さによって、葉の中で黄色やだいだい色の物質が新しく作られるから。",
+      "葉が、日焼け止めのような働きをする物質を多く作るから。",
+      "緑色の物質が分解されて、夏の間隠れていた黄色やだいだい色が見えるようになるから。",
+      "木が葉に送る水を増やし、そのせいで葉の色が薄くなるから。",
+      "早い霜や乾いた夏のせいで、葉が傷んでしまうから。"
+    ],
+    "answer": 2,
+    "explanation": "第3段落に「the tree stops producing chlorophyll ... As the green breaks down, the yellow and orange colors that were hidden appear at last.」（木は葉緑素を作るのをやめる。緑色が分解されるにつれて、隠れていた黄色やだいだい色がやっと現れる）とある。第2段落でも、黄色やだいだい色の物質は夏の間から葉の中にあるが、緑色に隠れて見えないと説明している。よって「緑色の物質が分解されて、夏の間隠れていた黄色やだいだい色が見えるようになるから」が正しい。\n\n・寒さで新しく作られる：黄色やだいだい色は夏の間から葉の中にあった（Much of the color was inside the leaves all summer long）。「寒さで色が変わる」は第1段落で否定された考えでもある。\n・日焼け止めのような物質を作る：日焼け止めのように働くと考えられているのは、秋に新しく作られる赤い物質の話である。\n・葉に送る水を増やす：本文では、木は葉への水の供給を少しずつ止める（cuts off the water supply）と書かれており、逆。\n・早い霜や乾いた夏：これらは葉を茶色にして早く落とす原因として書かれている。",
+    "tips": "色ごとに説明が分かれている文章では、「黄色・だいだい色＝もともとあって隠れていた」「赤＝秋に新しく作る」「茶色＝霜や乾燥」と対応表を頭の中で作ると、色を入れかえたひっかけを見分けやすい。"
+  },
+  {
+    "id": "en-chobun-084",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Every autumn, the hills in many parts of the world turn yellow, orange, and red. Many people think that leaves change color because the weather becomes cold, but the real story is a little more surprising. Much of the color was inside the leaves all summer long.\n\nDuring spring and summer, leaves are busy making food for the tree from sunlight, water, and air. They do this with the help of a green substance called chlorophyll. There is so much chlorophyll in a summer leaf that its green color ( A ) everything else. Yellow and orange substances are also present, but we cannot see them.\n\nAs the days get shorter in autumn, the tree begins to prepare for winter. Making food becomes harder with less sunlight, and keeping thin leaves alive through freezing weather would cost the tree too much water and energy. So the tree stops producing chlorophyll and slowly cuts off the water supply to its leaves. As the green breaks down, the yellow and orange colors that were hidden appear at last.\n\nRed is different. In some trees, such as certain maples, the leaves produce new red substances in autumn. Scientists are still discussing why trees spend energy on 【this】 just before dropping their leaves. One idea is that the red color works like sunscreen, protecting the leaf while the tree takes back useful nutrients from it.\n\nThe weather does play a role. Sunny days and cool nights tend to produce the brightest reds, while an early frost or a very dry summer can make leaves turn brown and fall quickly. That is why the colors in the same forest can be brilliant one year and dull the next.",
+    "groupId": "en-chobun-r3-9",
+    "stem": "本文中の下線部【this】が指す内容として最も適切なものを選びなさい。",
+    "choices": [
+      "秋になってから、葉の中で赤い物質を新しく作ること",
+      "夏の間、日光と水と空気から木の養分を作ること",
+      "葉緑素を作るのをやめること",
+      "黄色やだいだい色の物質を夏の間から葉の中にためておくこと",
+      "落ちる前の葉から、役に立つ栄養分を取り戻すこと"
+    ],
+    "answer": 0,
+    "explanation": "下線部を含む文は「Scientists are still discussing why trees spend energy on 【this】 just before dropping their leaves.」（葉を落とす直前に、木がなぜ（これ）にエネルギーを使うのかについて、科学者たちはまだ議論している）。直前の文は「In some trees, such as certain maples, the leaves produce new red substances in autumn.」（カエデの一部など、ある種の木では、秋に葉が新しく赤い物質を作る）。「葉を落とす直前にエネルギーを使う」こととして筋が通るのは、この赤い物質を新しく作ることである。続く文でも、その理由の一つとして「赤い色が日焼け止めのように働く」という考えを紹介しており、this が赤い物質を作ることを指すとわかる。よって「秋になってから、葉の中で赤い物質を新しく作ること」が正しい。\n\n・日光と水と空気から養分を作る：春と夏の葉の働きで、「葉を落とす直前」の話ではない。\n・葉緑素を作るのをやめる：作るのをやめるのはエネルギーを使うことではなく、むしろ節約にあたる。\n・黄色やだいだい色の物質をためておく：黄色やだいだい色は夏の間からある色で、第4段落の冒頭「Red is different.」（赤は違う）で話題が赤に移っている。\n・栄養分を取り戻す：下線部より後の文で、赤い色が役に立つ場面として出てくる内容。科学者が理由を議論している対象（なぜ赤を作るのか）ではない。",
+    "tips": "指示語は直前の文から探すのが基本だが、後ろの文（One idea is that the red color ...）が「その理由」を答えていることも手がかりになる。理由の説明と組み合わせて意味が通る候補を選ぶ。"
+  },
+  {
+    "id": "en-chobun-085",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "For most of my life, I believed that musical instruments were for children. If you had not started by the age of ten, I thought, it was too late. So when I signed up for cello lessons at forty-three, I told almost no one.\n\nThe first lesson was 【humbling】. I had managed a team of twenty people at work and was used to knowing what I was doing. Now I could not even hold the bow properly. My teacher, a university student named Daniel, was half my age. He watched me struggle for several minutes and then said kindly, \"Let's forget about songs for today. Just make one long, clean note.\"\n\nFor the next two months, that was almost all I did. Long notes, short notes, slow notes. The sound was often so terrible that my cat left the room whenever I opened the case. Several times I nearly quit. What kept me going was a small notebook in which I wrote down one thing each week that I could not do the week before. \"Played a note without scratching.\" \"Moved to the next string without stopping.\" Reading it on bad days reminded me that I was 【getting somewhere】, even if I could not hear it yet.\n\nLearning as an adult has its own difficulties. My fingers are stiff, and I have far less free time than a child. But I also have advantages. I practice because I want to, not because my parents make me, and I have learned to be patient with slow progress.\n\nLast month, I played a simple piece at a small concert for Daniel's students. Most of the other players were under twelve. My hands were shaking, and I made two mistakes. Afterward, a little girl came up to me and asked how long I had been playing. When I told her \"one year,\" she said, \"Me too!\" It was one of the proudest moments of my life.",
+    "groupId": "en-chobun-r3-10",
+    "stem": "本文中の下線部【humbling】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "easier than I had expected",
+      "full of exciting new songs",
+      "proof that I had a natural talent",
+      "frightening because the teacher was strict",
+      "making me realize how little I could do"
+    ],
+    "answer": 4,
+    "explanation": "下線部を含む文は「The first lesson was 【humbling】.」（最初のレッスンは（　）ものだった）。続けて筆者は、仕事では20人のチームをまとめ、何をすべきかわかっていることに慣れていたのに、「Now I could not even hold the bow properly.」（今は弓を正しく持つことさえできなかった）と書いている。自信のあった筆者が、自分の力のなさを思い知らされた場面なので、making me realize how little I could do（自分がいかに何もできないかを思い知らせる）が最も近い。humbling は「（自分の未熟さを知って）謙虚な気持ちにさせられる」という意味の形容詞である。\n\n・easier than I had expected（思ったより簡単な）：弓も正しく持てなかったので、逆。\n・full of exciting new songs（わくわくする新しい曲でいっぱいの）：先生は「Let's forget about songs for today.」（今日は曲のことは忘れよう）と言っており、合わない。\n・proof that I had a natural talent（生まれつきの才能がある証拠）：うまくできなかった場面なので、逆。\n・frightening because the teacher was strict（先生が厳しくて怖い）：先生は「said kindly」（やさしく言った）とあり、合わない。",
+    "tips": "下線部の直後の文が、その語の具体的な説明になっていることが多い。「仕事ではできる人だった → 弓も持てなかった」という落差から、意味の向き（自信を失わせる）をつかむ。"
+  },
+  {
+    "id": "en-chobun-086",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "For most of my life, I believed that musical instruments were for children. If you had not started by the age of ten, I thought, it was too late. So when I signed up for cello lessons at forty-three, I told almost no one.\n\nThe first lesson was 【humbling】. I had managed a team of twenty people at work and was used to knowing what I was doing. Now I could not even hold the bow properly. My teacher, a university student named Daniel, was half my age. He watched me struggle for several minutes and then said kindly, \"Let's forget about songs for today. Just make one long, clean note.\"\n\nFor the next two months, that was almost all I did. Long notes, short notes, slow notes. The sound was often so terrible that my cat left the room whenever I opened the case. Several times I nearly quit. What kept me going was a small notebook in which I wrote down one thing each week that I could not do the week before. \"Played a note without scratching.\" \"Moved to the next string without stopping.\" Reading it on bad days reminded me that I was 【getting somewhere】, even if I could not hear it yet.\n\nLearning as an adult has its own difficulties. My fingers are stiff, and I have far less free time than a child. But I also have advantages. I practice because I want to, not because my parents make me, and I have learned to be patient with slow progress.\n\nLast month, I played a simple piece at a small concert for Daniel's students. Most of the other players were under twelve. My hands were shaking, and I made two mistakes. Afterward, a little girl came up to me and asked how long I had been playing. When I told her \"one year,\" she said, \"Me too!\" It was one of the proudest moments of my life.",
+    "groupId": "en-chobun-r3-10",
+    "stem": "本文中の下線部【getting somewhere】の意味として最も適切なものを選びなさい。",
+    "choices": [
+      "どこか遠くの場所へ出かけようとしていること",
+      "そろそろチェロをやめる時期に近づいていること",
+      "少しずつでも上達していること",
+      "演奏会に出られるほど上手になったこと",
+      "先生に才能を認められ始めていること"
+    ],
+    "answer": 2,
+    "explanation": "下線部を含む文は「Reading it on bad days reminded me that I was 【getting somewhere】, even if I could not hear it yet.」（調子の悪い日にそれを読むと、まだ音には表れていなくても、自分が（　）ことを思い出させてくれた）。it は、毎週「前の週にはできなかったことで、できるようになったこと」を1つずつ書いたノートを指す。それを読んで思い出すのは、自分が少しずつ前に進んでいることである。get somewhere は「（努力が実って）進歩する、うまくいき始める」という意味の口語表現なので、「少しずつでも上達していること」が正しい。\n\n・どこか遠くへ出かける：get somewhere を文字どおりに「どこかに着く」と読んだ誤り。ここでは場所の話ではない。\n・やめる時期に近づいている：ノートは「続ける支え」（What kept me going）として書かれており、逆。\n・演奏会に出られるほど上手になった：「even if I could not hear it yet」（まだ音には表れていなくても）とあり、言い過ぎ。演奏会の話は1年後のことである。\n・先生に才能を認められ始めている：ノートは自分で書いたもので、先生の評価の話はない。",
+    "tips": "get somewhere のように、やさしい語を組み合わせた口語表現は、文字どおりの意味（どこかに着く）ではなく比ゆの意味で使われることが多い。直前の「できるようになったことのノート」と、後ろの even if（たとえ〜でも）から意味を決める。"
+  },
+  {
+    "id": "en-chobun-087",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "For most of my life, I believed that musical instruments were for children. If you had not started by the age of ten, I thought, it was too late. So when I signed up for cello lessons at forty-three, I told almost no one.\n\nThe first lesson was 【humbling】. I had managed a team of twenty people at work and was used to knowing what I was doing. Now I could not even hold the bow properly. My teacher, a university student named Daniel, was half my age. He watched me struggle for several minutes and then said kindly, \"Let's forget about songs for today. Just make one long, clean note.\"\n\nFor the next two months, that was almost all I did. Long notes, short notes, slow notes. The sound was often so terrible that my cat left the room whenever I opened the case. Several times I nearly quit. What kept me going was a small notebook in which I wrote down one thing each week that I could not do the week before. \"Played a note without scratching.\" \"Moved to the next string without stopping.\" Reading it on bad days reminded me that I was 【getting somewhere】, even if I could not hear it yet.\n\nLearning as an adult has its own difficulties. My fingers are stiff, and I have far less free time than a child. But I also have advantages. I practice because I want to, not because my parents make me, and I have learned to be patient with slow progress.\n\nLast month, I played a simple piece at a small concert for Daniel's students. Most of the other players were under twelve. My hands were shaking, and I made two mistakes. Afterward, a little girl came up to me and asked how long I had been playing. When I told her \"one year,\" she said, \"Me too!\" It was one of the proudest moments of my life.",
+    "groupId": "en-chobun-r3-10",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "筆者は子どものころにチェロを習っていて、40代になって再び始めた。",
+      "筆者は、毎週できるようになったことを1つずつノートに書き留めていた。",
+      "先生のダニエルは、最初のレッスンから簡単な曲を弾かせた。",
+      "筆者は、大人のほうが子どもより練習の時間をとりやすいと考えている。",
+      "演奏会で、筆者は一度も間違えずに弾くことができた。"
+    ],
+    "answer": 1,
+    "explanation": "第3段落に「a small notebook in which I wrote down one thing each week that I could not do the week before」（前の週にはできなかったことを、毎週1つずつ書き留めた小さなノート）とある。よって「筆者は、毎週できるようになったことを1つずつノートに書き留めていた」が一致する。\n\n・子どものころに習っていて再び始めた：筆者は「10歳までに始めなければ遅すぎる」と考えていて、43歳で初めてレッスンに申し込んだ。子どものころに習っていたとは書かれていない。\n・最初のレッスンから曲を弾かせた：先生は「Let's forget about songs for today. Just make one long, clean note.」（今日は曲のことは忘れて、長くきれいな音を1つ出そう）と言った。\n・大人のほうが練習の時間をとりやすい：「I have far less free time than a child」（子どもよりずっと自由な時間が少ない）とあり、逆。\n・一度も間違えずに弾けた：「I made two mistakes」（2回間違えた）とあり、誤り。",
+    "tips": "体験談の一致問題は、年齢・回数・時間の多い少ないなど、具体的な事実を本文と一つずつ照らし合わせると速い。far less（ずっと少ない）のような比較の向きは逆にされやすい。"
+  },
+  {
+    "id": "en-chobun-088",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "For most of my life, I believed that musical instruments were for children. If you had not started by the age of ten, I thought, it was too late. So when I signed up for cello lessons at forty-three, I told almost no one.\n\nThe first lesson was 【humbling】. I had managed a team of twenty people at work and was used to knowing what I was doing. Now I could not even hold the bow properly. My teacher, a university student named Daniel, was half my age. He watched me struggle for several minutes and then said kindly, \"Let's forget about songs for today. Just make one long, clean note.\"\n\nFor the next two months, that was almost all I did. Long notes, short notes, slow notes. The sound was often so terrible that my cat left the room whenever I opened the case. Several times I nearly quit. What kept me going was a small notebook in which I wrote down one thing each week that I could not do the week before. \"Played a note without scratching.\" \"Moved to the next string without stopping.\" Reading it on bad days reminded me that I was 【getting somewhere】, even if I could not hear it yet.\n\nLearning as an adult has its own difficulties. My fingers are stiff, and I have far less free time than a child. But I also have advantages. I practice because I want to, not because my parents make me, and I have learned to be patient with slow progress.\n\nLast month, I played a simple piece at a small concert for Daniel's students. Most of the other players were under twelve. My hands were shaking, and I made two mistakes. Afterward, a little girl came up to me and asked how long I had been playing. When I told her \"one year,\" she said, \"Me too!\" It was one of the proudest moments of my life.",
+    "groupId": "en-chobun-r3-10",
+    "stem": "本文の最後で、少女の「Me too!」という言葉が、筆者にとって人生で最も誇らしい瞬間の一つになったのはなぜだと考えられるか。最も適切なものを選びなさい。",
+    "choices": [
+      "年齢に関係なく、同じ1年を練習してきた仲間として自分を見てもらえたから。",
+      "少女が、筆者の演奏を子どもたちの中で一番上手だとほめてくれたから。",
+      "少女が、筆者に自分の先生になってほしいと頼んできたから。",
+      "演奏会で間違えたことに、誰も気づかなかったとわかったから。",
+      "少女も、大人になってから楽器を始めた人だとわかったから。"
+    ],
+    "answer": 0,
+    "explanation": "筆者は第1段落で、楽器は子どものためのもので、10歳までに始めなければ遅すぎると長い間思い込んでいたと書いている。43歳でレッスンを始めたことも、ほとんど誰にも言わなかった。演奏会では、ほかの出演者の多くが12歳未満で、筆者は2回間違えた。それでも、少女は演奏歴を聞いて「1年」と答えた筆者に「Me too!」（わたしも！）と言った。少女は筆者を「遅れて始めた大人」ではなく、同じ期間練習してきた仲間として見たのである。年齢を気にしていた筆者にとって、それが何よりうれしかったと考えられる。よって「年齢に関係なく、同じ1年を練習してきた仲間として自分を見てもらえたから」が最も適切。\n\n・一番上手だとほめてくれた：少女は演奏歴をたずねただけで、上手さをほめてはいない。筆者は2回間違えてもいる。\n・先生になってほしいと頼んだ：そのような話はない。\n・間違いに誰も気づかなかった：本文に書かれておらず、少女の「Me too!」とも関係がない。\n・少女も大人になってから始めた：少女は「a little girl」（小さな女の子）で、出演者の多くは12歳未満である。「Me too!」は「わたしも1年」という意味。",
+    "tips": "筆者の気持ちを推し量る問題は、冒頭の思い込み（楽器は子どものもの）と結末の出来事を結びつけると答えが見える。体験談では、最初と最後が対応するように書かれていることが多い。"
+  },
+  {
+    "id": "en-chobun-089",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Subject: Two-Step Sign-In Starts on June 3\n\nTo: All Staff\nFrom: IT Support\n\nStarting on Monday, June 3, everyone will need to use two-step sign-in to open their work email and the company file system from outside the office. This change is part of our effort to protect company information after several staff members received fake emails last month that tried to steal their passwords.\n\nHere is how it works. After you type your password, you will be asked for a six-digit code. The code will appear in the SecureKey app on your phone and changes every 30 seconds. This means that even if someone learns your password, they cannot sign in without your phone.\n\nPlease set up the app before June 3. It takes about ten minutes, and step-by-step instructions are attached to this email. If you do not have a work phone and prefer not to install the app on your personal phone, you can borrow a small key-shaped device from the IT desk on the second floor. 【It】 shows a new code each time you press its button.\n\nYou will not need a code when you sign in from a computer inside the office, so your daily work here will not change. When you work from home or travel, however, you will be asked for a code once every seven days on each device.\n\nIf you lose your phone or the device, call the IT help line right away ( A ) we can block your account until you get a replacement. Please never share a code with anyone, even if the caller says they are from IT Support. We will never ask you for one.\n\nThank you for helping us keep our information safe.",
+    "groupId": "en-chobun-r3-11",
+    "stem": "本文の内容から、次の問いの答えとして最も適切なものを選びなさい。\nAccording to the email, when will staff NOT need to enter a code?",
+    "choices": [
+      "When they sign in from a computer inside the office",
+      "When they work from home on Mondays",
+      "When they travel for less than seven days",
+      "When they borrow a device from the IT desk",
+      "When they have already typed their password once"
+    ],
+    "answer": 0,
+    "explanation": "第4段落に「You will not need a code when you sign in from a computer inside the office」（社内のパソコンからサインインするときは、コードは必要ない）とある。よって When they sign in from a computer inside the office（社内のパソコンからサインインするとき）が正しい。\n\n・When they work from home on Mondays：Monday は2段階サインインが始まる日（6月3日の月曜日）の話。在宅勤務のときは、端末ごとに7日に1回コードを求められる。\n・When they travel for less than seven days：「7日」はコードを求められる間隔（once every seven days）で、出張の日数ではない。出張中もコードは必要。\n・When they borrow a device from the IT desk：借りる機器はコードを表示するためのもので、借りればコードが不要になるわけではない。\n・When they have already typed their password once：パスワードを入力した後にコードを求められるしくみで、パスワードだけでは入れない。",
+    "tips": "NOT を含む設問は、本文の not need／will not のような否定の文を探すと速い。「7日」「月曜日」のように本文の別の場所の数字や語を組み合わせた選択肢は、ひっかけであることが多い。"
+  },
+  {
+    "id": "en-chobun-090",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Subject: Two-Step Sign-In Starts on June 3\n\nTo: All Staff\nFrom: IT Support\n\nStarting on Monday, June 3, everyone will need to use two-step sign-in to open their work email and the company file system from outside the office. This change is part of our effort to protect company information after several staff members received fake emails last month that tried to steal their passwords.\n\nHere is how it works. After you type your password, you will be asked for a six-digit code. The code will appear in the SecureKey app on your phone and changes every 30 seconds. This means that even if someone learns your password, they cannot sign in without your phone.\n\nPlease set up the app before June 3. It takes about ten minutes, and step-by-step instructions are attached to this email. If you do not have a work phone and prefer not to install the app on your personal phone, you can borrow a small key-shaped device from the IT desk on the second floor. 【It】 shows a new code each time you press its button.\n\nYou will not need a code when you sign in from a computer inside the office, so your daily work here will not change. When you work from home or travel, however, you will be asked for a code once every seven days on each device.\n\nIf you lose your phone or the device, call the IT help line right away ( A ) we can block your account until you get a replacement. Please never share a code with anyone, even if the caller says they are from IT Support. We will never ask you for one.\n\nThank you for helping us keep our information safe.",
+    "groupId": "en-chobun-r3-11",
+    "stem": "本文中の空欄 ( A ) に入る語句として最も適切なものを選びなさい。",
+    "choices": [
+      "even though",
+      "unless",
+      "as if",
+      "so that",
+      "whether"
+    ],
+    "answer": 3,
+    "explanation": "空欄を含む文は「If you lose your phone or the device, call the IT help line right away ( A ) we can block your account until you get a replacement.」（スマートフォンや機器をなくしたら、代わりのものを受け取るまでアカウントを止められる（　）、すぐにITヘルプラインに電話してほしい）。すぐに電話してほしいのは、アカウントを止める「ため」なので、目的を表す so that（〜できるように）が入る。\n\n・even though（〜にもかかわらず）：「止められるにもかかわらず電話して」では、前後が対立しておらず意味が通らない。\n・unless（〜しない限り）：「止められない限り電話して」となり、文意に合わない。\n・as if（まるで〜のように）：様子のたとえで、ここでは使えない。\n・whether（〜かどうか）：「止められるかどうか電話して」では、call とつながらない。",
+    "tips": "so that の後ろには can／will などの助動詞が続くことが多い。空欄の後ろに we can があり、前が「〜してください」という依頼なら、目的の so that を最初に疑う。"
+  },
+  {
+    "id": "en-chobun-091",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Subject: Two-Step Sign-In Starts on June 3\n\nTo: All Staff\nFrom: IT Support\n\nStarting on Monday, June 3, everyone will need to use two-step sign-in to open their work email and the company file system from outside the office. This change is part of our effort to protect company information after several staff members received fake emails last month that tried to steal their passwords.\n\nHere is how it works. After you type your password, you will be asked for a six-digit code. The code will appear in the SecureKey app on your phone and changes every 30 seconds. This means that even if someone learns your password, they cannot sign in without your phone.\n\nPlease set up the app before June 3. It takes about ten minutes, and step-by-step instructions are attached to this email. If you do not have a work phone and prefer not to install the app on your personal phone, you can borrow a small key-shaped device from the IT desk on the second floor. 【It】 shows a new code each time you press its button.\n\nYou will not need a code when you sign in from a computer inside the office, so your daily work here will not change. When you work from home or travel, however, you will be asked for a code once every seven days on each device.\n\nIf you lose your phone or the device, call the IT help line right away ( A ) we can block your account until you get a replacement. Please never share a code with anyone, even if the caller says they are from IT Support. We will never ask you for one.\n\nThank you for helping us keep our information safe.",
+    "groupId": "en-chobun-r3-11",
+    "stem": "本文中の下線部【It】が指すものとして最も適切なものを選びなさい。",
+    "choices": [
+      "ITサポートの電話窓口",
+      "社員が個人で持っているスマートフォン",
+      "SecureKeyアプリの設定手順書",
+      "2階にあるITデスク",
+      "ITデスクで借りられる、鍵の形をした小さな機器"
+    ],
+    "answer": 4,
+    "explanation": "下線部を含む文は「【It】 shows a new code each time you press its button.」（それは、ボタンを押すたびに新しいコードを表示する）。直前の文は「you can borrow a small key-shaped device from the IT desk on the second floor」（2階のITデスクで、鍵の形をした小さな機器を借りることができる）。ボタンを押すとコードを表示するのは、この借りられる機器である。よって「ITデスクで借りられる、鍵の形をした小さな機器」が正しい。\n\n・個人のスマートフォン：直前の文に出てくるが、アプリのコードは「30秒ごとに変わる」（changes every 30 seconds）と説明されており、ボタンを押すたびに変わるのではない。また、この文はアプリを入れたくない人のための別の方法の説明である。\n・ITデスク：同じ文に出てくる場所だが、場所がボタンを押されてコードを表示することはない。\n・ITサポートの電話窓口／アプリの設定手順書：下線部とは別の段落の話で、ボタンもコードの表示もない。",
+    "tips": "It の候補が直前の文に複数あるときは、述語（shows a new code, press its button）が当てはまるかどうかで決める。「ボタンがあってコードを出すもの」に当てはまるのは機器だけである。"
+  },
+  {
+    "id": "en-chobun-092",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Subject: Two-Step Sign-In Starts on June 3\n\nTo: All Staff\nFrom: IT Support\n\nStarting on Monday, June 3, everyone will need to use two-step sign-in to open their work email and the company file system from outside the office. This change is part of our effort to protect company information after several staff members received fake emails last month that tried to steal their passwords.\n\nHere is how it works. After you type your password, you will be asked for a six-digit code. The code will appear in the SecureKey app on your phone and changes every 30 seconds. This means that even if someone learns your password, they cannot sign in without your phone.\n\nPlease set up the app before June 3. It takes about ten minutes, and step-by-step instructions are attached to this email. If you do not have a work phone and prefer not to install the app on your personal phone, you can borrow a small key-shaped device from the IT desk on the second floor. 【It】 shows a new code each time you press its button.\n\nYou will not need a code when you sign in from a computer inside the office, so your daily work here will not change. When you work from home or travel, however, you will be asked for a code once every seven days on each device.\n\nIf you lose your phone or the device, call the IT help line right away ( A ) we can block your account until you get a replacement. Please never share a code with anyone, even if the caller says they are from IT Support. We will never ask you for one.\n\nThank you for helping us keep our information safe.",
+    "groupId": "en-chobun-r3-11",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "The new sign-in rule was introduced because a staff member lost a work phone.",
+      "Staff must enter a code every time they open their email at home.",
+      "Staff who do not want to use their own phones for work have another way to get codes.",
+      "IT Support may call staff and ask them to read out a code.",
+      "The code in the app stays the same for a whole day."
+    ],
+    "answer": 2,
+    "explanation": "第3段落に「If you do not have a work phone and prefer not to install the app on your personal phone, you can borrow a small key-shaped device from the IT desk」（仕事用のスマートフォンがなく、個人のスマートフォンにアプリを入れたくない場合は、ITデスクで鍵の形をした小さな機器を借りられる）とある。よって Staff who do not want to use their own phones for work have another way to get codes.（仕事に自分のスマートフォンを使いたくない社員には、コードを受け取る別の方法がある）が一致する。\n\n・because a staff member lost a work phone：導入の理由は、先月、何人かの社員がパスワードを盗もうとする偽のメールを受け取ったことである。\n・every time they open their email at home：在宅や出張のときにコードを求められるのは「once every seven days on each device」（端末ごとに7日に1回）で、毎回ではない。\n・IT Support may call staff and ask for a code：「We will never ask you for one.」（私たちがコードをたずねることは決してない）とあり、逆。\n・stays the same for a whole day：コードは「changes every 30 seconds」（30秒ごとに変わる）。",
+    "tips": "正しい選択肢は、本文の具体的な語（the app on your personal phone, a key-shaped device）を抽象的な言い方（use their own phones, another way）に言いかえていることが多い。every time や never のような頻度の語は、本文の数字（7日に1回・30秒ごと）と照らし合わせる。"
+  },
+  {
+    "id": "en-chobun-093",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Before satellites and electronic maps, sailors approaching a rocky coast at night faced a serious danger. They could not see the rocks, and they often did not know exactly where they were. For hundreds of years, lighthouses were their best protection.\n\nBuilding a light was only half the problem. On a dark night, one light on the shore looks very much like another, and a captain who mistook one lighthouse for a different one could steer straight into danger. To solve this, each lighthouse was given its own \"signature.\" One might shine steadily, another might flash once every five seconds, and a third might give two quick flashes followed by a long dark pause. Sailors carried lists of these patterns, so by counting the seconds between flashes, they could ( A ) which lighthouse they were looking at, and therefore where they were.\n\nKeeping the light burning was the job of the lighthouse keeper. Before electricity, the lamps burned oil, and the keeper had to climb the tower several times a night to trim the wicks and add fuel. The large glass lenses had to be cleaned every day, because even a thin layer of smoke could make the light much weaker. On foggy nights, when the light could not be seen, some keepers sounded a horn or rang a bell for hours.\n\nThe work was lonely. Many lighthouses stood on small islands, and keepers and their families might not see another person for weeks. Yet many keepers took great pride in never letting the light go out.\n\nToday, almost all lighthouses run automatically, and ships find their way with satellite signals. Still, many lighthouses remain in service as a 【backup】 in case electronic systems fail, and their patterns of light continue to send the same message they always have: you are here, and you are not alone.",
+    "groupId": "en-chobun-r3-12",
+    "stem": "本文中の下線部【backup】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "a historic decoration",
+      "a popular tourist spot",
+      "something to rely on if the main system fails",
+      "the most important system on a ship",
+      "a warning of bad weather"
+    ],
+    "answer": 2,
+    "explanation": "下線部を含む文は「many lighthouses remain in service as a 【backup】 in case electronic systems fail」（電子機器が故障した場合に備えて、多くの灯台が（　）として使われ続けている）。今の船は衛星の信号で進路を決めるが、それが使えなくなったときのために灯台が残されている。backup は「予備、控え」という意味なので、something to rely on if the main system fails（主な仕組みが使えなくなったときに頼れるもの）が最も近い。\n\n・a historic decoration（歴史的な飾り）／a popular tourist spot（人気の観光地）：灯台は「in service」（使われ続けている）とあり、飾りや観光のために残されているのではない。\n・the most important system on a ship（船で最も重要な仕組み）：今の船は主に衛星の信号を使っており、灯台は電子機器が故障したときの備えである。\n・a warning of bad weather（悪天候の警告）：灯台が天気を知らせるという話はない。",
+    "tips": "in case ～ fail（～が故障した場合に備えて）が、backup（予備）の意味を説明している。下線部の後ろの in case ／ if 節は、意味の手がかりになりやすい。"
+  },
+  {
+    "id": "en-chobun-094",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Before satellites and electronic maps, sailors approaching a rocky coast at night faced a serious danger. They could not see the rocks, and they often did not know exactly where they were. For hundreds of years, lighthouses were their best protection.\n\nBuilding a light was only half the problem. On a dark night, one light on the shore looks very much like another, and a captain who mistook one lighthouse for a different one could steer straight into danger. To solve this, each lighthouse was given its own \"signature.\" One might shine steadily, another might flash once every five seconds, and a third might give two quick flashes followed by a long dark pause. Sailors carried lists of these patterns, so by counting the seconds between flashes, they could ( A ) which lighthouse they were looking at, and therefore where they were.\n\nKeeping the light burning was the job of the lighthouse keeper. Before electricity, the lamps burned oil, and the keeper had to climb the tower several times a night to trim the wicks and add fuel. The large glass lenses had to be cleaned every day, because even a thin layer of smoke could make the light much weaker. On foggy nights, when the light could not be seen, some keepers sounded a horn or rang a bell for hours.\n\nThe work was lonely. Many lighthouses stood on small islands, and keepers and their families might not see another person for weeks. Yet many keepers took great pride in never letting the light go out.\n\nToday, almost all lighthouses run automatically, and ships find their way with satellite signals. Still, many lighthouses remain in service as a 【backup】 in case electronic systems fail, and their patterns of light continue to send the same message they always have: you are here, and you are not alone.",
+    "groupId": "en-chobun-r3-12",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "ignore",
+      "identify",
+      "hide",
+      "imagine",
+      "choose"
+    ],
+    "answer": 1,
+    "explanation": "空欄を含む文は「Sailors carried lists of these patterns, so by counting the seconds between flashes, they could ( A ) which lighthouse they were looking at, and therefore where they were.」（船乗りはこうした光り方の一覧を持っていたので、光と光の間の秒数を数えることで、自分が見ているのがどの灯台かを（　）ことができ、それによって自分がどこにいるかもわかった）。光り方の一覧と照らし合わせて、どの灯台かを見分けるという流れなので、identify（特定する、見分ける）が入る。\n\n・ignore（無視する）：無視しては、自分のいる場所がわからない。\n・hide（隠す）：船乗りが灯台を隠すという話ではない。\n・imagine（想像する）：秒数を数えて一覧と照らし合わせるので、想像ではなく確かめている。「and therefore where they were」（それで居場所がわかった）ともつながらない。\n・choose（選ぶ）：見えている灯台は船乗りが選ぶものではない。",
+    "tips": "空欄の後ろの which lighthouse ...（どの灯台か）と、前の「一覧を持っていた」「秒数を数えた」から、「調べて突き止める」意味の動詞が入るとわかる。identify は長文で「特定する・見分ける」の意味でよく出る。"
+  },
+  {
+    "id": "en-chobun-095",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Before satellites and electronic maps, sailors approaching a rocky coast at night faced a serious danger. They could not see the rocks, and they often did not know exactly where they were. For hundreds of years, lighthouses were their best protection.\n\nBuilding a light was only half the problem. On a dark night, one light on the shore looks very much like another, and a captain who mistook one lighthouse for a different one could steer straight into danger. To solve this, each lighthouse was given its own \"signature.\" One might shine steadily, another might flash once every five seconds, and a third might give two quick flashes followed by a long dark pause. Sailors carried lists of these patterns, so by counting the seconds between flashes, they could ( A ) which lighthouse they were looking at, and therefore where they were.\n\nKeeping the light burning was the job of the lighthouse keeper. Before electricity, the lamps burned oil, and the keeper had to climb the tower several times a night to trim the wicks and add fuel. The large glass lenses had to be cleaned every day, because even a thin layer of smoke could make the light much weaker. On foggy nights, when the light could not be seen, some keepers sounded a horn or rang a bell for hours.\n\nThe work was lonely. Many lighthouses stood on small islands, and keepers and their families might not see another person for weeks. Yet many keepers took great pride in never letting the light go out.\n\nToday, almost all lighthouses run automatically, and ships find their way with satellite signals. Still, many lighthouses remain in service as a 【backup】 in case electronic systems fail, and their patterns of light continue to send the same message they always have: you are here, and you are not alone.",
+    "groupId": "en-chobun-r3-12",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "How to Become a Lighthouse Keeper Today",
+      "Why Ships No Longer Need Lighthouses",
+      "The Invention of Satellite Navigation",
+      "How Lighthouses Guided Sailors Through the Night",
+      "Life with a Family on a Small Island"
+    ],
+    "answer": 3,
+    "explanation": "本文は、夜の海岸で船乗りを守ってきた灯台について、灯台ごとに光り方を変えて見分けられるようにしたこと、灯台守が明かりを守った仕事と暮らし、今も予備として使われていることを順に述べている。全体の話題は「灯台が夜の船乗りをどう導いてきたか」なので、How Lighthouses Guided Sailors Through the Night（灯台はどのように夜の船乗りを導いたか）が最も適切。\n\n・How to Become a Lighthouse Keeper Today：今はほとんどの灯台が自動で動いており、灯台守になる方法の話はない。\n・Why Ships No Longer Need Lighthouses：最終段落で、今も多くの灯台が予備として使われていると述べており、本文の内容に反する。\n・The Invention of Satellite Navigation：衛星は灯台以前・以後の比較で触れられているだけで、その発明の話はない。\n・Life with a Family on a Small Island：島での孤独な暮らしは、灯台守の仕事を説明する一部にすぎない。",
+    "tips": "タイトルは、本文の各段落（見分け方・灯台守の仕事・現在の役割）をすべて含む広さのものを選ぶ。一つの段落だけの話（島の暮らし）や、最終段落と逆の主張（もう必要ない）は外す。"
+  },
+  {
+    "id": "en-chobun-096",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Before satellites and electronic maps, sailors approaching a rocky coast at night faced a serious danger. They could not see the rocks, and they often did not know exactly where they were. For hundreds of years, lighthouses were their best protection.\n\nBuilding a light was only half the problem. On a dark night, one light on the shore looks very much like another, and a captain who mistook one lighthouse for a different one could steer straight into danger. To solve this, each lighthouse was given its own \"signature.\" One might shine steadily, another might flash once every five seconds, and a third might give two quick flashes followed by a long dark pause. Sailors carried lists of these patterns, so by counting the seconds between flashes, they could ( A ) which lighthouse they were looking at, and therefore where they were.\n\nKeeping the light burning was the job of the lighthouse keeper. Before electricity, the lamps burned oil, and the keeper had to climb the tower several times a night to trim the wicks and add fuel. The large glass lenses had to be cleaned every day, because even a thin layer of smoke could make the light much weaker. On foggy nights, when the light could not be seen, some keepers sounded a horn or rang a bell for hours.\n\nThe work was lonely. Many lighthouses stood on small islands, and keepers and their families might not see another person for weeks. Yet many keepers took great pride in never letting the light go out.\n\nToday, almost all lighthouses run automatically, and ships find their way with satellite signals. Still, many lighthouses remain in service as a 【backup】 in case electronic systems fail, and their patterns of light continue to send the same message they always have: you are here, and you are not alone.",
+    "groupId": "en-chobun-r3-12",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "All lighthouses used the same pattern of light so that sailors would not be confused.",
+      "Keepers cleaned the lenses only on foggy nights.",
+      "Most lighthouse keepers lived in large towns near the coast.",
+      "Most lighthouses today still need a keeper to light the lamps each night.",
+      "When fog hid the light, some keepers used sound to warn ships."
+    ],
+    "answer": 4,
+    "explanation": "第3段落に「On foggy nights, when the light could not be seen, some keepers sounded a horn or rang a bell for hours.」（霧の夜、明かりが見えないときには、何時間も警笛を鳴らしたり鐘を鳴らしたりする灯台守もいた）とある。警笛や鐘は音で船に知らせる方法なので、When fog hid the light, some keepers used sound to warn ships.（霧で明かりが見えないとき、音を使って船に知らせる灯台守もいた）が一致する。\n\n・All lighthouses used the same pattern：灯台ごとに違う光り方（its own \"signature\"）を与えて、見分けられるようにした。逆。\n・cleaned the lenses only on foggy nights：レンズは「had to be cleaned every day」（毎日掃除しなければならなかった）。\n・lived in large towns near the coast：「Many lighthouses stood on small islands」（多くの灯台は小さな島にあった）とあり、何週間も人に会わないこともあった。\n・still need a keeper：「almost all lighthouses run automatically」（ほとんどすべての灯台が自動で動いている）とあり、逆。",
+    "tips": "正しい選択肢は、本文の具体的な行動（sounded a horn or rang a bell）を一般的な語（used sound）にまとめて言いかえている。all／only／most のような範囲を表す語が本文と合っているかを確かめると、誤りの選択肢を速く消せる。"
+  },
+  {
+    "id": "en-chobun-097",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "When Priya started working from home, she was delighted to give up her daily commute. No more crowded trains, no more waiting in the rain. She could 【roll out of bed】 at 8:55 and be at her desk by nine. For the first few weeks, it felt like a gift.\n\nBy the third month, however, something felt wrong. She found it hard to start work in the morning, and in the evening she could not stop. She would close her laptop at seven, open it again at nine to \"check one thing,\" and still be answering messages at midnight. Her kitchen table was her office, and her office was her kitchen table. There was no clear line between work and the rest of her life.\n\nWhat Priya had lost, she realized, was not the train ride itself but 【what it did for her】. The forty minutes each way had given her time to shift from home mode to work mode and back again. On the way in, she planned her day. On the way home, she let go of the problems of the office before she walked through her front door.\n\nSo she created a \"fake commute.\" Every morning, she now puts on her shoes and walks around the block for fifteen minutes before sitting down at her desk. In the evening, she shuts down her laptop, puts it in a drawer, and takes the same walk again. The walk is short, but it works like a door between two rooms.\n\nPriya is not the only one. Many remote workers have found their own ways to mark the start and end of the day, such as changing their clothes, listening to the same song, or making a cup of tea. What these habits share is simple: they tell the brain that one part of the day has ended and another has begun. ( A ), work can quietly take over the whole day.",
+    "groupId": "en-chobun-r3-13",
+    "stem": "本文中の下線部【roll out of bed】の意味として最も適切なものを選びなさい。",
+    "choices": [
+      "寝返りを打って、ベッドから転がり落ちる",
+      "ベッドを部屋の外へ運び出す",
+      "寝坊して、仕事の始まりに遅れる",
+      "ベッドに入ったまま仕事を始める",
+      "起きてすぐ、ほとんど支度をせずに動き出す"
+    ],
+    "answer": 4,
+    "explanation": "下線部を含む文は「She could 【roll out of bed】 at 8:55 and be at her desk by nine.」（8時55分に（　）、9時には机に着いていることができた）。在宅勤務になって通勤がなくなり、起きてから5分で仕事を始められるようになった、という場面である。roll out of bed は「（支度もそこそこに）起きる、起き出す」という意味のくだけた表現なので、「起きてすぐ、ほとんど支度をせずに動き出す」が正しい。\n\n・寝返りを打ってベッドから転がり落ちる：roll（転がる）を文字どおりに読んだ誤り。\n・ベッドを部屋の外へ運び出す：ベッドを動かす話ではない。\n・寝坊して仕事に遅れる：9時には机に着いているので、遅れてはいない。\n・ベッドに入ったまま仕事を始める：「be at her desk by nine」（9時には机にいる）とあり、合わない。",
+    "tips": "熟語の意味は、前後の時刻（8:55 → by nine）のような具体的な情報で確かめる。「5分で机に着ける」ことがわかれば、「起きてすぐ動き出す」の意味に絞れる。"
+  },
+  {
+    "id": "en-chobun-098",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "When Priya started working from home, she was delighted to give up her daily commute. No more crowded trains, no more waiting in the rain. She could 【roll out of bed】 at 8:55 and be at her desk by nine. For the first few weeks, it felt like a gift.\n\nBy the third month, however, something felt wrong. She found it hard to start work in the morning, and in the evening she could not stop. She would close her laptop at seven, open it again at nine to \"check one thing,\" and still be answering messages at midnight. Her kitchen table was her office, and her office was her kitchen table. There was no clear line between work and the rest of her life.\n\nWhat Priya had lost, she realized, was not the train ride itself but 【what it did for her】. The forty minutes each way had given her time to shift from home mode to work mode and back again. On the way in, she planned her day. On the way home, she let go of the problems of the office before she walked through her front door.\n\nSo she created a \"fake commute.\" Every morning, she now puts on her shoes and walks around the block for fifteen minutes before sitting down at her desk. In the evening, she shuts down her laptop, puts it in a drawer, and takes the same walk again. The walk is short, but it works like a door between two rooms.\n\nPriya is not the only one. Many remote workers have found their own ways to mark the start and end of the day, such as changing their clothes, listening to the same song, or making a cup of tea. What these habits share is simple: they tell the brain that one part of the day has ended and another has begun. ( A ), work can quietly take over the whole day.",
+    "groupId": "en-chobun-r3-13",
+    "stem": "本文中の空欄 ( A ) に入る語句として最も適切なものを選びなさい。",
+    "choices": [
+      "Otherwise",
+      "As a result",
+      "For example",
+      "In addition",
+      "Similarly"
+    ],
+    "answer": 0,
+    "explanation": "空欄の直前は「What these habits share is simple: they tell the brain that one part of the day has ended and another has begun.」（こうした習慣に共通することは単純で、一日の一つの区切りが終わり、次の区切りが始まったことを脳に知らせるのである）。空欄の文は「( A ), work can quietly take over the whole day.」（（　）、仕事がいつの間にか一日全体を占めてしまいかねない）。「区切りを知らせる習慣がなければ、仕事が一日中に広がる」という関係なので、Otherwise（そうしなければ、さもないと）が入る。第2段落のプリヤのように、区切りがないと夜中まで仕事をしてしまうという話ともつながる。\n\n・As a result（その結果）：「区切りを知らせる → その結果、仕事が一日を占める」となり、習慣の効果と逆になる。\n・For example（たとえば）：後ろの文は前の文の例ではない。\n・In addition（さらに）：習慣の良い点に「仕事が一日を占める」という悪い点を付け加えることになり、つながらない。\n・Similarly（同様に）：前の文と似た内容が続くわけではない。",
+    "tips": "Otherwise は「前の文の内容が成り立たなければ」という意味で、後ろには悪い結果が来ることが多い。前が「良い習慣の働き」、後ろが「悪い結果」なら、まず Otherwise を疑う。"
+  },
+  {
+    "id": "en-chobun-099",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "When Priya started working from home, she was delighted to give up her daily commute. No more crowded trains, no more waiting in the rain. She could 【roll out of bed】 at 8:55 and be at her desk by nine. For the first few weeks, it felt like a gift.\n\nBy the third month, however, something felt wrong. She found it hard to start work in the morning, and in the evening she could not stop. She would close her laptop at seven, open it again at nine to \"check one thing,\" and still be answering messages at midnight. Her kitchen table was her office, and her office was her kitchen table. There was no clear line between work and the rest of her life.\n\nWhat Priya had lost, she realized, was not the train ride itself but 【what it did for her】. The forty minutes each way had given her time to shift from home mode to work mode and back again. On the way in, she planned her day. On the way home, she let go of the problems of the office before she walked through her front door.\n\nSo she created a \"fake commute.\" Every morning, she now puts on her shoes and walks around the block for fifteen minutes before sitting down at her desk. In the evening, she shuts down her laptop, puts it in a drawer, and takes the same walk again. The walk is short, but it works like a door between two rooms.\n\nPriya is not the only one. Many remote workers have found their own ways to mark the start and end of the day, such as changing their clothes, listening to the same song, or making a cup of tea. What these habits share is simple: they tell the brain that one part of the day has ended and another has begun. ( A ), work can quietly take over the whole day.",
+    "groupId": "en-chobun-r3-13",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "The Hidden Costs of Taking the Train",
+      "Why Remote Workers Should Return to the Office",
+      "A Short Walk That Separates Work from Home",
+      "How to Answer Messages More Quickly",
+      "The Best Songs to Start Your Workday"
+    ],
+    "answer": 2,
+    "explanation": "本文は、在宅勤務で通勤がなくなったプリヤが、仕事と生活の区切りを失って夜中まで働くようになったこと、通勤には気持ちを切りかえる働きがあったと気づいたこと、そこで朝と夕方に15分歩く「にせの通勤」を始めたことを述べ、最後に多くの在宅勤務者が一日の始まりと終わりに区切りの習慣を持っていると広げている。中心は「短い散歩で仕事と家を分ける」ことなので、A Short Walk That Separates Work from Home（仕事と家を分ける短い散歩）が最も適切。\n\n・The Hidden Costs of Taking the Train：電車通勤の負担は冒頭で軽く触れられるだけで、むしろ通勤の良い面に気づく話である。\n・Why Remote Workers Should Return to the Office：プリヤは会社に戻らず、家で「にせの通勤」を工夫している。\n・How to Answer Messages More Quickly：夜中までメッセージに返信していたのは問題の例で、速く返信する方法の話ではない。\n・The Best Songs to Start Your Workday：同じ曲を聞くことは、区切りの習慣の例の一つにすぎない。",
+    "tips": "体験談のタイトルは、問題（区切りがなくなった）と解決策（短い散歩）の両方を含むものを選ぶ。最終段落の例（曲・お茶）の一つだけを取り上げた題は狭すぎる。"
+  },
+  {
+    "id": "en-chobun-100",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "When Priya started working from home, she was delighted to give up her daily commute. No more crowded trains, no more waiting in the rain. She could 【roll out of bed】 at 8:55 and be at her desk by nine. For the first few weeks, it felt like a gift.\n\nBy the third month, however, something felt wrong. She found it hard to start work in the morning, and in the evening she could not stop. She would close her laptop at seven, open it again at nine to \"check one thing,\" and still be answering messages at midnight. Her kitchen table was her office, and her office was her kitchen table. There was no clear line between work and the rest of her life.\n\nWhat Priya had lost, she realized, was not the train ride itself but 【what it did for her】. The forty minutes each way had given her time to shift from home mode to work mode and back again. On the way in, she planned her day. On the way home, she let go of the problems of the office before she walked through her front door.\n\nSo she created a \"fake commute.\" Every morning, she now puts on her shoes and walks around the block for fifteen minutes before sitting down at her desk. In the evening, she shuts down her laptop, puts it in a drawer, and takes the same walk again. The walk is short, but it works like a door between two rooms.\n\nPriya is not the only one. Many remote workers have found their own ways to mark the start and end of the day, such as changing their clothes, listening to the same song, or making a cup of tea. What these habits share is simple: they tell the brain that one part of the day has ended and another has begun. ( A ), work can quietly take over the whole day.",
+    "groupId": "en-chobun-r3-13",
+    "stem": "本文中の下線部【what it did for her】が指す内容として最も適切なものを選びなさい。",
+    "choices": [
+      "毎朝決まった時刻に起きる習慣をつけてくれたこと",
+      "家での自分と仕事をする自分とを切りかえる時間を与えてくれたこと",
+      "混んだ電車に乗ったり雨の中で待ったりする時間をなくしてくれたこと",
+      "電車の中で、仕事のメッセージに返信する時間をくれたこと",
+      "毎日歩くことで、運動不足を解消してくれたこと"
+    ],
+    "answer": 1,
+    "explanation": "下線部を含む文は「What Priya had lost, she realized, was not the train ride itself but 【what it did for her】.」（プリヤが失ったのは、電車に乗ることそのものではなく、それが自分にしてくれていたことだと気づいた）。it は the train ride（電車での通勤）を指し、下線部は「通勤が彼女にもたらしていたもの」である。その中身は直後の文で「The forty minutes each way had given her time to shift from home mode to work mode and back again.」（片道40分の時間が、家の自分から仕事の自分へ、そしてまた家の自分へと切りかえる時間になっていた）と説明され、行きに一日の計画を立て、帰りに仕事の悩みを手放していたと続く。よって「家での自分と仕事をする自分とを切りかえる時間を与えてくれたこと」が正しい。\n\n・決まった時刻に起きる習慣：起きる時刻の話は在宅勤務になってからの気楽さとして出てくるだけで、通勤がもたらしていたものとしては書かれていない。\n・混んだ電車や雨の中で待つ時間をなくした：それをなくしたのは在宅勤務のほうで、通勤がしてくれたことではない。逆の関係である。\n・電車の中でメッセージに返信する時間：本文にない。メッセージに返信していたのは、在宅勤務で区切りがなくなった後の夜中の話である。\n・歩くことで運動不足を解消：歩くのはプリヤが始めた「にせの通勤」で、目的も運動ではなく気持ちの切りかえである。",
+    "tips": "what it did for her のように中身がぼんやりした下線部は、直後の文で具体的に言いかえられていることが多い。「not A but B」（AではなくB）の形なら、B の説明を後ろに探す。"
+  },
+  {
+    "id": "en-chobun-101",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Imagine that you are new at your job and stuck on a problem. A colleague at the next desk could probably solve it in five minutes, but you hesitate. You do not want to bother her, and you worry that she will say no or think less of you. So you spend the whole afternoon struggling alone.\n\nIf this sounds familiar, research suggests that you may be wrong about how others will react. In a series of experiments, psychologists asked people to approach strangers with small requests, such as borrowing a phone or being shown the way to a nearby building. Before they started, the participants guessed how many people they would need to ask before someone agreed. In almost every case, their guesses were far too high. Strangers were roughly twice as likely to say yes as the participants had expected.\n\nWhy do we make this mistake? When we imagine asking for help, we focus on the cost to the other person: their time and effort. We forget that saying no to someone's face is not easy, and that most people actually enjoy being useful.\n\nBeing asked can even be a compliment. It shows that you trust the other person's knowledge or skill. Studies have also found that people who ask for advice are often seen as more ( A ), not less, especially when the task is difficult.\n\nThis does not mean we should ask for help with everything. Asking a coworker to do your entire job is not the same as asking for ten minutes of advice. But the next time you hesitate, remember that the person next to you is probably more 【willing】 than you think. A short question could save you an afternoon, and it might even make your colleague's day a little better.",
+    "groupId": "en-chobun-r3-14",
+    "stem": "本文中の下線部【willing】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "busy",
+      "nervous",
+      "annoyed",
+      "ready to help",
+      "clever"
+    ],
+    "answer": 3,
+    "explanation": "下線部を含む文は「remember that the person next to you is probably more 【willing】 than you think」（隣の人は、たぶんあなたが思っているより（　）ということを思い出してほしい）。本文は、人は頼みを引き受けてもらえる見込みを低く見積もりがちで、実際には思ったよりずっと多くの人が引き受けてくれると述べている。willing は「進んで〜する、快く応じる」という意味なので、ready to help（手を貸す気がある）が最も近い。\n\n・busy（忙しい）／annoyed（いらいらした）：頼みごとをためらう理由として私たちが心配しがちなことで、筆者は「思っているより〜だ」と、その心配を打ち消している。意味も反対の向きになる。\n・nervous（緊張した）：頼まれる側が緊張しているという話ではない。\n・clever（頭がよい）：頼まれる人の知識や技術にも触れているが、willing の意味（快く応じる）とは違う。",
+    "tips": "more ～ than you think（思っているより～）の文は、本文の主張（実際には引き受けてくれる人が多い）を言い直していることが多い。主張と同じ向きの語を選べばよい。"
+  },
+  {
+    "id": "en-chobun-102",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Imagine that you are new at your job and stuck on a problem. A colleague at the next desk could probably solve it in five minutes, but you hesitate. You do not want to bother her, and you worry that she will say no or think less of you. So you spend the whole afternoon struggling alone.\n\nIf this sounds familiar, research suggests that you may be wrong about how others will react. In a series of experiments, psychologists asked people to approach strangers with small requests, such as borrowing a phone or being shown the way to a nearby building. Before they started, the participants guessed how many people they would need to ask before someone agreed. In almost every case, their guesses were far too high. Strangers were roughly twice as likely to say yes as the participants had expected.\n\nWhy do we make this mistake? When we imagine asking for help, we focus on the cost to the other person: their time and effort. We forget that saying no to someone's face is not easy, and that most people actually enjoy being useful.\n\nBeing asked can even be a compliment. It shows that you trust the other person's knowledge or skill. Studies have also found that people who ask for advice are often seen as more ( A ), not less, especially when the task is difficult.\n\nThis does not mean we should ask for help with everything. Asking a coworker to do your entire job is not the same as asking for ten minutes of advice. But the next time you hesitate, remember that the person next to you is probably more 【willing】 than you think. A short question could save you an afternoon, and it might even make your colleague's day a little better.",
+    "groupId": "en-chobun-r3-14",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "lazy",
+      "weak",
+      "annoying",
+      "lonely",
+      "competent"
+    ],
+    "answer": 4,
+    "explanation": "空欄を含む文は「Studies have also found that people who ask for advice are often seen as more ( A ), not less, especially when the task is difficult.」（研究では、助言を求める人は、とくに作業が難しいときに、（　）が低くではなく高く見られることが多いこともわかった）。第1段落で、私たちは頼むと「think less of you」（自分を低く評価される）のではないかと心配すると書かれていた。「not less」（低くではなく）はその心配を打ち消す言い方であり、同じ段落でも頼まれることは「a compliment」（ほめ言葉）になると述べている。助言を求める人が、かえって高く評価される点として合うのは competent（有能な）である。\n\n・lazy（怠けた）／weak（弱い）／annoying（迷惑な）：どれも悪い評価で、「頼むことはほめ言葉にもなる」という段落の流れと、「not less」で心配を打ち消す形に合わない。\n・lonely（孤独な）：評価の高い低いの話ではなく、文脈とつながらない。",
+    "tips": "空欄の後ろの not less（低くではなく）は、「ふつうは低く見られると思われているが、実は逆」という意味の合図。段落の主張（頼むことはほめ言葉）と同じ向きの、良い評価の語を選ぶ。"
+  },
+  {
+    "id": "en-chobun-103",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Imagine that you are new at your job and stuck on a problem. A colleague at the next desk could probably solve it in five minutes, but you hesitate. You do not want to bother her, and you worry that she will say no or think less of you. So you spend the whole afternoon struggling alone.\n\nIf this sounds familiar, research suggests that you may be wrong about how others will react. In a series of experiments, psychologists asked people to approach strangers with small requests, such as borrowing a phone or being shown the way to a nearby building. Before they started, the participants guessed how many people they would need to ask before someone agreed. In almost every case, their guesses were far too high. Strangers were roughly twice as likely to say yes as the participants had expected.\n\nWhy do we make this mistake? When we imagine asking for help, we focus on the cost to the other person: their time and effort. We forget that saying no to someone's face is not easy, and that most people actually enjoy being useful.\n\nBeing asked can even be a compliment. It shows that you trust the other person's knowledge or skill. Studies have also found that people who ask for advice are often seen as more ( A ), not less, especially when the task is difficult.\n\nThis does not mean we should ask for help with everything. Asking a coworker to do your entire job is not the same as asking for ten minutes of advice. But the next time you hesitate, remember that the person next to you is probably more 【willing】 than you think. A short question could save you an afternoon, and it might even make your colleague's day a little better.",
+    "groupId": "en-chobun-r3-14",
+    "stem": "本文の内容と一致しないものを選びなさい。",
+    "choices": [
+      "実験の参加者は、頼みを引き受けてもらえる見込みを実際より高く見積もっていた。",
+      "助けを求めることは、相手の知識や技術を信頼していると示すことにもなる。",
+      "人に何かを頼むことを想像するとき、私たちは相手が払う時間や手間に目を向けがちである。",
+      "筆者は、どんなことでも人に頼めばよいと言っているわけではない。",
+      "実験では、知らない人に電話を借りるなどの小さな頼みごとをした。"
+    ],
+    "answer": 0,
+    "explanation": "第2段落によると、参加者は「誰かが引き受けてくれるまでに何人に頼む必要があるか」を予想し、その予想は「far too high」（多すぎた）。必要な人数を多く見積もったということは、1人1人が引き受けてくれる見込みを低く見積もっていたということである。実際、知らない人は参加者の予想の約2倍の割合で引き受けてくれた。よって「見込みを実際より高く見積もっていた」は本文と一致しない。\n\n・相手の知識や技術を信頼していると示す：第4段落「It shows that you trust the other person's knowledge or skill.」と一致する。\n・相手の時間や手間に目を向けがち：第3段落「we focus on the cost to the other person: their time and effort」と一致する。\n・何でも頼めばよいわけではない：第5段落「This does not mean we should ask for help with everything.」と一致する。\n・電話を借りるなどの小さな頼みごと：第2段落「small requests, such as borrowing a phone」と一致する。",
+    "tips": "「予想した人数が多すぎた」＝「引き受けてもらえる見込みを低く見積もった」のように、数の多い少ないと見込みの高い低いは向きが逆になる。何を予想したのか（人数か、見込みか）を確かめてから向きを判断する。"
+  },
+  {
+    "id": "en-chobun-104",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Imagine that you are new at your job and stuck on a problem. A colleague at the next desk could probably solve it in five minutes, but you hesitate. You do not want to bother her, and you worry that she will say no or think less of you. So you spend the whole afternoon struggling alone.\n\nIf this sounds familiar, research suggests that you may be wrong about how others will react. In a series of experiments, psychologists asked people to approach strangers with small requests, such as borrowing a phone or being shown the way to a nearby building. Before they started, the participants guessed how many people they would need to ask before someone agreed. In almost every case, their guesses were far too high. Strangers were roughly twice as likely to say yes as the participants had expected.\n\nWhy do we make this mistake? When we imagine asking for help, we focus on the cost to the other person: their time and effort. We forget that saying no to someone's face is not easy, and that most people actually enjoy being useful.\n\nBeing asked can even be a compliment. It shows that you trust the other person's knowledge or skill. Studies have also found that people who ask for advice are often seen as more ( A ), not less, especially when the task is difficult.\n\nThis does not mean we should ask for help with everything. Asking a coworker to do your entire job is not the same as asking for ten minutes of advice. But the next time you hesitate, remember that the person next to you is probably more 【willing】 than you think. A short question could save you an afternoon, and it might even make your colleague's day a little better.",
+    "groupId": "en-chobun-r3-14",
+    "stem": "入社2か月のDさんは、表計算ソフトの関数がうまく作れず、もう1時間も悩んでいる。隣の席の先輩はこのソフトにくわしい。本文の筆者の考えにしたがうとき、Dさんの行動として最も適切なものを選びなさい。",
+    "choices": [
+      "先輩の時間を奪うのは悪いので、終業まで自分一人で調べ続ける。",
+      "先輩に、この作業をすべて代わりにやってもらえないか頼む。",
+      "先輩に少しだけ時間をもらい、関数の作り方を教えてほしいと頼む。",
+      "先輩に断られると気まずいので、面識のない他部署の人にメールで頼む。",
+      "先輩に頼りないと思われないよう、わかったふりをして作業を進める。"
+    ],
+    "answer": 2,
+    "explanation": "筆者は、私たちは相手の負担を大きく考えすぎて頼むのをためらうが、実際には思っているより多くの人が快く引き受けてくれること、助言を求める人はかえって有能だと見られることを述べている。一方で、「Asking a coworker to do your entire job is not the same as asking for ten minutes of advice.」（同僚に仕事をまるごと頼むことは、10分の助言を求めることとは違う）とも書いている。くわしい先輩に、短い時間で教えてもらうよう頼むのが筆者の考えに合うので、「先輩に少しだけ時間をもらい、関数の作り方を教えてほしいと頼む」が最も適切。\n\n・一人で調べ続ける：第1段落の「午後じゅう一人で苦しむ」例と同じで、筆者はそれを避けるよう勧めている。\n・作業をすべて代わりにやってもらう：筆者は、仕事をまるごと頼むことと短い助言を求めることを区別している。\n・面識のない他部署の人にメールで頼む：断られることを心配しすぎるのは筆者が「思い違い」とする考えで、くわしい人が隣にいるのに遠回りになる。\n・わかったふりをする：低く評価されるという心配は当たらないと筆者は述べており、問題も解決しない。",
+    "tips": "当てはめ問題では、筆者の主張（頼んでよい）だけでなく、条件や限度（仕事をまるごと頼むのは別）にも合う選択肢を選ぶ。主張だけを見ると「すべて代わりにやってもらう」を選んでしまう。"
+  },
+  {
+    "id": "en-chobun-105",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Summer Internship at Riverbend Community Radio\n\nHave you ever wondered what happens behind the microphone? Riverbend Community Radio, our city's local radio station, is looking for three interns to join us this summer.\n\nThe internship runs for eight weeks, from July 7 to August 29. Interns work three days a week, from 10 a.m. to 4 p.m. You will help our team research topics for the morning news, write short reports, record interviews with local people, and edit sound files. In the final two weeks, each intern will produce a five-minute program of their own, which will be broadcast on a Saturday afternoon in September.\n\nWe are looking for students aged 18 or over who live or study in the city. No experience in radio is needed, ( A ) you are comfortable talking with people you have never met. Interns should bring their own laptop. We will provide headphones, recorders, and all the software you need.\n\nThis is an unpaid position, as we are a nonprofit station run mostly by volunteers. However, we will cover travel costs within the city and provide lunch on working days. Interns who complete the program will receive a letter of recommendation from our station manager.\n\nTo apply, send us a short audio recording, no longer than two minutes, in which you introduce a place in the city that you love. We are not looking for a perfect voice; we want to hear how you tell a story. Please also include a one-page résumé. Send 【both】 to our email address by June 6. We will invite selected applicants for an interview in the middle of June.",
+    "groupId": "en-chobun-r3-15",
+    "stem": "本文の内容から、次の問いの答えとして最も適切なものを選びなさい。\nAccording to the notice, what do interns need to bring?",
+    "choices": [
+      "Headphones",
+      "Their own laptop",
+      "A recorder",
+      "Their lunch",
+      "A letter of recommendation"
+    ],
+    "answer": 1,
+    "explanation": "第3段落に「Interns should bring their own laptop.」（インターンは自分のノートパソコンを持ってくること）とある。よって Their own laptop が正しい。\n\n・Headphones／A recorder：直後の文に「We will provide headphones, recorders, and all the software you need.」（ヘッドホン、録音機、必要なソフトはすべて局が用意する）とあり、持参する必要はない。\n・Their lunch：「provide lunch on working days」（勤務日には昼食を出す）とあり、持参は不要。\n・A letter of recommendation：推薦状は、インターンを終えた人が局長から「受け取る」もので、持ってくるものではない。",
+    "tips": "募集要項では、「持参するもの（bring）」と「用意されるもの（provide）」が並べて書かれることが多い。動詞が bring か provide かで、選択肢を素早く分けられる。"
+  },
+  {
+    "id": "en-chobun-106",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Summer Internship at Riverbend Community Radio\n\nHave you ever wondered what happens behind the microphone? Riverbend Community Radio, our city's local radio station, is looking for three interns to join us this summer.\n\nThe internship runs for eight weeks, from July 7 to August 29. Interns work three days a week, from 10 a.m. to 4 p.m. You will help our team research topics for the morning news, write short reports, record interviews with local people, and edit sound files. In the final two weeks, each intern will produce a five-minute program of their own, which will be broadcast on a Saturday afternoon in September.\n\nWe are looking for students aged 18 or over who live or study in the city. No experience in radio is needed, ( A ) you are comfortable talking with people you have never met. Interns should bring their own laptop. We will provide headphones, recorders, and all the software you need.\n\nThis is an unpaid position, as we are a nonprofit station run mostly by volunteers. However, we will cover travel costs within the city and provide lunch on working days. Interns who complete the program will receive a letter of recommendation from our station manager.\n\nTo apply, send us a short audio recording, no longer than two minutes, in which you introduce a place in the city that you love. We are not looking for a perfect voice; we want to hear how you tell a story. Please also include a one-page résumé. Send 【both】 to our email address by June 6. We will invite selected applicants for an interview in the middle of June.",
+    "groupId": "en-chobun-r3-15",
+    "stem": "本文中の空欄 ( A ) に入る語句として最も適切なものを選びなさい。",
+    "choices": [
+      "even if",
+      "so that",
+      "as long as",
+      "because",
+      "unless"
+    ],
+    "answer": 2,
+    "explanation": "空欄を含む文は「No experience in radio is needed, ( A ) you are comfortable talking with people you have never met.」（初対面の人と話すことが苦にならない（　）、ラジオの経験は必要ない）。経験は問わないが、その代わりに「初対面の人と気軽に話せること」が求められている、という条件の関係なので、as long as（〜でさえあれば、〜する限り）が入る。インターンの仕事に地域の人へのインタビューが含まれていることとも合う。\n\n・even if（たとえ〜でも）：「初対面の人と話すのが苦にならなくても経験は不要」となり、条件として意味をなさない。\n・so that（〜するように）：「話すのが苦にならないように経験は不要」では、目的の関係にならない。\n・because（〜なので）：「話すのが苦にならないので経験は不要」では、応募者一般への条件にならず、理由として筋が通らない。\n・unless（〜でない限り）：「話すのが苦にならない人でない限り経験は不要」となり、意味が逆になる。",
+    "tips": "「〜は不要、ただし…ならば」という条件は as long as で表す。unless（〜でない限り）と取り違えると意味が逆になるので、候補を入れて日本語にして確かめる。"
+  },
+  {
+    "id": "en-chobun-107",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Summer Internship at Riverbend Community Radio\n\nHave you ever wondered what happens behind the microphone? Riverbend Community Radio, our city's local radio station, is looking for three interns to join us this summer.\n\nThe internship runs for eight weeks, from July 7 to August 29. Interns work three days a week, from 10 a.m. to 4 p.m. You will help our team research topics for the morning news, write short reports, record interviews with local people, and edit sound files. In the final two weeks, each intern will produce a five-minute program of their own, which will be broadcast on a Saturday afternoon in September.\n\nWe are looking for students aged 18 or over who live or study in the city. No experience in radio is needed, ( A ) you are comfortable talking with people you have never met. Interns should bring their own laptop. We will provide headphones, recorders, and all the software you need.\n\nThis is an unpaid position, as we are a nonprofit station run mostly by volunteers. However, we will cover travel costs within the city and provide lunch on working days. Interns who complete the program will receive a letter of recommendation from our station manager.\n\nTo apply, send us a short audio recording, no longer than two minutes, in which you introduce a place in the city that you love. We are not looking for a perfect voice; we want to hear how you tell a story. Please also include a one-page résumé. Send 【both】 to our email address by June 6. We will invite selected applicants for an interview in the middle of June.",
+    "groupId": "en-chobun-r3-15",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "Interns will be paid for each day they work.",
+      "Only students who have worked in radio before can apply.",
+      "Interns must buy their own recording equipment.",
+      "Applicants should send a recording that is at least five minutes long.",
+      "Interns will get help with the cost of travel within the city."
+    ],
+    "answer": 4,
+    "explanation": "第4段落に「we will cover travel costs within the city」（市内の交通費は局が負担する）とある。よって Interns will get help with the cost of travel within the city.（インターンは市内の交通費の補助を受けられる）が一致する。\n\n・paid for each day they work：「This is an unpaid position」（無給の仕事である）とあり、逆。\n・Only students who have worked in radio before：「No experience in radio is needed」（ラジオの経験は必要ない）とあり、逆。\n・buy their own recording equipment：録音機などは局が用意する（We will provide ... recorders）。\n・a recording that is at least five minutes long：応募の録音は「no longer than two minutes」（2分以内）。5分は、最後の2週間に作る番組の長さである。",
+    "tips": "お知らせ文の数字は、何についての数字か（応募の録音は2分以内、番組は5分）を区別して読む。unpaid（無給）と cover travel costs（交通費は負担）のように、お金の話は「出ないもの」と「出るもの」を分けて確かめる。"
+  },
+  {
+    "id": "en-chobun-108",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Summer Internship at Riverbend Community Radio\n\nHave you ever wondered what happens behind the microphone? Riverbend Community Radio, our city's local radio station, is looking for three interns to join us this summer.\n\nThe internship runs for eight weeks, from July 7 to August 29. Interns work three days a week, from 10 a.m. to 4 p.m. You will help our team research topics for the morning news, write short reports, record interviews with local people, and edit sound files. In the final two weeks, each intern will produce a five-minute program of their own, which will be broadcast on a Saturday afternoon in September.\n\nWe are looking for students aged 18 or over who live or study in the city. No experience in radio is needed, ( A ) you are comfortable talking with people you have never met. Interns should bring their own laptop. We will provide headphones, recorders, and all the software you need.\n\nThis is an unpaid position, as we are a nonprofit station run mostly by volunteers. However, we will cover travel costs within the city and provide lunch on working days. Interns who complete the program will receive a letter of recommendation from our station manager.\n\nTo apply, send us a short audio recording, no longer than two minutes, in which you introduce a place in the city that you love. We are not looking for a perfect voice; we want to hear how you tell a story. Please also include a one-page résumé. Send 【both】 to our email address by June 6. We will invite selected applicants for an interview in the middle of June.",
+    "groupId": "en-chobun-r3-15",
+    "stem": "本文中の下線部【both】が指すものとして最も適切なものを選びなさい。",
+    "choices": [
+      "好きな場所を2分以内で紹介する録音と、1枚の履歴書",
+      "局長の推薦状と、1枚の履歴書",
+      "自分で作った5分の番組と、2分以内の録音",
+      "自分のノートパソコンと、ヘッドホン",
+      "面接の日程の希望と、2分以内の録音"
+    ],
+    "answer": 0,
+    "explanation": "下線部を含む文は「Send 【both】 to our email address by June 6.」（6月6日までに（両方）をメールで送ること）。応募のしかたを述べた最終段落では、「send us a short audio recording, no longer than two minutes, in which you introduce a place in the city that you love」（市内の好きな場所を紹介する、2分以内の短い録音を送ること）と「Please also include a one-page résumé.」（1枚の履歴書も付けること）の2つを求めている。both はこの2つを指すので、「好きな場所を2分以内で紹介する録音と、1枚の履歴書」が正しい。\n\n・局長の推薦状と履歴書：推薦状はインターンを終えた人が受け取るもので、応募で送るものではない。\n・5分の番組と2分以内の録音：5分の番組はインターンの最後の2週間に作るもので、応募の時点ではまだない。\n・ノートパソコンとヘッドホン：持ち物と局が用意するものの話で、メールでは送れない。\n・面接の日程の希望と録音：面接は局が選んだ応募者を招くもので、日程の希望を送るようには書かれていない。",
+    "tips": "both（両方）は、直前に挙げられた2つのものを指す。下線部のある段落の中で、send・include のように「送るもの」を表す動詞の目的語を2つ拾えば答えになる。"
+  },
+  {
+    "id": "en-chobun-109",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Have you ever joined the shortest line at the supermarket, only to watch the people in the next line move ahead of you? It can feel as if the universe is against you. In fact, there is a simple reason why the other line so often seems faster.\n\nSuppose there are three checkout lines. Even if they all move at the same average speed, each line will sometimes be the quickest and sometimes not. One customer pays with a pile of coins, another has an item without a price tag, and suddenly a line stops. Since you can stand in only one of the three lines, there is a two-in-three chance that one of the others will finish before yours. In other words, the odds are against you from the start.\n\nOur memory makes things worse. We hardly notice the days when our line moves smoothly, but we remember clearly the times we were stuck behind someone arguing about a coupon. Being stuck also feels ( A ) than it really is. Researchers have found that people who wait without knowing how long the wait will be tend to overestimate the time they spent.\n\nThis is why many banks and airports now use a single \"snake\" line that feeds several counters. Everyone waits in the same line, so no one has to worry about choosing the wrong one. The wait may not be any shorter, but it feels fairer, and people complain less.\n\nThere are also small tricks that make waiting easier to 【put up with】. Mirrors near elevators give people something to look at. Screens that show the expected waiting time reduce worry. Some theme parks deliberately show waiting times that are longer than the real ones, so that visitors are pleasantly surprised when they reach the front sooner than they were told.",
+    "groupId": "en-chobun-r3-16",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "longer",
+      "shorter",
+      "cheaper",
+      "quieter",
+      "easier"
+    ],
+    "answer": 0,
+    "explanation": "空欄を含む文は「Being stuck also feels ( A ) than it really is.」（足止めされることは、実際よりも（　）感じられもする）。直後の文に「people who wait without knowing how long the wait will be tend to overestimate the time they spent」（待ち時間がどれくらいかわからないまま待つ人は、待った時間を多めに見積もる傾向がある）とある。待った時間を実際より長く感じるということなので、longer（より長い）が入る。\n\n・shorter（より短い）：直後の文の overestimate（多めに見積もる）と逆。\n・cheaper（より安い）／quieter（より静かな）：待ち時間の話とつながらない。\n・easier（より楽な）：段落は「記憶が事態をさらに悪くする」（Our memory makes things worse）という内容で、楽に感じるという話ではない。",
+    "tips": "比較の空欄は、直後の具体的な説明（overestimate the time＝時間を多めに見積もる）から向きを決める。段落の最初の文（makes things worse）で、良い向きか悪い向きかも確かめられる。"
+  },
+  {
+    "id": "en-chobun-110",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Have you ever joined the shortest line at the supermarket, only to watch the people in the next line move ahead of you? It can feel as if the universe is against you. In fact, there is a simple reason why the other line so often seems faster.\n\nSuppose there are three checkout lines. Even if they all move at the same average speed, each line will sometimes be the quickest and sometimes not. One customer pays with a pile of coins, another has an item without a price tag, and suddenly a line stops. Since you can stand in only one of the three lines, there is a two-in-three chance that one of the others will finish before yours. In other words, the odds are against you from the start.\n\nOur memory makes things worse. We hardly notice the days when our line moves smoothly, but we remember clearly the times we were stuck behind someone arguing about a coupon. Being stuck also feels ( A ) than it really is. Researchers have found that people who wait without knowing how long the wait will be tend to overestimate the time they spent.\n\nThis is why many banks and airports now use a single \"snake\" line that feeds several counters. Everyone waits in the same line, so no one has to worry about choosing the wrong one. The wait may not be any shorter, but it feels fairer, and people complain less.\n\nThere are also small tricks that make waiting easier to 【put up with】. Mirrors near elevators give people something to look at. Screens that show the expected waiting time reduce worry. Some theme parks deliberately show waiting times that are longer than the real ones, so that visitors are pleasantly surprised when they reach the front sooner than they were told.",
+    "groupId": "en-chobun-r3-16",
+    "stem": "本文中の下線部【put up with】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "organize",
+      "describe",
+      "escape from",
+      "tolerate",
+      "pay for"
+    ],
+    "answer": 3,
+    "explanation": "下線部を含む文は「There are also small tricks that make waiting easier to 【put up with】.」（待つことを（　）やすくする、ちょっとした工夫もある）。続く例は、エレベーターの近くの鏡（見るものがあって気がまぎれる）、予想待ち時間を示す画面（不安が減る）、実際より長い待ち時間を示すテーマパーク（早く着くとうれしい驚きになる）で、どれも待つことのつらさを軽くする工夫である。put up with は「（嫌なことを）がまんする、耐える」という意味なので、tolerate（耐える、がまんする）が最も近い。\n\n・organize（まとめる、準備する）：put up（立てる、掲げる）からの連想による誤り。列を整理する話ではない。\n・describe（説明する）：待つことを説明する工夫ではない。\n・escape from（逃れる）：鏡や画面は、待つこと自体をなくすものではない。\n・pay for（お金を払う）：待つことにお金を払う話ではない。",
+    "tips": "put up with は「がまんする」の意味の熟語で、stand や bear、tolerate で言いかえられる。後ろに続く具体例（気をまぎらす・不安を減らす）が、どれも「つらさを軽くする」ものであることからも確かめられる。"
+  },
+  {
+    "id": "en-chobun-111",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Have you ever joined the shortest line at the supermarket, only to watch the people in the next line move ahead of you? It can feel as if the universe is against you. In fact, there is a simple reason why the other line so often seems faster.\n\nSuppose there are three checkout lines. Even if they all move at the same average speed, each line will sometimes be the quickest and sometimes not. One customer pays with a pile of coins, another has an item without a price tag, and suddenly a line stops. Since you can stand in only one of the three lines, there is a two-in-three chance that one of the others will finish before yours. In other words, the odds are against you from the start.\n\nOur memory makes things worse. We hardly notice the days when our line moves smoothly, but we remember clearly the times we were stuck behind someone arguing about a coupon. Being stuck also feels ( A ) than it really is. Researchers have found that people who wait without knowing how long the wait will be tend to overestimate the time they spent.\n\nThis is why many banks and airports now use a single \"snake\" line that feeds several counters. Everyone waits in the same line, so no one has to worry about choosing the wrong one. The wait may not be any shorter, but it feels fairer, and people complain less.\n\nThere are also small tricks that make waiting easier to 【put up with】. Mirrors near elevators give people something to look at. Screens that show the expected waiting time reduce worry. Some theme parks deliberately show waiting times that are longer than the real ones, so that visitors are pleasantly surprised when they reach the front sooner than they were told.",
+    "groupId": "en-chobun-r3-16",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "How to Pay Faster at the Supermarket",
+      "The Psychology of Waiting in Line",
+      "Why the Other Line Really Moves Faster",
+      "The History of Mirrors in Elevators",
+      "How Theme Parks Make Their Rides Safer"
+    ],
+    "answer": 1,
+    "explanation": "本文は、となりの列が速く見える理由（確率と記憶の偏り）、先の見えない待ち時間が長く感じられること、列を1本にまとめると公平に感じられて不満が減ること、鏡や待ち時間の表示などで待つことが楽になることを述べている。全体は「列に並んで待つときの人の感じ方と、それに合わせた工夫」の話なので、The Psychology of Waiting in Line（列に並んで待つことの心理）が最も適切。\n\n・Why the Other Line Really Moves Faster：本文では、どの列も平均の速さは同じでも、となりの列が速いように「見える」と述べている。本当に速いと言っている点が誤り。\n・How to Pay Faster at the Supermarket：速く会計する方法は書かれていない。\n・The History of Mirrors in Elevators：鏡は待つことを楽にする工夫の例の一つにすぎない。\n・How Theme Parks Make Their Rides Safer：テーマパークの話は待ち時間の表示についてで、乗り物の安全の話ではない。",
+    "tips": "タイトルの選択肢に、本文の「seems（〜に見える）」を「really（本当に）」に変えたものがあれば、ひっかけと考えてよい。前半（理由）と後半（工夫）の両方を含む広さの題を選ぶ。"
+  },
+  {
+    "id": "en-chobun-112",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Have you ever joined the shortest line at the supermarket, only to watch the people in the next line move ahead of you? It can feel as if the universe is against you. In fact, there is a simple reason why the other line so often seems faster.\n\nSuppose there are three checkout lines. Even if they all move at the same average speed, each line will sometimes be the quickest and sometimes not. One customer pays with a pile of coins, another has an item without a price tag, and suddenly a line stops. Since you can stand in only one of the three lines, there is a two-in-three chance that one of the others will finish before yours. In other words, the odds are against you from the start.\n\nOur memory makes things worse. We hardly notice the days when our line moves smoothly, but we remember clearly the times we were stuck behind someone arguing about a coupon. Being stuck also feels ( A ) than it really is. Researchers have found that people who wait without knowing how long the wait will be tend to overestimate the time they spent.\n\nThis is why many banks and airports now use a single \"snake\" line that feeds several counters. Everyone waits in the same line, so no one has to worry about choosing the wrong one. The wait may not be any shorter, but it feels fairer, and people complain less.\n\nThere are also small tricks that make waiting easier to 【put up with】. Mirrors near elevators give people something to look at. Screens that show the expected waiting time reduce worry. Some theme parks deliberately show waiting times that are longer than the real ones, so that visitors are pleasantly surprised when they reach the front sooner than they were told.",
+    "groupId": "en-chobun-r3-16",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "The author says the shortest line is usually the fastest one.",
+      "A single \"snake\" line makes the wait much shorter for everyone.",
+      "People tend to remember clearly the times their line moved smoothly.",
+      "Some theme parks show waiting times that are shorter than the real ones.",
+      "Even if all the lines move at the same average speed, it is more likely that some other line will finish before yours."
+    ],
+    "answer": 4,
+    "explanation": "第2段落に「Even if they all move at the same average speed ... Since you can stand in only one of the three lines, there is a two-in-three chance that one of the others will finish before yours.」（3つの列が平均して同じ速さで進むとしても、並べるのは3つのうち1つだけなので、ほかの列のどれかが自分の列より先に終わる確率は3分の2になる）とある。3分の2は2分の1より大きいので、「ほかのどれかの列が先に終わる」ほうが起こりやすい。よって Even if all the lines move at the same average speed, it is more likely that some other line will finish before yours.（すべての列が平均して同じ速さで進んでも、ほかのどれかの列が自分の列より先に終わる可能性のほうが高い）が一致する。\n\n・the shortest line is usually the fastest one：筆者は一番短い列に並んでも、となりの列に先を越されることがあると述べており、短い列が速いとは言っていない。\n・A single \"snake\" line makes the wait much shorter：「The wait may not be any shorter, but it feels fairer」（待ち時間は少しも短くならないかもしれないが、より公平に感じられる）とあり、誤り。\n・People tend to remember clearly the times their line moved smoothly：本文は「We hardly notice the days when our line moves smoothly」（列がすいすい進んだ日にはほとんど気づかない）で、はっきり覚えているのは足止めされたときのほうである。逆。\n・theme parks show waiting times that are shorter than the real ones：実際より「長い」待ち時間を示し、早く着いて喜んでもらう工夫として書かれており、逆。",
+    "tips": "確率や割合を言いかえた選択肢は、本文の数（two-in-three＝3分の2）が「半分より多いか少ないか」で判断できる。記憶やテーマパークのように「どちら向きか」を問う選択肢は、本文の hardly（ほとんど〜ない）や longer の向きと照らし合わせる。"
+  },
+  {
+    "id": "en-chobun-113",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "For humans, sleep means closing both eyes and letting the whole brain rest. If we tried to sleep in the middle of the ocean or while flying through the sky, we would be in serious trouble. Yet some animals do exactly that, thanks to a surprising ability: they can sleep with one half of the brain while the other half stays awake.\n\nDolphins are a well-known example. Because they breathe air, they must swim to the surface regularly, and they cannot simply fall into a deep sleep underwater. Instead, they rest one side of the brain at a time. ( A ) one half sleeps, the other half keeps the dolphin swimming, breathing, and watching for danger. After a while, the two halves switch.\n\nSome birds can do the same. Ducks resting in a row on a riverbank offer a good example. The birds at the two ends of the row often sleep with one eye open, and that open eye faces away from the group, toward the side where an enemy might appear. The birds in the middle, who are protected by their neighbors, are more likely to close both eyes. In other words, the birds that face the most danger 【sleep with one eye open】 in the most literal way.\n\nScientists have also studied seabirds that spend days or even weeks flying over the ocean without landing. Recordings of their brain activity show that they take very short naps in the air, sometimes with half the brain and sometimes with both halves, adding up to less than an hour of sleep a day.\n\nHumans cannot sleep this way, but we may have a weak version of the ability. When people sleep in an unfamiliar place for the first time, one side of the brain tends to stay more 【alert】 than the other. This may explain why the first night in a hotel often feels less restful.",
+    "groupId": "en-chobun-r3-17",
+    "stem": "本文中の下線部【alert】の意味に最も近いものを選びなさい。",
+    "choices": [
+      "tired",
+      "confused",
+      "watchful",
+      "relaxed",
+      "forgetful"
+    ],
+    "answer": 2,
+    "explanation": "下線部を含む文は「When people sleep in an unfamiliar place for the first time, one side of the brain tends to stay more 【alert】 than the other.」（慣れない場所で初めて眠るとき、脳の片側がもう片側より（　）状態のままでいる傾向がある）。この段落は、人間にも「脳の半分が起きている」能力の弱いものがあるかもしれないという話で、次の文では、そのせいでホテルの最初の夜はよく休めないと述べている。眠りながらも片側が周りに注意を向けている状態なので、watchful（用心深い、油断なく見張っている）が最も近い。alert は「注意を怠らない、すぐに反応できる」という意味である。\n\n・tired（疲れた）／relaxed（くつろいだ）：片側が「よく休めない」原因になる状態としては合わない。relaxed はむしろ逆。\n・confused（混乱した）／forgetful（忘れっぽい）：脳が見張りをしているという本文の流れとつながらない。",
+    "tips": "下線部の語を知らなくても、段落の流れ（脳の半分が起きている能力の弱いもの → よく休めない）から「起きて見張っている」側の意味だと見当がつく。"
+  },
+  {
+    "id": "en-chobun-114",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "For humans, sleep means closing both eyes and letting the whole brain rest. If we tried to sleep in the middle of the ocean or while flying through the sky, we would be in serious trouble. Yet some animals do exactly that, thanks to a surprising ability: they can sleep with one half of the brain while the other half stays awake.\n\nDolphins are a well-known example. Because they breathe air, they must swim to the surface regularly, and they cannot simply fall into a deep sleep underwater. Instead, they rest one side of the brain at a time. ( A ) one half sleeps, the other half keeps the dolphin swimming, breathing, and watching for danger. After a while, the two halves switch.\n\nSome birds can do the same. Ducks resting in a row on a riverbank offer a good example. The birds at the two ends of the row often sleep with one eye open, and that open eye faces away from the group, toward the side where an enemy might appear. The birds in the middle, who are protected by their neighbors, are more likely to close both eyes. In other words, the birds that face the most danger 【sleep with one eye open】 in the most literal way.\n\nScientists have also studied seabirds that spend days or even weeks flying over the ocean without landing. Recordings of their brain activity show that they take very short naps in the air, sometimes with half the brain and sometimes with both halves, adding up to less than an hour of sleep a day.\n\nHumans cannot sleep this way, but we may have a weak version of the ability. When people sleep in an unfamiliar place for the first time, one side of the brain tends to stay more 【alert】 than the other. This may explain why the first night in a hotel often feels less restful.",
+    "groupId": "en-chobun-r3-17",
+    "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+    "choices": [
+      "Unless",
+      "Until",
+      "Whether",
+      "Before",
+      "While"
+    ],
+    "answer": 4,
+    "explanation": "空欄を含む文は「( A ) one half sleeps, the other half keeps the dolphin swimming, breathing, and watching for danger.」（脳の半分が眠っている（　）、もう半分がイルカの泳ぎや呼吸、危険の見張りを続けさせる）。直前に「they rest one side of the brain at a time」（脳の片側ずつ休ませる）、直後に「After a while, the two halves switch.」（しばらくすると、左右が入れかわる）とある。片側が眠っている「その間に」もう片側が働いているという同時の関係なので、While（〜している間に）が入る。\n\n・Unless（〜しない限り）：「半分が眠らない限り、もう半分が泳ぎを続けさせる」となり、交代で休むという話と合わない。\n・Until（〜するまで）：「半分が眠るまで、もう半分が泳ぎを続けさせる」では、眠っている間に誰が泳いでいるのかがわからなくなる。\n・Whether（〜かどうか）：後ろに or が無く、文として成り立たない。\n・Before（〜する前に）：眠る前の話になり、眠っている間も泳ぎ続けられるという段落の要点と合わない。",
+    "tips": "前後に「片側ずつ休む」「しばらくすると入れかわる」とあれば、空欄の文は「一方が〜している間、もう一方は…」という同時の関係。While は「〜している間に」と「〜する一方で」の両方の意味で使われる。"
+  },
+  {
+    "id": "en-chobun-115",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "For humans, sleep means closing both eyes and letting the whole brain rest. If we tried to sleep in the middle of the ocean or while flying through the sky, we would be in serious trouble. Yet some animals do exactly that, thanks to a surprising ability: they can sleep with one half of the brain while the other half stays awake.\n\nDolphins are a well-known example. Because they breathe air, they must swim to the surface regularly, and they cannot simply fall into a deep sleep underwater. Instead, they rest one side of the brain at a time. ( A ) one half sleeps, the other half keeps the dolphin swimming, breathing, and watching for danger. After a while, the two halves switch.\n\nSome birds can do the same. Ducks resting in a row on a riverbank offer a good example. The birds at the two ends of the row often sleep with one eye open, and that open eye faces away from the group, toward the side where an enemy might appear. The birds in the middle, who are protected by their neighbors, are more likely to close both eyes. In other words, the birds that face the most danger 【sleep with one eye open】 in the most literal way.\n\nScientists have also studied seabirds that spend days or even weeks flying over the ocean without landing. Recordings of their brain activity show that they take very short naps in the air, sometimes with half the brain and sometimes with both halves, adding up to less than an hour of sleep a day.\n\nHumans cannot sleep this way, but we may have a weak version of the ability. When people sleep in an unfamiliar place for the first time, one side of the brain tends to stay more 【alert】 than the other. This may explain why the first night in a hotel often feels less restful.",
+    "groupId": "en-chobun-r3-17",
+    "stem": "本文中の下線部【sleep with one eye open】は、ふつうは比ゆとして使われる表現である。その比ゆとしての意味として最も適切なものを選びなさい。",
+    "choices": [
+      "夜ふかしをして、寝不足になる",
+      "片方の目だけが疲れて、見えにくくなる",
+      "ぐっすり眠って、疲れをすっかりとる",
+      "休んでいるときも、危険に備えて油断しない",
+      "寝たふりをして、相手をだます"
+    ],
+    "answer": 3,
+    "explanation": "下線部を含む文は「In other words, the birds that face the most danger 【sleep with one eye open】 in the most literal way.」（言いかえれば、最も危険にさらされている鳥は、最も文字どおりの意味で「片目を開けて眠る」のである）。in the most literal way（最も文字どおりの意味で）とあるのは、この表現がふつうは比ゆとして使われるからである。カモの例では、列の端にいる鳥が敵の来そうな側に開いた目を向けて眠っている。sleep with one eye open は、比ゆとしては「休んでいるときでも、危険に備えて警戒をゆるめない」という意味なので、「休んでいるときも、危険に備えて油断しない」が正しい。\n\n・夜ふかしをして寝不足になる：眠る時間の長さの話ではない。\n・片方の目が疲れて見えにくくなる：目の疲れや視力の話ではない。\n・ぐっすり眠って疲れをとる：片目を開けておくのは警戒のためで、ぐっすり眠ることとは逆。\n・寝たふりをして相手をだます：カモは本当に眠っており、だます話ではない。",
+    "tips": "in the most literal way（文字どおりの意味で）と書かれていれば、その表現にはふだん使われる比ゆの意味があるという合図。具体例（危険な側に開いた目を向ける）から比ゆの意味を推し量る。"
+  },
+  {
+    "id": "en-chobun-116",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "For humans, sleep means closing both eyes and letting the whole brain rest. If we tried to sleep in the middle of the ocean or while flying through the sky, we would be in serious trouble. Yet some animals do exactly that, thanks to a surprising ability: they can sleep with one half of the brain while the other half stays awake.\n\nDolphins are a well-known example. Because they breathe air, they must swim to the surface regularly, and they cannot simply fall into a deep sleep underwater. Instead, they rest one side of the brain at a time. ( A ) one half sleeps, the other half keeps the dolphin swimming, breathing, and watching for danger. After a while, the two halves switch.\n\nSome birds can do the same. Ducks resting in a row on a riverbank offer a good example. The birds at the two ends of the row often sleep with one eye open, and that open eye faces away from the group, toward the side where an enemy might appear. The birds in the middle, who are protected by their neighbors, are more likely to close both eyes. In other words, the birds that face the most danger 【sleep with one eye open】 in the most literal way.\n\nScientists have also studied seabirds that spend days or even weeks flying over the ocean without landing. Recordings of their brain activity show that they take very short naps in the air, sometimes with half the brain and sometimes with both halves, adding up to less than an hour of sleep a day.\n\nHumans cannot sleep this way, but we may have a weak version of the ability. When people sleep in an unfamiliar place for the first time, one side of the brain tends to stay more 【alert】 than the other. This may explain why the first night in a hotel often feels less restful.",
+    "groupId": "en-chobun-r3-17",
+    "stem": "本文の内容と一致するものを選びなさい。",
+    "choices": [
+      "イルカは、脳の半分ずつを交代で休ませながら、泳いだり呼吸したりし続ける。",
+      "川岸に並んで休むカモは、列の真ん中にいる鳥ほど片目を開けて眠る。",
+      "何週間も海の上を飛び続ける海鳥は、飛びながら1日に数時間ずつ眠る。",
+      "人間も、住み慣れた自分の家では脳の片側だけで眠っている。",
+      "列の端にいるカモの開いた目は、群れの仲間のほうを向いている。"
+    ],
+    "answer": 0,
+    "explanation": "第2段落に「they rest one side of the brain at a time. While one half sleeps, the other half keeps the dolphin swimming, breathing, and watching for danger. After a while, the two halves switch.」（イルカは脳の片側ずつ休ませる。半分が眠っている間、もう半分が泳ぎや呼吸、危険の見張りを続けさせる。しばらくすると左右が入れかわる）とある。よって「イルカは、脳の半分ずつを交代で休ませながら、泳いだり呼吸したりし続ける」が一致する。\n\n・真ん中にいる鳥ほど片目を開けて眠る：片目を開けて眠るのは列の両端の鳥で、真ん中の鳥は両目を閉じることが多い。逆。\n・1日に数時間ずつ眠る：海鳥の睡眠は「adding up to less than an hour of sleep a day」（合わせても1日1時間足らず）で、誤り。\n・住み慣れた家では脳の片側だけで眠る：片側が起きていやすいのは「an unfamiliar place」（慣れない場所）で初めて眠るときである。また、人間は動物のようには眠れない（Humans cannot sleep this way）とも述べている。\n・開いた目は群れの仲間のほうを向いている：「that open eye faces away from the group」（開いた目は群れとは反対の方向を向いている）とあり、逆。",
+    "tips": "生き物の例が続く説明文では、「どの動物が・どこにいるときに・どうするか」を組み合わせて覚える。「端」と「真ん中」、「慣れた場所」と「慣れない場所」のように条件を入れかえたひっかけが多い。"
+  },
+  {
+    "id": "en-chobun-117",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 1,
+    "passage": "Every Thursday afternoon, a large, calm dog named Biscuit lies on a rug in the children's corner of the Westfield Public Library. One by one, children sit down next to him, open a book, and read aloud. Biscuit does not say much. He just listens, sometimes resting his head on a child's knee.\n\nThe program, called \"Paws to Read,\" began two years ago. Its goal is not to teach reading skills directly but to help children who find reading aloud stressful. \"Many children who struggle with reading are afraid of making mistakes in front of their classmates,\" says Hannah Cole, the librarian who started the program. \"When they read to a dog, nobody corrects them, and nobody laughs. A dog doesn't care if you get a word wrong.\"\n\nEach child reads for about fifteen minutes. The dogs and their owners are volunteers, and every dog has passed a special test to make sure it is gentle and comfortable around noise and crowds. A parent must stay in the library during the session, and children who are allergic to dogs can join a separate reading group with a stuffed animal instead.\n\nThe results have been encouraging. In a survey of parents, about 70 percent said their children were more willing to read at home after joining. Teachers have noticed changes too. One boy, who used to hide his book when it was his turn to read in class, now raises his hand to volunteer.\n\nStill, Cole admits that a dog cannot 【work miracles】. Some children still need extra help from teachers and reading specialists. \"But for a child who has started to believe 'I'm just bad at reading,'\" she says, \"a patient listener with four legs can be the first step toward changing 【that belief】.\"",
+    "groupId": "en-chobun-r3-18",
+    "stem": "本文中の下線部【work miracles】の意味として最も適切なものを選びなさい。",
+    "choices": [
+      "人に奇跡を信じさせる",
+      "どんな問題でもすっかり解決してしまう",
+      "休まずに一生懸命働き続ける",
+      "子どもに魔法の物語を読み聞かせる",
+      "子どもたちを驚かせて楽しませる"
+    ],
+    "answer": 1,
+    "explanation": "下線部を含む文は「Still, Cole admits that a dog cannot 【work miracles】.」（それでも、犬が（　）ことはできないとコールさんは認めている）。直後に「Some children still need extra help from teachers and reading specialists.」（先生や読書の専門家からの特別な手助けが今も必要な子どももいる）と続く。犬に読み聞かせるだけでは、読むことの苦手さがすべて解決するわけではない、という意味になる。work miracles は「奇跡を起こす、（難しいことを）驚くほどうまく解決する」という意味なので、「どんな問題でもすっかり解決してしまう」が正しい。\n\n・人に奇跡を信じさせる：miracle（奇跡）から連想した誤り。信じさせる話ではない。\n・休まずに一生懸命働き続ける：work（働く）を文字どおりに読んだ誤り。\n・魔法の物語を読み聞かせる：読み聞かせるのは子どもで、犬ではない。\n・驚かせて楽しませる：直後の「特別な手助けが必要な子どももいる」とつながらない。",
+    "tips": "cannot work miracles（奇跡は起こせない）は、「効果はあるが万能ではない」と認めるときの決まった言い方。直後に「それでも〜が必要な場合もある」という限界の説明が続くことが手がかりになる。"
+  },
+  {
+    "id": "en-chobun-118",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Every Thursday afternoon, a large, calm dog named Biscuit lies on a rug in the children's corner of the Westfield Public Library. One by one, children sit down next to him, open a book, and read aloud. Biscuit does not say much. He just listens, sometimes resting his head on a child's knee.\n\nThe program, called \"Paws to Read,\" began two years ago. Its goal is not to teach reading skills directly but to help children who find reading aloud stressful. \"Many children who struggle with reading are afraid of making mistakes in front of their classmates,\" says Hannah Cole, the librarian who started the program. \"When they read to a dog, nobody corrects them, and nobody laughs. A dog doesn't care if you get a word wrong.\"\n\nEach child reads for about fifteen minutes. The dogs and their owners are volunteers, and every dog has passed a special test to make sure it is gentle and comfortable around noise and crowds. A parent must stay in the library during the session, and children who are allergic to dogs can join a separate reading group with a stuffed animal instead.\n\nThe results have been encouraging. In a survey of parents, about 70 percent said their children were more willing to read at home after joining. Teachers have noticed changes too. One boy, who used to hide his book when it was his turn to read in class, now raises his hand to volunteer.\n\nStill, Cole admits that a dog cannot 【work miracles】. Some children still need extra help from teachers and reading specialists. \"But for a child who has started to believe 'I'm just bad at reading,'\" she says, \"a patient listener with four legs can be the first step toward changing 【that belief】.\"",
+    "groupId": "en-chobun-r3-18",
+    "stem": "本文中の下線部【that belief】が指す内容として最も適切なものを選びなさい。",
+    "choices": [
+      "犬は、子どもが言葉を読み間違えても気にしないという考え",
+      "本を読むのは、学校の授業の中だけでよいという考え",
+      "犬は大きくて怖いので、近づかないほうがよいという思い込み",
+      "自分はもともと本を読むのが苦手なのだという思い込み",
+      "先生や専門家の助けがなければ、読めるようにはならないという考え"
+    ],
+    "answer": 3,
+    "explanation": "下線部を含む文は「But for a child who has started to believe 'I'm just bad at reading,' a patient listener with four legs can be the first step toward changing 【that belief】.」（しかし、「自分はとにかく読むのが苦手なんだ」と思い始めた子どもにとって、辛抱強く聞いてくれる4本足の聞き手は、その思い込みを変える第一歩になりうる）。that belief（その思い込み）は、同じ文の前半で子どもが信じ始めた内容、つまり「I'm just bad at reading」（自分はとにかく読むのが苦手だ）を指す。よって「自分はもともと本を読むのが苦手なのだという思い込み」が正しい。\n\n・犬は読み間違えを気にしないという考え：コールさんの言葉として第2段落に出てくるが、変えるべき思い込みではなく、このプログラムがうまくいく理由である。\n・読むのは授業の中だけでよい：本文にない。\n・犬は怖いので近づかないほうがよい：本文にない。犬はおとなしいことを確かめる試験に合格している。\n・先生や専門家の助けがなければ読めない：直前の文は「特別な手助けが必要な子どももいる」と述べているだけで、それが子どもの思い込みとして書かれているわけではない。",
+    "tips": "that belief や this idea のような「考え」を指す語は、同じ文や直前の文の believe／think の後ろにある中身を指すことが多い。動詞 believe を見つけて、その内容を拾う。"
+  },
+  {
+    "id": "en-chobun-119",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 2,
+    "passage": "Every Thursday afternoon, a large, calm dog named Biscuit lies on a rug in the children's corner of the Westfield Public Library. One by one, children sit down next to him, open a book, and read aloud. Biscuit does not say much. He just listens, sometimes resting his head on a child's knee.\n\nThe program, called \"Paws to Read,\" began two years ago. Its goal is not to teach reading skills directly but to help children who find reading aloud stressful. \"Many children who struggle with reading are afraid of making mistakes in front of their classmates,\" says Hannah Cole, the librarian who started the program. \"When they read to a dog, nobody corrects them, and nobody laughs. A dog doesn't care if you get a word wrong.\"\n\nEach child reads for about fifteen minutes. The dogs and their owners are volunteers, and every dog has passed a special test to make sure it is gentle and comfortable around noise and crowds. A parent must stay in the library during the session, and children who are allergic to dogs can join a separate reading group with a stuffed animal instead.\n\nThe results have been encouraging. In a survey of parents, about 70 percent said their children were more willing to read at home after joining. Teachers have noticed changes too. One boy, who used to hide his book when it was his turn to read in class, now raises his hand to volunteer.\n\nStill, Cole admits that a dog cannot 【work miracles】. Some children still need extra help from teachers and reading specialists. \"But for a child who has started to believe 'I'm just bad at reading,'\" she says, \"a patient listener with four legs can be the first step toward changing 【that belief】.\"",
+    "groupId": "en-chobun-r3-18",
+    "stem": "本文のタイトルとして最も適切なものを選びなさい。",
+    "choices": [
+      "How to Train a Dog to Pass a Test",
+      "Why Libraries Need More Volunteers",
+      "Children Gain Confidence by Reading to Dogs",
+      "The Best Books for Young Dog Lovers",
+      "A Librarian Who Became a Teacher"
+    ],
+    "answer": 2,
+    "explanation": "本文は、図書館で子どもたちが犬に向かって本を読み聞かせる「Paws to Read」という取り組みを紹介している。目的は、音読でのまちがいを怖がる子どもの不安を減らすことで、参加後に家で本を読みたがるようになった、授業で自分から手を挙げるようになったなどの変化が見られた。最後には、犬は万能ではないが、「読むのが苦手だ」という思い込みを変える第一歩になると述べている。中心は「犬への読み聞かせで子どもが自信をつける」ことなので、Children Gain Confidence by Reading to Dogs（犬に読み聞かせることで子どもが自信をつける）が最も適切。\n\n・How to Train a Dog to Pass a Test：犬が試験に合格していることは触れられているが、訓練の方法は書かれていない。\n・Why Libraries Need More Volunteers：犬と飼い主がボランティアであることは一部の情報にすぎず、ボランティアを増やす話ではない。\n・The Best Books for Young Dog Lovers：本の紹介はしていない。\n・A Librarian Who Became a Teacher：コールさんは取り組みを始めた図書館員で、先生になったという話はない。",
+    "tips": "記事のタイトルは、取り組みの目的（音読の不安を減らす）と結果（読むことに前向きになった）をまとめたものを選ぶ。運営の細かい情報（試験・ボランティア）だけを取り上げた題は狭すぎる。"
+  },
+  {
+    "id": "en-chobun-120",
+    "field": "english",
+    "category": "chobun",
+    "difficulty": 3,
+    "passage": "Every Thursday afternoon, a large, calm dog named Biscuit lies on a rug in the children's corner of the Westfield Public Library. One by one, children sit down next to him, open a book, and read aloud. Biscuit does not say much. He just listens, sometimes resting his head on a child's knee.\n\nThe program, called \"Paws to Read,\" began two years ago. Its goal is not to teach reading skills directly but to help children who find reading aloud stressful. \"Many children who struggle with reading are afraid of making mistakes in front of their classmates,\" says Hannah Cole, the librarian who started the program. \"When they read to a dog, nobody corrects them, and nobody laughs. A dog doesn't care if you get a word wrong.\"\n\nEach child reads for about fifteen minutes. The dogs and their owners are volunteers, and every dog has passed a special test to make sure it is gentle and comfortable around noise and crowds. A parent must stay in the library during the session, and children who are allergic to dogs can join a separate reading group with a stuffed animal instead.\n\nThe results have been encouraging. In a survey of parents, about 70 percent said their children were more willing to read at home after joining. Teachers have noticed changes too. One boy, who used to hide his book when it was his turn to read in class, now raises his hand to volunteer.\n\nStill, Cole admits that a dog cannot 【work miracles】. Some children still need extra help from teachers and reading specialists. \"But for a child who has started to believe 'I'm just bad at reading,'\" she says, \"a patient listener with four legs can be the first step toward changing 【that belief】.\"",
+    "groupId": "en-chobun-r3-18",
+    "stem": "小学3年生のEさんは、授業で音読するときにいつも緊張し、家でも本を開こうとしない。また、Eさんには犬のアレルギーがある。Eさんの保護者がこの図書館の取り組みを利用するとき、本文の内容に合う行動として最も適切なものを選びなさい。",
+    "choices": [
+      "犬のアレルギーがある子は参加できないので、利用をあきらめる。",
+      "Eさんをぬいぐるみに読み聞かせるグループに参加させ、その間は館内で待つ。",
+      "Eさんを犬のグループに参加させ、その間は図書館の外で買い物をして待つ。",
+      "取り組みに参加すれば読み方を直接教えてもらえるので、学校の先生への相談はやめる。",
+      "Eさんが読み間違えたらすぐに直せるように、保護者がEさんの隣で音読を聞く。"
+    ],
+    "answer": 1,
+    "explanation": "Eさんにかかわる本文の内容は3つある。\n\n1つ目はアレルギーについて。「children who are allergic to dogs can join a separate reading group with a stuffed animal instead」（犬のアレルギーがある子どもは、代わりにぬいぐるみを相手にした別の読み聞かせグループに参加できる）とある。\n\n2つ目は保護者について。「A parent must stay in the library during the session」（読み聞かせの間、保護者は図書館の中にいなければならない）とある。\n\n3つ目は目的について。取り組みは、まちがいを直されたり笑われたりする心配なく音読できるようにして、音読の不安を減らすためのものである。\n\nこの3つに合うのは「Eさんをぬいぐるみに読み聞かせるグループに参加させ、その間は館内で待つ」である。\n\n・参加できないのであきらめる：ぬいぐるみのグループがあるので、あきらめる必要はない。\n・犬のグループに参加させ、図書館の外で待つ：アレルギーのある子は別のグループに入れるし、保護者は館内にいなければならない。二重に誤り。\n・読み方を直接教えてもらえるので先生への相談をやめる：目的は「not to teach reading skills directly」（読む技術を直接教えることではない）で、先生や専門家の助けが必要な子どももいると述べている。\n・読み間違えたらすぐに直す：「nobody corrects them」（誰も直さない）ことがこの取り組みの良さで、その場で直すのは目的に反する。",
+    "tips": "人物の条件が複数ある当てはめ問題は、条件ごとに本文の規則（アレルギー → 別のグループ、保護者 → 館内にいる）を当てはめ、すべてを満たす選択肢を選ぶ。一つでも規則に反する選択肢はその時点で外す。"
   }
 ]

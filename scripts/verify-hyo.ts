@@ -807,4 +807,229 @@ function comboLabel(truth: boolean[]): string {
   }
 }
 
+// ---------------------------------------------------------------------------
+{ // hyo-r3-08: 4つのホテルの客室数（室）・客室稼働率（%）・1室あたりの平均宿泊人数（人）
+  const hotels = ['ホテルA', 'ホテルB', 'ホテルC', 'ホテルD']
+  const rooms = [160, 200, 80, 60]
+  const rate = [75, 80, 70, 90]
+  const per = [2.2, 1.5, 3.0, 2.0]
+  checkTable('hg-hyo-073', hotels.map((h, i) => [h, rooms[i], rate[i], per[i].toFixed(1)]))
+  const used = rooms.map((r, i) => (r * rate[i]) / 100)
+  const guests = used.map((u, i) => u * per[i])
+  const [A, B, C, D] = [0, 1, 2, 3]
+
+  { // hg-hyo-073: ホテルBの宿泊に使われた客室の数
+    v.num('hg-hyo-073', used[B])
+  }
+  { // hg-hyo-074: 宿泊者数が最も多いホテル（並びが無いこと）
+    if (guests.filter((g) => Math.abs(g - Math.max(...guests)) < 1e-9).length !== 1) throw new Error('hg-hyo-074: 最多が並んでいる')
+    v.text('hg-hyo-074', hotels[argmax(guests)])
+  }
+  { // hg-hyo-075: 4ホテル全体の1室あたりの平均宿泊人数 = 宿泊者数の合計 ÷ 宿泊に使われた客室の合計
+    v.num('hg-hyo-075', sum(guests) / sum(used))
+  }
+  { // hg-hyo-076: 翌週はC以外が同じで全体の稼働率80% → Cの稼働率（%）
+    mustInclude('hg-hyo-076', 'ホテルC以外の3つのホテルの宿泊に使われた客室の数がこの日と同じ', '4つのホテルを合わせた客室稼働率は80%')
+    const nextUsed = (sum(rooms) * 80) / 100
+    const nextC = nextUsed - sum(used.filter((_, i) => i !== C))
+    if (nextC < 0 || nextC > rooms[C]) throw new Error('hg-hyo-076: ホテルCの客室数を超える')
+    v.num('hg-hyo-076', (nextC / rooms[C]) * 100)
+    void A; void D
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-09: 5つの商品の100gあたりのエネルギー（kcal）・たんぱく質（g）・脂質（g）
+  const items = ['鶏むね肉のハム', '豆腐ハンバーグ', 'さばの塩焼き', '卵焼き', '玄米おにぎり']
+  const kcal = [120, 160, 250, 150, 160]
+  const protein = [24, 12, 20, 9, 4]
+  const fat = [2, 9, 18, 10, 1]
+  checkTable('hg-hyo-077', items.map((x, i) => [x, kcal[i], protein[i], fat[i]]))
+  const [HAM, TOFU, SABA, EGG, RICE] = [0, 1, 2, 3, 4]
+  /** 商品 i を g グラム分とったときの量（col は100gあたりの列） */
+  const amt = (col: number[], i: number, g: number) => (col[i] * g) / 100
+  /** エネルギー100kcalあたりのたんぱく質 */
+  const per100kcal = (i: number) => (protein[i] / kcal[i]) * 100
+
+  { // hg-hyo-077: 豆腐ハンバーグ150gのたんぱく質
+    mustInclude('hg-hyo-077', '豆腐ハンバーグ150g')
+    v.num('hg-hyo-077', amt(protein, TOFU, 150))
+  }
+  { // hg-hyo-078: さばの塩焼きの100kcalあたりのたんぱく質
+    v.num('hg-hyo-078', per100kcal(SABA))
+  }
+  { // hg-hyo-079: ハム50gのたんぱく質 ÷ おにぎり120gのたんぱく質
+    mustInclude('hg-hyo-079', '鶏むね肉のハム50g', '玄米おにぎり1個（120g）')
+    v.num('hg-hyo-079', amt(protein, HAM, 50) / amt(protein, RICE, 120))
+  }
+  { // hg-hyo-080: ア 100kcalあたりのたんぱく質 さば > 豆腐 / イ 卵焼き200gの脂質 > さば100g / ウ さば70gのkcal > 豆腐120g
+    mustInclude('hg-hyo-080', '卵焼き200g', 'さばの塩焼き100g', 'さばの塩焼き1切れ（70g）', '豆腐ハンバーグ1個（120g）')
+    const a = per100kcal(SABA) > per100kcal(TOFU)
+    const b = amt(fat, EGG, 200) > amt(fat, SABA, 100)
+    const c = amt(kcal, SABA, 70) > amt(kcal, TOFU, 120)
+    v.text('hg-hyo-080', comboLabel([a, b, c]))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-10: 駐車場の料金（円）。列は 平日・土日祝
+  const t = [
+    [400, 600], // 最初の1時間
+    [150, 200], // 1時間を超えた分（30分ごと）
+    [1500, 2000], // 最大料金
+  ]
+  checkTable('hg-hyo-081', [['最初の1時間', ...t[0]], ['1時間を超えた分（30分ごと）', ...t[1]], ['最大料金', ...t[2]]])
+  mustInclude('hg-hyo-081', '30分に満たない端数も30分として数える', '1時間に満たない場合も、最初の1時間の料金がかかる', '最大料金を超えるときは、最大料金を支払う')
+  const [WEEKDAY, HOLIDAY] = [0, 1]
+  /** min 分駐車したときの料金（d: 平日 / 土日祝） */
+  const fee = (min: number, d: number) => Math.min(t[2][d], t[0][d] + Math.ceil(Math.max(0, min - 60) / 30) * t[1][d])
+  const minutes = Array.from({ length: 24 * 60 }, (_, i) => i + 1)
+
+  { // hg-hyo-081: 平日 2時間50分
+    mustInclude('hg-hyo-081', '平日にこの駐車場に2時間50分駐車した')
+    v.num('hg-hyo-081', fee(2 * 60 + 50, WEEKDAY))
+  }
+  { // hg-hyo-082: 平日 9:40 → 13:15
+    mustInclude('hg-hyo-082', '平日の午前9時40分', '午後1時15分')
+    v.num('hg-hyo-082', fee(13 * 60 + 15 - (9 * 60 + 40), WEEKDAY))
+  }
+  { // hg-hyo-083: 確実にいえるもの
+    judge('hg-hyo-083', {
+      '平日に8時間駐車した料金と、平日に10時間駐車した料金は同じである。': fee(8 * 60, WEEKDAY) === fee(10 * 60, WEEKDAY),
+      '平日に3時間駐車した料金は、日曜日に2時間駐車した料金より高い。': fee(3 * 60, WEEKDAY) > fee(2 * 60, HOLIDAY),
+      '土曜日・日曜日・祝日の料金は、どの駐車時間でも平日の料金の1.5倍である。':
+        minutes.every((m) => fee(m, HOLIDAY) === 1.5 * fee(m, WEEKDAY)),
+      '平日に1時間10分駐車した料金は、平日に1時間駐車した料金の2倍である。': fee(70, WEEKDAY) === 2 * fee(60, WEEKDAY),
+      '土曜日・日曜日・祝日に料金が最大料金になるのは、駐車時間が6時間を超えた場合だけである。':
+        minutes.every((m) => (fee(m, HOLIDAY) === t[2][HOLIDAY]) === m > 6 * 60),
+    })
+  }
+  { // hg-hyo-084: 日曜日に1,400円 → 駐車時間の範囲（1分きざみで総当たり）
+    mustInclude('hg-hyo-084', '日曜日', '料金は1,400円')
+    const hit = minutes.filter((m) => fee(m, HOLIDAY) === 1400)
+    const lo = Math.min(...hit) - 1 // 「lo 分を超え」
+    const hi = Math.max(...hit) // 「hi 分以下」
+    if (hit.length !== hi - lo) throw new Error('hg-hyo-084: 1,400円になる時間が1つの範囲になっていない')
+    const toMin = (h: string, m?: string) => Number(h) * 60 + Number(m ?? 0)
+    v.match('hg-hyo-084', (c) => {
+      const r = c.match(/^(\d+)時間(?:(\d+)分)?を超え(\d+)時間(?:(\d+)分)?以下$/)
+      if (!r) throw new Error(`hg-hyo-084: 選択肢「${c}」が読めない`)
+      return toMin(r[1], r[2]) === lo && toMin(r[3], r[4]) === hi
+    }, `${lo}分を超え${hi}分以下`)
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-11: 家庭ごみの種類別の量（t）。列は 2020年度・2025年度
+  const kinds = ['燃やすごみ', '燃やさないごみ', '資源ごみ', '粗大ごみ']
+  const y20 = [56000, 8000, 12000, 4000]
+  const y25 = [48000, 6000, 16500, 4500]
+  checkTable('hg-hyo-085', [...kinds.map((k, i) => [k, y20[i], y25[i]]), ['合計', sum(y20), sum(y25)]])
+  const [BURN, NONBURN, RECYCLE, BULKY] = [0, 1, 2, 3]
+  const share = (ys: number[], i: number) => (ys[i] / sum(ys)) * 100
+
+  { // hg-hyo-085: 燃やさないごみの減少率（%）
+    v.num('hg-hyo-085', ((y20[NONBURN] - y25[NONBURN]) / y20[NONBURN]) * 100)
+  }
+  { // hg-hyo-086: 合計に占める資源ごみの割合の差（ポイント）
+    v.num('hg-hyo-086', share(y25, RECYCLE) - share(y20, RECYCLE))
+  }
+  { // hg-hyo-087: ア 燃やすごみ 2025 > 2020の85% / イ 資源+粗大 35%以上増 / ウ 燃やさないごみの割合が3/4
+    const a = y25[BURN] > y20[BURN] * 0.85
+    const b = y25[RECYCLE] + y25[BULKY] >= (y20[RECYCLE] + y20[BULKY]) * 1.35
+    const c = Math.abs(share(y25, NONBURN) - share(y20, NONBURN) * 0.75) < 1e-9
+    v.text('hg-hyo-087', comboLabel([a, b, c]))
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-12: 学部別の志願者数・受験者数・合格者数（人）。実質倍率 = 受験者数 ÷ 合格者数
+  const fac = ['文学部', '経済学部', '理工学部', '看護学部']
+  const apply = [2400, 3500, 4800, 1000]
+  const exam = [1800, 3000, 4200, 900]
+  const pass = [400, 750, 1400, 150]
+  checkTable('hg-hyo-088', fac.map((f, i) => [f, apply[i], exam[i], pass[i]]))
+  mustInclude('hg-hyo-088', '実質倍率は、受験者数を合格者数で割った値')
+  const [LIT, ECO, SCI, NUR] = [0, 1, 2, 3]
+  const ratio = exam.map((e, i) => e / pass[i])
+
+  { // hg-hyo-088: 経済学部の実質倍率
+    v.num('hg-hyo-088', ratio[ECO])
+  }
+  { // hg-hyo-089: 文学部の志願者のうち受験しなかった人の割合（%）
+    v.num('hg-hyo-089', ((apply[LIT] - exam[LIT]) / apply[LIT]) * 100)
+  }
+  { // hg-hyo-090: 確実にいえるもの
+    const examRate = exam.map((e, i) => e / apply[i])
+    const passRate = pass.map((p, i) => p / exam[i])
+    judge('hg-hyo-090', {
+      '4つの学部を合わせた実質倍率は、4倍を超える。': sum(exam) / sum(pass) > 4,
+      '志願者数に占める受験者数の割合が最も高いのは、経済学部である。': argmax(examRate) === ECO,
+      '受験者数に占める合格者数の割合が最も低いのは、文学部である。': argmin(passRate) === LIT,
+      '経済学部の不合格者数（受験者数から合格者数を引いた数）は、理工学部の不合格者数より多い。':
+        exam[ECO] - pass[ECO] > exam[SCI] - pass[SCI],
+      '理工学部の合格者数は、4つの学部の合格者数の合計の半分を超える。': pass[SCI] > sum(pass) / 2,
+    })
+    void NUR
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-13: 1m²あたりの家賃の平均の指数（A市 = 100）。A市は単身向け2,400円・家族向け1,800円
+  const cities = ['A市', 'B市', 'C市', 'D市', 'E市']
+  const single = [100, 80, 120, 75, 90]
+  const family = [100, 90, 110, 80, 105]
+  checkTable('hg-hyo-091', cities.map((c, i) => [c, single[i], family[i]]))
+  mustInclude('hg-hyo-091', '単身向け住宅が2,400円、家族向け住宅が1,800円')
+  const [baseS, baseF] = [2400, 1800]
+  const yenS = single.map((x) => (baseS * x) / 100)
+  const yenF = family.map((x) => (baseF * x) / 100)
+  const [A, B, C, D, E] = [0, 1, 2, 3, 4]
+
+  { // hg-hyo-091: C市の単身向けの家賃
+    v.num('hg-hyo-091', yenS[C])
+  }
+  { // hg-hyo-092: 単身向けで C市はB市より何%高いか（金額から）
+    v.num('hg-hyo-092', ((yenS[C] - yenS[B]) / yenS[B]) * 100)
+  }
+  { // hg-hyo-093: ア E市 家族 < 単身 / イ D市単身 < B市家族 / ウ 単身で C市 − D市 > 1,000円
+    const a = yenF[E] < yenS[E]
+    const b = yenS[D] < yenF[B]
+    const c = yenS[C] - yenS[D] > 1000
+    v.text('hg-hyo-093', comboLabel([a, b, c]))
+    void A
+  }
+}
+
+// ---------------------------------------------------------------------------
+{ // hyo-r3-14: 作物別の作付面積（a）と10aあたりの収量（kg）
+  const crops = ['じゃがいも', 'たまねぎ', 'にんじん', 'キャベツ']
+  const area = [50, 40, 30, 80]
+  const per10a = [3000, 5000, 3000, 4500]
+  checkTable('hg-hyo-094', crops.map((c, i) => [c, area[i], per10a[i]]))
+  const [POTATO, ONION, CARROT, CABBAGE] = [0, 1, 2, 3]
+  const yieldOf = (ar: number[]) => ar.map((a, i) => (a / 10) * per10a[i])
+
+  { // hg-hyo-094: たまねぎの収量
+    v.num('hg-hyo-094', yieldOf(area)[ONION])
+  }
+  { // hg-hyo-095: 4作物を合わせた10aあたりの収量 = 収量の合計 ÷ (面積の合計 ÷ 10)
+    v.num('hg-hyo-095', sum(yieldOf(area)) / (sum(area) / 10))
+  }
+  { // hg-hyo-096: キャベツ x a → じゃがいもへ。合計が3,000kg減 → 今年のじゃがいもの面積（1aきざみで総当たり）
+    mustInclude('hg-hyo-096', 'キャベツの作付面積を減らし、減らした分だけじゃがいもの作付面積を増やした', '昨年より3,000kg少なくなった')
+    const last = sum(yieldOf(area))
+    const sols: number[] = []
+    for (let x = 0; x <= area[CABBAGE]; x++) {
+      const ar = area.slice()
+      ar[CABBAGE] -= x
+      ar[POTATO] += x
+      if (Math.abs(sum(yieldOf(ar)) - (last - 3000)) < 1e-9) sols.push(ar[POTATO])
+    }
+    if (sols.length !== 1) throw new Error(`hg-hyo-096: 解が1つでない（${sols}）`)
+    v.num('hg-hyo-096', sols[0])
+    void CARROT
+  }
+}
+
 v.done()
