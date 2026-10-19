@@ -90,4 +90,62 @@ function hasWrongChoice(id: string, value: number, why: string) {
   }
 }
 
+/** 例題のベン図の各部分が、計算した人数と一致するかを確かめる */
+function checkVenn(id: string, want: Partial<Record<VennRegion, number>>) {
+  const venn = v.get(id).figures?.find((f): f is VennFigure => f.type === 'venn')
+  if (!venn) throw new Error(`${id}: ベン図が無い`)
+  for (const [k, n] of Object.entries(want) as [VennRegion, number][]) {
+    if (parseNumber(venn.regions[k] ?? '') !== n) throw new Error(`${id}: 図の ${k} が ${venn.regions[k]}（計算では ${n}）`)
+  }
+}
+
+// tut-hg-shugo-l1（★1）: 4年生80人、けん玉31人、こま回し26人、両方7人 → どちらもできない
+{
+  const p = checkParts('tut-hg-shugo-l1', 80, 31, 26, 7)
+  v.num('tut-hg-shugo-l1', p.none)
+  checkVenn('tut-hg-shugo-l1', { a: p.onlyA, b: p.onlyB, ab: p.both, none: p.none })
+  hasWrongChoice('tut-hg-shugo-l1', 80 - 31 - 26, '全体から2つの円を引いた（両方を2回引いた）')
+  hasWrongChoice('tut-hg-shugo-l1', 31 + 26 - 7, '少なくとも一方で止めた')
+  hasWrongChoice('tut-hg-shugo-l1', 80 - (31 + 26 + 7), '両方を引かずに足した')
+  hasWrongChoice('tut-hg-shugo-l1', 31 + 26, '2つの円を足しただけ')
+}
+
+// tut-hg-shugo-l2（★2）: 掃除50・料理35・洗濯32、「両方」16・10・14（3つすべてを含む）、3つすべて6 → 1つだけ
+// まん中 → 2つだけ → 1つだけの順に埋める
+{
+  const id = 'tut-hg-shugo-l2'
+  const [A, B, C] = [50, 35, 32] // 掃除・料理・洗濯
+  const [AB, BC, AC, abc] = [16, 10, 14, 6]
+  const ab = AB - abc
+  const bc = BC - abc
+  const ac = AC - abc
+  const a = A - ab - ac - abc
+  const b = B - ab - bc - abc
+  const c = C - ac - bc - abc
+  if ([ab, bc, ac, a, b, c].some((n) => n < 0)) throw new Error(`${id}: 負の部分がある`)
+  v.num(id, a + b + c)
+  checkVenn(id, { a, b, c, ab, bc, ac, abc })
+  hasWrongChoice(id, (A - AB - AC - abc) + (B - AB - BC - abc) + (C - AC - BC - abc), '「両方」から3つすべてを引かずに2つだけに書いた')
+  hasWrongChoice(id, (A - AB - AC) + (B - AB - BC) + (C - AC - BC), '1つだけを「円 − 両方 − 両方」とした')
+  hasWrongChoice(id, ab + bc + ac, 'ちょうど2つ')
+  hasWrongChoice(id, a + b + c + ab + bc + ac + abc, '1つ以上')
+}
+
+// tut-hg-shugo-l3（★3）: 中学生140人、ボウリング96人、スケート58人、ボウリングだけ ＝ スケートだけ × 3 → どちらもしなかった
+// ボウリング − スケート ＝ ボウリングだけ − スケートだけ ＝ スケートだけ × (3 − 1)
+{
+  const id = 'tut-hg-shugo-l3'
+  const [total, bowling, skate, ratio] = [140, 96, 58, 3]
+  const skateOnly = (bowling - skate) / (ratio - 1)
+  const both = skate - skateOnly
+  const p = checkParts(id, total, bowling, skate, both)
+  if (p.onlyA !== ratio * p.onlyB) throw new Error(`${id}: ボウリングだけ ${p.onlyA} が スケートだけ ${p.onlyB} の ${ratio} 倍になっていない`)
+  v.num(id, p.none)
+  checkVenn(id, { a: p.onlyA, b: p.onlyB, ab: p.both, none: p.none })
+  hasWrongChoice(id, p.onlyB, 'スケートだけ')
+  hasWrongChoice(id, p.both, '両方')
+  hasWrongChoice(id, p.onlyA, 'ボウリングだけ')
+  hasWrongChoice(id, total - p.onlyA - p.onlyB, '両方を引き忘れた')
+}
+
 v.done()
