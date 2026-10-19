@@ -160,6 +160,24 @@ test('長い本文：どの幅でも本文は枠の中でスクロールさせ�
   await expect(page.getByRole('button', { name: '本文をたたむ' })).toBeVisible()
 })
 
+test('英語の長文：本文は両端揃え（英語の単語の途中で改行してすき間を広げすぎない）。日本語の長文はそのまま', async ({ page }) => {
+  const style = () => page.getByRole('region', { name: '本文' }).evaluate((el) => {
+    const p = el.querySelector('p')!
+    const s = getComputedStyle(p)
+    return { align: s.textAlign, hyphens: s.hyphens || s.getPropertyValue('-webkit-hyphens'), lang: el.closest('[lang]')?.getAttribute('lang') }
+  })
+  // 空欄「( A )」のある本文：空欄は行の終わりで「( A」と「)」に割れない
+  const blank = questionsOf('english', 'chobun').find((q) => q.passage?.includes('( A )'))!
+  await page.goto(`quiz?ids=${blank.id}`)
+  expect(await style()).toEqual({ align: 'justify', hyphens: 'auto', lang: 'en' })
+  const a = page.getByRole('region', { name: '本文' }).getByText('( A )', { exact: true })
+  expect(await a.evaluate((el) => getComputedStyle(el).whiteSpace)).toBe('nowrap')
+  await expectNoHorizontalScroll(page, '英語の長文')
+
+  await page.goto(`quiz?ids=${passageIds('gengo', 'chobun')[0]}`)
+  expect((await style()).align).not.toBe('justify')
+})
+
 test('本文の無い問題：どの幅でも設問の下に選択肢、解答後は同じ場所に解説のタブが開き、解説の頭が画面に入る', async ({ page }) => {
   const ids = plainIds('higengo', 'wariai')
   await page.goto(`quiz?ids=${ids.join(',')}`)

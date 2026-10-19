@@ -49,6 +49,7 @@ export default function QuestionView({ question: q, selected, revealed, onSelect
   const cat = findCategory(q.field, q.category)
   const [passageOpen, setPassageOpen] = useState(true)
   const longPassage = (q.passage?.length ?? 0) > 400
+  const english = q.field === 'english'
 
   // 採点後は、解説を選択肢の下に積まず「解説／選択肢」のタブで切り替える（最初は解説）
   const tabbed = revealed && !!after
@@ -103,14 +104,15 @@ export default function QuestionView({ question: q, selected, revealed, onSelect
       )}
 
       {q.passage && (
-        <section aria-label="本文" className="rounded-xl border border-slate-200 bg-white p-4 text-[15px] lg:rounded-2xl lg:px-7 lg:py-6 lg:text-base">
+        // 英語の本文は、英文の本と同じく両端揃えにする（lang="en" で英語の単語の途中での改行〈ハイフン〉を使い、行の中のすき間を広げすぎない）
+        <section aria-label="本文" lang={english ? 'en' : undefined} className="rounded-xl border border-slate-200 bg-white p-4 text-[15px] lg:rounded-2xl lg:px-7 lg:py-6 lg:text-base">
           {longPassage && (
             <button onClick={() => setPassageOpen(!passageOpen)} className="mb-2 flex items-center gap-1 text-xs font-medium text-slate-500 lg:text-sm">
               {passageOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
               本文を{passageOpen ? 'たたむ' : 'ひらく'}
             </button>
           )}
-          {passageOpen && <RichText text={q.passage} />}
+          {passageOpen && <RichText text={q.passage} className={english ? 'hyphens-auto text-justify' : ''} />}
         </section>
       )}
 

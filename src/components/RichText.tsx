@@ -5,6 +5,7 @@ import { Fragment } from 'react'
  *  - 空行（\n\n）で段落を分け、段落内の \n は改行として扱う
  *  - 「|」で始まる行が2行以上続く部分は Markdown の表として描画する
  *  - 【 】で囲んだ部分は下線部として強調する
+ *  - 空欄・番号の括弧（( A )・［　５　］など）は、行の終わりで割らない
  *
  * wrapTables：表の文字のセルを、どの幅でも折り返す（入門編の説明の表のように、文が入る表で使う。
  * 問題の資料の表は、スマホでは折り返さずに横へスクロールさせる）
@@ -111,6 +112,9 @@ function Paragraph({ text }: { text: string }) {
   )
 }
 
+/** 空欄・番号の括弧（「( A )」「［　５　］」「（　）」「（ア）」など）。行の終わりで括弧の中が割れないよう、ひとかたまりで表示する */
+const BLANK = /([(（[［][ \u3000]*[A-Z0-9０-９①-⑩ア-オ]?[ \u3000]*[)）\]］])/
+
 function Inline({ text }: { text: string }) {
   const parts = text.split(/(【[^】]*】)/)
   return (
@@ -119,7 +123,9 @@ function Inline({ text }: { text: string }) {
         p.startsWith('【') && p.endsWith('】') ? (
           <span key={i} className="font-bold underline decoration-indigo-400 decoration-2 underline-offset-4">{p.slice(1, -1)}</span>
         ) : (
-          <Fragment key={i}>{p}</Fragment>
+          <Fragment key={i}>
+            {p.split(BLANK).map((t, j) => (j % 2 === 1 ? <span key={j} className="whitespace-nowrap">{t}</span> : t))}
+          </Fragment>
         ),
       )}
     </>
