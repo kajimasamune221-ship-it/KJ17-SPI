@@ -157,10 +157,10 @@ export function TutorialPage() {
         <section aria-labelledby="levels" className="space-y-5 border-t border-slate-200 pt-6 lg:space-y-6 lg:pt-8">
           <div>
             <h2 id="levels" className="flex items-center gap-2 text-lg font-bold lg:text-2xl"><Layers className="h-5 w-5 text-indigo-600 lg:h-6 lg:w-6" />★1〜★3 の問題を解いてみよう</h2>
-            <RichText
-              text={`練習・模試の問題は、やさしい順に **★1（基本）・★2（標準）・★3（応用）** の3段階です。ここまでの考え方で、${cat.name}の問題がどう難しくなるのかを、1問ずつ解きながら見ていきましょう。`}
-              className="mt-2 text-[15px] leading-relaxed text-slate-600 lg:text-base"
-            />
+            <p className="mt-2 text-[15px] leading-relaxed text-slate-600 lg:text-base">
+              練習・模試の問題は、やさしい順に<strong className="text-slate-800">★1（基本）・★2（標準）・★3（応用）</strong>の3段階です。
+              ここまでの考え方で、{cat.name}の問題がどう難しくなるのかを、1問ずつ解きながら見ていきましょう。
+            </p>
           </div>
           {tutorial.levels.map((lv) => (
             <LevelBlock key={lv.level} level={lv} field={cat.field} category={cat.id} practiceUrl={practiceUrl(lv.level)} />

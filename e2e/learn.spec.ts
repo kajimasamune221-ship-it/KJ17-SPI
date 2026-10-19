@@ -59,6 +59,8 @@ test('入門編：全部の章に ★1〜★3 の問題があり、段階ごと�
     expect(t.levels?.map((l) => l.level), `${c.field}/${c.id} の ★1〜★3`).toEqual([1, 2, 3])
     await page.goto(`learn/${c.field}/${c.id}`)
     await expect(page.getByRole('heading', { level: 2, name: '★1〜★3 の問題を解いてみよう' })).toBeVisible()
+    // 説明や about に Markdown の記号（**）がそのまま出ていない
+    expect(await page.locator('section[aria-labelledby="levels"]').innerText()).not.toContain('**')
     for (const lv of t.levels!) {
       const block = page.getByTestId(`level-${lv.level}`)
       await expect(block.getByText(`★${lv.level} の例題`, { exact: true })).toBeVisible()
