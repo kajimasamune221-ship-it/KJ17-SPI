@@ -5,6 +5,7 @@
  *  - 正答 index の範囲、選択肢の重複、組問の本文の一致
  *  - カテゴリ別の問題数と難易度の内訳（20問未満・難易度の偏りは警告）
  *  - 中国語の字形（日本語では使わない簡体字）が混じっていないこと（問題データ・入門編のすべての文字列）
+ *  - 二語の関係：選択肢に、示された二語の語（それを含む語・その一部の語・同じ並びを持つ語）を使わない。同じ語を2つの選択肢に出さない。同じ組をほかの問題で使わない
  *  - 入門編（src/data/tutorials）：schema/tutorial.schema.json・ファイル配置・例題の id と数・正答 index・図・問題データとの重複（入門編の無いカテゴリは警告）
  * --strict を付けると警告もエラーとして扱う。
  */
@@ -175,6 +176,122 @@ function checkTable(f: TableFigure, bad: (msg: string) => void) {
   if (px > 300) bad(`表が横に広すぎる（スマホで幅 約${Math.round(px)}px。300px まで。ますの文字を短くするか列を減らす）`)
 }
 
+/** 2つの語に共通する並び（漢字を含む2文字以上、かなだけなら3文字以上）。無ければ null */
+function sharedRun(a: string, b: string): string | null {
+  for (let n = Math.min(a.length, b.length); n >= 2; n--) {
+    for (let i = 0; i + n <= a.length; i++) {
+      const run = a.slice(i, i + n)
+      if ((/[\u4e00-\u9fff々]/.test(run) || n >= 3) && !/^[ー・]+$/.test(run) && b.includes(run)) return run
+    }
+  }
+  return null
+}
+
+/**
+ * 二語の関係の選択肢の検査。本番の選択肢は、示された二語とは別の語の組で作られる。
+ *  - 選択肢の対（ア〜ウの対・（　）の語も）に、示された二語の語・それを含む語・その一部の語を使わない（「杜氏：酒造り」に「杜氏：酒蔵」「酒造り：杜氏」は不可）。
+ *    同じ並びを持つ語も使わない（「信号機」に「赤信号」、「浸水防止」に「騒音防止」は不可）
+ *  - 同じ語・同じ並びを持つ語を2つ以上の選択肢に出さない（2回出る語を手がかりに答えの見当がついてしまう）
+ *  - 同じ語の組（向きが逆も）を、ほかの問題・入門編の例題で使わない（焼き直しにしない）
+ *  - 見た目の形で正解がわからない（5択の対の選択肢）：組の中で2語が同じ字を持つ形（「除湿機：除湿」）や、
+ *    示された二語と同じ書き方の型（漢字だけ・ひらがなだけ…）を、正解だけが持つ／正解だけが持たない、にしない
+ */
+/** 二語の関係で使った語の組（向きは問わない）→ 使った問題・例題の id。同じ組を2つの問題で使わない */
+const nigoPairs = new Map<string, string>()
+
+function checkNigo(q: { id: string; stem: string; choices: string[]; answer: number }, bad: (msg: string) => void) {
+  const m = q.stem.match(/示された関係[\s　]*([^\s：:]+)[：:](\S+)/)
+  if (!m) return bad('設問に「示された関係　A：B」が無い')
+  const shown = [m[1], m[2]]
+  const lines = q.stem.split('\n').map((l) => l.trim())
+  const overlap = (word: string, given: string[]) => {
+    for (const w of given) {
+      if (word === w || word.includes(w) || w.includes(word)) return `問題の語「${w}」と同じか、その一部・それを含む語`
+      const run = sharedRun(word, w)
+      if (run) return `問題の語「${w}」と同じ並び「${run}」を持つ`
+    }
+    return null
+  }
+  // 空欄補充：「C：（　）」の行（設問の文にも（　）があるので、「：」のある行を見る）
+  const blank = lines.find((l) => l.includes('（　）') && /[：:]/.test(l))
+  // 空欄補充は、（　）に正答を入れた組も「使った組」に数える
+  const filled = blank ? [blank.replace(/（　）/, q.choices[q.answer] ?? '')] : []
+  if (blank) {
+    const given = [...shown, ...blank.split(/[：:]/).map((w) => w.trim()).filter((w) => w && !w.includes('（'))]
+    for (const c of q.choices) {
+      const why = overlap(c.trim(), given)
+      if (why) bad(`（　）の選択肢「${c}」が${why}`)
+    }
+    q.choices.forEach((c, i) => q.choices.slice(i + 1).forEach((d) => {
+      const run = sharedRun(c, d)
+      if (run || c.includes(d) || d.includes(c)) bad(`（　）の選択肢「${c}」と「${d}」が同じ並び「${run ?? (c.length < d.length ? c : d)}」を持つ（答えの見当がついてしまう）`)
+    }))
+  }
+  const pairs = [...q.choices.filter((c) => /[：:]/.test(c)), ...lines.flatMap((l) => l.match(/^[アイウエ][\s　]+(.+[：:].+)$/)?.[1] ?? [])]
+  const sides = pairs.flatMap((p) => p.split(/[：:]/).map((side) => ({ p, side: side.trim() })))
+  const count = new Map<string, number>()
+  for (const { p, side } of sides) {
+    const why = overlap(side, shown)
+    if (why) bad(`選択肢「${p}」の「${side}」が${why}`)
+  }
+  for (const p of pairs) for (const side of new Set(p.split(/[：:]/).map((s) => s.trim()))) count.set(side, (count.get(side) ?? 0) + 1)
+  for (const p of [`${shown[0]}：${shown[1]}`, ...filled, ...pairs]) {
+    const key = p.split(/[：:]/).map((s) => s.trim().normalize('NFKC')).sort().join('：')
+    const other = nigoPairs.get(key)
+    if (other && other !== q.id) bad(`組「${p}」が ${other} でも使われている（向きが逆も同じ組。別の語の組にする）`)
+    else nigoPairs.set(key, q.id)
+  }
+  for (const [w, n] of count) if (n > 1) bad(`「${w}」が${n}つの選択肢に出ている（答えの見当がついてしまう）`)
+  sides.forEach((x, i) => sides.slice(i + 1).forEach((y) => {
+    if (x.p === y.p || x.side === y.side) return
+    const run = x.side.includes(y.side) || y.side.includes(x.side) ? (x.side.length < y.side.length ? x.side : y.side) : sharedRun(x.side, y.side)
+    if (run) bad(`選択肢「${x.p}」と「${y.p}」が同じ並び「${run}」を持つ（答えの見当がついてしまう）`)
+  }))
+}
+
+/** 組の中で2語が共有する並び（漢字1字以上、かなは2字以上）。無ければ null */
+function innerShare(pair: string): string | null {
+  const [a, b] = pair.split(/[：:]/).map((s) => s.trim())
+  if (!a || !b) return null
+  for (let n = Math.min(a.length, b.length); n >= 1; n--) {
+    for (let i = 0; i + n <= a.length; i++) {
+      const run = a.slice(i, i + n)
+      if ((/[\u4e00-\u9fff々]/.test(run) || n >= 2) && !/^[ー・]+$/.test(run) && b.includes(run)) return run
+    }
+  }
+  return null
+}
+
+/** 語の書き方の型（漢字・ひらがな・カタカナのどれを使っているか）。「漢ひ」のように並べる */
+function scriptOf(word: string): string {
+  const t = new Set<string>()
+  for (const ch of word) {
+    if (/[\u4e00-\u9fff々]/.test(ch)) t.add('漢')
+    else if (/[\u3041-\u309f]/.test(ch)) t.add('ひ')
+    else if (/[\u30a0-\u30ff]/.test(ch)) t.add('カ')
+  }
+  return [...t].sort().join('')
+}
+
+/** 二語の関係（5択の対）：正解だけが持つ／正解だけが持たない見た目の形があると、関係を考えずに選べてしまう */
+function checkNigoShape(q: { choices: string[]; answer: number }, shown: string[], bad: (msg: string) => void) {
+  const others = q.choices.filter((_, i) => i !== q.answer)
+  const answer = q.choices[q.answer]
+  const odd = (has: (pair: string) => boolean) => (has(answer) ? !others.some(has) : others.every(has))
+  if (odd((p) => innerShare(p) !== null)) {
+    bad(innerShare(answer)
+      ? `正解「${answer}」だけが、組の中で2語が同じ字「${innerShare(answer)}」を持つ形（形で見当がつく。同じ形の誤答を入れるか、正解を別の組にする）`
+      : `正解「${answer}」だけが、組の中で2語が同じ字を持たない（ほかの選択肢はすべて同じ字を持つので、形で見当がつく）`)
+  }
+  const shape = (p: string) => p.split(/[：:]/).slice(0, 2).map((w) => scriptOf(w.trim())).join('：')
+  const target = shape(shown.join('：'))
+  if (odd((p) => shape(p) === target)) {
+    bad(shape(answer) === target
+      ? `正解「${answer}」だけが、示された二語と同じ書き方の型（${target}）（形で見当がつく。同じ型の誤答を入れる）`
+      : `正解「${answer}」だけが、示された二語と同じ書き方の型（${target}）でない（ほかの選択肢はすべて同じ型）`)
+  }
+}
+
 const seenIds = new Map<string, string>()
 // 組問は分野内のカテゴリをまたいで出題されうるので、groupId はファイルをまたいで一意にする
 const seenGroups = new Map<string, string>()
@@ -213,6 +330,7 @@ for (const file of files) {
       groups.set(q.groupId, [...(groups.get(q.groupId) ?? []), q])
     }
     for (const [i, f] of (q.figures ?? []).entries()) checkFigure(f, (msg) => at(`図${i + 1}（${f.type}）：${msg}`))
+    if (file.field === 'gengo' && file.category === 'nigo') checkNigo(q, at)
   }
   for (const [gid, qs] of groups) {
     if (new Set(qs.map((q) => q.passage)).size > 1) err(`組問 ${gid} の passage が問題ごとに異なる`)
@@ -264,6 +382,7 @@ for (const file of tutorials) {
     // 組問・長文は設問の文が定型（「本文の内容と合うものはどれか」など）なので、本文のある例題は設問の一致を見ない
     if (same && !ex.passage) at(`設問が問題データ ${same} と同じ（例題はオリジナルの類題にする）`)
     for (const [j, f] of (ex.figures ?? []).entries()) checkFigure(f, (msg) => at(`図${j + 1}（${f.type}）：${msg}`))
+    if (file.field === 'gengo' && file.category === 'nigo') checkNigo(ex, at)
   }
 }
 for (const c of CATEGORIES) {
