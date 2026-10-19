@@ -6,7 +6,8 @@
  *  - カテゴリ別の問題数と難易度の内訳（20問未満・難易度の偏りは警告）
  *  - 中国語の字形（日本語では使わない簡体字）が混じっていないこと（問題データ・入門編のすべての文字列）
  *  - 二語の関係：選択肢に、示された二語の語（それを含む語・その一部の語・同じ並びを持つ語）を使わない。同じ語を2つの選択肢に出さない。同じ組をほかの問題で使わない
- *  - 入門編（src/data/tutorials）：schema/tutorial.schema.json・ファイル配置・例題の id と数・正答 index・図・問題データとの重複（入門編の無いカテゴリは警告）
+ *  - 入門編（src/data/tutorials）：schema/tutorial.schema.json・ファイル配置・例題の id と数・正答 index・図・問題データとの重複（入門編の無いカテゴリは警告）。
+ *    ★1〜★3 の問題（levels）は全章に1問ずつ、やさしい順（無い章は警告）
  * --strict を付けると警告もエラーとして扱う。
  */
 import Ajv from 'ajv'
@@ -14,7 +15,7 @@ import { readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { CATEGORIES, FIELD_PREFIX } from '../src/data/categories.ts'
 import type { FlowFigure, Figure, LeagueFigure, LineFigure, Question, TableFigure, TreeFigure, TreeNode, Tutorial, VennRegion } from '../src/lib/types.ts'
-import { ROOT, loadAll, loadTutorials, tutorialExamples } from './lib.ts'
+import { ROOT, lessonExamples, loadAll, loadTutorials, tutorialExamples } from './lib.ts'
 
 const MIN_PER_CATEGORY = 20
 const strict = process.argv.includes('--strict')
@@ -345,7 +346,11 @@ for (const file of files) {
 const tutorials = loadTutorials()
 const normText = (t: string) => t.replace(/\s+/g, '')
 const questionStems = new Map<string, string>()
-for (const f of files) for (const q of f.questions) questionStems.set(normText(q.stem), q.id)
+const questionPassages = new Map<string, string>()
+for (const f of files) for (const q of f.questions) {
+  questionStems.set(normText(q.stem), q.id)
+  if (q.passage) questionPassages.set(normText(q.passage), q.id)
+}
 let exampleCount = 0
 for (const file of tutorials) {
   const rel = relative(ROOT, file.path)
@@ -365,15 +370,21 @@ for (const file of tutorials) {
   if (t.field !== file.field) err(`field "${t.field}" がフォルダ "${file.field}" と一致しない`)
   if (t.category !== file.category) err(`category "${t.category}" がファイル名 "${file.category}" と一致しない`)
   const examples = tutorialExamples(t)
+  const lessonCount = lessonExamples(t).length
   exampleCount += examples.length
-  if (examples.length < 2 || examples.length > 4) err(`例題は章全体で 2〜4 問にする（いま ${examples.length}問）`)
+  if (lessonCount < 2 || lessonCount > 4) err(`考え方の例題は章全体で 2〜4 問にする（いま ${lessonCount}問）`)
+  if (!t.levels) warnings.push(`${rel}: ★1〜★3 の問題（levels）がまだない`)
+  else if (t.levels.map((l) => l.level).join(',') !== '1,2,3') err('★1〜★3 の問題（levels）は ★1・★2・★3 を1問ずつ、やさしい順に並べる')
   for (const [li, lesson] of t.lessons.entries()) {
     for (const [i, f] of (lesson.figures ?? []).entries()) checkFigure(f, (msg) => err(`説明${li + 1}の図${i + 1}（${f.type}）：${msg}`))
   }
+  const stems = new Map<string, string>()
   for (const [i, ex] of examples.entries()) {
     const at = (msg: string) => err(`${ex.id}: ${msg}`)
-    const want = `tut-${FIELD_PREFIX[file.field]}-${file.category}-${i + 1}`
-    if (ex.id !== want) at(`id は説明の順に "${want}" にする`)
+    const want = i < lessonCount
+      ? `tut-${FIELD_PREFIX[file.field]}-${file.category}-${i + 1}`
+      : `tut-${FIELD_PREFIX[file.field]}-${file.category}-l${t.levels![i - lessonCount].level}`
+    if (ex.id !== want) at(`id は "${want}" にする（考え方の例題は説明の順に 1 から、★の問題は l1〜l3）`)
     if (seenIds.has(ex.id)) at(`id が重複（${seenIds.get(ex.id)} にもある）`)
     seenIds.set(ex.id, rel)
     if (ex.answer >= ex.choices.length) at(`answer=${ex.answer} が選択肢数 ${ex.choices.length} を超える`)
@@ -382,6 +393,13 @@ for (const file of tutorials) {
     const same = questionStems.get(normText(ex.stem))
     // 組問・長文は設問の文が定型（「本文の内容と合うものはどれか」など）なので、本文のある例題は設問の一致を見ない
     if (same && !ex.passage) at(`設問が問題データ ${same} と同じ（例題はオリジナルの類題にする）`)
+    const samePassage = ex.passage && questionPassages.get(normText(ex.passage))
+    if (samePassage) at(`本文が問題データ ${samePassage} と同じ（例題はオリジナルの類題にする）`)
+    if (!ex.passage) {
+      const twin = stems.get(normText(ex.stem))
+      if (twin) at(`設問が同じ章の ${twin} と同じ`)
+      stems.set(normText(ex.stem), ex.id)
+    }
     for (const [j, f] of (ex.figures ?? []).entries()) checkFigure(f, (msg) => at(`図${j + 1}（${f.type}）：${msg}`))
     if (file.field === 'gengo' && file.category === 'nigo') checkNigo(ex, at)
   }

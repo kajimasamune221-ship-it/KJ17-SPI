@@ -170,6 +170,20 @@ export interface Tutorial {
   pitfalls: string[]
   /** まとめ（覚えておくこと。3〜6個）。1つ1文 */
   summary: string[]
+  /**
+   * ★1〜★3 の問題（本番の難しさの段階ごとに1問ずつ、やさしい順）。考え方を読んだあとに、
+   * 同じ考え方で問題がどう難しくなるかを、解きながら見てもらう
+   */
+  levels?: TutorialLevel[]
+}
+
+export interface TutorialLevel {
+  /** 難しさ（★の数。練習の難易度 1〜3 と同じ） */
+  level: 1 | 2 | 3
+  /** この難しさの問題の特徴：1つ前の段階から何が増えると難しくなるか（★1 は基本の形）。1〜2文 */
+  about: string
+  /** その難しさの例題（id は "tut-<接頭辞>-<category>-l<level>"） */
+  example: TutorialExample
 }
 
 export interface TutorialLesson {
@@ -184,7 +198,7 @@ export interface TutorialLesson {
 }
 
 export interface TutorialExample {
-  /** "tut-<接頭辞>-<category>-N"（N は章の中で 1 から順に） */
+  /** "tut-<接頭辞>-<category>-N"（N は章の中で 1 から順に）。★1〜★3 の問題は "tut-<接頭辞>-<category>-l1" など */
   id: string
   /** 長文・表など、設問の前に読む本文 */
   passage?: string

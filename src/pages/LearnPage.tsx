@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
-import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronRight, GraduationCap, Lightbulb, Play, RotateCcw, Settings2, X } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronRight, GraduationCap, Layers, Lightbulb, Play, RotateCcw, Settings2, X } from 'lucide-react'
 import FigureView from '../components/Figure'
 import QuestionView, { choiceLabel } from '../components/QuestionView'
 import RichText from '../components/RichText'
 import { CATEGORIES, FIELDS, categoriesOf, fieldInfo, findCategory } from '../data/categories'
+import { levelStars } from '../lib/adaptive'
 import { setupToQuery } from '../lib/session'
 import { hasTutorial, loadTutorial } from '../lib/tutorials'
-import type { Field, Figure, Question, Tutorial, TutorialExample } from '../lib/types'
+import type { Field, Figure, Question, Tutorial, TutorialExample, TutorialLevel } from '../lib/types'
 import NotFoundPage from './NotFoundPage'
 
 const FIELD_COLOR: Record<Field, string> = {
@@ -112,7 +113,8 @@ export function TutorialPage() {
   const at = order.findIndex((c) => c.field === cat.field && c.id === cat.id)
   const prev = at > 0 ? order[at - 1] : undefined
   const next = at >= 0 && at < order.length - 1 ? order[at + 1] : undefined
-  const tryUrl = `/quiz?${setupToQuery({ field: cat.field, categories: [cat.id], difficulties: [1], count: 5, calculator: false, adaptive: false, fresh: true })}`
+  const practiceUrl = (level: 1 | 2 | 3) => `/quiz?${setupToQuery({ field: cat.field, categories: [cat.id], difficulties: [level], count: 5, calculator: false, adaptive: false, fresh: true })}`
+  const tryUrl = practiceUrl(1)
   let exampleNo = 0
 
   return (
@@ -146,10 +148,25 @@ export function TutorialPage() {
               <h2 id={`lesson-${i}`} className="mt-1 text-lg font-bold lg:text-2xl">{lesson.title}</h2>
             </div>
             <LessonBody body={lesson.body} figures={lesson.figures} />
-            {example && <ExampleBlock key={example.id} example={example} no={exampleNo} field={cat.field} category={cat.id} />}
+            {example && <ExampleBlock key={example.id} example={example} label={`例題 ${exampleNo}`} field={cat.field} category={cat.id} />}
           </section>
         )
       })}
+
+      {tutorial.levels && (
+        <section aria-labelledby="levels" className="space-y-5 border-t border-slate-200 pt-6 lg:space-y-6 lg:pt-8">
+          <div>
+            <h2 id="levels" className="flex items-center gap-2 text-lg font-bold lg:text-2xl"><Layers className="h-5 w-5 text-indigo-600 lg:h-6 lg:w-6" />★1〜★3 の問題を解いてみよう</h2>
+            <RichText
+              text={`練習・模試の問題は、やさしい順に **★1（基本）・★2（標準）・★3（応用）** の3段階です。ここまでの考え方で、${cat.name}の問題がどう難しくなるのかを、1問ずつ解きながら見ていきましょう。`}
+              className="mt-2 text-[15px] leading-relaxed text-slate-600 lg:text-base"
+            />
+          </div>
+          {tutorial.levels.map((lv) => (
+            <LevelBlock key={lv.level} level={lv} field={cat.field} category={cat.id} practiceUrl={practiceUrl(lv.level)} />
+          ))}
+        </section>
+      )}
 
       <section className="space-y-3 border-t border-slate-200 pt-6 lg:pt-8">
         <h2 className="flex items-center gap-2 text-lg font-bold lg:text-2xl"><AlertTriangle className="h-5 w-5 text-rose-500 lg:h-6 lg:w-6" />よくあるまちがい</h2>
@@ -228,18 +245,40 @@ function Figures({ figures }: { figures: Figure[] }) {
   )
 }
 
+/** 難易度の呼び名（分野選択の難易度のチップと同じ） */
+const LEVEL_LABEL = { 1: '基本', 2: '標準', 3: '応用' } as const
+
+/** ★1〜★3 の問題の1段階：どこが難しくなるか → 例題 → その難しさの問題の練習へ */
+function LevelBlock({ level: lv, field, category, practiceUrl }: { level: TutorialLevel; field: Field; category: string; practiceUrl: string }) {
+  return (
+    <div className="space-y-3" data-testid={`level-${lv.level}`}>
+      <div className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3 lg:p-4">
+        <span className="shrink-0 text-lg tracking-tight text-amber-500 lg:text-xl" aria-label={`難しさ ${lv.level}`}>{levelStars(lv.level)}</span>
+        <div className="min-w-0">
+          <p className="font-bold text-amber-950 lg:text-lg">★{lv.level}（{LEVEL_LABEL[lv.level]}）の問題</p>
+          <RichText text={lv.about} className="mt-0.5 text-[15px] leading-relaxed text-amber-950 lg:text-base" />
+        </div>
+      </div>
+      <ExampleBlock example={lv.example} label={`★${lv.level} の例題`} difficulty={lv.level} field={field} category={category} />
+      <Link to={practiceUrl} className="flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white py-2.5 text-sm font-bold text-indigo-700 transition hover:border-indigo-300 lg:text-base">
+        <Play className="h-4 w-4" />★{lv.level}の問題を5問解く
+      </Link>
+    </div>
+  )
+}
+
 /**
  * 例題。練習と同じ問題の表示（設問 → 選択肢のバー）で解いてもらい、選ぶと「解説／選択肢」のタブで手順つきの解き方を出す。
  * 学習記録には残さない（何度でも解き直せる）
  */
-function ExampleBlock({ example: ex, no, field, category }: { example: TutorialExample; no: number; field: Field; category: string }) {
+function ExampleBlock({ example: ex, label, difficulty = 1, field, category }: { example: TutorialExample; label: string; difficulty?: 1 | 2 | 3; field: Field; category: string }) {
   const [selected, setSelected] = useState<number | null>(null)
   const [round, setRound] = useState(0)
   const question: Question = {
     id: ex.id,
     field,
     category,
-    difficulty: 1,
+    difficulty,
     passage: ex.passage,
     stem: ex.stem,
     choices: ex.choices,
@@ -257,7 +296,7 @@ function ExampleBlock({ example: ex, no, field, category }: { example: TutorialE
         onSelect={setSelected}
         heading={
           <p className="flex items-center gap-2 text-sm font-bold text-indigo-700 lg:text-base">
-            <span className="rounded-lg bg-indigo-600 px-2.5 py-1 text-white">例題 {no}</span>
+            <span className="rounded-lg bg-indigo-600 px-2.5 py-1 text-white">{label}</span>
             <span className="text-xs font-medium text-slate-500 lg:text-sm">選択肢を選ぶと、解き方が出ます</span>
           </p>
         }

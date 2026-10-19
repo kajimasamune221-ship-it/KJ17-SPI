@@ -27,7 +27,22 @@
       }
     },
     "pitfalls": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string", "minLength": 1 } },
-    "summary": { "type": "array", "minItems": 2, "maxItems": 7, "items": { "type": "string", "minLength": 1 } }
+    "summary": { "type": "array", "minItems": 2, "maxItems": 7, "items": { "type": "string", "minLength": 1 } },
+    "levels": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level", "about", "example"],
+        "properties": {
+          "level": { "enum": [1, 2, 3] },
+          "about": { "type": "string", "minLength": 1 },
+          "example": { "$ref": "#/definitions/example" }
+        }
+      }
+    }
   },
   "definitions": {
     "example": {
@@ -35,7 +50,7 @@
       "additionalProperties": false,
       "required": ["id", "stem", "choices", "answer", "steps"],
       "properties": {
-        "id": { "type": "string", "pattern": "^tut-(gg|hg|en|kz)-[a-z0-9]+(-[a-z0-9]+)*-[1-9]$" },
+        "id": { "type": "string", "pattern": "^tut-(gg|hg|en|kz)-[a-z0-9]+(-[a-z0-9]+)*-(l?[1-9])$" },
         "passage": { "type": "string", "minLength": 1 },
         "stem": { "type": "string", "minLength": 1 },
         "choices": { "type": "array", "minItems": 2, "maxItems": 10, "items": { "type": "string", "minLength": 1 } },

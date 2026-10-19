@@ -67,6 +67,12 @@ export function loadTutorials(): TutorialFile[] {
 }
 
 /** 入門編の例題をすべて（説明の順に） */
+/** 入門編のすべての例題（考え方の例題 → ★1〜★3 の問題の順） */
 export function tutorialExamples(t: Tutorial): TutorialExample[] {
+  return [...lessonExamples(t), ...(t.levels ?? []).map((l) => l.example)]
+}
+
+/** 考え方に付けた例題だけ（id は "tut-…-1" から順） */
+export function lessonExamples(t: Tutorial): TutorialExample[] {
   return t.lessons.flatMap((l) => (l.example ? [l.example] : []))
 }
