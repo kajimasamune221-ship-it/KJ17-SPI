@@ -81,6 +81,82 @@
       "body": "主語と時制で選択肢を2〜3個にしぼったら、残りを1語ずつ見比べます。意味を大きく変えるのは、次のような小さな語です。\n\n| 語 | 意味 |\n|---|---|\n| not・never | 〜ない・一度も〜ない |\n| a few・few | 少しある・ほとんどない |\n| always・often | いつも・よく |\n| only | 〜だけ |\n| 比較級 ＋ than | 〜より…だ |\n\n例文です。\n・I have never seen it.（一度も見たことがない）\n・I have a few friends.（友達が少しいる）\n・I have few friends.（友達がほとんどいない）\n・He is always late.（彼はいつも遅れる）\n・Only Ken came.（ケンだけが来た）\n・Ken is taller than Tom.（ケンはトムより背が高い）\n\n比較級は、taller（より背が高い）のように -er の付いた形や、more difficult（よりむずかしい）のように more の付いた形のことです。a few と few のように、a があるかないかだけで意味が大きく変わる語もあります。\n\nまた、正解の英文は日本文の直訳とはかぎりません。「彼は泳ぐのが上手だ。」は、He swims well.（彼は上手に泳ぐ）でも、He is a good swimmer.（彼は上手な泳ぎ手だ）でも同じ意味です。\n\n単語が日本文と1対1で対応しているかではなく、意味が同じかどうかで判断しましょう。"
     }
   ],
+  "levels": [
+    {
+      "level": 1,
+      "about": "★1 は、日本文の「ふだん」「今」「ずっと」のような手がかりの語から時制を1つ決めれば、答えが残る基本の問題です。まちがいの選択肢も、時制か「だれが」「何で」のどれか1か所だけがちがっています。",
+      "example": {
+        "id": "tut-en-wabun-l1",
+        "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「おじは、ふだん電車で会社に通っている。」",
+        "choices": [
+          "My uncle is riding a train to work right now.",
+          "I usually go to work by train with my uncle.",
+          "My uncle usually went to work by train.",
+          "My uncle usually goes to work by train.",
+          "My uncle usually goes to work by bus."
+        ],
+        "answer": 3,
+        "steps": [
+          "日本文から書き出す。だれが＝おじ（my uncle）、どうしている＝会社に通っている（go to work）、何で＝電車で（by train）、いつ＝ふだん（usually）。",
+          "時制を決める。「〜している」は、考え方2の表のように3つの形に分かれる。「ふだん」とあるので、ふだんのことを表す現在形を使う。主語のおじは1人なので、go に es を付けた goes になる。",
+          "時制がちがうものを消す。is riding a train to work right now は「今まさに、電車で会社へ向かっている最中だ」という進行形なので消す。usually went は過去形で「（以前は）ふだん電車で通っていた」になるので消す。",
+          "「だれが」「何で」がちがうものを消す。I usually go to work by train with my uncle は主語が I（私）で、「私はふだんおじといっしょに電車で通っている」になるので消す。by bus は「バスで」なので消す。",
+          "残った My uncle usually goes to work by train. が答え。だれが・どうしている・何で・いつが、すべて日本文と合っている。"
+        ],
+        "point": "My uncle is riding a train to work right now. を選んでしまうのは、「〜している」をいつも進行形（be ＋ -ing）だと思ったときです。「ふだん〜している」は毎日くり返していることなので、現在形で表します。"
+      }
+    },
+    {
+      "level": 2,
+      "about": "★2 では、★1 とちがって、正解の英文が日本文と同じ形とはかぎらなくなります。日本文が「〜されている」でも、正解は「〜が…する」の形で書かれていることがあるので、形がそろっているかではなく、「だれが・何を」の向きと時制で比べます。",
+      "example": {
+        "id": "tut-en-wabun-l2",
+        "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「このバスは、毎朝たくさんの高校生に利用されている。」",
+        "choices": [
+          "This bus uses many high school students every morning.",
+          "Many high school students use this bus every morning.",
+          "This bus was used by many high school students every morning.",
+          "Many high school students are used by this bus every morning.",
+          "This bus is used by few high school students every morning."
+        ],
+        "answer": 1,
+        "steps": [
+          "この問題のむずかしいところ：日本文は「〜されている」（受け身）だが、日本文と同じ受け身の形で正しい選択肢があるとはかぎらない。考え方3（主語と「向き」をそろえる）を使い、形ではなく「だれが・何を」の向きで比べる。",
+          "日本文の向きをつかむ。「バスは高校生に利用されている」は、言いかえると「高校生がバスを利用している」。利用する（use）のは高校生、利用されるのはバス。いつ＝毎朝で、ふだんのことなので現在形。",
+          "向きが逆のものを消す。This bus uses many high school students は be がなく、「バスが高校生を使う」になる。Many high school students are used by this bus は「高校生がバスに使われる」になる。どちらも向きが逆なので消す。",
+          "時制を見る。This bus was used by … は was（過去）なので、「（以前は）利用されていた」になる。今のことではないので消す。",
+          "小さな語を見る。This bus is used by few high school students の few は「ほとんど〜ない」（考え方4）。「このバスを利用する高校生はほとんどいない」になり、「たくさんの」と逆なので消す。",
+          "残った Many high school students use this bus every morning.（毎朝たくさんの高校生がこのバスを利用する）が答え。受け身の形ではないが、「高校生がバスを利用する」という向きも、ふだんのことという時制も日本文と同じ。"
+        ],
+        "point": "This bus was used by many high school students every morning. を選んでしまうのは、日本文と同じ受け身の形（be ＋ 過去分詞）を探して、was（過去）を見落としたときです。正解が受け身の形とはかぎらないので、時制まで比べましょう。"
+      }
+    },
+    {
+      "level": 3,
+      "about": "★3 では、日本文の言い方と英文の形が大きくずれます。「〜しさえすればよい」のように英語の1語に置きかえられない言い方が出て、直訳に近い選択肢ほどわなになるので、only・all の位置や時制まで1語ずつ確かめます。",
+      "example": {
+        "id": "tut-en-wabun-l3",
+        "stem": "次の日本文の意味に最も近い英文を選びなさい。\n\n「あなたは、このボタンを押しさえすればよい。」",
+        "choices": [
+          "You have to press all of these buttons.",
+          "Only you have to press this button.",
+          "All you have to do is press this button.",
+          "You don't have to press this button.",
+          "All you had to do was press this button."
+        ],
+        "answer": 2,
+        "steps": [
+          "この問題のむずかしいところ：「〜しさえすればよい」をそのまま表す英語の語はなく、正解は日本文と形が大きくちがう。考え方4（小さな語で比べる・正解は直訳とはかぎらない）と考え方2（「いつ」から時制を決める）を使う。",
+          "日本文をかみくだく。「押しさえすればよい」は「しなければならないのは、このボタンを押すことだけ。ほかには何もしなくてよい」という意味。だれが＝あなた、いつ＝今・これからのこと。",
+          "時制で消す。All you had to do was press this button. は had・was が過去形で、「このボタンを押しさえすればよかった（のに）」と過去のことになるので消す。",
+          "意味が逆のものを消す。You don't have to press this button. は「このボタンを押す必要はない」で、押せばよいという日本文と逆なので消す。",
+          "小さな語の位置で消す。You have to press all of these buttons. は all が buttons にかかり、「これらのボタンを全部押さなければならない」。Only you have to press this button. は only が you にかかり、「あなただけがこのボタンを押さなければならない」。どちらも日本文とちがうので消す。",
+          "残った All you have to do is press this button. を訳して確かめる。All you have to do は「あなたがしなければならないことのすべて」、is press this button は「このボタンを押すことだ」。合わせると「しなければならないのは、このボタンを押すことだけだ」で、日本文と同じ意味。これが答え。"
+        ],
+        "point": "Only you have to press this button. を選んでしまうのは、「〜だけ」の意味の only を見て、「〜さえすればよい」に合うと考えたときです。only はすぐうしろの you にかかるので「あなただけが」の意味になり、押す人の話にすり替わっています。"
+      }
+    }
+  ],
   "pitfalls": [
     "日本文で省かれた「私は」を補わずに読み、主語が my friend などに変わった選択肢に気づかない。",
     "「〜している」を、いつも進行形（be ＋ -ing）だと思ってしまう。「ずっと〜している」なら現在完了、「ふだん〜している」なら現在形です。",

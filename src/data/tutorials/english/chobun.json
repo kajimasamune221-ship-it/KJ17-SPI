@@ -85,6 +85,87 @@
       }
     }
   ],
+  "levels": [
+    {
+      "level": 1,
+      "about": "★1 は、下線部の語の意味などを、そのすぐ前後の1〜2文から決める問題です。前の文の思いこみを打ち消す In fact（実は）や、うしろの具体的な例など、手がかりが下線部の近くにあるので、本文の全部を読まなくても解けます。",
+      "example": {
+        "id": "tut-en-chobun-l1",
+        "passage": "For hundreds of years, people in Japan have used furoshiki. A furoshiki is a square piece of cloth for wrapping and carrying things. Its name comes from the public baths of long ago, where people used the cloth to wrap their clothes. Before paper and plastic bags became common, almost every family had several of them.\n\nMany young people today think furoshiki are old-fashioned, something only their grandparents use. In fact, a furoshiki is surprisingly 【versatile】. The same cloth can wrap a lunch box in the morning, become a shopping bag in the afternoon, and cover a basket of bread at dinner. If you tie the corners in different ways, it can even hold two bottles or a small watermelon. When it is not being used, it can be folded into a small square and kept in a pocket, so some people always carry one in case they buy more than they planned.\n\nRecently, some shops have started to sell furoshiki with modern designs. They hope that more people will use them instead of plastic bags. Unlike a plastic bag, a furoshiki can be washed and used for many years. \"Once you learn three or four ways to tie it,\" one shop owner says, \"you will not want to go back to plastic bags.\"",
+        "stem": "本文中の下線部【versatile】の意味に最も近いものを選びなさい。",
+        "choices": [
+          "old-fashioned",
+          "useful in many ways",
+          "easy to break",
+          "very expensive",
+          "brightly colored"
+        ],
+        "answer": 1,
+        "steps": [
+          "設問を先に読む。下線部の意味をたずねる問題なので、考え方1の表のとおり、下線部の前後1〜2文を読めばよい。本文を全部訳す必要はない。",
+          "下線部の文を訳す。In fact, a furoshiki is surprisingly 【versatile】. は「実は、風呂敷はおどろくほど【　】だ」。",
+          "前の文を読む。Many young people today think furoshiki are old-fashioned（今の若い人の多くは、風呂敷を古くさいと思っている）。In fact（実は）は、前の文の思いこみを打ち消して「本当はこうだ」と言うときの語。",
+          "後ろの文を読む。The same cloth can wrap a lunch box…, become a shopping bag…, and cover a basket of bread…（同じ布が、朝は弁当箱を包み、午後は買い物袋になり、夕食ではパンのかごをおおう）。1枚の布で、いろいろなことができると書かれている。",
+          "選択肢を訳して比べる。old-fashioned（古くさい）、useful in many ways（いろいろな使い方ができる）、easy to break（こわれやすい）、very expensive（とても値段が高い）、brightly colored（色があざやかな）。後ろの文の内容に合うのは useful in many ways。これが答え。",
+          "下線部にあてはめて確かめる。「実は、風呂敷はおどろくほどいろいろな使い方ができる」で、前の文（思いこみ）とも、後ろの文（使い方の例）とも話がつながる。versatile は「用途の広い、いろいろに使える」という意味。"
+        ],
+        "point": "old-fashioned を選んでしまうのは、下線部のすぐ前の文にある語を、そのまま当てはめたときです。In fact（実は）のあとには、前の文の思いこみとはちがう、本当のことが書かれます。"
+      }
+    },
+    {
+      "level": 2,
+      "about": "★2 では、★1 のように近くの言いかえを見つけるだけでは決まらず、空欄の前と後ろの文がどんな関係か（理由と結果・反対・条件）を考えて選ぶ問題になります。前の段落の内容（はじめは何分かかっていたか など）も使って、話の流れをつかみます。",
+      "example": {
+        "id": "tut-en-chobun-l2",
+        "passage": "At a small travel agency in Fukuoka, the weekly team meeting used to be held in a room with no windows. It usually lasted about ninety minutes, and some people looked at their phones while others were talking.\n\nLast spring, the team leader, Aya Ishida, tried something new. She asked her five team members to hold the meeting while walking around a park near the office, with each person reporting on the progress of his or her work. At first, some members did not like the idea. They were worried that they would forget what to say without their notes. So Ishida asked everyone to write three key points on a small card before leaving the office.\n\nThe change worked better than anyone expected. The meetings now end in about forty minutes, ( A ) people tend to speak more briefly when they are walking than when they are sitting in a chair. Nobody checks a phone while walking, either. Members who rarely spoke in the meeting room have also begun to share their ideas. \"When we sit across a table, it feels like a test,\" one young staff member said. \"When we walk side by side, it feels like a chat.\"\n\nWalking meetings are not perfect, though. When the team needs to look at figures on a screen, or when it rains, they still use the meeting room. \"A meeting does not have to look the same every week,\" Ishida says. \"It should fit what we need to do that day.\"",
+        "stem": "本文中の空欄 ( A ) に入る語として最も適切なものを選びなさい。",
+        "choices": [
+          "so",
+          "although",
+          "because",
+          "unless",
+          "before"
+        ],
+        "answer": 2,
+        "steps": [
+          "この問題のむずかしいところ：so（だから）と because（〜なので）は、どちらも理由と結果をつなぐ語だが、向きが逆。考え方2（so の前が理由・後ろが結果）を使い、空欄の前と後ろのどちらが理由かを決める。",
+          "空欄の前を訳す。The meetings now end in about forty minutes（会議は今では約40分で終わる）。第1段落では about ninety minutes（約90分）かかっていたので、会議が短くなったという「結果」にあたる。",
+          "空欄の後ろを訳す。people tend to speak more briefly when they are walking than when they are sitting in a chair（人は、いすに座っているときより、歩いているときのほうが短く話すものだ）。これは、会議が短くなった「わけ」にあたる。",
+          "向きを決める。前が結果、後ろが理由なので、後ろに理由を置く because（〜なので）が入る。so を入れると「会議は約40分で終わる。だから、人は歩いているときのほうが短く話す」となり、理由と結果が逆になる。",
+          "ほかの語を確かめる。although（〜だけれども）は前と後ろが反対の内容のとき、unless（〜しない限り）は条件、before（〜する前に）は時の順番を表す語で、どれも話がつながらない。答えは because。",
+          "あてはめて確かめる。「人はいすに座っているときより、歩いているときのほうが短く話すので、会議は今では約40分で終わる」。"
+        ],
+        "point": "so を選んでしまうのは、空欄の前も後ろも「会議が短くなった話」に見えて、どちらが理由かを確かめなかったときです。so の後ろには結果が来るので、理由が後ろにあるこの文には because を使います。"
+      }
+    },
+    {
+      "level": 3,
+      "about": "★3 では、本文の全部の段落を使う「一致しないもの」を選ぶ問題などが出ます。正しい選択肢は言いかえで書かれ、まちがいの選択肢は前半だけ本文どおりで後半がすり替わっていることがあるので、1つの文の終わりまで本文と照らし合わせます。",
+      "example": {
+        "id": "tut-en-chobun-l3",
+        "passage": "Every June, soon after the young rice is planted, Takeshi Hara lets about forty ducklings into his rice paddies. For the next two months, the ducks spend their days swimming between the rows of rice.\n\nThe ducks are not there just to look cute. They eat small weeds and insects that would otherwise harm the rice. As they paddle with their feet, they also stir up the muddy water, which makes it harder for new weeds to grow. Their droppings become natural fertilizer. Thanks to the ducks, Hara has not used any chemicals to kill weeds for twelve years.\n\nThe method is not easy, though. Ducklings are a favorite food of foxes and crows, so Hara has to put up fences around each field and stretch strings above the water. Every morning before breakfast, he walks around the fields to check that no animal has broken in. In his first year, he lost more than half of his ducks in a single night.\n\nThere is another problem. When the rice plants begin to form grains in late summer, the ducks must leave the fields. If they stayed, they would eat the rice that Hara has worked so hard to grow. In other words, the ducks can help only during the first half of the season.\n\nHara admits that his rice costs more than rice grown with chemicals. Still, many customers buy it every year. Some say it tastes better; others simply like knowing how it was grown. \"I did not start this to make money,\" Hara says. \"I started it because I wanted my grandchildren to be able to play safely in these fields.\"",
+        "stem": "本文の内容と一致しないものを選びなさい。",
+        "choices": [
+          "アヒルは雑草や虫を食べるだけでなく、田んぼを泳ぎ回ることで新しい雑草を生えにくくしている。",
+          "原さんが柵を立てたり糸を張ったりするのは、アヒルをキツネやカラスから守るためである。",
+          "稲が実をつけるころには、アヒルはもう田んぼにいない。",
+          "原さんの米は薬を使って育てた米より値段が高く、原さんはもうけるためにこの方法を始めた。",
+          "原さんの米は毎年多くの客に買われていて、その理由は味がよいことだけではない。"
+        ],
+        "answer": 3,
+        "steps": [
+          "この問題のむずかしいところ：「一致しないもの」を選ぶので、ふだんとは逆に、本文と合う4つを消していく。合う選択肢は本文の言いかえで書かれ、合わない選択肢は前半だけ本文どおりのこともある。考え方3（言いかえ）と考え方4（すり替え）を組み合わせ、2つのことを言う長い選択肢は、前半と後半に分けて確かめる。",
+          "「雑草や虫を食べるだけでなく、…新しい雑草を生えにくくしている」を、前半と後半に分けて確かめる。前半は第2段落の They eat small weeds and insects（小さな雑草や虫を食べる）と合う。後半は As they paddle with their feet, they also stir up the muddy water, which makes it harder for new weeds to grow（足で水をかくと泥水がかき回され、新しい雑草が育ちにくくなる）の言いかえ。どちらも本文と合うので消す。",
+          "「柵を立てたり糸を張ったりするのは、キツネやカラスから守るため」を確かめる。第3段落に Ducklings are a favorite food of foxes and crows, so Hara has to put up fences … and stretch strings above the water（アヒルのひなはキツネやカラスの好物なので、柵を立て、水の上に糸を張らなければならない）とある。so の前が理由なので、本文と合う。消す。",
+          "「稲が実をつけるころには、アヒルはもういない」を確かめる。第4段落に When the rice plants begin to form grains…, the ducks must leave the fields（稲が実をつけ始めると、アヒルは田んぼを出なければならない）とある。「出なければならない」を「もういない」と言いかえているので、本文と合う。消す。",
+          "「毎年多くの客に買われていて、その理由は味がよいことだけではない」を、前半と後半に分けて確かめる。前半は第5段落の Still, many customers buy it every year（それでも、毎年多くの客が買う）と合う。後半は Some say it tastes better; others simply like knowing how it was grown（味がよいと言う客もいれば、どう育てられたかがわかるのがよいという客もいる）とあり、理由が2つあるので合う。消す。",
+          "残った選択肢を確かめる。前半の「米は薬を使って育てた米より値段が高い」は、第5段落の Hara admits that his rice costs more than rice grown with chemicals と合う。しかし後半の「もうけるために始めた」は、最後の I did not start this to make money（もうけるために始めたのではない）と反対で、すり替えになっている。",
+          "答えは「原さんの米は…もうけるためにこの方法を始めた」。本文では、始めたわけは、孫たちがこの田んぼで安心して遊べるようにしたかったから。"
+        ],
+        "point": "「原さんの米は毎年多くの客に買われていて、その理由は味がよいことだけではない」を選んでしまうのは、本文の Some say it tastes better（味がよいと言う客もいる）だけを読んで、「だけではない」が合わないと思ったときです。あとの others simply like knowing how it was grown まで読むと、理由は2つあり、本文と一致します。"
+      }
+    }
+  ],
   "pitfalls": [
     "本文を最初から全部訳そうとして、時間が足りなくなる。先に設問を読み、探す場所を決めてから読みます。",
     "本文と同じ単語が多い選択肢を、正解だと思ってしまう。not や instead of のような小さな語で、意味が反対になっていることがあります。",

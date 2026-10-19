@@ -80,6 +80,82 @@
       "body": "定義文の中に知らない語があっても、あわてなくてだいじょうぶです。書き出し（品詞）と中心の語がわかれば、選択肢はかなりしぼれます。\n\n問題：次の英文の中の fur という語を、知らないとする。この英文は、何を説明しているか。\na small animal with long ears and soft fur\n\nわかる部分だけを読みます。書き出しの a small animal（小さな動物）が中心の語で、with long ears は「長い耳をもった」です。知らない fur は飛ばしても、「長い耳の小さな動物」まで読めば見当がつきます（soft fur は「やわらかい毛」という意味）。\n\n答え：rabbit（うさぎ）。\n\n時短のコツ：迷ったら、選択肢の語を自分で日本語の説明に直し、定義文と同じ内容かを見くらべます（選択肢から逆にたどる）。"
     }
   ],
+  "levels": [
+    {
+      "level": 1,
+      "about": "★1 は、中学で習うくらいの身近な語（冷蔵庫のような物・人・場所や、毎日の動き・気持ち）が答えになる問題です。書き出しと中心の語（ここでは machine）で仲間をしぼり、うしろの説明を1つ読めば答えが決まります。",
+      "example": {
+        "id": "tut-en-eiei-l1",
+        "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\na large machine in a kitchen, used for keeping food and drinks cold",
+        "choices": [
+          "oven",
+          "heater",
+          "cold",
+          "refrigerator",
+          "kettle"
+        ],
+        "answer": 3,
+        "steps": [
+          "書き出しと中心の語を見る。a large machine は「大きな機械」。答えは機械（物）を表す語。",
+          "物でない選択肢を消す。cold（冷たい）はようすを表す形容詞なので消える。定義文に出てくる語が、そのまま答えになるとはかぎらない。",
+          "残りを日本語に直す。oven（オーブン）、heater（ヒーター、暖房器具）、refrigerator（冷蔵庫）、kettle（やかん）。どれも家の中で使う物の仲間。",
+          "うしろの説明を読む。in a kitchen は「台所にある」。used for keeping food and drinks cold は「食べ物や飲み物を、冷たいままにしておくのに使う」。",
+          "説明に合う物を選ぶ。oven は食べ物を焼く機械、kettle はお湯をわかす物、heater は部屋を暖める物で、どれも温めるほう。冷たいままにしておくのは refrigerator。答えは refrigerator。"
+        ],
+        "point": "oven を選んでしまうのは、「台所にある大きな機械」だけで決めたときです。oven は食べ物を焼いて温める機械です。used for のうしろの cold（冷たい）まで読みましょう。"
+      }
+    },
+    {
+      "level": 2,
+      "about": "★2 では、高校で習うくらいの語が答えになり、選択肢も同じ品詞の語（ここでは、どれも気持ちを表す形容詞）がそろうので、★1 のように書き出しだけでは消せません。because（〜なので）のうしろの「なぜその気持ちになるのか」を、not まで正確に読んで決めます。",
+      "example": {
+        "id": "tut-en-eiei-l2",
+        "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\nfeeling sad because something you had hoped for did not come true, or because the result was worse than you had imagined",
+        "choices": [
+          "relieved",
+          "disappointed",
+          "excited",
+          "satisfied",
+          "worried"
+        ],
+        "answer": 1,
+        "steps": [
+          "この問題のむずかしいところ：選択肢がどれも気持ちを表す形容詞なので、考え方1（書き出しで品詞をつかむ）だけでは消せない。考え方2（うしろの説明でしぼる）を使い、because のうしろの理由をていねいに読む。",
+          "書き出しを見る。feeling sad は「悲しいと感じている」。feeling … で始まるので答えは形容詞だが、5つとも形容詞なので、ここでは消せない。",
+          "気持ちの向きでしぼる。sad（悲しい）は、いやな気持ち。relieved（ほっとした）、excited（わくわくした）、satisfied（満足した）は、どれもよい気持ちなので消える。残りは disappointed と worried。",
+          "because のうしろを読む。something you had hoped for did not come true は「望んでいたことが、かなわなかった」（come true は「本当になる、かなう」）。the result was worse than you had imagined は「結果が、思っていたより悪かった」。どちらも、もう起きたことへの気持ち。",
+          "残りの2つをくらべる。worried（心配している）は、これから悪いことが起こるかもしれないと思うときの気持ち。disappointed（がっかりした）は、望んだことがかなわなかった・結果が思ったより悪かったときの気持ち。答えは disappointed。"
+        ],
+        "point": "relieved を選んでしまうのは、did not come true（本当にならなかった）だけを読み、何が本当にならなかったのか（something you had hoped for：望んでいたこと）を読まなかったときです。relieved は「心配していた悪いこと」が本当にならずにほっとする気持ちで、「望んでいたこと」がかなわなかったときの気持ちではありません。"
+      }
+    },
+    {
+      "level": 3,
+      "about": "★3 では、なじみの薄い語が答えになり、選択肢にもつづりのよく似た語（同じ終わり方の語）が並びます。not で意味が逆になるところを読み落とさず、知っている語から意味で消し、残った語は語の部品（auto-＝自分で など）からたどります。",
+      "example": {
+        "id": "tut-en-eiei-l3",
+        "stem": "次の英文が説明している語として最も適切なものを選びなさい。\n\ncoming from a person whose name is not known to other people, such as a letter with no name written on it",
+        "choices": [
+          "anonymous",
+          "famous",
+          "enormous",
+          "autonomous",
+          "numerous"
+        ],
+        "answer": 0,
+        "steps": [
+          "この問題のむずかしいところ：選択肢がどれも -ous で終わる形容詞で、つづりがよく似ていて、なじみの薄い語もある。考え方1（書き出し）と考え方4（知らない語があっても、わかる部分で決める・選択肢から逆にたどる）を使う。",
+          "書き出しを見る。coming from … は「〜から来た、〜から出された」。a … や to … ではなく、「どんな物事か」というようすを説明しているので、答えは形容詞。5つとも形容詞なので、ここでは消せない。",
+          "うしろの説明を訳す。whose は「その人の」。a person whose name is not known to other people は「名前をほかの人に知られていない人」。such as a letter with no name written on it は「たとえば、名前が書かれていない手紙」。まとめると「名前を知られていない人から出された（手紙など）」。",
+          "not を読み落とさない。not known は「知られていない」。famous（有名な）は「名前が多くの人に知られている」で、逆の意味なので消える。",
+          "知っている語を日本語に直して消す。enormous（とても大きい）、numerous（数がとても多い）は、名前と関係がないので消える。",
+          "残りの2つは、語の部品からたどる。autonomous の auto- は、automatic（自動の）の auto- と同じで「自分で」という意味。autonomous は「自分のことを自分で決める、自立した」で、名前とは関係がないので消える。",
+          "残った anonymous を確かめる。anonymous は an-（〜がない）と -onym（名前）からできた語で、「匿名の（名前を明かさない）」という意味。説明に合うので、答えは anonymous。"
+        ],
+        "point": "famous を選んでしまうのは、name（名前）と known（知られている）だけを読み、not を読み落としたときです。not known は「知られていない」で、famous とは逆の意味になります。"
+      }
+    }
+  ],
   "pitfalls": [
     "書き出しを見ずに、品詞のちがう語を選ぶ。to で始まる定義文に、形容詞の weak（弱い）は合いません。",
     "定義文に出てくる語を、そのまま答えに選ぶ。定義文に screen があっても、答えが screen とはかぎりません。",

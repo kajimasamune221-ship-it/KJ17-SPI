@@ -113,5 +113,85 @@
     "同意語は品詞もそろう。語尾（-tion・-ful・-ly など）で品詞の見当をつける。",
     "知らない語は接頭辞・語根に分けて意味を推測し、最後は意味で確かめる。",
     "英文の中の語は、文全体に合う意味で考える。"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "about": "★1 は、中学で習う語の同意語を選ぶ基本の形です。問題の語を日本語に直し、反対の意味の語と、つづりが似ているだけの語を消せば、答えが1つに決まります。",
+      "example": {
+        "id": "tut-en-douigo-l1",
+        "stem": "次の語と最も意味が近い語を選びなさい。　difficult",
+        "choices": [
+          "easy",
+          "different",
+          "official",
+          "hard",
+          "important"
+        ],
+        "answer": 3,
+        "steps": [
+          "問題の語を日本語に直す。difficult は「難しい」。",
+          "選択肢を1つずつ日本語に直す。\neasy（やさしい、簡単な）\ndifferent（ちがう）\nofficial（公式の）\nhard（難しい、かたい）\nimportant（大切な）",
+          "反対の意味の語を消す。easy は「難しい」の反対。",
+          "つづりが似ているだけの語を消す。different は頭の dif- が、official は -ffic- の部分が difficult と同じだけで、意味は関係ない。",
+          "意味が関係ない語を消す。important は「大切な」で、難しいかどうかとは別のこと。",
+          "残った hard が答え。hard には「かたい」のほかに「難しい」という意味もある（a hard question＝難しい質問）。",
+          "入れかえて確かめる。This test is difficult.（このテストは難しい）の difficult を hard にすると、This test is hard. で、同じ意味の英文になる。"
+        ],
+        "point": "different を選んでしまうのは、頭のつづり dif- が同じなので、意味も近いと思ったときです。つづりが似ていても意味は関係ないことが多いので、必ず日本語に直して確かめましょう。"
+      }
+    },
+    {
+      "level": 2,
+      "about": "★2 では、語が高校で習うくらいにむずかしくなり、問題の語と同じつづりをふくむ語が選択肢に並びます。その中には、意味は同じでも品詞（語の種類）がちがう語や、つづりは似ていても意味がずれた語があるので、意味と品詞の両方で決めます。",
+      "example": {
+        "id": "tut-en-douigo-l2",
+        "stem": "次の語と最も意味が近い語を選びなさい。　comprehend",
+        "choices": [
+          "comprehension",
+          "understand",
+          "comprehensive",
+          "misunderstand",
+          "complain"
+        ],
+        "answer": 1,
+        "steps": [
+          "この問題のむずかしいところは、comprehend と同じつづり comprehen- をふくむ語が2つあり、どちらも意味が近そうに見えること。使う考え方は、考え方1（日本語に直して、まぎらわしい語を消す）と考え方2（品詞をそろえる）。",
+          "問題の語の意味と品詞を確かめる。comprehend は「理解する（わかる）」という意味の動詞（動き・行いを表す語）。",
+          "選択肢を、日本語の意味と品詞に直す。\ncomprehension（理解）……名詞\nunderstand（理解する）……動詞\ncomprehensive（全体をふくむ、総合的な）……形容詞\nmisunderstand（誤解する）……動詞\ncomplain（不平を言う）……動詞",
+          "意味で消す。misunderstand は mis-（まちがって）が付いた「まちがって理解する」で、反対に近い。complain は頭の com- が同じだけ。comprehensive はつづりが似ているが「総合的な」で、理解するとは別の意味。",
+          "品詞で決める。残った comprehension と understand のうち、comprehend と同じ動詞なのは understand。答えは understand。",
+          "入れかえて確かめる。I couldn't comprehend what he said.（彼の言ったことが理解できなかった）の comprehend を understand にすると、I couldn't understand what he said. で、同じ意味の英文になる。"
+        ],
+        "point": "comprehension を選んでしまうのは、意味（理解）だけを見て、品詞を確かめなかったときです。comprehension は「理解」という名詞なので、動詞の comprehend の場所に入れると英文になりません。"
+      }
+    },
+    {
+      "level": 3,
+      "about": "★3 では、よく知っている語が、英文の中でなじみの薄い意味で使われます。★2 までのように語の意味を1つ知っていれば解ける問題ではなく、よく知っている意味や文の場面から思いつく語がわなとして並ぶので、文全体の意味から決めます。",
+      "example": {
+        "id": "tut-en-douigo-l3",
+        "stem": "次の英文の下線部の語と最も意味が近いものを選びなさい。\n\nThe local TV station sent two journalists to 【cover】 the city election.",
+        "choices": [
+          "hide",
+          "protect",
+          "discover",
+          "vote in",
+          "report on"
+        ],
+        "answer": 4,
+        "steps": [
+          "この問題のむずかしいところは、cover はよく知っている語なのに、ここでは「おおう」の意味ではないこと。正解は cover のなじみの薄い意味で、選択肢には「おおう」や「選挙」から思いつく語がわなとして入っている。使う考え方は、考え方4（文に合う意味で考える）と考え方3（部品が同じだけの語に気をつける）。",
+          "文の意味をつかむ。「地元のテレビ局は、市の選挙を cover するために、記者（journalists：ニュースを集めて伝える人）を2人送った」。",
+          "よく知っている意味「おおう」で読んでみる。「市の選挙をおおうために記者を送った」となり、意味が通らない。",
+          "文の意味から考え直す。テレビ局が記者を送るのは、ニュースにするため。「選挙を〜するために記者を送った」に合うのは「取材する（ニュースとして伝える）」。cover には「（ニュースとして）取材する、報道する」という意味もある。",
+          "選択肢を日本語に直す。\nhide（隠す）\nprotect（守る）\ndiscover（発見する）\nvote in（〈選挙で〉投票する）\nreport on（〜について報道する、〜を伝える）",
+          "わなを消す。hide と protect は「おおう」から思いつく語で、この文には合わない。discover は dis- ＋ cover で cover をふくむつづりだが、「発見する」という別の意味。vote in は「選挙」から思いつく語だが、記者は投票するために送られたのではない。",
+          "「取材する（報道する）」と同じ意味なのは report on。答えは report on。",
+          "入れかえて確かめる。The local TV station sent two journalists to report on the city election.（地元のテレビ局は、市の選挙を報道するために、記者を2人送った）となり、もとの文と同じ意味になる。"
+        ],
+        "point": "hide を選んでしまうのは、cover を、いちばんよく知っている「おおう（おおい隠す）」の意味だけで考えたときです。テレビ局が選挙を隠すために記者を送ることはないので、文に当てはめると意味が通らないとわかります。"
+      }
+    }
   ]
 }

@@ -83,6 +83,78 @@
       }
     }
   ],
+  "levels": [
+    {
+      "level": 1,
+      "about": "★1 は、考え方の表のチェックを1つ当てはめれば、まちがいが見つかる基本の問題です。動詞を説明しているのに形容詞のまま、のように、下線部とそのすぐ近くの語を見れば決まります。",
+      "example": {
+        "id": "tut-en-gobun-l1",
+        "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe nurse ①【answered】 all of my questions ②【polite】, so I ③【felt】 much ④【calmer】 before the operation.",
+        "choices": [
+          "①",
+          "②",
+          "③",
+          "④"
+        ],
+        "answer": 1,
+        "steps": [
+          "主語と動詞の組を見る。The nurse（看護師）↔ answered（答えた）、I（私）↔ felt（感じた）。どちらも過去形で、主語にも合っている。①と③は正しい。",
+          "品詞を確かめる。②polite（ていねいな）は形容詞。何を説明しているかを考えると、「ていねいに答えた」の「ていねいに」にあたり、answered（答えた）という動詞を説明している。",
+          "考え方3の決まりを使う。動詞を説明するのは副詞なので、polite に ly を付けて politely（ていねいに）にする。②がまちがい。",
+          "④calmer も確かめる。calmer は calm（落ち着いた）の比較級（「より〜」の形）で、形容詞。felt（〜と感じた）のあとは主語のようすを表すので、形容詞のままで正しい。前の much（ずっと）は、比較級を強める語。",
+          "答えは②。正しい文は The nurse answered all of my questions politely, so I felt much calmer before the operation.（看護師が私の質問すべてにていねいに答えてくれたので、手術の前、私はずっと落ち着いた気持ちになった）"
+        ],
+        "point": "④を選んでしまうのは、「動詞のあとは副詞」とだけ覚えていて、felt のあとの calmer も副詞にすべきだと考えたときです。feel（〜と感じる）・look・sound のあとは主語のようすを表すので、形容詞を使います。"
+      }
+    },
+    {
+      "level": 2,
+      "about": "★2 では、主語と動詞のあいだに in 〜・of 〜 などの説明が入り、動詞のすぐ前の名詞が主語に見えるわなが加わります。文の初めにもどって本当の主語を見つけてから、動詞の形を確かめます。",
+      "example": {
+        "id": "tut-en-gobun-l2",
+        "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nThe students in my brother's class ①【walks】 to school ②【together】 every morning, and on the way ③【they】 ④【pick up】 trash in the park.",
+        "choices": [
+          "①",
+          "②",
+          "③",
+          "④"
+        ],
+        "answer": 0,
+        "steps": [
+          "この問題のむずかしいところ：動詞 walks のすぐ前に class（クラス：1つ）があり、これが主語に見える。考え方1（主語と動詞の組をそろえる）を使い、本当の主語を文の初めから探す。",
+          "文の初めを区切る。The students ／ in my brother's class は「生徒たち ／ 兄のクラスの」。in 〜 は「〜の中の」と前の名詞を説明する部分なので、主語の中心は The students（生徒たち）。",
+          "1つ目の組を確かめる。The students は s の付いた複数（2人以上）なので、三単現の s は付けない。walks ではなく walk にする。①がまちがい。",
+          "2つ目の組を確かめる。and のあとの they（彼ら）は、The students を指す。they ↔ pick up（拾う）は、複数の主語に s の付かない動詞で正しい。③と④は正しい。",
+          "残りの②together（いっしょに）も正しい。答えは①。正しい文は The students in my brother's class walk to school together every morning, and on the way they pick up trash in the park.（兄のクラスの生徒たちは、毎朝いっしょに歩いて登校し、途中で公園のごみを拾う）"
+        ],
+        "point": "③を選んでしまうのは、①walks のすぐ前の class（クラス：1つ）を主語だと思ったときです。そう思うと they（彼ら）が合わないように見えますが、主語は The students（生徒たち）なので they で正しく、直すのは①の walks です。"
+      }
+    },
+    {
+      "level": 3,
+      "about": "★3 では、見た目が同じなのに意味も使い方もちがう言い方（used to と be used to など）や、「to のあとは動詞の原形」のようなふだんの決まりが当てはまらない形が出ます。考え方を2つ組み合わせ、文のどこが「以前」でどこが「今」かまで確かめます。",
+      "example": {
+        "id": "tut-en-gobun-l3",
+        "stem": "次の英文の下線部①〜④のうち、誤っているものを1つ選びなさい。\n\nMy cousin ①【used to】 ②【be】 shy and quiet, but now, after three years as a museum guide, she ③【is】 used to ④【speak】 in front of large groups.",
+        "choices": [
+          "①",
+          "②",
+          "③",
+          "④"
+        ],
+        "answer": 3,
+        "steps": [
+          "この問題のむずかしいところ：used to という同じ形が2回出てくるが、意味も、あとに続く形もちがう。考え方5（語法：動詞ごとに決まった形）と考え方2（時制：いつのことか）を組み合わせる。",
+          "時を表す語で、文を2つに分ける。but now（しかし今は）の前は以前のこと、後ろは今のこと。",
+          "前半を確かめる。used to ＋ 動詞の原形は「以前は〜だった（今はちがう）」。used to be shy and quiet（以前は内気で無口だった）で、①と②は正しい。",
+          "後半を確かめる。is used to は be ＋ used to の形で、「〜に慣れている」という別の言い方。この to は「to ＋ 動詞の原形」の to ではなく、名詞の前に置く前置詞の to なので、あとには名詞か -ing の形が続く。",
+          "④を直す。to のあとが動詞の原形 speak になっているので、speaking（話すこと）にする。④がまちがい。③is は be used to の be にあたるので正しい。",
+          "答えは④。正しい文は My cousin used to be shy and quiet, but now, after three years as a museum guide, she is used to speaking in front of large groups.（いとこは以前は内気で無口だったが、博物館の案内係を3年つとめた今では、大勢の前で話すことに慣れている）"
+        ],
+        "point": "③を選んでしまうのは、①と同じ used to（以前は〜だった）だと思い、is がよけいだと考えたときです。be used to は「〜に慣れている」という別の言い方で、to のあとは -ing の形になります。"
+      }
+    }
+  ],
   "pitfalls": [
     "下線部だけを見て判断してしまう。主語や時を表す語は下線の外にあることが多いので、文全体を読みます。",
     "and のあとの動詞の主語を取り違える。and の前と後で主語が変わっていないかを確かめます。",
