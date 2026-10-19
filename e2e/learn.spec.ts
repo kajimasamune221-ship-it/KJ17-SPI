@@ -52,21 +52,30 @@ test('入門編：例題を解くと手順つきの解き方がタブで出て�
   await expect(page.locator('main').getByText('割合と比').first()).toBeVisible()
 })
 
-test('入門編：全部の章に ★1〜★3 の問題があり、段階ごとの特徴 → 例題（解くと手順つきの解き方）→ その難易度の5問練習 と並ぶ', async ({ page }) => {
+test('入門編：全部の章に「★1〜★3 の解き方」のタブがあり、段階ごとの特徴 → 問題（選択肢は短いタイルを2つずつ、正答に印）→ すぐ下に解き方 → その難易度の5問練習 と並ぶ', async ({ page }) => {
   test.slow()
   for (const c of CATEGORIES) {
     const t = tutorialOf(c.field, c.id)
     expect(t.levels?.map((l) => l.level), `${c.field}/${c.id} の ★1〜★3`).toEqual([1, 2, 3])
     await page.goto(`learn/${c.field}/${c.id}`)
-    await expect(page.getByRole('heading', { level: 2, name: '★1〜★3 の問題を解いてみよう' })).toBeVisible()
+    // はじめは「考え方」のタブ。★1〜★3 は別のタブにあるので、考え方のページは長くならない
+    await expect(page.getByRole('tab', { name: '考え方' })).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByTestId('level-1')).toHaveCount(0)
+    await page.getByRole('tab', { name: '★1〜★3 の解き方' }).click()
+    await expect(page).toHaveURL(/[?&]tab=levels/)
+    await expect(page.getByRole('heading', { level: 2, name: '★1〜★3 の解き方' })).toBeVisible()
+    await expect(page.locator('#lesson-0')).toHaveCount(0)
     // 説明や about に Markdown の記号（**）がそのまま出ていない
-    expect(await page.locator('section[aria-labelledby="levels"]').innerText()).not.toContain('**')
+    expect(await page.getByRole('tabpanel').innerText()).not.toContain('**')
     for (const lv of t.levels!) {
       const block = page.getByTestId(`level-${lv.level}`)
       await expect(block.getByText(`★${lv.level} の例題`, { exact: true })).toBeVisible()
-      // 正答を選ぶと、手順つきの解き方が出る
-      await block.getByRole('button', { name: new RegExp(`^${'ABCDEFGHIJ'[lv.example.answer]}：`) }).click()
-      await expect(block.getByText('正解！')).toBeVisible()
+      // 選ばなくても、正答の印と手順つきの解き方がすぐ下に出ている（解いてみるのではなく、考え方の伝授）
+      const tiles = block.getByRole('list', { name: '選択肢' }).locator(':scope > li')
+      await expect(tiles).toHaveCount(lv.example.choices.length)
+      await expect(tiles.nth(lv.example.answer)).toHaveAttribute('data-correct', 'true')
+      await expect(block.locator('li[data-correct]')).toHaveCount(1)
+      await expect(block.getByRole('button')).toHaveCount(0)
       for (let i = 1; i <= lv.example.steps.length; i++) await expect(block.getByText(`手順 ${i}`, { exact: true })).toBeVisible()
       // その章・その難易度の練習へ
       const link = block.getByRole('link', { name: `★${lv.level}の問題を5問解く` })
@@ -74,8 +83,20 @@ test('入門編：全部の章に ★1〜★3 の問題があり、段階ごと�
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${c.field}/${c.id} の横スクロール`).toBe(true)
   }
+
+  // 短い選択肢は、どの幅でも横に2つずつ並ぶ（タイルの上の端がそろい、左右に分かれる）
+  await page.goto('learn/higengo/wariai?tab=levels')
+  const tiles = page.getByTestId('level-1').getByRole('list', { name: '選択肢' }).locator(':scope > li')
+  const [a, b] = [await tiles.nth(0).boundingBox(), await tiles.nth(1).boundingBox()]
+  expect(Math.abs(a!.y - b!.y)).toBeLessThan(2)
+  expect(b!.x).toBeGreaterThan(a!.x + a!.width - 1)
+  // 考え方のタブに戻れる。考え方のタブの終わりからも ★1〜★3 の解き方へ行ける
+  await page.getByRole('button', { name: '考え方を読みなおす' }).click()
+  await expect(page.locator('#lesson-0')).toBeVisible()
+  await page.getByRole('button', { name: '★1〜★3 の解き方を見る' }).click()
+  await expect(page.getByTestId('level-1')).toBeVisible()
+
   // ★2 の練習へ進むと、その章の難易度2の問題だけが出る
-  await page.goto('learn/higengo/wariai')
   await page.getByTestId('level-2').getByRole('link', { name: '★2の問題を5問解く' }).click()
   await expect(choiceButtons(page).first()).toBeVisible()
   await expect(page).toHaveURL(/diff=2/)
