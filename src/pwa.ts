@@ -29,6 +29,13 @@ function notify() {
   for (const fn of listeners) fn(pending);
 }
 
+/** 新しい版が有効になった：解答中でなければ読み込み直し、解答中なら区切りまで待つ */
+function needReload() {
+  pending = true;
+  notify();
+  applyWhenIdle();
+}
+
 function applyWhenIdle() {
   // 画面を閉じるときの後片付け（離脱確認の解除など）がすべて済んでから読み込み直す
   if (pending && holders === 0) setTimeout(() => { if (pending && holders === 0) window.location.reload(); }, 0);
@@ -99,11 +106,7 @@ function register() {
       markOfflineReady();
     },
     // これを渡すと既定の即時 reload の代わりに呼ばれる
-    onNeedReload() {
-      pending = true;
-      notify();
-      applyWhenIdle();
-    },
+    onNeedReload: needReload,
     onRegisterError() {
       registering = false;
     },
@@ -142,8 +145,12 @@ function retryIfNotInstalled() {
     .catch(() => { /* 次の機会に再試行する */ });
 }
 
+/** E2E から「新しい版が届いた」ときと同じ動きを起こすためのイベント（Service Worker の更新そのものはテストから差し替えられないため） */
+export const NEED_RELOAD_EVENT = 'kj17:need-reload';
+
 export function setupPWA() {
   if (!('serviceWorker' in navigator)) return;
+  window.addEventListener(NEED_RELOAD_EVENT, needReload);
   navigator.serviceWorker.addEventListener('controllerchange', markOfflineReady);
   if (navigator.serviceWorker.controller) requestPersistentStorage();
   register();
@@ -165,6 +172,17 @@ export function useHoldReload(active: boolean) {
       applyWhenIdle();
     };
   }, [active]);
+}
+
+/**
+ * 保留中の更新があれば、いますぐ読み込み直して適用する（読み込み直したら true）。
+ * 状態を端末に保存し終えた区切り（今日のテストで次の問題へ進むときなど）で呼ぶと、
+ * 長い解答の途中でも、直した問題・新しい機能がその次の問題から届く
+ */
+export function applyPendingUpdate(): boolean {
+  if (!pending) return false
+  window.location.reload()
+  return true
 }
 
 /** 更新を保留中かどうか。保留中であることを画面に出すために使う */

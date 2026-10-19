@@ -14,7 +14,7 @@ import {
   streakDays, writeTodaySettings, writeTodayState, type TodaySettings, type TodayState, type UnitAdvice,
 } from '../lib/today'
 import type { Field, Question } from '../lib/types'
-import { useHoldReload } from '../pwa'
+import { applyPendingUpdate, useHoldReload } from '../pwa'
 import { Chip, Switch } from './FieldPage'
 import { AnswerReview, LevelPath, formatDuration } from './ResultPage'
 
@@ -199,6 +199,9 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
     const timeMs = Math.round(performance.now() - shownAt.current)
     const s = recordAnswer(state, q, selected, timeMs)
     addAttempt({ id: q.id, correct: selected === q.answer, timeMs, mode: 'today', selected })
+    // 新しい版が届いていたら、ここで読み込み直す（解答と次の問題は保存済みなので、読み込み直すと次の問題から続く）
+    if (s.items.length < s.slots.length) writeTodayState(s)
+    if (s.items.length < s.slots.length && applyPendingUpdate()) return
     serve(s, pools)
   }
 

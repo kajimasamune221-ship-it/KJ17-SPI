@@ -167,6 +167,30 @@ test('今日のテスト：言語から始まり、解いている間は正誤�
   await expect(progress(page, '1/10')).toBeVisible()
 })
 
+test('今日のテスト：途中で新しい版が届いたら、次の問題へ進むときに読み込み直して取り込み、解答は消えずに次の問題から続く', async ({ page }) => {
+  test.slow()
+  await page.goto('today')
+  await page.getByRole('button', { name: '10問', exact: true }).click()
+  await page.getByRole('button', { name: /今日の10問を始める/ }).click()
+  await expect(progress(page, '1/10')).toBeVisible()
+
+  // 1問目を解いている間に、新しい版が有効になる（Service Worker の更新と同じ知らせ。src/pwa.ts の NEED_RELOAD_EVENT）
+  await page.evaluate(() => { (window as unknown as { marker: number }).marker = 1 })
+  await page.evaluate(() => window.dispatchEvent(new Event('kj17:need-reload')))
+  // 解答の途中では読み込み直さない（新しい版が有効になっても、この問題はそのまま）
+  await page.waitForTimeout(500)
+  expect(await page.evaluate(() => (window as unknown as { marker?: number }).marker)).toBe(1)
+  await expect(progress(page, '1/10')).toBeVisible()
+
+  // 「解答して次へ」で読み込み直し、2問目から続く。1問目の解答は残る
+  await choiceButtons(page).first().click()
+  await page.getByRole('button', { name: '解答して次へ' }).click()
+  await expect(progress(page, '2/10')).toBeVisible()
+  await page.waitForFunction(() => (window as unknown as { marker?: number }).marker === undefined, null, { timeout: 10_000 })
+  await expect(progress(page, '2/10')).toBeVisible()
+  expect((await storedAttempts(page)).filter((a) => (a.mode as string) === 'today')).toHaveLength(1)
+})
+
 test('練習：「正誤で難しさを上下する」をオンにすると、難しさが出て、結果に難しさの移り変わりが出る', async ({ page }) => {
   await openField(page, 'higengo')
   await page.getByRole('button', { name: 'すべて選ぶ' }).click()
