@@ -25,4 +25,24 @@ const v = verifyTutorial('higengo', 'sonneki')
   v.num('tut-hg-sonneki-3', 420 / profitRate, 1e-6)
 }
 
+// tut-hg-sonneki-l1: 原価1,600円に原価の3割5分の利益を見込んで定価をつける → 定価
+{
+  const cost = 1600
+  v.num('tut-hg-sonneki-l1', cost * (1 + 0.35))
+}
+// tut-hg-sonneki-l2: 原価2,200円、定価の2割引で売っても原価の2割の利益が出る → 定価
+{
+  const cost = 2200
+  const sell = cost * (1 + 0.2) // 2割引で売った値段
+  v.num('tut-hg-sonneki-l2', sell / (1 - 0.2))
+}
+// tut-hg-sonneki-l3: 定価の1割引で売ると600円の利益、定価の半額で売ると1,400円の損失 → 原価
+{
+  // 定価 L・原価 C：0.9L − C ＝ 600、0.5L − C ＝ −1,400 を解き、2つの条件を満たすかも確かめる
+  const list = (600 - -1400) / (0.9 - 0.5)
+  const cost = list * 0.9 - 600
+  if (Math.abs(list * 0.5 - cost - -1400) > 1e-6) throw new Error('tut-hg-sonneki-l3: 半額の条件と合わない')
+  v.num('tut-hg-sonneki-l3', cost, 1e-6)
+}
+
 v.done()

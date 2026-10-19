@@ -72,4 +72,48 @@ function hasWrongChoice(id: string, value: number, why: string, unit: 'min' | 'n
   hasWrongChoice('tut-hg-hayasa-4', hours * 60 + 30, '貨物船の出発から数えた')
 }
 
+// tut-hg-hayasa-l1: 2.1kmを12分で走る → 時速何kmか（12分は60でわって時間に直す）
+{
+  v.num('tut-hg-hayasa-l1', 2.1 / (12 / 60))
+  hasWrongChoice('tut-hg-hayasa-l1', 2.1 / 0.12, '12分を0.12時間とした', 'num')
+  hasWrongChoice('tut-hg-hayasa-l1', 2.1 / 12, '分のままわった', 'num')
+  hasWrongChoice('tut-hg-hayasa-l1', 2.1 * 12, '道のりに時間をかけた', 'num')
+}
+
+// tut-hg-hayasa-l2: 駅から公民館まで5km。Aさんが時速4kmで先に出発し、15分後にBさんが時速16kmで向かい合って出発
+//   → 出会うのは、Bさんが出発してから何分後か
+{
+  const lead = 4 * (15 / 60) // Bさんが出発するまでにAさんが進んだ道のり（km）
+  const hours = (5 - lead) / (4 + 16)
+  // 確かめ：出会うまでに2人が進んだ道のりの和が、2つの家の間の道のりになる
+  if (Math.abs(4 * (15 / 60 + hours) + 16 * hours - 5) > 1e-9) throw new Error('tut-hg-hayasa-l2: 2人の道のりの和が5kmにならない')
+  if (lead >= 5) throw new Error('tut-hg-hayasa-l2: Bさんが出発する前にAさんが公民館に着いてしまう')
+  minutes('tut-hg-hayasa-l2', hours * 60)
+  hasWrongChoice('tut-hg-hayasa-l2', (5 / (4 + 16)) * 60, '先に進んだ分を引き忘れた')
+  hasWrongChoice('tut-hg-hayasa-l2', hours * 100, '0.2時間を20分と読んだ')
+  hasWrongChoice('tut-hg-hayasa-l2', hours * 60 + 15, 'Aさんの出発から数えた')
+}
+
+// tut-hg-hayasa-l3: 入口から2,800m先の展望台へ、A 分速140m・B 分速60m が同時に出発。
+//   Aは展望台で10分休んでから引き返し、Bは歩き続ける → 引き返したAとBが出会うのは、展望台から何mの地点か
+{
+  const d = 2800
+  const [a, b] = [140, 60]
+  const rest = 10 // Aさんが展望台で休む時間（分）
+  const tArrive = d / a // Aさんが展望台に着くまで（分）
+  const tLeave = tArrive + rest // Aさんが展望台を出るまで（分）
+  if (b * tLeave >= d) throw new Error('tut-hg-hayasa-l3: Aさんが展望台を出る前に、Bさんが展望台に着いてしまう')
+  const gap = d - b * tLeave // Aさんが展望台を出るときの2人の間（m）
+  const t = gap / (a + b) // 引き返してから出会うまで（分）
+  const fromTop = a * t
+  // 確かめ：Bさんの位置も展望台から同じ距離。2人の道のりの和は往復分（2d）
+  if (Math.abs(d - b * (tLeave + t) - fromTop) > 1e-9) throw new Error('tut-hg-hayasa-l3: 出会う地点が一致しない')
+  if (Math.abs(a * (tArrive + t) + b * (tLeave + t) - 2 * d) > 1e-9) throw new Error('tut-hg-hayasa-l3: 2人の道のりの和が往復分にならない')
+  v.num('tut-hg-hayasa-l3', fromTop)
+  hasWrongChoice('tut-hg-hayasa-l3', a * ((d - b * tArrive) / (a + b)), '展望台で休んだ時間を忘れた', 'num')
+  hasWrongChoice('tut-hg-hayasa-l3', b * (tLeave + t), '入口から測った', 'num')
+  hasWrongChoice('tut-hg-hayasa-l3', gap, 'Aさんが展望台を出るときの2人の間を答えた', 'num')
+  hasWrongChoice('tut-hg-hayasa-l3', b * t, '引き返してからの時間にBさんの速さをかけた', 'num')
+}
+
 v.done()

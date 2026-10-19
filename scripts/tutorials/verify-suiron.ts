@@ -107,4 +107,64 @@ function certain<T>(id: string, sols: T[], opts: Record<string, (s: T) => boolea
   if (both[0] !== 26 || both[both.length - 1] !== 40) throw new Error(`tut-hg-suiron-4: XとYの重なりが26〜40羽でない（${both[0]}〜${both[both.length - 1]}）`)
 }
 
+// ★1〜★3 の問題
+{ // tut-hg-suiron-l1: ソフトボール投げの記録（o は記録の長い順）。A＞C、A＞D＞B、Eが最も短い
+  const sols = permutations(['A', 'B', 'C', 'D', 'E']).filter((o) =>
+    at(o, 'A') < at(o, 'C') && at(o, 'A') < at(o, 'D') && at(o, 'D') < at(o, 'B') && o[4] === 'E')
+  if (sols.length !== 3) throw new Error(`tut-hg-suiron-l1: 並び方は3通りのはずが ${sols.length}通り`)
+  v.text('tut-hg-suiron-l1', grid(
+    judge(sols, (o) => o[0] === 'A'),
+    judge(sols, (o) => o[3] === 'D'),
+  ))
+}
+
+{ // tut-hg-suiron-l2: スピーチの順番（o[i] は i 番目〈0＝1番目〉の人）とテーマ（th[i] は i 番目のテーマ）
+  const people = ['P', 'Q', 'R', 'S'], themes = ['家族', '旅行', 'スポーツ', '料理']
+  const sols: { o: string[]; th: string[] }[] = []
+  for (const o of permutations(people)) for (const th of permutations(themes)) {
+    if (at(o, 'R') !== 1) continue // Rは2番目
+    if (th[at(o, 'Q')] !== 'スポーツ') continue // Qのテーマはスポーツ
+    if (at(o, 'S') !== th.indexOf('家族') + 1) continue // Sは家族の人のすぐ後
+    if (!(th.indexOf('旅行') < th.indexOf('家族'))) continue // 旅行は家族より前
+    sols.push({ o, th })
+  }
+  if (sols.length !== 2) throw new Error(`tut-hg-suiron-l2: 場合は2通りのはずが ${sols.length}通り`)
+  // 手順の場合分け：家族が2番目（場合1）と3番目（場合2）
+  if (sols.map((s) => s.th.indexOf('家族')).sort().join() !== '1,2') throw new Error('tut-hg-suiron-l2: 場合分け（家族が2番目か3番目）が手順と合わない')
+  const themeOf = (s: { o: string[]; th: string[] }, x: string) => s.th[at(s.o, x)]
+  certain('tut-hg-suiron-l2', sols, {
+    '旅行がテーマのスピーチは、1番目だった': (s) => s.th[0] === '旅行',
+    'Pのテーマは、家族だった': (s) => themeOf(s, 'P') === '家族',
+    'Sのテーマは、料理だった': (s) => themeOf(s, 'S') === '料理',
+    'Qは、4番目にスピーチをした': (s) => s.o[3] === 'Q',
+    'Sは、4番目にスピーチをした': (s) => s.o[3] === 'S',
+  })
+  // point：「旅行は1番目」は場合1（家族が2番目）だけで成り立つ
+  const case1 = sols.find((s) => s.th.indexOf('家族') === 1)!
+  if (!(case1.th[0] === '旅行' && sols.filter((s) => s.th[0] === '旅行').length === 1)) throw new Error('tut-hg-suiron-l2: point の説明が条件と合わない')
+}
+
+{ // tut-hg-suiron-l3: 職場に着いた時刻（Aを0分とした分。−20〜20分を総当たり）
+  type T = { A: number; B: number; C: number; D: number; E: number }
+  const sols: T[] = []
+  const all: T[] = []
+  for (const D of range(-20, 20)) for (const E of range(-20, 20)) {
+    const t: T = { A: 0, B: 4, C: -3, D, E }
+    if (Math.abs(D - t.B) !== 2 || Math.abs(E - t.C) !== 2) continue
+    const xs = Object.values(t)
+    if (new Set(xs).size !== 5) continue
+    all.push(t)
+    if (Math.max(...xs) - Math.min(...xs) === 9) sols.push(t)
+  }
+  if (all.length !== 4 || sols.length !== 2) throw new Error(`tut-hg-suiron-l3: 場合分けは4通り→残り2通りのはずが ${all.length}→${sols.length}`)
+  const first = (t: T) => (Object.keys(t) as (keyof T)[]).reduce((a, b) => (t[a] <= t[b] ? a : b))
+  v.text('tut-hg-suiron-l3', grid(
+    judge(sols, (t) => Math.abs(t.D - t.E) === 7),
+    judge(sols, (t) => first(t) === 'C'),
+  ))
+  // point：差を「後に着いた」とだけ読むと（D＝B＋2、E＝C＋2）並び方は1通りで、最初はC（「アもイも正しい」）
+  const late = sols.filter((t) => t.D === t.B + 2 && t.E === t.C + 2)
+  if (late.length !== 1 || first(late[0]) !== 'C' || Math.abs(late[0].D - late[0].E) !== 7) throw new Error('tut-hg-suiron-l3: point の説明が条件と合わない')
+}
+
 v.done()
