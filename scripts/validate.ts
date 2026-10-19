@@ -7,7 +7,7 @@
  *  - 中国語の字形（日本語では使わない簡体字）が混じっていないこと（問題データ・入門編のすべての文字列）
  *  - 二語の関係：選択肢に、示された二語の語（それを含む語・その一部の語・同じ並びを持つ語）を使わない。同じ語を2つの選択肢に出さない。同じ組をほかの問題で使わない
  *  - 入門編（src/data/tutorials）：schema/tutorial.schema.json・ファイル配置・例題の id と数・正答 index・図・問題データとの重複（入門編の無いカテゴリは警告）。
- *    ★1〜★3 の問題（levels）は全章に1問ずつ、やさしい順（無い章は警告）
+ *    ★1〜★3 の問題（levels）は全章に1問ずつ、やさしい順
  * --strict を付けると警告もエラーとして扱う。
  */
 import Ajv from 'ajv'
@@ -373,7 +373,7 @@ for (const file of tutorials) {
   const lessonCount = lessonExamples(t).length
   exampleCount += examples.length
   if (lessonCount < 2 || lessonCount > 4) err(`考え方の例題は章全体で 2〜4 問にする（いま ${lessonCount}問）`)
-  if (!t.levels) warnings.push(`${rel}: ★1〜★3 の問題（levels）がまだない`)
+  if (!t.levels) err('★1〜★3 の問題（levels）が無い（全章に ★1・★2・★3 を1問ずつ用意する）')
   else if (t.levels.map((l) => l.level).join(',') !== '1,2,3') err('★1〜★3 の問題（levels）は ★1・★2・★3 を1問ずつ、やさしい順に並べる')
   for (const [li, lesson] of t.lessons.entries()) {
     for (const [i, f] of (lesson.figures ?? []).entries()) checkFigure(f, (msg) => err(`説明${li + 1}の図${i + 1}（${f.type}）：${msg}`))

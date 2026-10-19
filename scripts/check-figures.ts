@@ -5,12 +5,13 @@
  *  - 表・樹形図・勝敗表が図の幅に収まる（図の中で横スクロールにならない）
  *  - 文字が図の外に出ない
  *  - 線分図の細い区切りの中で、文字が3行以上に折り返さない
+ * 入門編も、図のある章（考え方の図・例題の解き方の図・★1〜★3 の問題の図）を開き、例題をすべて解いて図を出してから同じように調べる。
  * 引数に問題 id かカテゴリ（例：hg-suiron-015、suiron）を渡すと、それだけを調べる。
  * validate の幅の見積もりは目安なので、図を足したり直したりしたらこれで確かめる（CLAUDE.md 4.2）
  */
 import { spawn } from 'node:child_process'
 import { chromium } from '@playwright/test'
-import { loadAll } from './lib.ts'
+import { loadAll, loadTutorials, tutorialExamples } from './lib.ts'
 
 const PORT = 4410
 const only = process.argv.slice(2)
@@ -18,7 +19,11 @@ const ids = loadAll()
   .flatMap((file) => file.questions)
   .filter((q) => q.figures?.length && (only.length === 0 || only.some((o) => q.id === o || q.category === o)))
   .map((q) => q.id)
-console.log(`図のある問題 ${ids.length}問を、390px と 1440px で調べます`)
+const chapters = loadTutorials()
+  .filter((t) => (only.length === 0 || only.includes(t.category)) &&
+    (t.tutorial.lessons.some((l) => l.figures?.length) || tutorialExamples(t.tutorial).some((e) => e.figures?.length)))
+  .map((t) => ({ path: `learn/${t.field}/${t.category}`, examples: tutorialExamples(t.tutorial).length }))
+console.log(`図のある問題 ${ids.length}問と入門編 ${chapters.length}章を、390px と 1440px で調べます`)
 
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' })
 const base = `http://localhost:${PORT}`
@@ -75,6 +80,20 @@ try {
         await page.getByRole('button', { name: /次の問題へ|結果を見る/ }).click()
       }
     }
+    // 入門編：例題を上から1問ずつ解いて（解き方の図が出る）、章の全部の図を調べる
+    for (const ch of chapters) {
+      await page.goto(`${base}/${ch.path}`)
+      await page.getByRole('heading', { level: 1 }).waitFor()
+      for (let n = 0; n < ch.examples; n++) {
+        const choice = page.locator('main ul > li > button:not([disabled])').first()
+        if (!(await choice.count())) break
+        await choice.click()
+      }
+      const solved = await page.getByText('手順 1', { exact: true }).count()
+      if (solved !== ch.examples) problems.push(`${ch.path}（${width}px）：例題 ${ch.examples}問のうち ${solved}問しか解き方を出せない`)
+      const found = await page.evaluate<string[]>(FIND_ISSUES)
+      for (const issue of found) problems.push(`${ch.path}（${width}px）：${issue}`)
+    }
     await ctx.close()
   }
 } finally {
@@ -87,4 +106,4 @@ if (problems.length) {
   console.error(`\ncheck-figures 失敗：${problems.length}件`)
   process.exit(1)
 }
-console.log(`check-figures OK（${ids.length}問の図・390px と 1440px）`)
+console.log(`check-figures OK（${ids.length}問と入門編 ${chapters.length}章の図・390px と 1440px）`)

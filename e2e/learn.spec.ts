@@ -52,6 +52,34 @@ test('入門編：例題を解くと手順つきの解き方がタブで出て�
   await expect(page.locator('main').getByText('割合と比').first()).toBeVisible()
 })
 
+test('入門編：全部の章に ★1〜★3 の問題があり、段階ごとの特徴 → 例題（解くと手順つきの解き方）→ その難易度の5問練習 と並ぶ', async ({ page }) => {
+  test.slow()
+  for (const c of CATEGORIES) {
+    const t = tutorialOf(c.field, c.id)
+    expect(t.levels?.map((l) => l.level), `${c.field}/${c.id} の ★1〜★3`).toEqual([1, 2, 3])
+    await page.goto(`learn/${c.field}/${c.id}`)
+    await expect(page.getByRole('heading', { level: 2, name: '★1〜★3 の問題を解いてみよう' })).toBeVisible()
+    for (const lv of t.levels!) {
+      const block = page.getByTestId(`level-${lv.level}`)
+      await expect(block.getByText(`★${lv.level} の例題`, { exact: true })).toBeVisible()
+      // 正答を選ぶと、手順つきの解き方が出る
+      await block.getByRole('button', { name: new RegExp(`^${'ABCDEFGHIJ'[lv.example.answer]}：`) }).click()
+      await expect(block.getByText('正解！')).toBeVisible()
+      for (let i = 1; i <= lv.example.steps.length; i++) await expect(block.getByText(`手順 ${i}`, { exact: true })).toBeVisible()
+      // その章・その難易度の練習へ
+      const link = block.getByRole('link', { name: `★${lv.level}の問題を5問解く` })
+      await expect(link).toHaveAttribute('href', new RegExp(`cats=${c.id}&diff=${lv.level}(&|$)`))
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${c.field}/${c.id} の横スクロール`).toBe(true)
+  }
+  // ★2 の練習へ進むと、その章の難易度2の問題だけが出る
+  await page.goto('learn/higengo/wariai')
+  await page.getByTestId('level-2').getByRole('link', { name: '★2の問題を5問解く' }).click()
+  await expect(choiceButtons(page).first()).toBeVisible()
+  await expect(page).toHaveURL(/diff=2/)
+  await expect(page.getByText('難易度 ★★☆')).toBeVisible()
+})
+
 test('入門編：分野選択からその分野の章の一覧へ行ける。正答率の低いカテゴリの結果からも入門編へ行ける', async ({ page }) => {
   await page.goto('field/english')
   await page.getByRole('link', { name: /入門編で考え方を読む/ }).click()
