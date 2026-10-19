@@ -4,7 +4,8 @@ import { Check, ChevronDown, ChevronUp, Clock, GraduationCap, Home, RotateCcw, T
 import QuestionView, { Explanation } from '../components/QuestionView'
 import { CATEGORIES, fieldInfo, findCategory } from '../data/categories'
 import { LEVEL_NAME, levelStars, type Level } from '../lib/adaptive'
-import type { SessionResult } from '../lib/session'
+import type { AnswerItem, SessionResult } from '../lib/session'
+import type { Field } from '../lib/types'
 import { tutorialPathOf } from '../lib/tutorials'
 
 export function formatDuration(ms: number): string {
@@ -23,8 +24,6 @@ function rateColor(rate: number): string {
 export default function ResultPage() {
   const result = useLocation().state as SessionResult | null
   const navigate = useNavigate()
-  const [openId, setOpenId] = useState<string | null>(null)
-
   if (!result) {
     return (
       <p className="py-10 text-center text-slate-500">
@@ -70,7 +69,7 @@ export default function ResultPage() {
         </div>
       </section>
 
-      {result.adaptive && result.adaptive.length > 0 && <LevelPath result={result} />}
+      {result.adaptive && result.adaptive.length > 0 && <LevelPath items={result.items} fields={result.adaptive.map((a) => a.field)} />}
 
       <section className="rounded-2xl border border-slate-200 bg-white p-4 lg:p-6">
         <h2 className="mb-3 text-sm font-bold text-slate-600 lg:mb-4">カテゴリ別の成績</h2>
@@ -114,63 +113,76 @@ export default function ResultPage() {
         </Link>
       </div>
 
-      <section>
-        <h2 className="mb-2 text-sm font-bold text-slate-600 lg:mb-3">解答の振り返り</h2>
-        <ul className="space-y-2">
-          {items.map((it, i) => {
-            const open = openId === it.question.id
-            const cat = findCategory(it.question.field, it.question.category)
-            return (
-              <li key={it.question.id} className="rounded-xl border border-slate-200 bg-white lg:rounded-2xl">
-                <button onClick={() => setOpenId(open ? null : it.question.id)} aria-expanded={open} className="flex w-full items-center gap-3 p-3 text-left lg:gap-4 lg:px-5 lg:py-3.5">
-                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${it.correct ? 'bg-emerald-500' : 'bg-rose-400'}`}>
-                    {it.correct ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-sm lg:text-[15px]">
-                    <span className="mr-1 text-slate-400 lg:mr-2">Q{i + 1}</span>
-                    {it.question.stem.replace(/\n/g, ' ')}
-                  </span>
-                  <span className="hidden w-40 shrink-0 truncate text-xs text-indigo-700 lg:block">{cat?.name ?? it.question.category}</span>
-                  <span className="shrink-0 text-xs tabular-nums text-slate-400 lg:w-16 lg:text-right">{it.timedOut ? '時間切れ' : formatDuration(it.timeMs)}</span>
-                  {open ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
-                </button>
-                {open && (
-                  <div className="space-y-4 border-t border-slate-100 p-3 lg:p-6">
-                    <QuestionView
-                      question={it.question}
-                      selected={it.selected}
-                      revealed
-                      after={<Explanation question={it.question} selected={it.selected} timedOut={it.timedOut} />}
-                    />
-                  </div>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-      </section>
+      <AnswerReview items={items} />
     </div>
+  )
+}
+
+/** 解答の振り返り：1問1行（○×・設問・かかった時間）。行を開くと、選んだ答え・正答・解説が出る */
+export function AnswerReview({ items, reviewIds }: { items: AnswerItem[]; reviewIds?: Set<string> }) {
+  const [openId, setOpenId] = useState<string | null>(null)
+  return (
+    <section>
+      <h2 className="mb-2 text-sm font-bold text-slate-600 lg:mb-3">解答の振り返り</h2>
+      <ul className="space-y-2">
+        {items.map((it, i) => {
+          const open = openId === it.question.id
+          const cat = findCategory(it.question.field, it.question.category)
+          return (
+            <li key={it.question.id} className="rounded-xl border border-slate-200 bg-white lg:rounded-2xl">
+              <button onClick={() => setOpenId(open ? null : it.question.id)} aria-expanded={open} className="flex w-full items-center gap-3 p-3 text-left lg:gap-4 lg:px-5 lg:py-3.5">
+                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${it.correct ? 'bg-emerald-500' : 'bg-rose-400'}`}>
+                  {it.correct ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />}
+                  <span className="sr-only">{it.correct ? '正解' : 'まちがい'}</span>
+                </span>
+                <span className="min-w-0 flex-1 truncate text-sm lg:text-[15px]">
+                  <span className="mr-1 text-slate-400 lg:mr-2">Q{i + 1}</span>
+                  {reviewIds?.has(it.question.id) && <span className="mr-1 rounded bg-rose-50 px-1 text-xs font-bold text-rose-600">解き直し</span>}
+                  {it.question.stem.replace(/\n/g, ' ')}
+                </span>
+                <span className="hidden w-40 shrink-0 truncate text-xs text-indigo-700 lg:block">{cat?.name ?? it.question.category}</span>
+                <span className="shrink-0 text-xs tabular-nums text-slate-400 lg:w-16 lg:text-right">{it.timedOut ? '時間切れ' : formatDuration(it.timeMs)}</span>
+                {open ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
+              </button>
+              {open && (
+                <div className="space-y-4 border-t border-slate-100 p-3 lg:p-6">
+                  <QuestionView
+                    question={it.question}
+                    selected={it.selected}
+                    revealed
+                    after={<Explanation question={it.question} selected={it.selected} timedOut={it.timedOut} />}
+                  />
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }
 
 const TILE: Record<Level, string> = { 1: 'bg-sky-100 text-sky-800', 2: 'bg-indigo-200 text-indigo-900', 3: 'bg-indigo-600 text-white' }
 
-/** 正誤で難しさを変えたときの、分野ごとの難しさの移り変わり（1問1マス。まちがえた問題は赤い枠） */
-function LevelPath({ result }: { result: SessionResult }) {
+/**
+ * 正誤で難しさを変えたときの、分野ごとの難しさの移り変わり（1問1マス。まちがえた問題は赤い枠）。
+ * summary を false にすると「最後の何問の難しさ」を出さない（今日のテストは、はじめと終わりの難しさを別に出す）
+ */
+export function LevelPath({ items, fields, summary = true }: { items: AnswerItem[]; fields: Field[]; summary?: boolean }) {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-4 lg:p-6">
       <h2 className="mb-1 flex items-center gap-1.5 text-sm font-bold text-slate-600"><TrendingUp className="h-4 w-4" />難しさの移り変わり</h2>
       <p className="mb-3 text-xs text-slate-500">正解すると次は難しく、まちがえるとやさしくなります。数字は難易度（1 基本・2 標準・3 応用）、赤い枠はまちがえた問題です</p>
       <ul className="space-y-3">
-        {result.adaptive!.map(({ field }) => {
-          const its = result.items.filter((it) => it.question.field === field)
+        {fields.map((field) => {
+          const its = items.filter((it) => it.question.field === field)
           const last = its.slice(-5)
           const reached = Math.round(last.reduce((s, it) => s + it.question.difficulty, 0) / Math.max(1, last.length)) as Level
           return (
             <li key={field}>
               <p className="flex items-baseline justify-between gap-2 text-sm">
                 <span className="font-medium">{fieldInfo(field).name}</span>
-                <span className="text-slate-500">最後の{last.length}問の難しさ <span className="text-amber-500">{levelStars(reached)}</span> {LEVEL_NAME[reached]}</span>
+                {summary && <span className="text-slate-500">最後の{last.length}問の難しさ <span className="text-amber-500">{levelStars(reached)}</span> {LEVEL_NAME[reached]}</span>}
               </p>
               <ol className="mt-1.5 flex flex-wrap gap-1">
                 {its.map((it, i) => (

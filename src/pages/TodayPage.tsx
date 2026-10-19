@@ -2,25 +2,25 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, BookOpen, CalendarCheck, Calculator as CalcIcon, Check, Flame, GraduationCap, Home, Play, RotateCcw, TrendingUp, X } from 'lucide-react'
 import Calculator, { useCalculator } from '../components/Calculator'
-import QuestionView, { Explanation } from '../components/QuestionView'
+import QuestionView, { choiceLabel } from '../components/QuestionView'
 import { FIELDS, categoriesOf, fieldInfo, findCategory } from '../data/categories'
 import { LEVEL_NAME, levelStars, type Level } from '../lib/adaptive'
 import { addAttempt, getAttempts, parseQuestionId } from '../lib/history'
-import { hasCategory, loadCategories } from '../lib/questions'
+import { hasCategory, loadCategories, loadCategory } from '../lib/questions'
 import { tutorialPathOf } from '../lib/tutorials'
-import { setupToQuery } from '../lib/session'
+import { setupToQuery, type AnswerItem } from '../lib/session'
 import {
-  TODAY_COUNTS, completeToday, fieldCounts, isReviewAt, localDate, newTodayState, readTodayLog, readTodaySettings, readTodayState, recordAnswer, reviewAdvice, serveNext,
+  TODAY_COUNTS, TODAY_FIELD_ORDER, completeToday, fieldCounts, isReviewAt, localDate, newTodayState, readTodayLog, readTodaySettings, readTodayState, recordAnswer, reviewAdvice, serveNext,
   streakDays, writeTodaySettings, writeTodayState, type TodaySettings, type TodayState, type UnitAdvice,
 } from '../lib/today'
 import type { Field, Question } from '../lib/types'
 import { useHoldReload } from '../pwa'
 import { Chip, Switch } from './FieldPage'
-import { NextLevelNote } from './QuizPage'
-import { formatDuration } from './ResultPage'
+import { AnswerReview, LevelPath, formatDuration } from './ResultPage'
 
 /**
  * 今日のテスト（/today）：1日1セット。苦手な単元を多めに、正誤で難しさを変えながら出し、終わったら復習すべき単元を出す。
+ * 本番と同じく、解いている間は正解・不正解を出さない（全問を解き終わってから、結果でまとめて見せる）。
  * 途中でやめても、同じ日のうちならここから続きを解ける（状態は端末に保存）
  */
 export default function TodayPage() {
@@ -99,6 +99,7 @@ function TodayStart({ onStart }: { onStart: (s: TodayState) => void }) {
         <ul className="mt-3 space-y-1 text-sm text-slate-600 lg:text-base">
           <li>・苦手な単元・まだ解いていない単元を多めに、前にまちがえた問題も少し混ぜて出します</li>
           <li>・正解すると次は難しく、まちがえるとやさしく（本番のテストセンターと同じ考え方）</li>
+          <li>・本番と同じく、解いている間は正解・不正解を出しません。<strong>全問を解き終わってから</strong>、答え合わせと解説をまとめて見られます</li>
           <li>・終わると、今日の結果から<strong>復習すべき単元</strong>がわかります</li>
         </ul>
       </div>
@@ -145,8 +146,7 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
   const [state, setState] = useState(initial)
   const [pools, setPools] = useState<Partial<Record<Field, Question[]>> | null>(null)
   const [question, setQuestion] = useState<Question | null>(null)
-  // 解答した時点で決めた次の問題と、難しさの案内を出すか（組問の続き・復習・別の分野でなく、正誤で選んだ問題のとき）
-  const [upcoming, setUpcoming] = useState<{ question: Question; note: boolean } | null>(null)
+  // 選んでいる選択肢（「解答して次へ」を押すまでは何度でも選び直せる。正誤はここでは出さない）
   const [selected, setSelected] = useState<number | null>(null)
   const [loadError, setLoadError] = useState(false)
   const shownAt = useRef(performance.now())
@@ -159,12 +159,11 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
 
   /** 次の問題を出す（無ければ終える） */
   const serve = (s: TodayState, p: Partial<Record<Field, Question[]>>) => {
-    const r = serveNext(s, p, getAttempts())
+    const r = s.items.length < s.slots.length ? serveNext(s, p, getAttempts()) : null
     if (!r) return finish(s)
     writeTodayState(r.state)
     setState(r.state)
     setQuestion(r.question)
-    setUpcoming(null)
     setSelected(null)
     shownAt.current = performance.now()
     window.scrollTo({ top: 0 })
@@ -189,56 +188,33 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
   if (!pools || !question) return <p className="py-10 text-center text-slate-500">読み込み中…</p>
 
   const q = question
-  const pos = state.items.length - (selected !== null ? 1 : 0)
+  const pos = state.items.length
   const total = state.slots.length
-  const revealed = selected !== null
   const isLast = pos + 1 >= total
   const isReview = isReviewAt(state, pos, q.id)
-  const correctCount = state.items.filter((it) => it.correct).length
 
-  const choose = (i: number) => {
-    if (revealed) return
+  /** 選んだ答えで解答して、次の問題へ（次の難しさは、この正誤で裏で決める） */
+  const submit = () => {
+    if (selected === null) return
     const timeMs = Math.round(performance.now() - shownAt.current)
-    let s = recordAnswer(state, q, i, timeMs)
-    addAttempt({ id: q.id, correct: i === q.answer, timeMs, mode: 'today', selected: i })
-    // 次の問題をこの時点で決める（案内に、実際に出る問題の難しさを出せるように）
-    if (!isLast) {
-      const continued = s.served.length > pos + 1
-      const r = serveNext(s, pools, getAttempts())
-      if (r) {
-        s = r.state
-        const note = !continued && !isReview && !isReviewAt(s, pos + 1, r.question.id) && r.question.field === q.field
-        setUpcoming({ question: r.question, note })
-      }
-    }
-    writeTodayState(s)
-    setState(s)
-    setSelected(i)
-  }
-
-  const next = () => {
-    if (isLast || !upcoming) return finish(state)
-    setQuestion(upcoming.question)
-    setUpcoming(null)
-    setSelected(null)
-    shownAt.current = performance.now()
-    window.scrollTo({ top: 0 })
+    const s = recordAnswer(state, q, selected, timeMs)
+    addAttempt({ id: q.id, correct: selected === q.answer, timeMs, mode: 'today', selected })
+    serve(s, pools)
   }
 
   const quit = () => {
     if (window.confirm('今日のテストを中断しますか？ 今日のうちなら、ここから続きを解けます。')) navigate('/')
   }
 
+  // 本番と同じく、問題の難しさ・正解した数は解いている間は出さない（難しさの上下から正誤がわかってしまうため）
   return (
     <div className="mx-auto w-full max-w-4xl space-y-4 lg:space-y-6">
       <div className="flex items-center gap-3 lg:gap-4">
         <button onClick={quit} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100" aria-label="中断"><X className="h-5 w-5" /></button>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200 lg:h-2.5">
-          <div className="h-full bg-indigo-500 transition-all" style={{ width: `${((pos + (revealed ? 1 : 0)) / total) * 100}%` }} />
+          <div className="h-full bg-indigo-500 transition-all" style={{ width: `${(pos / total) * 100}%` }} />
         </div>
-        <span className="text-sm tracking-tight text-amber-500 lg:text-base" title="この問題の難しさ" aria-label={`難しさ ${q.difficulty}`}>{levelStars(q.difficulty)}</span>
         <span className="text-sm tabular-nums text-slate-500 lg:text-base">{pos + 1}/{total}</span>
-        <span className="text-sm tabular-nums text-emerald-600 lg:text-base">○{correctCount}</span>
       </div>
       {isReview && (
         <p className="flex items-center gap-1.5 rounded-xl bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700"><RotateCcw className="h-4 w-4" />前にまちがえた問題の解き直し</p>
@@ -248,8 +224,8 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
         key={q.id}
         question={q}
         selected={selected}
-        revealed={revealed}
-        onSelect={choose}
+        revealed={false}
+        onSelect={setSelected}
         heading={
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 lg:text-sm">
             <span data-testid="today-field" className="rounded-md bg-slate-100 px-2 py-0.5 font-bold text-slate-600">{fieldInfo(q.field).name}</span>
@@ -257,23 +233,52 @@ function TodayRunner({ initial, onDone }: { initial: TodayState; onDone: (s: Tod
           </div>
         }
         tools={calculator && <Calculator calc={calc} variant="docked" />}
-        after={revealed && <Explanation question={q} selected={selected} />}
-        footer={
-          revealed && (
-            <div className="space-y-2">
-              {upcoming?.note && <NextLevelNote correct={selected === q.answer} from={q.difficulty} to={upcoming.question.difficulty} />}
-              <button onClick={next} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700">
-                {isLast ? '結果を見る' : '次の問題へ'}
-                <ArrowRight className="h-5 w-5" />
-              </button>
-            </div>
-          )
+        after={
+          <div className="space-y-2 lg:space-y-3 lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-5">
+            <p className="hidden text-sm text-slate-500 lg:block">
+              選んでいる解答：
+              <span className="font-bold text-slate-800">{selected === null ? 'まだ選んでいません' : `${choiceLabel(selected)}　${q.choices[selected]}`}</span>
+            </p>
+            <button
+              disabled={selected === null}
+              onClick={submit}
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 py-3.5 font-bold text-white shadow hover:bg-indigo-700 disabled:bg-slate-300"
+            >
+              {isLast ? '解答して結果を見る' : '解答して次へ'}<ArrowRight className="h-5 w-5" />
+            </button>
+            <p className="text-xs leading-relaxed text-slate-400">正解・不正解と解説は、全問を解き終わってからまとめて出ます。解答した問題には戻れません。</p>
+          </div>
         }
       />
 
       {calculator && <Calculator calc={calc} variant="floating" />}
     </div>
   )
+}
+
+/** 結果の答え合わせに使う問題（今日解いた単元だけを読む） */
+function useAnswered(items: TodayState['items']): AnswerItem[] | null {
+  const [byId, setById] = useState<Map<string, Question> | null>(null)
+  const key = items.map((it) => it.id).join(',')
+  useEffect(() => {
+    let alive = true
+    const units = [...new Set(items.map((it) => {
+      const p = parseQuestionId(it.id)
+      return p ? `${p.field}/${p.category}` : ''
+    }).filter(Boolean))]
+    Promise.all(units.map((u) => {
+      const [field, category] = u.split('/') as [Field, string]
+      return loadCategory(field, category).catch(() => [] as Question[])
+    })).then((lists) => alive && setById(new Map(lists.flat().map((q) => [q.id, q]))))
+    return () => { alive = false }
+    // 解いた問題が変わったときだけ読み直す
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key])
+  if (!byId) return null
+  return items.flatMap((it) => {
+    const question = byId.get(it.id)
+    return question ? [{ question, selected: it.selected, correct: it.correct, timeMs: it.timeMs }] : []
+  })
 }
 
 function practiceUrl(a: UnitAdvice): string {
@@ -287,7 +292,10 @@ function TodayResult({ state, onAgain }: { state: TodayState; onAgain: () => voi
   const rate = items.length ? correct / items.length : 0
   const { review, strong } = reviewAdvice(items, getAttempts(), state.settings.fields)
   const wrongIds = items.filter((it) => !it.correct).map((it) => it.id)
-  const fields = FIELDS.map((f) => f.id).filter((f) => items.some((it) => parseQuestionId(it.id)?.field === f))
+  // 出した順（言語 → 非言語 → 英語 → 構造的把握）に並べる
+  const fields = TODAY_FIELD_ORDER.filter((f) => items.some((it) => parseQuestionId(it.id)?.field === f))
+  const answered = useAnswered(items)
+  const reviewIds = new Set(items.filter((it) => it.review).map((it) => it.id))
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-5 lg:space-y-6">
@@ -313,6 +321,8 @@ function TodayResult({ state, onAgain }: { state: TodayState; onAgain: () => voi
           </ul>
         )}
       </section>
+
+      {answered && answered.length > 0 && <LevelPath items={answered} fields={fields} summary={false} />}
 
       <section className="space-y-3">
         <h2 className="flex items-center gap-2 text-base font-bold lg:text-lg"><BookOpen className="h-5 w-5 text-rose-500" />復習すべき単元</h2>
@@ -354,6 +364,8 @@ function TodayResult({ state, onAgain }: { state: TodayState; onAgain: () => voi
           </div>
         )}
       </section>
+
+      {answered ? <AnswerReview items={answered} reviewIds={reviewIds} /> : <p className="text-center text-sm text-slate-500">答え合わせを読み込み中…</p>}
 
       <Streak />
 

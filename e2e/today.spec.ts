@@ -6,7 +6,7 @@ import { lastSeenMap, nextLevel, pickFresh, pickUnit } from '../src/lib/adaptive
 import type { AttemptRecord } from '../src/lib/history'
 import { isReviewAt, newTodayState, recordAnswer, reviewAdvice, serveNext, type TodayState } from '../src/lib/today'
 import type { Field, Question } from '../src/lib/types'
-import { answer, expect, openField, progress, storedAttempts, test } from './fixtures'
+import { answer, choiceButtons, expect, openField, progress, storedAttempts, test } from './fixtures'
 
 /**
  * 今日のテスト（/today）と、正誤で難しさを上下させる出題（適応型）。
@@ -101,7 +101,7 @@ base('復習すべき単元：まちがえた数が多い単元が上（1問だ�
   expect(review.map((r) => r.category)).toEqual(['narabekae', 'bunkatsu', 'nigo'])
 })
 
-test('今日のテスト：言語から始まり、正誤で次の難しさが変わり、途中で再読み込みしても続きから解ける。終わると復習すべき単元が出る', async ({ page }) => {
+test('今日のテスト：言語から始まり、解いている間は正誤・解説・難しさを出さず、途中で再読み込みしても続きから解ける。終わると答え合わせと復習すべき単元が出る', async ({ page }) => {
   test.slow()
   await page.goto('today')
   await expect(page.getByRole('heading', { level: 1, name: '今日のテスト' })).toBeVisible()
@@ -112,7 +112,6 @@ test('今日のテスト：言語から始まり、正誤で次の難しさが�
   // 本番と同じく言語が先
   await expect(page.getByTestId('today-field')).toHaveText('言語')
 
-  const stars = () => page.locator('[title="この問題の難しさ"]').innerText()
   for (let i = 1; i <= 10; i++) {
     await expect(progress(page, `${i}/10`)).toBeVisible()
     if (i === 4) {
@@ -122,30 +121,43 @@ test('今日のテスト：言語から始まり、正誤で次の難しさが�
       await expect(progress(page, '4/10')).toBeVisible()
       expect(await page.locator('main').innerText()).toBe(stem)
     }
-    const correct = await answer(page, 0)
-    const note = page.getByText(/次の難しさ/)
-    if (await note.count()) {
-      const text = await note.innerText()
-      // 理由は正誤と合っている（「正解したので」はまちがいのあとに出ない）
-      expect(text).not.toMatch(correct ? /まちがえたので/ : /正解したので/)
-      const nextStars = text.match(/[★☆]{3}/)![0]
-      await page.getByRole('button', { name: '次の問題へ' }).click()
-      expect(await stars()).toBe(nextStars)
-    } else {
-      await page.getByRole('button', { name: i === 10 ? '結果を見る' : '次の問題へ' }).click()
-    }
+    const submit = page.getByRole('button', { name: i === 10 ? '解答して結果を見る' : '解答して次へ' })
+    await expect(submit).toBeDisabled()
+    // 選び直せる（選んだだけでは採点しない）
+    await choiceButtons(page).nth(1).click()
+    await choiceButtons(page).nth(0).click()
+    await expect(submit).toBeEnabled()
+    // 解いている間は、正誤・解説・問題の難しさ・正解した数を出さない
+    await expect(page.getByText(/^(正解！|不正解)/)).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: '解説' })).toHaveCount(0)
+    await expect(page.locator('[title="この問題の難しさ"]')).toHaveCount(0)
+    await expect(page.getByText(/次の難しさ/)).toHaveCount(0)
+    await submit.click()
   }
 
   await expect(page.getByText(/10問中 \d+問正解/)).toBeVisible()
   await expect(page.getByRole('heading', { name: '復習すべき単元' })).toBeVisible()
+  const attempts = (await storedAttempts(page)).filter((a) => (a.mode as string) === 'today')
+  expect(attempts).toHaveLength(10)
+  expect(attempts.every((a) => a.selected === 0)).toBe(true)
+  const correct = attempts.filter((a) => a.correct).length
+  await expect(page.getByText(`10問中 ${correct}問正解`)).toBeVisible()
+
+  // 答え合わせ：1問1行で正誤が出て、開くと解説が読める。難しさの移り変わりも出る
+  const rows = page.locator('section', { has: page.getByRole('heading', { name: '解答の振り返り' }) }).locator(':scope > ul > li')
+  await expect(rows).toHaveCount(10)
+  await expect(rows.getByText('正解', { exact: true })).toHaveCount(correct)
+  await rows.first().getByRole('button').first().click()
+  await expect(rows.first().getByRole('heading', { name: '解説' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '難しさの移り変わり' })).toBeVisible()
+  await expect(page.locator('li[aria-label*="問目 難易度"]')).toHaveCount(10)
   // どの幅でも縦1列で、横スクロールが出ない
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
-  const attempts = await storedAttempts(page)
-  expect(attempts.filter((a) => (a.mode as string) === 'today')).toHaveLength(10)
 
   // 結果は今日のうちはそのまま見られ、ホームにも出る
   await page.reload()
   await expect(page.getByRole('heading', { name: '復習すべき単元' })).toBeVisible()
+  await expect(rows).toHaveCount(10)
   await page.goto('./')
   await expect(page.getByText(/今日は 10問・正答率/)).toBeVisible()
 
