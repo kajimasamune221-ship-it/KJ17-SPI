@@ -52,7 +52,7 @@ test('入門編：例題を解くと手順つきの解き方がタブで出て�
   await expect(page.locator('main').getByText('割合と比').first()).toBeVisible()
 })
 
-test('入門編：全部の章に「★1〜★3 の解き方」のタブがあり、段階ごとの特徴 → 問題（選択肢は短いタイルを2つずつ、正答に印）→ すぐ下に解き方 → その難易度の5問練習 と並ぶ', async ({ page }) => {
+test('入門編：全部の章に「★1〜★3 の解き方」のタブがあり、段階ごとの特徴 → 問題（選択肢は短いタイルを2つずつ。選ぶと正誤がわかる）→ すぐ下に解き方（はじめから出ている）→ その難易度の5問練習 と並ぶ', async ({ page }) => {
   test.slow()
   for (const c of CATEGORIES) {
     const t = tutorialOf(c.field, c.id)
@@ -70,13 +70,20 @@ test('入門編：全部の章に「★1〜★3 の解き方」のタブがあ�
     for (const lv of t.levels!) {
       const block = page.getByTestId(`level-${lv.level}`)
       await expect(block.getByText(`★${lv.level} の例題`, { exact: true })).toBeVisible()
-      // 選ばなくても、正答の印と手順つきの解き方がすぐ下に出ている（解いてみるのではなく、考え方の伝授）
-      const tiles = block.getByRole('list', { name: '選択肢' }).locator(':scope > li')
-      await expect(tiles).toHaveCount(lv.example.choices.length)
-      await expect(tiles.nth(lv.example.answer)).toHaveAttribute('data-correct', 'true')
-      await expect(block.locator('li[data-correct]')).toHaveCount(1)
-      await expect(block.getByRole('button')).toHaveCount(0)
+      // 手順つきの解き方は、選ぶ前からすぐ下に出ている（考え方の伝授）
       for (let i = 1; i <= lv.example.steps.length; i++) await expect(block.getByText(`手順 ${i}`, { exact: true })).toBeVisible()
+      // 選択肢は選べる。正答は選ぶまで出さない。選ぶと正誤と正答の印が出て、選びなおせる
+      const tiles = block.getByRole('list', { name: '選択肢' }).locator(':scope > li > button')
+      await expect(tiles).toHaveCount(lv.example.choices.length)
+      await expect(block.locator('[data-correct]')).toHaveCount(0)
+      await expect(block.getByText('正答', { exact: true })).toHaveCount(0)
+      await tiles.nth((lv.example.answer + 1) % lv.example.choices.length).click()
+      await expect(block.getByText(`おしい！ 正答は ${'ABCDEFGHIJ'[lv.example.answer]} です`)).toBeVisible()
+      await expect(tiles.nth(lv.example.answer)).toHaveAttribute('data-correct', 'true')
+      await block.getByRole('button', { name: '選びなおす' }).click()
+      await expect(block.locator('[data-correct]')).toHaveCount(0)
+      await tiles.nth(lv.example.answer).click()
+      await expect(block.getByText('正解！')).toBeVisible()
       // その章・その難易度の練習へ
       const link = block.getByRole('link', { name: `★${lv.level}の問題を5問解く` })
       await expect(link).toHaveAttribute('href', new RegExp(`cats=${c.id}&diff=${lv.level}(&|$)`))

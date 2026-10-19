@@ -172,7 +172,7 @@ export function TutorialPage() {
             </p>
           </section>
           {tutorial.levels.map((lv) => (
-            <LevelGuide key={lv.level} level={lv} field={cat.field} practiceUrl={practiceUrl(lv.level)} />
+            <LevelGuide key={lv.example.id} level={lv} field={cat.field} practiceUrl={practiceUrl(lv.level)} />
           ))}
           <button onClick={() => openTab('lessons')} className="flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white py-3 text-sm font-bold text-slate-600 transition hover:border-slate-400 lg:text-base">
             <BookOpen className="h-4 w-4" />考え方を読みなおす
@@ -297,14 +297,18 @@ function textWidth(text: string): number {
 }
 
 /**
- * ★1〜★3 の解き方の1段階：どこが難しくなるか → 問題（選択肢は短いタイルを2つずつ横に並べ、正答に印）→ すぐ下に手順つきの解き方 → その難しさの5問練習。
- * ここは「解いてみる」ではなく考え方の伝授なので、選ばなくても解き方を出す（オーナーの指示）。
- * 選択肢が長い文（スマホの半分の幅で4行をこえる）ときだけ、スマホでは1列にする
+ * ★1〜★3 の解き方の1段階：どこが難しくなるか → 問題（選択肢は短いタイルを2つずつ横に並べる）→ すぐ下に手順つきの解き方 → その難しさの5問練習。
+ * 考え方の伝授なので、解き方は選ぶ前から出しておく。選択肢は選べて、選ぶと正誤と正答の印が出る（正答は選ぶまで出さない。オーナーの指示）。
+ * 選択肢がスマホの半分の幅で1行に収まらないときは、スマホでは1列にする（広い画面はいつも2列で、枠の幅いっぱいに並べる）
  */
 function LevelGuide({ level: lv, field, practiceUrl }: { level: TutorialLevel; field: Field; practiceUrl: string }) {
   const ex = lv.example
-  const longChoices = Math.max(...ex.choices.map(textWidth)) > 40
+  // スマホの半分の幅で1行に収まらない選択肢（全角10字より長い）があれば、スマホでは1列（2列だと折り返して、となりのタイルに余白ができる）
+  const longChoices = Math.max(...ex.choices.map(textWidth)) > 20
   const english = field === 'english'
+  // 選んだ選択肢（選ぶまで正答は出さない。解き方は最初から下に出しておく）
+  const [selected, setSelected] = useState<number | null>(null)
+  const revealed = selected !== null
   return (
     <section data-testid={`level-${lv.level}`} aria-labelledby={`level-${lv.level}-title`} className="space-y-3">
       <div className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3 lg:p-4">
@@ -322,22 +326,42 @@ function LevelGuide({ level: lv, field, practiceUrl }: { level: TutorialLevel; f
           </section>
         )}
         <RichText text={ex.stem} className="text-[15px] font-medium lg:text-lg" />
-        <ul aria-label="選択肢" className={`grid gap-2 ${longChoices ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-2 lg:max-w-2xl'}`}>
+        <ul aria-label="選択肢" className={`grid gap-2 ${longChoices ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-2'}`}>
           {ex.choices.map((c, i) => {
-            const correct = i === ex.answer
+            const correct = revealed && i === ex.answer
+            const wrong = revealed && i === selected && !correct
             return (
-              <li
-                key={i}
-                data-correct={correct || undefined}
-                className={`flex items-start gap-2 rounded-lg border px-2.5 py-2 text-sm leading-snug lg:rounded-xl lg:px-3.5 lg:py-2.5 lg:text-[15px] ${correct ? 'border-emerald-400 bg-emerald-50 font-bold text-emerald-900' : 'border-slate-200 bg-white text-slate-700'}`}
-              >
-                <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${correct ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-500'}`}>{choiceLabel(i)}</span>
-                <RichText text={c} className="min-w-0 flex-1" />
-                {correct && <span className="shrink-0 rounded bg-emerald-500 px-1 text-[11px] font-bold text-white">正答</span>}
+              <li key={i}>
+                <button
+                  onClick={() => setSelected(i)}
+                  disabled={revealed}
+                  data-correct={correct || undefined}
+                  className={`flex h-full w-full items-start gap-2 rounded-lg border px-2.5 py-1.5 text-left text-sm transition lg:rounded-xl lg:px-3.5 lg:py-2 lg:text-[15px] [&_p]:leading-snug ${
+                    correct ? 'border-emerald-400 bg-emerald-50 font-bold text-emerald-900'
+                      : wrong ? 'border-rose-300 bg-rose-50 text-rose-900'
+                        : revealed ? 'border-slate-200 bg-white text-slate-400'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/40'
+                  }`}
+                >
+                  <span className={`mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${correct ? 'bg-emerald-500 text-white' : wrong ? 'bg-rose-400 text-white' : 'bg-slate-100 text-slate-500'}`}>{choiceLabel(i)}</span>
+                  <RichText text={c} className="min-w-0 flex-1" />
+                  {correct && <span className="shrink-0 rounded bg-emerald-500 px-1 text-[11px] font-bold text-white">正答</span>}
+                </button>
               </li>
             )
           })}
         </ul>
+        {revealed ? (
+          <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl px-3 py-2 text-sm font-bold lg:text-base ${selected === ex.answer ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}`}>
+            {selected === ex.answer ? <Check className="h-4 w-4" /> : <Lightbulb className="h-4 w-4" />}
+            {selected === ex.answer ? '正解！' : `おしい！ 正答は ${choiceLabel(ex.answer)} です`}
+            <button onClick={() => setSelected(null)} className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-slate-500 underline-offset-2 hover:underline lg:text-sm">
+              <RotateCcw className="h-3.5 w-3.5" />選びなおす
+            </button>
+          </p>
+        ) : (
+          <p className="text-xs text-slate-500 lg:text-sm">選ぶと正解かどうかがわかります。解き方は下にあります。</p>
+        )}
         <div className="space-y-3 border-t border-slate-100 pt-4">
           <h4 className="flex items-center gap-1.5 text-sm font-bold text-indigo-700 lg:text-base"><Lightbulb className="h-4 w-4" />解き方</h4>
           {ex.figures && <Figures figures={ex.figures} />}
