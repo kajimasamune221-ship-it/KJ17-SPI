@@ -193,6 +193,8 @@ function sharedRun(a: string, b: string): string | null {
  *    同じ並びを持つ語も使わない（「信号機」に「赤信号」、「浸水防止」に「騒音防止」は不可）
  *  - 同じ語・同じ並びを持つ語を2つ以上の選択肢に出さない（2回出る語を手がかりに答えの見当がついてしまう）
  *  - 同じ語の組（向きが逆も）を、ほかの問題・入門編の例題で使わない（焼き直しにしない）
+ *  - 見た目の形で正解がわからない（5択の対の選択肢）：組の中で2語が同じ字を持つ形（「除湿機：除湿」）や、
+ *    示された二語と同じ書き方の型（漢字だけ・ひらがなだけ…）を、正解だけが持つ／正解だけが持たない、にしない
  */
 /** 二語の関係で使った語の組（向きは問わない）→ 使った問題・例題の id。同じ組を2つの問題で使わない */
 const nigoPairs = new Map<string, string>()
@@ -240,11 +242,55 @@ function checkNigo(q: { id: string; stem: string; choices: string[]; answer: num
     else nigoPairs.set(key, q.id)
   }
   for (const [w, n] of count) if (n > 1) bad(`「${w}」が${n}つの選択肢に出ている（答えの見当がついてしまう）`)
+  if (q.choices.every((c) => /[：:]/.test(c))) checkNigoShape(q, shown, bad)
   sides.forEach((x, i) => sides.slice(i + 1).forEach((y) => {
     if (x.p === y.p || x.side === y.side) return
     const run = x.side.includes(y.side) || y.side.includes(x.side) ? (x.side.length < y.side.length ? x.side : y.side) : sharedRun(x.side, y.side)
     if (run) bad(`選択肢「${x.p}」と「${y.p}」が同じ並び「${run}」を持つ（答えの見当がついてしまう）`)
   }))
+}
+
+/** 組の中で2語が共有する並び（漢字1字以上、かなは2字以上）。無ければ null */
+function innerShare(pair: string): string | null {
+  const [a, b] = pair.split(/[：:]/).map((s) => s.trim())
+  if (!a || !b) return null
+  for (let n = Math.min(a.length, b.length); n >= 1; n--) {
+    for (let i = 0; i + n <= a.length; i++) {
+      const run = a.slice(i, i + n)
+      if ((/[\u4e00-\u9fff々]/.test(run) || n >= 2) && !/^[ー・]+$/.test(run) && b.includes(run)) return run
+    }
+  }
+  return null
+}
+
+/** 語の書き方の型（漢字・ひらがな・カタカナのどれを使っているか）。「漢ひ」のように並べる */
+function scriptOf(word: string): string {
+  const t = new Set<string>()
+  for (const ch of word) {
+    if (/[\u4e00-\u9fff々]/.test(ch)) t.add('漢')
+    else if (/[\u3041-\u309f]/.test(ch)) t.add('ひ')
+    else if (/[\u30a0-\u30ff]/.test(ch)) t.add('カ')
+  }
+  return [...t].sort().join('')
+}
+
+/** 二語の関係（5択の対）：正解だけが持つ／正解だけが持たない見た目の形があると、関係を考えずに選べてしまう */
+function checkNigoShape(q: { choices: string[]; answer: number }, shown: string[], bad: (msg: string) => void) {
+  const others = q.choices.filter((_, i) => i !== q.answer)
+  const answer = q.choices[q.answer]
+  const odd = (has: (pair: string) => boolean) => (has(answer) ? !others.some(has) : others.every(has))
+  if (odd((p) => innerShare(p) !== null)) {
+    bad(innerShare(answer)
+      ? `正解「${answer}」だけが、組の中で2語が同じ字「${innerShare(answer)}」を持つ形（形で見当がつく。同じ形の誤答を入れるか、正解を別の組にする）`
+      : `正解「${answer}」だけが、組の中で2語が同じ字を持たない（ほかの選択肢はすべて同じ字を持つので、形で見当がつく）`)
+  }
+  const shape = (p: string) => p.split(/[：:]/).slice(0, 2).map((w) => scriptOf(w.trim())).join('：')
+  const target = shape(shown.join('：'))
+  if (odd((p) => shape(p) === target)) {
+    bad(shape(answer) === target
+      ? `正解「${answer}」だけが、示された二語と同じ書き方の型（${target}）（形で見当がつく。同じ型の誤答を入れる）`
+      : `正解「${answer}」だけが、示された二語と同じ書き方の型（${target}）でない（ほかの選択肢はすべて同じ型）`)
+  }
 }
 
 const seenIds = new Map<string, string>()
